@@ -11,6 +11,8 @@
     /* Where it comes from and goes to. */
     --_away: 0 24px;
     --_away-opacity: 0;
+    --_enter: var(--λ-motion-enter);
+    --_leave: var(--λ-motion-leave);
 
     width: min(100vw - 40px, 480px);
     max-width: none;
@@ -30,19 +32,19 @@
     opacity: var(--_away-opacity);
     translate: var(--_away);
     transition:
-      opacity var(--λ-motion-leave),
-      translate var(--λ-motion-leave),
-      overlay var(--λ-motion-leave) allow-discrete,
-      display var(--λ-motion-leave) allow-discrete;
+      opacity var(--_leave),
+      translate var(--_leave),
+      overlay var(--_leave) allow-discrete,
+      display var(--_leave) allow-discrete;
 
     &[open] {
       opacity: 1;
       translate: 0 0;
       transition:
-        opacity var(--λ-motion-enter),
-        translate var(--λ-motion-enter),
-        overlay var(--λ-motion-enter) allow-discrete,
-        display var(--λ-motion-enter) allow-discrete;
+        opacity var(--_enter),
+        translate var(--_enter),
+        overlay var(--_enter) allow-discrete,
+        display var(--_enter) allow-discrete;
 
       @starting-style {
         opacity: var(--_away-opacity);
@@ -74,14 +76,14 @@
     backdrop-filter: blur(var(--λ-blur-veil));
     opacity: 0;
     transition:
-      opacity var(--λ-motion-leave),
-      overlay var(--λ-motion-leave) allow-discrete,
-      display var(--λ-motion-leave) allow-discrete;
+      opacity var(--_leave),
+      overlay var(--_leave) allow-discrete,
+      display var(--_leave) allow-discrete;
   }
 
   .root[open]::backdrop {
     opacity: 1;
-    transition: opacity var(--λ-motion-enter);
+    transition: opacity var(--_enter);
 
     @starting-style {
       opacity: 0;

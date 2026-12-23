@@ -1,7 +1,13 @@
 @layer λ.components {
   /* An attribute as well, to win over Dialog in any order of the stylesheets. */
   .root[class] {
+    /* Quicker than a dialog, because it is opened often and from the keyboard. */
+    --_enter: var(--λ-motion-hover);
+    --_leave: var(--λ-motion-hover);
+
     @media (width >= 600px) {
+      --_leave: var(--λ-motion-press);
+
       width: min(100vw - 40px, 560px);
     }
   }
