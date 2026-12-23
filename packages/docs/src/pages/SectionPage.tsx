@@ -11,6 +11,10 @@ export function SectionPage() {
       <Example name="SectionPage" title="As a page">
         With level 1 it is the page, and holds its sections. Put breadcrumbs above it in a Stack.
       </Example>
+      <Example name="SectionCentered" title="In the center">
+        For the first words of a landing page, and for its last ones. The actions go below the
+        words. The children keep their own alignment.
+      </Example>
       <PropList<SectionProps, 'div'>
         element="div"
         items={{
@@ -32,6 +36,16 @@ export function SectionPage() {
             type: '1 | 2 | 3 | 4 | 5 | 6',
             initial: '2',
             text: 'Level of the title in the outline of the page.',
+          },
+          titleSize: {
+            type: "'display' | 'title' | 'heading' | 'subhead'",
+            initial: 'the size of the level',
+            text: 'Visual size of the title.',
+          },
+          align: {
+            type: "'start' | 'center'",
+            initial: "'start'",
+            text: 'Where the title, the description and the actions go.',
           },
           gap: {
             type: 'Responsive<Space>',

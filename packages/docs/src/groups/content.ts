@@ -1,8 +1,14 @@
 import { AccordionPage } from 'docs:pages/AccordionPage'
+import { AnimatePage } from 'docs:pages/AnimatePage'
+import { AnimatedNumberPage } from 'docs:pages/AnimatedNumberPage'
+import { CarouselPage } from 'docs:pages/CarouselPage'
+import { CodeBlockPage } from 'docs:pages/CodeBlockPage'
 import { HeadingPage } from 'docs:pages/HeadingPage'
 import { ImagePage } from 'docs:pages/ImagePage'
 import { KbdPage } from 'docs:pages/KbdPage'
 import { LinkPage } from 'docs:pages/LinkPage'
+import { MarqueePage } from 'docs:pages/MarqueePage'
+import { ProsePage } from 'docs:pages/ProsePage'
 import { TextPage } from 'docs:pages/TextPage'
 import { TilePage } from 'docs:pages/TilePage'
 import { type Group } from 'docs:catalogue'
@@ -73,6 +79,60 @@ export const content: Group = {
       preview: 'KbdPreview',
       span: 2,
       Content: KbdPage,
+    },
+    {
+      title: 'CodeBlock',
+      path: '/components/code-block/',
+      summary: 'Code to read and to copy.',
+      environment: 'client',
+      preview: 'CodeBlockPreview',
+      span: 4,
+      Content: CodeBlockPage,
+    },
+    {
+      title: 'Prose',
+      path: '/components/prose/',
+      summary: 'A look for HTML from somewhere else.',
+      environment: 'server',
+      preview: 'ProsePreview',
+      span: 2,
+      Content: ProsePage,
+    },
+    {
+      title: 'AnimatedNumber',
+      path: '/components/animated-number/',
+      summary: 'A number that rolls when it changes.',
+      environment: 'client',
+      preview: 'AnimatedNumberPreview',
+      span: 2,
+      Content: AnimatedNumberPage,
+    },
+    {
+      title: 'Carousel',
+      path: '/components/carousel/',
+      summary: 'Slides in a row, to go through at will.',
+      environment: 'client',
+      preview: 'CarouselPreview',
+      span: 4,
+      Content: CarouselPage,
+    },
+    {
+      title: 'Marquee',
+      path: '/components/marquee/',
+      summary: 'A row that moves slowly, such as logos.',
+      environment: 'server',
+      preview: 'MarqueePreview',
+      span: 4,
+      Content: MarqueePage,
+    },
+    {
+      title: 'Animate',
+      path: '/components/animate/',
+      summary: 'Content that comes in as it scrolls into view.',
+      environment: 'server',
+      preview: 'AnimatePreview',
+      span: 2,
+      Content: AnimatePage,
     },
   ],
 }

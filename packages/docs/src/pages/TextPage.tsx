@@ -17,7 +17,11 @@ export function TextPage() {
       <PropList<TextProps, 'p'>
         element="p"
         items={{
-          as: { type: "'p' | 'span' | 'div'", initial: "'p'", text: 'Element to render.' },
+          as: {
+            type: "'p' | 'span' | 'div' | 'blockquote'",
+            initial: "'p'",
+            text: 'Element to render.',
+          },
           size: {
             type: "'body' | 'small' | 'caption'",
             initial: "'body'",

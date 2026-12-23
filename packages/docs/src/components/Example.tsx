@@ -38,7 +38,7 @@ export interface ExampleProps {
  * )
  */
 export function Example({ name, title, children }: ExampleProps) {
-  const { Preview, code } = getExample(name)
+  const { Preview, code, file } = getExample(name)
 
   return (
     <Grid as="section" columns={{ base: 1, wide: '2:3' }} gap={{ base: 'large', wide: 'huge' }}>
@@ -50,7 +50,7 @@ export function Example({ name, title, children }: ExampleProps) {
       </GridItem>
       <Box surface="panel" className={styles.panel}>
         <Stage Preview={Preview} />
-        <Code code={code} />
+        <Code file={file} code={code} />
       </Box>
     </Grid>
   )

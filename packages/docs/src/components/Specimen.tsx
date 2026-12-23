@@ -32,7 +32,7 @@ const environments = {
  */
 export function Specimen({ entry }: SpecimenProps) {
   const { Content } = entry
-  const { Preview, code } = getExample(entry.preview)
+  const { Preview, code, file } = getExample(entry.preview)
 
   return (
     <Stack gap="section">
@@ -43,7 +43,7 @@ export function Specimen({ entry }: SpecimenProps) {
         actions={<Badge>{environments[entry.environment]}</Badge>}>
         <Stage Preview={Preview} name={toStageName(entry)} hasThemes />
         <Box surface="panel" padding="none">
-          <Code code={code} />
+          <Code file={file} code={code} />
         </Box>
       </Section>
       <Content />

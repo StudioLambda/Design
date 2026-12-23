@@ -20,9 +20,9 @@ export function HeadingPage() {
             text: 'Place in the outline, which chooses the element.',
           },
           size: {
-            type: "'title' | 'heading' | 'subhead'",
+            type: "'display' | 'title' | 'heading' | 'subhead'",
             initial: 'the size of the level',
-            text: 'Visual size.',
+            text: 'Visual size. Use display for the first words of a landing page.',
           },
         }}
       />
