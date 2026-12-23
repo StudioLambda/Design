@@ -142,3 +142,10 @@ These choices have reasons that the config files do not show:
   name, so renaming either breaks publishing until it is set again on npm.
 - **It publishes before it pushes the tag.** When npm refuses, nothing has changed and the job can run
   again.
+
+## Hosting
+
+Cloudflare Pages builds the site from `main` and serves it at
+[design.lambda-studio.com](https://design.lambda-studio.com). It has no version. A push deploys it when it
+changes either package, the root `package.json`, the lockfile, `tsconfig.base.json` or `.nvmrc`. Those paths
+are set in the Pages project, `design`, not in this repository.
