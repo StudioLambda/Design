@@ -12,13 +12,14 @@ import styles from './Text.module.css'
  */
 export interface TextProps extends ComponentProps<'p'> {
   /**
-   * Element to render. Use `span` inside a line of text, and `div` when
-   * the content holds blocks. Defaults to `p`.
+   * Element to render. Use `span` inside a line of text, `div` when the
+   * content holds blocks, and `blockquote` for the words of someone else.
+   * Defaults to `p`.
    *
    * @example
    * const view = <Text as="span">Sept 2022</Text>
    */
-  readonly as?: 'p' | 'span' | 'div'
+  readonly as?: 'p' | 'span' | 'div' | 'blockquote'
 
   /**
    * Visual size. Use `body` to read, `small` to support it and
@@ -48,13 +49,10 @@ export interface TextProps extends ComponentProps<'p'> {
  * @example
  * const view = <Text tone="soft">Using the authorize method.</Text>
  */
-export function Text({
-  as: Element = 'p',
-  size = 'body',
-  tone = 'ink',
-  className,
-  ...props
-}: TextProps) {
+export function Text({ as = 'p', size = 'body', tone = 'ink', className, ...props }: TextProps) {
+  // Every element here takes the same attributes, which its type cannot say.
+  const Element = as as 'p'
+
   return (
     <Element
       className={joinClassNames(styles.root, className)}

@@ -45,6 +45,8 @@
       --_towards: right;
 
       overflow: auto hidden;
+      /* The page still scrolls when the wheel turns over it. */
+      overscroll-behavior: contain auto;
       animation-timeline: scroll(self inline), scroll(self inline);
 
       &:dir(rtl) {

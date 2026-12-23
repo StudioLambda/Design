@@ -39,6 +39,8 @@
     /** What covers the page behind a dialog, over its blur. */
     --λ-color-veil: light-dark(rgb(255 255 255 / 0.4), rgb(21 21 21 / 0.5));
 
+    /** The first words of a landing page. */
+    --λ-text-display: clamp(2.75rem, 6.4vw, 5rem);
     /** The title of a page. */
     --λ-text-title: clamp(2.375rem, 4.6vw, 3.75rem);
     /** The heading of a section. */

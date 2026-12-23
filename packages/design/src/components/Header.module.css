@@ -91,7 +91,8 @@
       }
     }
 
-    & a {
+    /* Only its own links, and not those of a Popover that opens from here. */
+    & > li > a {
       justify-content: center;
       padding-inline: 14px;
     }

@@ -11,6 +11,8 @@
     border-radius: var(--λ-radius-surface);
     background: var(--λ-color-panel);
     color: var(--λ-color-ink);
+    /* The bar that it opens from can keep its own words on one line. */
+    white-space: normal;
     box-shadow: var(--λ-shadow-raise);
     opacity: 0;
     scale: 0.96;

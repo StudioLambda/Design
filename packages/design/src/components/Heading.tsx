@@ -33,13 +33,14 @@ export interface HeadingProps extends ComponentProps<'h1'> {
   readonly level: 1 | 2 | 3 | 4 | 5 | 6
 
   /**
-   * Visual size. Defaults to `title` for level 1, `heading` for level 2
-   * and `subhead` for the rest.
+   * Visual size. `display` is for the first words of a landing page.
+   * Defaults to `title` for level 1, `heading` for level 2 and `subhead`
+   * for the rest.
    *
    * @example
    * const view = <Heading level={2} size="subhead">Related posts</Heading>
    */
-  readonly size?: 'title' | 'heading' | 'subhead'
+  readonly size?: 'display' | 'title' | 'heading' | 'subhead'
 }
 
 /**

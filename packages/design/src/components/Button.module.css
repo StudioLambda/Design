@@ -23,6 +23,7 @@
     font-size: var(--λ-text-small);
     font-weight: 500;
     line-height: 1.5;
+    text-decoration: none;
     cursor: pointer;
     transition:
       background-color var(--λ-motion-hover),

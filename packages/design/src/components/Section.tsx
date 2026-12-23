@@ -1,9 +1,10 @@
 import { useId, type ComponentProps, type ReactNode } from 'react'
 import { Box } from 'design:components/Box'
-import { Heading } from 'design:components/Heading'
+import { Heading, type HeadingProps } from 'design:components/Heading'
 import { Stack } from 'design:components/Stack'
 import { Text } from 'design:components/Text'
 import { type Responsive, type Space } from 'design:responsive'
+import styles from './Section.module.css'
 
 /**
  * Props for the Section component, extending the native `div` attributes,
@@ -50,6 +51,25 @@ export interface SectionProps extends Omit<ComponentProps<'div'>, 'title'> {
   readonly level?: 1 | 2 | 3 | 4 | 5 | 6
 
   /**
+   * Visual size of the title, as in Heading. Defaults to that of its
+   * level.
+   *
+   * @example
+   * const view = <Section level={1} titleSize="display" title="Every repair, on time" />
+   */
+  readonly titleSize?: HeadingProps['size']
+
+  /**
+   * Where the title, the description and the actions go. With `center`
+   * the actions are below the words, as on a landing page. The children
+   * keep their own alignment. Defaults to `start`.
+   *
+   * @example
+   * const view = <Section align="center" title="Try it" actions={<Button>Start</Button>} />
+   */
+  readonly align?: 'start' | 'center'
+
+  /**
    * Space between the title and each of the children, from the space
    * tokens. Defaults to `large`.
    *
@@ -80,21 +100,31 @@ export function Section({
   description,
   actions,
   level = 2,
+  titleSize,
+  align = 'start',
   gap = 'large',
   children,
   ...props
 }: SectionProps) {
   const titleId = useId()
+  const isCentered = align === 'center'
 
   return (
     <Stack as="section" gap={gap} aria-labelledby={titleId} {...props}>
-      <Stack direction="row" align="end" justify="between">
-        <Stack gap="small">
-          <Heading level={level} id={titleId}>
+      <Stack
+        direction={isCentered ? 'column' : 'row'}
+        align={isCentered ? 'center' : 'end'}
+        justify="between"
+        gap={isCentered ? 'large' : 'medium'}
+        className={isCentered ? styles.centered : undefined}>
+        <Stack
+          gap={titleSize === 'display' ? 'medium' : 'small'}
+          align={isCentered ? 'center' : 'stretch'}>
+          <Heading level={level} size={titleSize} id={titleId}>
             {title}
           </Heading>
           {description !== undefined && (
-            <Box size="reading">
+            <Box size={isCentered ? 'medium' : 'reading'}>
               <Text tone="soft">{description}</Text>
             </Box>
           )}
