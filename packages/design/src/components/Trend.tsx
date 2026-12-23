@@ -28,6 +28,15 @@ export interface TrendProps extends ComponentProps<'span'> {
    * const view = <Trend direction="up" directionLabel="Puja">12%</Trend>
    */
   readonly directionLabel?: string
+
+  /**
+   * Which side of the text the arrow is on. Defaults to `end`, which is
+   * the right in a language that reads from left to right.
+   *
+   * @example
+   * const view = <Trend direction="up" iconPosition="start">12%</Trend>
+   */
+  readonly iconPosition?: 'start' | 'end'
 }
 
 /**
@@ -42,22 +51,26 @@ export interface TrendProps extends ComponentProps<'span'> {
 export function Trend({
   direction,
   directionLabel = direction === 'up' ? 'Up' : 'Down',
+  iconPosition = 'end',
   className,
   children,
   ...props
 }: TrendProps) {
+  const arrow = (
+    <span role="img" aria-label={directionLabel} className={styles.arrow}>
+      <Icon
+        path={
+          direction === 'up' ? 'M9 14.5v-11M4.5 8 9 3.5 13.5 8' : 'M9 3.5v11M4.5 10 9 14.5 13.5 10'
+        }
+      />
+    </span>
+  )
+
   return (
     <span className={joinClassNames(styles.root, className)} {...props}>
-      <span role="img" aria-label={directionLabel} className={styles.arrow}>
-        <Icon
-          path={
-            direction === 'up'
-              ? 'M9 14.5v-11M4.5 8 9 3.5 13.5 8'
-              : 'M9 3.5v11M4.5 10 9 14.5 13.5 10'
-          }
-        />
-      </span>{' '}
+      {iconPosition === 'start' && <>{arrow} </>}
       {children}
+      {iconPosition === 'end' && <> {arrow}</>}
     </span>
   )
 }
