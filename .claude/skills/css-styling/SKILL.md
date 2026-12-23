@@ -19,6 +19,8 @@ space. There is no accent color. Color belongs to the content, such as photograp
 - **Nested corners.** Inner radius is the outer radius minus the padding: 18px with 6px padding holds
   12px controls.
 - **One highlight that moves.** A group of choices has a single thumb that slides to the current one.
+  The rows of a table share one hover fill in the same way, anchored to the row in CSS. See
+  `Table.module.css`.
 - **Selected** is ink on background, inverted. Hover is one step stronger fill.
 - **Quiet type.** Weights 400, 500 and 600. Large text is tight, body is 17px at 1.5.
 - **Motion explains.** It shows where something came from or went, then stops.

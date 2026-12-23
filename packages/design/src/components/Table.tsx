@@ -61,7 +61,7 @@ export interface TableProps extends ComponentProps<'div'> {
  *
  * It is at most 80% as tall as the window, and the header row stays in
  * view while the rows move. Set another `max-height` with `className` or
- * `style`.
+ * `style`. One highlight follows the pointer from row to row, in CSS alone.
  *
  * @param props - Native `div` attributes, the caption and the rows.
  *
@@ -93,6 +93,7 @@ export function Table({ caption, className, children, ...props }: TableProps) {
         </caption>
         {children}
       </table>
+      <div className={styles.highlight} aria-hidden="true" />
     </div>
   )
 }

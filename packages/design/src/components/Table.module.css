@@ -4,8 +4,11 @@
     --_inset: 6px;
     --_radius: calc(var(--λ-radius-panel) - var(--_inset));
 
-    /* Keeps the z-index of the header row inside. */
+    position: relative;
+    /* Keeps the z-index of the header row and of the highlight inside. */
     isolation: isolate;
+    /* The row under the pointer, for the highlight of this table alone. */
+    anchor-scope: --λ-table-row;
     max-height: 80dvh;
     /* Shows only in forced colors, where the shadow disappears. */
     border: 1px solid transparent;
@@ -49,42 +52,9 @@
       text-align: end;
     }
 
-    /* Follows the eye across a wide row. */
-    & tbody > tr > * {
-      /* Round corners bend the line. So they stay until the fill is gone, and only then
-         does the line come back. */
-      transition:
-        background-color var(--λ-motion-hover),
-        border-radius 0s 200ms,
-        border-color var(--λ-motion-hover) 200ms;
-    }
-
     @media (hover: hover) {
-      & tbody > tr:hover > * {
-        background: var(--λ-color-hover);
-        transition: background-color var(--λ-motion-hover);
-
-        &:first-child {
-          border-start-start-radius: var(--_radius);
-          border-end-start-radius: var(--_radius);
-        }
-
-        &:last-child {
-          border-start-end-radius: var(--_radius);
-          border-end-end-radius: var(--_radius);
-        }
-      }
-
-      /* The row above lets go of its line at once, but may still have a fill to lose. */
-      & tbody > tr:has(+ tr:hover) > * {
-        transition:
-          background-color var(--λ-motion-hover),
-          border-radius 0s 200ms;
-      }
-
-      /* The fill has its own edges, so the lines around it step back. */
-      & tbody > tr:is(:hover, :has(+ tr:hover)) > * {
-        border-block-end-color: transparent;
+      & tbody > tr:hover {
+        anchor-name: --λ-table-row;
       }
     }
 
@@ -224,6 +194,66 @@
 
     & [aria-sort='descending'] > :is(a, button)::after {
       rotate: 180deg;
+    }
+  }
+
+  /*
+   * One fill for all the rows, apart from them, so that their lines stay as they are. It
+   * follows the row under the pointer, which carries the anchor.
+   */
+  .highlight {
+    position: absolute;
+    position-anchor: --λ-table-row;
+    position-visibility: always;
+    z-index: -1;
+    /* Without a row under the pointer there is no anchor, and only the fallbacks count. */
+    inset-block-start: anchor(top, 0px);
+    inset-inline-start: var(--_inset);
+    display: none;
+    width: anchor-size(width, 0px);
+    /* Leaves out the line below the row. */
+    height: calc(anchor-size(height, 1px) - 1px);
+    border-radius: var(--_radius);
+    background: var(--λ-color-hover);
+    opacity: 0;
+    scale: 0.96;
+    pointer-events: none;
+    /* It leaves from where it is: its place changes only once it is gone. */
+    transition:
+      opacity var(--λ-motion-hover),
+      scale var(--λ-motion-hover),
+      display 200ms allow-discrete,
+      inset-block-start 0s 200ms,
+      width 0s 200ms,
+      height 0s 200ms;
+
+    /* Only the hovered row of a device with a pointer has the anchor. */
+    .root:has(tbody > tr:hover) > & {
+      display: block;
+      opacity: 1;
+      scale: 1;
+      transition:
+        opacity var(--λ-motion-hover),
+        scale var(--λ-motion-glide),
+        inset-block-start var(--λ-motion-glide),
+        height var(--λ-motion-glide);
+
+      @starting-style {
+        opacity: 0;
+        scale: 0.96;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      scale: 1;
+
+      .root:has(tbody > tr:hover) > & {
+        transition: opacity var(--λ-motion-hover);
+
+        @starting-style {
+          scale: 1;
+        }
+      }
     }
   }
 
