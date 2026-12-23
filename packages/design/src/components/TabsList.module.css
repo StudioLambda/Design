@@ -1,20 +1,114 @@
+/* Registered, so that a side can fade in and out. */
+@property --_fade-left {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --_fade-right {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
 @layer λ.components {
   .root {
-    display: flex;
+    position: relative;
     width: fit-content;
     max-width: 100%;
-    overflow-x: auto;
-    overscroll-behavior-inline: contain;
-    scrollbar-width: none;
     /* Shows only in forced colors, where the fill disappears. */
     border: 1px solid transparent;
     border-radius: var(--λ-radius-control);
     background: var(--λ-color-fill);
-    /* Keeps the highlight above this fill and behind every label. */
+  }
+
+  .scroller {
+    /* The same as in TabsList.tsx. */
+    --_fade: 48px;
+
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: none;
+    /* Keeps a tab that takes focus clear of the faded sides. */
+    scroll-padding-inline: var(--_fade);
+    border-radius: inherit;
+    /* Keeps the highlight above the fill of the bar and behind every label. */
     isolation: isolate;
+    /* Empty where the arrow is, and then up to the whole label. */
+    mask-image: linear-gradient(
+      to right,
+      transparent calc(var(--_fade-left) * 0.4),
+      #000 var(--_fade-left),
+      #000 calc(100% - var(--_fade-right)),
+      transparent calc(100% - var(--_fade-right) * 0.4)
+    );
+    transition:
+      --_fade-left var(--λ-motion-state),
+      --_fade-right var(--λ-motion-state);
+
+    &[data-more-left] {
+      --_fade-left: var(--_fade);
+    }
+
+    &[data-more-right] {
+      --_fade-right: var(--_fade);
+    }
 
     @media (prefers-reduced-motion: no-preference) {
       scroll-behavior: smooth;
+    }
+  }
+
+  .list {
+    display: flex;
+    width: max-content;
+  }
+
+  .arrow {
+    /* Hidden, it is a little further in, so it comes in towards its side. */
+    --_inwards: 4px;
+
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    display: grid;
+    place-content: center;
+    width: 24px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--λ-color-soft);
+    cursor: pointer;
+    opacity: 0;
+    translate: var(--_inwards);
+    visibility: hidden;
+    transition:
+      color var(--λ-motion-hover),
+      opacity var(--λ-motion-state),
+      translate var(--λ-motion-state),
+      visibility var(--λ-motion-state);
+
+    &[data-side='right'] {
+      --_inwards: -4px;
+
+      right: 0;
+      left: auto;
+    }
+
+    &[data-shown] {
+      opacity: 1;
+      translate: 0;
+      visibility: visible;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--λ-color-ink);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      translate: 0;
     }
   }
 }
