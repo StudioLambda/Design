@@ -1,4 +1,5 @@
 import { Suspense, ViewTransition, type ReactNode } from 'react'
+import { WhenVisible } from 'design:components/WhenVisible'
 import styles from './Reveal.module.css'
 
 /**
@@ -26,6 +27,19 @@ export interface RevealProps {
    * const view = <Reveal fallback={<Skeleton />}><Article /></Reveal>
    */
   readonly children: ReactNode
+
+  /**
+   * Waits to render the content until its fallback is scrolled into view,
+   * so what the content loads is not requested before. The fallback needs
+   * a size, or everything is in view at once. The HTML has only the
+   * fallback, so leave it out for what search engines should find. Content
+   * with nothing to load does not fade in, and Animate is for that.
+   * Defaults to `false`.
+   *
+   * @example
+   * const view = <Reveal lazy fallback={<Skeleton shape="block" />}><Comments /></Reveal>
+   */
+  readonly lazy?: boolean
 }
 
 /**
@@ -49,8 +63,8 @@ export interface RevealProps {
  *   </Reveal>
  * )
  */
-export function Reveal({ fallback, children }: RevealProps) {
-  return (
+export function Reveal({ fallback, children, lazy = false }: RevealProps) {
+  const content = (
     <Suspense
       fallback={
         <ViewTransition default="none" exit={styles.leave}>
@@ -62,4 +76,6 @@ export function Reveal({ fallback, children }: RevealProps) {
       </ViewTransition>
     </Suspense>
   )
+
+  return lazy ? <WhenVisible fallback={fallback}>{content}</WhenVisible> : content
 }
