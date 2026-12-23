@@ -1,0 +1,96 @@
+@layer λ.components {
+  /* An attribute as well, to win over Dialog in any order of the stylesheets. */
+  .root[data-side] {
+    --_gap: var(--λ-space-small);
+    /* Past the edge, with the gap beside it. */
+    --_away: calc(100% + var(--_gap)) 0;
+    --_away-opacity: 1;
+
+    flex-direction: column;
+    width: min(100vw - 3 * var(--λ-space-medium), 400px);
+    height: calc(100dvh - 2 * var(--_gap));
+    max-height: none;
+    margin: var(--_gap);
+    margin-inline-start: auto;
+    padding-block-end: 0;
+    border-radius: var(--λ-radius-surface);
+    /* Sideways it belongs to the drag, and up and down it scrolls. */
+    touch-action: pan-y;
+
+    &[open] {
+      display: flex;
+    }
+
+    /* The content fills what is left, so the actions are always at the bottom. */
+    & > * {
+      flex: none;
+    }
+
+    & > :nth-child(2) {
+      flex: 1 0 auto;
+    }
+
+    /* The header, which is what a mouse can drag. */
+    & > :first-child {
+      cursor: grab;
+      touch-action: none;
+
+      &:active {
+        cursor: grabbing;
+      }
+    }
+
+    &:dir(rtl) {
+      --_away: calc(-100% - var(--_gap)) 0;
+    }
+
+    &[data-side='start'] {
+      --_away: calc(-100% - var(--_gap)) 0;
+
+      margin-inline: var(--_gap) auto;
+
+      &:dir(rtl) {
+        --_away: calc(100% + var(--_gap)) 0;
+      }
+    }
+
+    &[data-side='bottom'] {
+      --_away: 0 100%;
+
+      width: min(100%, 640px);
+      height: fit-content;
+      max-height: calc(100dvh - 48px);
+      margin: auto auto 0;
+      padding-block-end: env(safe-area-inset-bottom, 0px);
+      border-end-start-radius: 0;
+      border-end-end-radius: 0;
+      touch-action: auto;
+
+      /* The bar that says it can be dragged. */
+      & > :first-child {
+        padding-block-start: 14px;
+
+        &::before {
+          content: '';
+          position: absolute;
+          inset-block-start: 6px;
+          inset-inline-start: calc(50% - 18px);
+          width: 36px;
+          height: 4px;
+          border-radius: 4px;
+          background: var(--λ-color-thumb);
+        }
+      }
+    }
+
+    /* Fades where it would slide. */
+    @media (prefers-reduced-motion: reduce) {
+      &,
+      &:dir(rtl),
+      &[data-side] {
+        --_away: 0 0;
+        --_away-opacity: 0;
+      }
+    }
+  }
+}

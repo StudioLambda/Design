@@ -1,0 +1,85 @@
+@layer λ.components {
+  .root {
+    /* The middle of a thumb, which never leaves the track. */
+    --_from: calc(10px + var(--_start) * (100% - 20px));
+    --_to: calc(10px + var(--_end) * (100% - 20px));
+
+    display: grid;
+    flex: 1;
+    align-items: center;
+    min-width: 0;
+
+    > * {
+      grid-area: 1 / 1;
+    }
+
+    &:has(:disabled) > :is(.bar, .marks) {
+      opacity: 0.5;
+    }
+  }
+
+  .bar,
+  .marks {
+    height: 6px;
+    pointer-events: none;
+  }
+
+  .bar {
+    --_direction: to right;
+
+    border-radius: 6px;
+    background: linear-gradient(
+      var(--_direction),
+      var(--λ-color-thumb) var(--_from),
+      var(--λ-color-ink) var(--_from) var(--_to),
+      var(--λ-color-thumb) var(--_to)
+    );
+
+    &:dir(rtl) {
+      --_direction: to left;
+    }
+  }
+
+  /* One tile for each place the thumb can stop at, with a dot in its middle. */
+  .marks {
+    --_gap: calc(var(--_step) * (100% - 20px));
+
+    display: grid;
+    width: calc(var(--_gap) * var(--_marks));
+    margin-inline-start: calc(10px - var(--_gap) / 2);
+
+    &::before,
+    &::after {
+      content: '';
+      grid-area: 1 / 1;
+      background: radial-gradient(circle, var(--_dot) 1px, transparent 1.5px) 0 0 /
+        calc(100% / var(--_marks)) 100%;
+    }
+
+    &::before {
+      --_dot: var(--λ-color-current);
+    }
+
+    /* The same dots over the filled part, in the color that shows there. */
+    &::after {
+      --_tile: calc(100% / var(--_marks));
+      --_all: calc(var(--_tile) / var(--_step));
+      --_dot: color-mix(in srgb, var(--λ-color-bg) 60%, transparent);
+      --_before: calc(var(--_tile) / 2 + var(--_start) * var(--_all));
+      --_after: calc(100% - var(--_tile) / 2 - var(--_end) * var(--_all));
+
+      clip-path: inset(0 var(--_after) 0 var(--_before));
+    }
+
+    &:dir(rtl)::after {
+      clip-path: inset(0 var(--_before) 0 var(--_after));
+    }
+  }
+
+  @media (forced-colors: active) {
+    .bar,
+    .marks {
+      display: none;
+    }
+  }
+}

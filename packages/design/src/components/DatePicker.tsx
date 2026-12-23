@@ -1,27 +1,21 @@
 'use client'
 
-import {
-  useId,
-  useRef,
-  useState,
-  type ChangeEvent,
-  type ComponentProps,
-  type KeyboardEvent,
-  type ToggleEvent,
-} from 'react'
+import { useId, useRef, type ChangeEvent, type ComponentProps } from 'react'
 import { Calendar } from 'design:components/Calendar'
+import { Icon } from 'design:components/Icon'
 import { IconButton } from 'design:components/IconButton'
 import { Input } from 'design:components/Input'
 import { Popover } from 'design:components/Popover'
+import { useCalendarPopover } from 'design:hooks/useCalendarPopover'
 import { useControlled } from 'design:hooks/useControlled'
 import { useFormReset } from 'design:hooks/useFormReset'
 import { joinClassNames } from 'design:joinClassNames'
+import dateStyles from './DateInput.module.css'
 import styles from './DatePicker.module.css'
 
 /**
  * Props for the DatePicker component, extending the native input
- * attributes, including `ref`. The component needs the keys of the
- * input to open the calendar, so it does not accept `onKeyDown`.
+ * attributes, including `ref`.
  *
  * @example
  * const props: DatePickerProps = { name: 'day', min: '2026-01-01' }
@@ -29,7 +23,7 @@ import styles from './DatePicker.module.css'
  */
 export interface DatePickerProps extends Omit<
   ComponentProps<'input'>,
-  'type' | 'value' | 'defaultValue' | 'onChange' | 'onKeyDown' | 'min' | 'max'
+  'type' | 'value' | 'defaultValue' | 'onChange' | 'min' | 'max'
 > {
   /**
    * The date as `YYYY-MM-DD`, when the caller keeps it. Empty when
@@ -113,10 +107,12 @@ export interface DatePickerProps extends Omit<
 }
 
 /**
- * Renders a native date input with a calendar beside it. The browser
+ * Renders a native date input with a calendar. A press on it opens the
+ * calendar, and the date can still be typed meanwhile. The browser
  * gives the input its order of day, month and year, its keys and its
  * validation, and it always submits `YYYY-MM-DD`. The date is text all
- * the way, so no time zone can move it.
+ * the way, so no time zone can move it. On a touch screen the input
+ * opens the picker of the system, and the button opens the calendar.
  *
  * Name it with a `Field`, a `<label>` or `aria-label`. `className` goes
  * on the element around the input.
@@ -145,9 +141,7 @@ export function DatePicker({
   const popoverReference = useRef<HTMLDivElement>(null)
   const [resolvedValue, setValue] = useControlled({ value, defaultValue, onChange })
 
-  // Each opening gets a new calendar, at the current value and day. Before
-  // the first one there is none, so the server never has to know the day.
-  const [openings, setOpenings] = useState(0)
+  const calendar = useCalendarPopover(rootReference, popoverReference)
 
   useFormReset(rootReference, function () {
     if (value === undefined) {
@@ -159,57 +153,24 @@ export function DatePicker({
     setValue(event.currentTarget.value)
   }
 
-  function onKeyDown(event: KeyboardEvent<HTMLInputElement>) {
-    // The keys that open the calendar of the browser, which ours replaces.
-    const isOpenKey =
-      event.key === ' ' || event.key === 'F4' || (event.altKey && event.key === 'ArrowDown')
-
-    if (!isOpenKey) {
-      return
-    }
-
-    event.preventDefault()
-
-    if (!props.readOnly) {
-      popoverReference.current?.showPopover({ source: event.currentTarget })
-    }
-  }
-
-  function onBeforeToggle(event: ToggleEvent<HTMLDivElement>) {
-    if (event.newState === 'open') {
-      setOpenings(openings + 1)
-    }
-  }
-
-  function onToggle(event: ToggleEvent<HTMLDivElement>) {
-    if (event.newState === 'open') {
-      event.currentTarget.querySelector<HTMLElement>('[tabindex="0"]')?.focus()
-    }
-  }
-
   function onChoose(date: string) {
     setValue(date)
-
-    // Focus goes back to what had it before the calendar.
-    popoverReference.current?.hidePopover()
-
-    // In Safari a pressed button takes no focus, so there is nothing to go back to.
-    if (document.activeElement === document.body) {
-      rootReference.current?.querySelector('button')?.focus()
-    }
+    calendar.close()
   }
 
   return (
-    <div ref={rootReference} className={joinClassNames(styles.root, className)}>
+    <div
+      ref={rootReference}
+      className={joinClassNames(styles.root, className)}
+      {...calendar.rootHandlers}>
       <Input
         {...props}
-        className={styles.input}
+        className={joinClassNames(dateStyles.root, styles.input)}
         type="date"
         min={min}
         max={max}
         value={resolvedValue}
         onChange={onInput}
-        onKeyDown={onKeyDown}
       />
       <IconButton
         className={styles.button}
@@ -218,31 +179,21 @@ export function DatePicker({
         popoverTarget={popoverId}
         disabled={props.disabled || props.readOnly}
         icon={
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 18 18"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.75"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true">
-            <path d="M5 3.5h8a2 2 0 0 1 2 2V13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2ZM3 7.5h12M6 2v3M12 2v3" />
-          </svg>
+          <Icon path="M5 3.5h8a2 2 0 0 1 2 2V13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2ZM3 7.5h12M6 2v3M12 2v3" />
         }
       />
       <Popover
         ref={popoverReference}
         id={popoverId}
-        className={styles.popover}
+        // An automatic one would close with each press on the input.
+        popover="manual"
+        className={dateStyles.popover}
         role="dialog"
         aria-label={openLabel}
-        onBeforeToggle={onBeforeToggle}
-        onToggle={onToggle}>
-        {openings > 0 && (
+        {...calendar.popoverHandlers}>
+        {calendar.openings > 0 && (
           <Calendar
-            key={openings}
+            key={calendar.openings}
             value={resolvedValue}
             min={min}
             max={max}

@@ -113,5 +113,43 @@
         }
       }
     }
+
+    /* One band from the first day to the last, which breaks at the end of each week. */
+    &[data-range='middle'] {
+      border-radius: 0;
+      background: var(--λ-color-fill);
+      color: inherit;
+      font-weight: 400;
+
+      &:first-child {
+        border-start-start-radius: var(--λ-radius-control);
+        border-end-start-radius: var(--λ-radius-control);
+      }
+
+      &:last-child {
+        border-start-end-radius: var(--λ-radius-control);
+        border-end-end-radius: var(--λ-radius-control);
+      }
+
+      &:focus-visible {
+        outline-color: var(--λ-color-ink);
+        outline-offset: -2px;
+      }
+
+      @media (forced-colors: active) {
+        outline: 1px solid Highlight;
+        outline-offset: -1px;
+      }
+    }
+
+    &[data-range='start'] {
+      border-start-end-radius: 0;
+      border-end-end-radius: 0;
+    }
+
+    &[data-range='end'] {
+      border-start-start-radius: 0;
+      border-end-start-radius: 0;
+    }
   }
 }

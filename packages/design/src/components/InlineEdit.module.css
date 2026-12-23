@@ -1,0 +1,87 @@
+@layer λ.components {
+  .root {
+    --_padding: 8px;
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    max-width: calc(100% + 2 * var(--_padding));
+    /* The text, and not its box, lines up with what is around it. */
+    margin-inline: calc(var(--_padding) * -1);
+    vertical-align: middle;
+  }
+
+  /* Both have the same box, so that nothing moves between them. */
+  .text,
+  .input {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    min-height: var(--λ-size-target);
+    margin: 0;
+    padding: 0 var(--_padding);
+    /* Shows only in forced colors, where the fill disappears. */
+    border: 1px solid transparent;
+    border-radius: var(--λ-radius-control);
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: start;
+  }
+
+  .text {
+    display: flex;
+    align-items: center;
+    gap: var(--λ-space-small);
+    background: none;
+    cursor: text;
+    transition: background-color var(--λ-motion-hover);
+
+    @media (hover: hover) {
+      &:hover:not(:disabled, [aria-busy='true']) {
+        background: var(--λ-color-fill);
+      }
+    }
+
+    &[data-empty] {
+      color: var(--λ-color-soft);
+    }
+
+    &[aria-busy='true'] {
+      cursor: progress;
+    }
+
+    &:disabled {
+      cursor: default;
+    }
+  }
+
+  .value {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .input {
+    /* As wide as the text while it is typed. */
+    field-sizing: content;
+    min-width: 6ch;
+    background: var(--λ-color-fill);
+
+    &::placeholder {
+      color: var(--λ-color-soft);
+      opacity: 1;
+    }
+  }
+
+  .icon {
+    flex: none;
+    display: grid;
+    place-content: center;
+    width: 18px;
+    color: var(--λ-color-soft);
+    /* Spinner is as large as the text around it. */
+    font-size: 1rem;
+  }
+}

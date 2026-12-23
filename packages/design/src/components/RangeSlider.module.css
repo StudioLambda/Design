@@ -1,0 +1,30 @@
+@layer λ.components {
+  .root {
+    font-size: var(--λ-text-small);
+  }
+
+  .track:not(:has(:disabled)) {
+    cursor: pointer;
+  }
+
+  .input {
+    position: relative;
+    pointer-events: none;
+
+    &:not(:disabled)::-webkit-slider-thumb {
+      pointer-events: auto;
+    }
+
+    &:not(:disabled)::-moz-range-thumb {
+      pointer-events: auto;
+    }
+  }
+
+  .output {
+    display: flex;
+    justify-content: space-between;
+    margin-block-start: calc(var(--λ-space-small) * -1);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+}

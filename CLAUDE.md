@@ -11,7 +11,7 @@ An npm workspace with two packages:
 - **`packages/docs`** is the documentation site. It is private, and it is also where components are
   checked by hand.
 
-**Status:** every planned component exists, from the foundation to the pickers. The CI workflow,
+**Status:** every planned component exists, from the foundation to the data table. The CI workflow,
 `cliff.toml` and releases are not set up. [PRODUCT.md](PRODUCT.md) says who this is for and why.
 
 ## Principles

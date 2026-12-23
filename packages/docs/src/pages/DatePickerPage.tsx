@@ -9,8 +9,9 @@ export function DatePickerPage() {
   return (
     <>
       <Example name="DatePickerLimits" title="Limits">
-        The calendar stops at min and max. A date outside them can still be typed, and the browser
-        reports it when the form is sent, so say the limits in the hint.
+        A press on the input opens the calendar, and the date can still be typed. The calendar stops
+        at min and max. A date outside them can still be typed, and the browser reports it when the
+        form is sent, so say the limits in the hint.
       </Example>
       <Example name="DatePickerLocale" title="Another language">
         The locale sets the names in the calendar and the first day of the week. The input is

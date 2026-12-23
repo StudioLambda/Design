@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState, type KeyboardEvent } from 'react'
 import { flushSync } from 'react-dom'
+import { Icon } from 'design:components/Icon'
 import { IconButton } from 'design:components/IconButton'
 import { useMonthMotion } from 'design:components/useMonthMotion'
 import {
@@ -24,6 +25,12 @@ export interface CalendarProps {
    * The chosen date as `YYYY-MM-DD`, or an empty text.
    */
   readonly value: string
+
+  /**
+   * The last date of a range that starts at `value`, or an empty text
+   * until it is chosen. Without it, the calendar chooses one date.
+   */
+  readonly end?: string
 
   /**
    * The earliest date that can be chosen.
@@ -58,8 +65,8 @@ export interface CalendarProps {
 }
 
 /**
- * Renders one month as a grid of days. It is internal to DatePicker,
- * which mounts it when it opens. It reads the clock and the locale of
+ * Renders one month as a grid of days. It is internal to DatePicker
+ * and DateRangePicker, which mount it when it opens. It reads the clock and the locale of
  * the visitor, so it must never render on the server.
  *
  * One day takes focus. The arrows move by day and week, Home and End to
@@ -71,6 +78,7 @@ export interface CalendarProps {
  */
 export function Calendar({
   value,
+  end,
   min,
   max,
   locale,
@@ -82,6 +90,40 @@ export function Calendar({
   const gridReference = useRef<HTMLTableElement>(null)
   const [today] = useState(() => getToday())
   const [activeDate, setActiveDate] = useState(() => clampDate(value || today, min, max))
+
+  const [hoveredDate, setHoveredDate] = useState<string>()
+  const [shown, setShown] = useState({ value, end })
+
+  // Follows a date that is typed while the calendar is open.
+  if (shown.value !== value || shown.end !== end) {
+    const typed = shown.value === value ? end : value
+
+    setShown({ value, end })
+
+    // A year that is still being typed is a year of the first centuries.
+    if (typed && typed >= '1000') {
+      setActiveDate(clampDate(typed, min, max))
+    }
+  }
+
+  // Until the end is chosen, the range goes as far as the pointer or the focus.
+  const reach = end === '' && value !== '' ? (hoveredDate ?? activeDate) : end
+  const [rangeStart, rangeEnd] = value && reach ? [value, reach].toSorted() : []
+
+  /**
+   * Says which part of the range a date is, for the stylesheet.
+   */
+  function getRangePart(date: string) {
+    if (!rangeStart || !rangeEnd || date < rangeStart || date > rangeEnd) {
+      return undefined
+    }
+
+    if (rangeStart === rangeEnd) {
+      return 'only'
+    }
+
+    return date === rangeStart ? 'start' : date === rangeEnd ? 'end' : 'middle'
+  }
 
   useMonthMotion(gridReference, activeDate.slice(0, 7))
 
@@ -145,20 +187,7 @@ export function Calendar({
           className={styles.arrow}
           label={previousLabel}
           onClick={() => moveMonth(-1)}
-          icon={
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 18 18"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.75"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true">
-              <path d="M11 4 6 9l5 5" />
-            </svg>
-          }
+          icon={<Icon path="M11 4 6 9l5 5" />}
         />
         <div id={titleId} className={styles.title} aria-live="polite">
           {monthFormat.format(toUtcDate(activeDate))}
@@ -167,20 +196,7 @@ export function Calendar({
           className={styles.arrow}
           label={nextLabel}
           onClick={() => moveMonth(1)}
-          icon={
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 18 18"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.75"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true">
-              <path d="m7 4 5 5-5 5" />
-            </svg>
-          }
+          icon={<Icon path="m7 4 5 5-5 5" />}
         />
       </div>
       <div className={styles.month}>
@@ -189,7 +205,8 @@ export function Calendar({
           className={styles.grid}
           role="grid"
           aria-labelledby={titleId}
-          onKeyDown={onKeyDown}>
+          onKeyDown={onKeyDown}
+          onPointerLeave={() => setHoveredDate(undefined)}>
           <thead>
             <tr>
               {weekDays.map((day) => (
@@ -219,9 +236,13 @@ export function Calendar({
                       className={styles.day}
                       tabIndex={date === activeDate ? 0 : -1}
                       aria-label={dateFormat.format(toUtcDate(date))}
-                      aria-selected={date === value}
+                      aria-selected={
+                        date === value || date === end || getRangePart(date) === 'middle'
+                      }
+                      data-range={getRangePart(date)}
                       aria-current={date === today ? 'date' : undefined}
                       aria-disabled={isDisabled || undefined}
+                      onPointerEnter={isDisabled ? undefined : () => setHoveredDate(date)}
                       onClick={isDisabled ? undefined : () => onChoose(date)}>
                       {numberFormat.format(Number(date.slice(8)))}
                     </td>

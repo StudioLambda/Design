@@ -10,35 +10,9 @@
 
   .input {
     --_padding-end: var(--λ-size-target);
-
-    /* Safari on iOS draws a date input as a button otherwise. */
-    appearance: none;
-
-    /* The button of the browser, which ours replaces. */
-    &::-webkit-calendar-picker-indicator {
-      display: none;
-    }
-
-    /* As high as a line of text, so that all inputs have one height. */
-    &::-webkit-datetime-edit,
-    &::-webkit-date-and-time-value {
-      margin: 0;
-      padding-block: 0;
-      text-align: start;
-    }
   }
 
   .button {
     justify-self: end;
-  }
-
-  /* An attribute as well, to win over Popover in any order of the stylesheets. */
-  .popover[popover] {
-    --_padding: 6px;
-    /* The end of the calendar lines up with the end of the input. */
-    --_area: block-end span-inline-start;
-    --_margin: var(--λ-space-small) 0;
-
-    width: min(100vw - 2 * var(--λ-space-small), 336px);
   }
 }

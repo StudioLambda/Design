@@ -1,0 +1,88 @@
+@layer λ.components {
+  .root {
+    --_thumb: 20px;
+    /* ColorPicker sets this one and the track. */
+    --_thumb-fill: var(--_own-thumb, var(--λ-color-ink));
+
+    appearance: none;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: var(--λ-size-target);
+    margin: 0;
+    background: none;
+    cursor: pointer;
+
+    &::-webkit-slider-runnable-track {
+      height: var(--_track-height, 6px);
+      border-radius: 6px;
+      background: var(--_own-track, none);
+    }
+
+    &::-moz-range-track {
+      height: var(--_track-height, 6px);
+      border-radius: 6px;
+      background: var(--_own-track, none);
+    }
+
+    /* The two cannot share a rule: a browser drops one with a name it does not know. */
+    &::-webkit-slider-thumb {
+      appearance: none;
+      box-sizing: border-box;
+      width: var(--_thumb);
+      height: var(--_thumb);
+      margin-block-start: calc((var(--_track-height, 6px) - var(--_thumb)) / 2);
+      border: var(--_thumb-border, 0);
+      border-radius: 50%;
+      background: var(--_thumb-fill);
+      box-shadow: var(--_thumb-shadow, none);
+      transition: scale var(--λ-motion-glide);
+    }
+
+    &::-moz-range-thumb {
+      box-sizing: border-box;
+      width: var(--_thumb);
+      height: var(--_thumb);
+      border: var(--_thumb-border, 0);
+      border-radius: 50%;
+      background: var(--_thumb-fill);
+      box-shadow: var(--_thumb-shadow, none);
+      transition: scale var(--λ-motion-glide);
+    }
+
+    /* Held, it grows, so that it shows around a finger. */
+    @media (prefers-reduced-motion: no-preference) {
+      &:active:not(:disabled)::-webkit-slider-thumb {
+        scale: 1.25;
+      }
+
+      &:active:not(:disabled)::-moz-range-thumb {
+        scale: 1.25;
+      }
+    }
+
+    &:focus-visible {
+      outline: none;
+
+      &::-webkit-slider-thumb {
+        outline: 2px solid var(--λ-color-ink);
+        outline-offset: 2px;
+      }
+
+      &::-moz-range-thumb {
+        outline: 2px solid var(--λ-color-ink);
+        outline-offset: 2px;
+      }
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+
+    /* The look of the system, where fills disappear. */
+    @media (forced-colors: active) {
+      appearance: auto;
+    }
+  }
+}

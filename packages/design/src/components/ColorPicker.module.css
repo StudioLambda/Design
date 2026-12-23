@@ -1,0 +1,141 @@
+@layer λ.components {
+  .root {
+    display: grid;
+    align-items: center;
+
+    > * {
+      grid-area: 1 / 1;
+    }
+  }
+
+  /* An element as well, to win over Control in any order of the stylesheets. */
+  input.input {
+    padding-inline-start: var(--λ-size-target);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* As large as any target. The color is the smaller square inside. */
+  .opener,
+  .swatch {
+    display: grid;
+    place-content: center;
+    width: var(--λ-size-target);
+    height: var(--λ-size-target);
+    padding: 0;
+    border: 0;
+    border-radius: var(--λ-radius-control);
+    background: none;
+    cursor: pointer;
+
+    &::before {
+      content: '';
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--_color);
+      /* Keeps a color that is the same as the surface in sight. */
+      box-shadow: inset 0 0 0 1px var(--λ-color-thumb);
+      forced-color-adjust: none;
+      transition: scale var(--λ-motion-hover);
+    }
+
+    &:focus-visible {
+      outline-offset: -2px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      &:active:not(:disabled)::before {
+        scale: 0.9;
+        transition: scale var(--λ-motion-press);
+      }
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+  }
+
+  .opener {
+    position: relative;
+    justify-self: start;
+  }
+
+  .popover[popover] {
+    --_padding: 10px;
+    --_area: block-end span-inline-end;
+    --_margin: var(--λ-space-small) 0;
+
+    width: min(100vw - 2 * var(--λ-space-small), 284px);
+  }
+
+  /* From left to right in every language, as the pointer reads it. */
+  .area {
+    direction: ltr;
+    position: relative;
+    height: 168px;
+    border-radius: var(--λ-radius-small);
+    background:
+      linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, transparent),
+      var(--_hue);
+    cursor: crosshair;
+    touch-action: none;
+    user-select: none;
+    forced-color-adjust: none;
+  }
+
+  /* White inside black, to show on any color. */
+  .thumb {
+    position: absolute;
+    inset: calc((1 - var(--_brightness)) * 100%) auto auto calc(var(--_saturation) * 100%);
+    width: 20px;
+    height: 20px;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background: var(--_color);
+    box-shadow:
+      0 0 0 1px rgb(0 0 0 / 0.3),
+      0 1px 4px rgb(0 0 0 / 0.3);
+    translate: -50% -50%;
+    transition: scale var(--λ-motion-glide);
+
+    @media (prefers-reduced-motion: no-preference) {
+      .area:active > & {
+        scale: 1.25;
+      }
+    }
+  }
+
+  .hue {
+    --_own-track: linear-gradient(
+      to right,
+      #f00,
+      #ff0 16.67%,
+      #0f0 33.33%,
+      #0ff 50%,
+      #00f 66.67%,
+      #f0f 83.33%,
+      #f00
+    );
+    --_own-thumb: var(--_hue);
+    --_track-height: 12px;
+    --_thumb-border: 3px solid #fff;
+    --_thumb-shadow: 0 0 0 1px rgb(0 0 0 / 0.3), 0 1px 4px rgb(0 0 0 / 0.3);
+
+    direction: ltr;
+    margin-block-start: var(--λ-space-tiny);
+    forced-color-adjust: none;
+  }
+
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, var(--λ-size-target));
+    /* The squares, and not their targets, line up with the area. */
+    margin: 0 -10px -6px;
+  }
+
+  .swatch[aria-pressed='true']::before {
+    outline: 2px solid var(--λ-color-ink);
+    outline-offset: 2px;
+  }
+}

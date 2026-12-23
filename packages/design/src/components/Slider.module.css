@@ -1,0 +1,15 @@
+@layer λ.components {
+  .root {
+    display: flex;
+    align-items: center;
+    gap: var(--λ-space-medium);
+  }
+
+  .output {
+    flex: none;
+    font-size: var(--λ-text-small);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+}

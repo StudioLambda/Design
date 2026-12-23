@@ -1,0 +1,88 @@
+@layer λ.components {
+  .root {
+    display: grid;
+    font-size: var(--λ-text-small);
+  }
+
+  .area {
+    position: relative;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: var(--λ-space-small);
+    min-height: 128px;
+    padding: var(--λ-space-medium);
+    border: 1.5px dashed var(--λ-color-current);
+    border-radius: var(--λ-radius-panel);
+    color: var(--λ-color-soft);
+    text-align: center;
+    text-wrap: balance;
+    transition:
+      background-color var(--λ-motion-hover),
+      border-color var(--λ-motion-hover),
+      color var(--λ-motion-hover);
+
+    @media (hover: hover) {
+      &:hover:not(:has(:disabled)) {
+        background: var(--λ-color-hover);
+        color: var(--λ-color-ink);
+      }
+    }
+
+    &[data-over] {
+      border-color: var(--λ-color-ink);
+      background: var(--λ-color-fill);
+      color: var(--λ-color-ink);
+    }
+
+    &:has(:focus-visible) {
+      outline: 2px solid var(--λ-color-ink);
+      outline-offset: 2px;
+    }
+
+    &:has(:user-invalid, [aria-invalid='true']) {
+      border-color: var(--λ-color-danger);
+    }
+  }
+
+  /* Over the whole area, so the browser takes the press and the drop. */
+  .input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    font-size: 0;
+    cursor: pointer;
+
+    &:disabled {
+      cursor: default;
+    }
+  }
+
+  .icon {
+    display: grid;
+    transition: translate var(--λ-motion-glide);
+
+    /* Lifts, to say that it takes what is held over it. */
+    @media (prefers-reduced-motion: no-preference) {
+      [data-over] > & {
+        translate: 0 -4px;
+      }
+    }
+  }
+
+  .list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    &:not(:empty) {
+      margin-block-start: var(--λ-space-tiny);
+    }
+  }
+
+  .item {
+    overflow: hidden;
+  }
+}

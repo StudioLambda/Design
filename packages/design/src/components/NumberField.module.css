@@ -1,0 +1,35 @@
+@layer λ.components {
+  .root {
+    display: grid;
+    align-items: center;
+
+    > * {
+      grid-area: 1 / 1;
+    }
+  }
+
+  .input {
+    --_padding-end: calc(2 * var(--λ-size-target) + var(--λ-space-tiny));
+
+    appearance: textfield;
+    font-variant-numeric: tabular-nums;
+
+    /* The buttons of the browser, which ours replace. */
+    &::-webkit-inner-spin-button,
+    &::-webkit-outer-spin-button {
+      appearance: none;
+      margin: 0;
+    }
+  }
+
+  .buttons {
+    display: flex;
+    justify-self: end;
+  }
+
+  .button {
+    user-select: none;
+    /* A quick second press is a step, and not a zoom. */
+    touch-action: manipulation;
+  }
+}

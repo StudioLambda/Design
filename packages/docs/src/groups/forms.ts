@@ -1,7 +1,11 @@
 import { FieldPage } from 'docs:pages/FieldPage'
+import { FileUploadPage } from 'docs:pages/FileUploadPage'
 import { FormPage } from 'docs:pages/FormPage'
+import { InlineEditPage } from 'docs:pages/InlineEditPage'
 import { InputPage } from 'docs:pages/InputPage'
+import { NumberFieldPage } from 'docs:pages/NumberFieldPage'
 import { SubmitButtonPage } from 'docs:pages/SubmitButtonPage'
+import { TagInputPage } from 'docs:pages/TagInputPage'
 import { TextareaPage } from 'docs:pages/TextareaPage'
 import { type Group } from 'docs:catalogue'
 
@@ -53,6 +57,42 @@ export const forms: Group = {
       preview: 'TextareaPreview',
       span: 2,
       Content: TextareaPage,
+    },
+    {
+      title: 'NumberField',
+      path: '/components/number-field/',
+      summary: 'A number with a button for each direction.',
+      environment: 'client',
+      preview: 'NumberFieldPreview',
+      span: 2,
+      Content: NumberFieldPage,
+    },
+    {
+      title: 'TagInput',
+      path: '/components/tag-input/',
+      summary: 'Several short texts in one input.',
+      environment: 'client',
+      preview: 'TagInputPreview',
+      span: 2,
+      Content: TagInputPage,
+    },
+    {
+      title: 'InlineEdit',
+      path: '/components/inline-edit/',
+      summary: 'A text to change where it is.',
+      environment: 'client',
+      preview: 'InlineEditPreview',
+      span: 2,
+      Content: InlineEditPage,
+    },
+    {
+      title: 'FileUpload',
+      path: '/components/file-upload/',
+      summary: 'Files to drop or choose, with their progress.',
+      environment: 'client',
+      preview: 'FileUploadPreview',
+      span: 6,
+      Content: FileUploadPage,
     },
   ],
 }

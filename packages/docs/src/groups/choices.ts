@@ -1,11 +1,14 @@
 import { ActionSwitchPage } from 'docs:pages/ActionSwitchPage'
 import { CheckboxPage } from 'docs:pages/CheckboxPage'
+import { ColorPickerPage } from 'docs:pages/ColorPickerPage'
 import { ComboboxPage } from 'docs:pages/ComboboxPage'
 import { DatePickerPage } from 'docs:pages/DatePickerPage'
-import { RadioPage } from 'docs:pages/RadioPage'
+import { DateRangePickerPage } from 'docs:pages/DateRangePickerPage'
 import { RadioGroupPage } from 'docs:pages/RadioGroupPage'
+import { RadioPage } from 'docs:pages/RadioPage'
 import { SegmentedControlPage } from 'docs:pages/SegmentedControlPage'
 import { SelectPage } from 'docs:pages/SelectPage'
+import { SliderPage } from 'docs:pages/SliderPage'
 import { SwitchPage } from 'docs:pages/SwitchPage'
 import { type Group } from 'docs:catalogue'
 
@@ -39,6 +42,33 @@ export const choices: Group = {
       preview: 'DatePickerPreview',
       span: 2,
       Content: DatePickerPage,
+    },
+    {
+      title: 'DateRangePicker',
+      path: '/components/date-range-picker/',
+      summary: 'Two dates, in one calendar.',
+      environment: 'client',
+      preview: 'DateRangePickerPreview',
+      span: 2,
+      Content: DateRangePickerPage,
+    },
+    {
+      title: 'Slider',
+      path: '/components/slider/',
+      summary: 'A number, or a range, on a track.',
+      environment: 'client',
+      preview: 'SliderPreview',
+      span: 2,
+      Content: SliderPage,
+    },
+    {
+      title: 'ColorPicker',
+      path: '/components/color-picker/',
+      summary: 'A color, typed or picked from an area.',
+      environment: 'client',
+      preview: 'ColorPickerPreview',
+      span: 2,
+      Content: ColorPickerPage,
     },
     {
       title: 'Checkbox',

@@ -1,0 +1,25 @@
+@layer λ.components {
+  /* An element as well, to win over Control in any order of the stylesheets. */
+  div.root {
+    gap: var(--λ-space-small);
+    padding-block: 0;
+    /* The button reaches the edge, as it does in DatePicker. */
+    padding-inline-end: 0;
+  }
+
+  .input {
+    flex: 0 1 auto;
+    height: 42px;
+  }
+
+  .dash {
+    color: var(--λ-color-soft);
+  }
+
+  .button {
+    flex: none;
+    /* Over the transparent border of the box. */
+    margin-block: -1px;
+    margin-inline: auto -1px;
+  }
+}

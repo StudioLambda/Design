@@ -1,0 +1,75 @@
+@layer λ.components {
+  /* An element as well, to win over Control in any order of the stylesheets. */
+  div.root {
+    position: relative;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 5px;
+  }
+
+  /* The tags and the input share the lines of the box. */
+  .tags {
+    display: contents;
+    list-style: none;
+  }
+
+  .tag {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    max-width: 100%;
+    height: 32px;
+    padding-inline-start: 10px;
+    /* Shows only in forced colors, where the fill disappears. */
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background: var(--λ-color-panel);
+    color: var(--λ-color-ink);
+    font-size: var(--λ-text-small);
+    font-weight: 500;
+    cursor: default;
+  }
+
+  .label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .remove {
+    flex: none;
+    display: grid;
+    place-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: var(--λ-color-soft);
+    cursor: pointer;
+    transition: color var(--λ-motion-hover);
+
+    &:focus-visible {
+      outline-offset: -2px;
+    }
+
+    @media (hover: hover) {
+      &:hover:not(:disabled) {
+        color: var(--λ-color-ink);
+      }
+    }
+
+    &:disabled {
+      cursor: default;
+    }
+  }
+
+  /* Two classes, to win over the padding that the box takes from its inputs. */
+  .root > .input {
+    flex: 1 1 96px;
+    height: 32px;
+    /* Lines the text up with that of an Input. */
+    padding-inline: 9px;
+  }
+}

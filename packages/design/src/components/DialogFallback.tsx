@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
+import { requestClose } from 'design:requestClose'
 
 /**
  * Props for the DialogFallback component.
@@ -85,21 +86,6 @@ export function DialogFallback({ id }: DialogFallbackProps) {
   )
 
   return null
-}
-
-/**
- * Closes a dialog unless a `cancel` handler prevents it, as Escape does.
- */
-function requestClose(dialog: HTMLDialogElement) {
-  if (!dialog.open) {
-    return
-  }
-
-  if (typeof dialog.requestClose === 'function') {
-    dialog.requestClose()
-  } else if (dialog.dispatchEvent(new Event('cancel', { cancelable: true }))) {
-    dialog.close()
-  }
 }
 
 /**
