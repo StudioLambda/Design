@@ -4,7 +4,8 @@
 
     /* Another tab is selected and its panel is late. The wait keeps a fast change from flashing. */
     &[aria-busy='true'] {
-      opacity: 0.5;
+      /* Wins over the opacity that motion leaves inline. */
+      opacity: 0.5 !important;
       transition: opacity var(--λ-motion-hover) 300ms;
     }
   }
