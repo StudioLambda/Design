@@ -7,8 +7,8 @@ import styles from './Sidebar.module.css'
  * Props for the Sidebar component, extending the native `nav`
  * attributes, including `ref`. Its children are SidebarGroup elements.
  *
- * Set `--λ-sidebar-top` in CSS to keep it below a bar that stays in
- * view. It is `0px` unless set.
+ * It stays in view below the bar of the AppShell. Set `--λ-sidebar-top`
+ * in CSS when the bar has another height.
  *
  * @example
  * const props: SidebarProps = { label: 'Settings', children: <SidebarGroup /> }
@@ -26,12 +26,12 @@ export interface SidebarProps extends ComponentProps<'nav'> {
 }
 
 /**
- * Renders the main navigation of an app at the side. Put it first in a
- * SidebarLayout.
+ * Renders the main navigation of an app at the side. It goes in the
+ * `sidebar` of an AppShell, whose width it follows.
  *
- * In a layout under 32rem wide it is a button that opens the navigation
+ * In a shell under 32rem wide it is a button that opens the navigation
  * as a sheet over the page. The sheet is a native popover, so Escape or
- * a press outside closes it, with no JavaScript. In a wider layout the
+ * a press outside closes it, with no JavaScript. In a wider one the
  * same navigation stands in place, and stays in view while the page
  * scrolls.
  *
@@ -39,20 +39,19 @@ export interface SidebarProps extends ComponentProps<'nav'> {
  * keeps it, so give the Sidebar the path as its `key`, or call
  * `hidePopover()` on its `ref`.
  *
+ * Add a SidebarToggle after the groups to let it collapse to icons.
+ *
  * @param props - Native `nav` attributes and the label.
  *
  * @example
  * const view = (
- *   <SidebarLayout>
- *     <Sidebar>
- *       <SidebarGroup label="Work">
- *         <SidebarLink href="/projects/" aria-current="page">
- *           Projects
- *         </SidebarLink>
- *       </SidebarGroup>
- *     </Sidebar>
- *     <main>Projects</main>
- *   </SidebarLayout>
+ *   <Sidebar>
+ *     <SidebarGroup label="Work">
+ *       <NavigationLink href="/projects/" aria-current="page">
+ *         Projects
+ *       </NavigationLink>
+ *     </SidebarGroup>
+ *   </Sidebar>
  * )
  */
 export function Sidebar({ label = 'Menu', id, className, ...props }: SidebarProps) {

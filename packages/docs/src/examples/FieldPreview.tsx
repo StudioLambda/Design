@@ -1,9 +1,11 @@
-import { Field, Input } from '@studiolambda/design'
+import { Box, Field, Input } from '@studiolambda/design'
 
 export function FieldPreview() {
   return (
-    <Field label="Email" hint="We only use it to sign you in." style={{ width: 320 }}>
-      <Input type="email" autoComplete="email" />
-    </Field>
+    <Box size="small">
+      <Field label="Email" hint="We only use it to sign you in.">
+        <Input type="email" autoComplete="email" />
+      </Field>
+    </Box>
   )
 }

@@ -4,12 +4,12 @@ import styles from './Sidebar.module.css'
 
 /**
  * Props for the SidebarGroup component, extending the native `div`
- * attributes, including `ref`. Its children are SidebarLink elements.
+ * attributes, including `ref`. Its children are NavigationLink elements.
  *
  * @example
  * const props: SidebarGroupProps = {
  *   label: 'Work',
- *   children: <SidebarLink href="/projects/">Projects</SidebarLink>,
+ *   children: <NavigationLink href="/projects/">Projects</NavigationLink>,
  * }
  * const view = <SidebarGroup {...props} />
  */
@@ -33,7 +33,7 @@ export interface SidebarGroupProps extends ComponentProps<'div'> {
  * @example
  * const view = (
  *   <SidebarGroup label="Work">
- *     <SidebarLink href="/projects/">Projects</SidebarLink>
+ *     <NavigationLink href="/projects/">Projects</NavigationLink>
  *   </SidebarGroup>
  * )
  */

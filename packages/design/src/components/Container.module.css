@@ -1,0 +1,27 @@
+@layer λ.components {
+  .root {
+    container-type: inline-size;
+    /* `--_gutter` is `0px` where something around it has margins already. */
+    width: min(
+      100% - 2 * var(--_gutter, max(20px, env(safe-area-inset-left), env(safe-area-inset-right))),
+      var(--_limit)
+    );
+    margin-inline: auto;
+
+    > * {
+      --_gutter: 0px;
+    }
+
+    &[data-size='reading'] {
+      --_limit: var(--λ-size-column);
+    }
+
+    &[data-size='wide'] {
+      --_limit: var(--λ-size-wide);
+    }
+
+    &[data-size='full'] {
+      --_limit: 100%;
+    }
+  }
+}

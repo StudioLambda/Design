@@ -1,13 +1,17 @@
-import { Skeleton, Stack, Text } from '@studiolambda/design'
+import { Box, Skeleton, Stack, Text } from '@studiolambda/design'
 
 export function SkeletonPreview() {
   return (
-    <Stack style={{ width: 240 }}>
-      <Skeleton shape="block" style={{ height: 120 }} />
-      <Text>
-        <Skeleton />
-        <Skeleton style={{ width: '60%' }} />
-      </Text>
-    </Stack>
+    <Box size="small">
+      <Stack>
+        <Box ratio="video">
+          <Skeleton shape="block" />
+        </Box>
+        <Text>
+          <Skeleton />
+          <Skeleton style={{ width: '60%' }} />
+        </Text>
+      </Stack>
+    </Box>
   )
 }

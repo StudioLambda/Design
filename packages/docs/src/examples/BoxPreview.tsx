@@ -1,8 +1,8 @@
-import { Card, Heading, Link, Stack, Text } from '@studiolambda/design'
+import { Box, Heading, Link, Stack, Text } from '@studiolambda/design'
 
-export function CardPreview() {
+export function BoxPreview() {
   return (
-    <Card as="article">
+    <Box as="article" surface="panel">
       <Stack gap="tiny" align="start">
         <Heading level={3}>Lambda Query</Heading>
         <Text tone="soft">Asynchronous data management for any framework.</Text>
@@ -10,6 +10,6 @@ export function CardPreview() {
           GitHub
         </Link>
       </Stack>
-    </Card>
+    </Box>
   )
 }

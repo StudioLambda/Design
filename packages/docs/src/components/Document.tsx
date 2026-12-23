@@ -1,6 +1,6 @@
 import '@studiolambda/design/styles.css'
 import 'docs:styles/site.css'
-import { Link, Text } from '@studiolambda/design'
+import { Container, Link, Text } from '@studiolambda/design'
 import { Dock } from 'docs:components/Dock'
 import { Specimen } from 'docs:components/Specimen'
 import { type Page } from 'docs:pages'
@@ -61,14 +61,14 @@ export function Document({ page }: DocumentProps) {
         <title>{`${page.title} · @studiolambda/design`}</title>
       </head>
       <body>
-        <main className={styles.content}>
+        <Container as="main" className={styles.content}>
           {entry === undefined ? <Content /> : <Specimen entry={entry} />}
-        </main>
-        <footer className={styles.footer}>
+        </Container>
+        <Container as="footer" className={styles.footer}>
           <Text size="small" tone="soft">
             The look comes from <Link href="https://erik.cat">erik.cat</Link>.
           </Text>
-        </footer>
+        </Container>
         <Dock page={page} />
       </body>
     </html>

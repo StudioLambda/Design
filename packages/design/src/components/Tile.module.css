@@ -9,6 +9,8 @@
   }
 
   .stage {
+    /* So that a layout on display adapts to the tile. */
+    container-type: inline-size;
     display: grid;
     flex: 1;
     grid-template-columns: minmax(0, 1fr);
@@ -24,7 +26,7 @@
     overflow: clip;
 
     /* An overlay floats, so the stage does not limit it. */
-    > :not([popover], dialog) {
+    > :where(:not([popover], dialog)) {
       max-width: 100%;
     }
   }

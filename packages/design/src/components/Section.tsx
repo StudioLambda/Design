@@ -1,0 +1,107 @@
+import { useId, type ComponentProps, type ReactNode } from 'react'
+import { Box } from 'design:components/Box'
+import { Heading } from 'design:components/Heading'
+import { Stack } from 'design:components/Stack'
+import { Text } from 'design:components/Text'
+import { type Responsive, type Space } from 'design:responsive'
+
+/**
+ * Props for the Section component, extending the native `div` attributes,
+ * including `ref`.
+ *
+ * @example
+ * const props: SectionProps = { title: 'Members', children: 'Three people' }
+ * const view = <Section {...props} />
+ */
+export interface SectionProps extends Omit<ComponentProps<'div'>, 'title'> {
+  /**
+   * Its heading, which also names it for screen readers.
+   *
+   * @example
+   * const view = <Section title="Members" />
+   */
+  readonly title: ReactNode
+
+  /**
+   * Says more in a line or two, below the title. Defaults to nothing.
+   *
+   * @example
+   * const view = <Section title="Members" description="Who can see this project." />
+   */
+  readonly description?: ReactNode
+
+  /**
+   * What can be done here, at the end of the row of the title. It goes
+   * below the title when there is no room. Defaults to nothing.
+   *
+   * @example
+   * const view = <Section title="Members" actions={<Button>Invite</Button>} />
+   */
+  readonly actions?: ReactNode
+
+  /**
+   * Level of the title in the outline of the page. Use 1 for the page
+   * itself, with its sections inside, and one more for each section
+   * within another. Defaults to 2.
+   *
+   * @example
+   * const view = <Section level={1} title="Projects" gap="section" />
+   */
+  readonly level?: 1 | 2 | 3 | 4 | 5 | 6
+
+  /**
+   * Space between the title and each of the children, from the space
+   * tokens. Defaults to `large`.
+   *
+   * @example
+   * const view = <Section title="Members" gap="medium" />
+   */
+  readonly gap?: Responsive<Space>
+}
+
+/**
+ * Renders a titled part of a page, or the page itself with `level={1}`,
+ * and spaces its children. It cannot tell how deep it is on its own, so
+ * the caller sets the level.
+ *
+ * @param props - Native `div` attributes, the words and the gap.
+ *
+ * @example
+ * const view = (
+ *   <Section level={1} title="Lambda Query" actions={<Button>Edit</Button>} gap="section">
+ *     <Section title="Members" description="Who can see this project.">
+ *       <Text>Three people</Text>
+ *     </Section>
+ *   </Section>
+ * )
+ */
+export function Section({
+  title,
+  description,
+  actions,
+  level = 2,
+  gap = 'large',
+  children,
+  ...props
+}: SectionProps) {
+  const titleId = useId()
+
+  return (
+    <Stack as="section" gap={gap} aria-labelledby={titleId} {...props}>
+      <Stack direction="row" align="end" justify="between">
+        <Stack gap="small">
+          <Heading level={level} id={titleId}>
+            {title}
+          </Heading>
+          {description !== undefined && (
+            <Box size="reading">
+              <Text tone="soft">{description}</Text>
+            </Box>
+          )}
+        </Stack>
+        {actions}
+      </Stack>
+      {children}
+    </Stack>
+  )
+}

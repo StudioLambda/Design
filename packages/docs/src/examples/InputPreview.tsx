@@ -1,5 +1,9 @@
-import { Input } from '@studiolambda/design'
+import { Box, Input } from '@studiolambda/design'
 
 export function InputPreview() {
-  return <Input aria-label="Project name" placeholder="Project name" style={{ width: 320 }} />
+  return (
+    <Box size="small">
+      <Input aria-label="Project name" placeholder="Project name" />
+    </Box>
+  )
 }

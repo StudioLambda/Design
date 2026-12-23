@@ -1,0 +1,88 @@
+/*
+ * Everything here asks for the width of `.root`, and so does the Sidebar in it.
+ * 32rem is where the sidebar and a readable page fit side by side, and 56rem
+ * where a panel fits as well.
+ */
+@layer λ.components {
+  .root {
+    /* The sides are clear of the screen already, for a Container inside. */
+    --_gutter: 0px;
+
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: var(--λ-space-large);
+    /* A size container has no width of its own, so it would collapse in a flex row. */
+    width: 100%;
+
+    /* No more specific than the class, so that a bar below can move the top. */
+    &:where(:not([data-nested])) {
+      /* Where the sidebar and the panel stop. */
+      --λ-sidebar-top: var(--λ-space-medium);
+
+      min-height: 100dvh;
+      padding-block: max(var(--λ-space-small), env(safe-area-inset-top, 0px))
+        max(var(--λ-space-large), env(safe-area-inset-bottom, 0px));
+      padding-inline: max(
+        var(--λ-space-medium),
+        env(safe-area-inset-left, 0px),
+        env(safe-area-inset-right, 0px)
+      );
+    }
+
+    /* Below the bar: where it sticks, a control inside its 7px of edge, and a gap. */
+    &:has(> header) {
+      --λ-sidebar-top: calc(
+        max(var(--λ-space-small), env(safe-area-inset-top, 0px)) + var(--λ-size-target) + 14px +
+          var(--λ-space-medium)
+      );
+    }
+  }
+
+  /* A link to a part of the page, or the focus, does not end up behind the bar. */
+  :root:has(.root:not([data-nested]) > header) {
+    scroll-padding-block-start: calc(var(--λ-size-target) + var(--λ-space-huge));
+  }
+
+  .columns {
+    display: grid;
+    /* As tall as the window, so that the footer is at the bottom. */
+    flex: 1;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: var(--λ-space-medium) var(--λ-space-large);
+
+    @container (width >= 32rem) {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+  }
+
+  .page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--λ-space-huge) var(--λ-space-large);
+
+    /* Without a sidebar. */
+    &:only-child {
+      grid-column: 1 / -1;
+    }
+
+    @container (width >= 56rem) {
+      &:has(> .aside) {
+        grid-template-columns: minmax(0, 1fr) 14rem;
+      }
+    }
+  }
+
+  .main {
+    container-type: inline-size;
+  }
+
+  .aside {
+    @container (width >= 56rem) {
+      position: sticky;
+      inset-block-start: var(--λ-sidebar-top, 0px);
+      align-self: start;
+    }
+  }
+}

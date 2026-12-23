@@ -42,6 +42,7 @@ packages/
     components/     Button.tsx, Button.module.css, Button.test.tsx, side by side
     hooks/          useControlled.ts, useFormReset.ts, useListbox.ts
     springs.ts      the spring for `motion`, and other plain helpers beside it
+    responsive.ts   props with a value for each width, with components/Responsive.module.css
     styles/         tokens.css, base.css
     index.ts        the only barrel
     test-helpers.ts

@@ -5,6 +5,7 @@ import { content } from 'docs:groups/content'
 import { data } from 'docs:groups/data'
 import { feedback } from 'docs:groups/feedback'
 import { forms } from 'docs:groups/forms'
+import { layout } from 'docs:groups/layout'
 import { navigation } from 'docs:groups/navigation'
 import { overlays } from 'docs:groups/overlays'
 
@@ -75,6 +76,7 @@ export interface Group {
  */
 export const catalogue: readonly Group[] = [
   content,
+  layout,
   data,
   actions,
   forms,

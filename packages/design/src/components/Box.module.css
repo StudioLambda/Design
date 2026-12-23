@@ -1,0 +1,93 @@
+@layer λ.components {
+  .root {
+    padding: var(--_padding);
+    list-style: none;
+
+    &[data-surface] {
+      /* Shows only in forced colors, where the shadow and the fill disappear. */
+      border: 1px solid transparent;
+      color: var(--λ-color-ink);
+    }
+
+    &[data-surface='panel'] {
+      background: var(--λ-color-panel);
+      box-shadow: var(--λ-shadow-raise);
+    }
+
+    &[data-surface='fill'] {
+      background: var(--λ-color-fill);
+    }
+
+    &[data-surface='floor'] {
+      background: var(--λ-color-floor);
+    }
+
+    &[data-corners='photo'] {
+      border-radius: var(--λ-radius-photo);
+    }
+
+    &[data-corners='small'] {
+      border-radius: var(--λ-radius-small);
+    }
+
+    &[data-corners='control'] {
+      border-radius: var(--λ-radius-control);
+    }
+
+    &[data-corners='panel'] {
+      border-radius: var(--λ-radius-panel);
+    }
+
+    &[data-corners='surface'] {
+      border-radius: var(--λ-radius-surface);
+    }
+
+    &[data-size] {
+      width: 100%;
+    }
+
+    &[data-size='small'] {
+      max-width: 20rem;
+    }
+
+    &[data-size='medium'] {
+      max-width: 32rem;
+    }
+
+    &[data-size='reading'] {
+      max-width: var(--λ-size-column);
+    }
+
+    /* Below 8rem it is better for the row to wrap. */
+    &[data-grow] {
+      flex: 1;
+      min-width: min(8rem, 100%);
+    }
+
+    &[data-ratio] {
+      display: grid;
+      grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+      /* Tall content is cut, and does not stretch the shape. */
+      min-height: 0;
+      overflow: clip;
+
+      > * {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+
+    &[data-ratio='square'] {
+      aspect-ratio: 1;
+    }
+
+    &[data-ratio='photo'] {
+      aspect-ratio: 3 / 2;
+    }
+
+    &[data-ratio='video'] {
+      aspect-ratio: 16 / 9;
+    }
+  }
+}

@@ -1,9 +1,11 @@
-import { Field, Textarea } from '@studiolambda/design'
+import { Box, Field, Textarea } from '@studiolambda/design'
 
 export function TextareaPreview() {
   return (
-    <Field label="Message" style={{ width: 320 }}>
-      <Textarea />
-    </Field>
+    <Box size="small">
+      <Field label="Message">
+        <Textarea />
+      </Field>
+    </Box>
   )
 }

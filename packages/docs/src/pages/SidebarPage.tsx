@@ -1,7 +1,8 @@
 import {
   type SidebarGroupProps,
-  type SidebarLinkProps,
+  type NavigationLinkProps,
   type SidebarProps,
+  type SidebarToggleProps,
 } from '@studiolambda/design'
 import { Example } from 'docs:components/Example'
 import { PropList } from 'docs:components/PropList'
@@ -14,12 +15,13 @@ export function SidebarPage() {
     <>
       <Example name="SidebarSheet" title="In a narrow space">
         Under 32rem the sidebar is a button that opens it over the page. The width is that of the
-        SidebarLayout, so it always needs one. With a client router, give the Sidebar the path as
-        its key, so that a new page closes it.
+        AppShell, so it always needs one. With a client router, give the Sidebar the path as its
+        key, so that a new page closes it.
       </Example>
-      <Example name="SidebarIcons" title="With icons">
-        Pass an icon to each SidebarLink of a group, or to none, so that the labels line up. The
-        label of a SidebarGroup is optional.
+      <Example name="SidebarCollapse" title="Collapsing to icons">
+        Add a SidebarToggle after the groups, and an icon to every link. Collapsed, the names are
+        still there for screen readers. Start with defaultCollapsed when the visitor chose it
+        before.
       </Example>
       <PropList<SidebarProps, 'nav'>
         element="nav"
@@ -37,11 +39,27 @@ export function SidebarPage() {
           label: { type: 'string', initial: 'none', text: 'Title of the group.' },
         }}
       />
-      <PropList<SidebarLinkProps, 'a'>
-        title="SidebarLink"
+      <PropList<NavigationLinkProps, 'a'>
+        title="NavigationLink"
         element="a"
         items={{
           icon: { type: 'ReactNode', initial: 'none', text: 'Icon in front of the text.' },
+        }}
+      />
+      <PropList<SidebarToggleProps, 'button'>
+        title="SidebarToggle"
+        element="button"
+        items={{
+          defaultCollapsed: {
+            type: 'boolean',
+            initial: 'false',
+            text: 'Whether the sidebar starts collapsed.',
+          },
+          onChange: {
+            type: '(isCollapsed: boolean) => void',
+            initial: 'nothing',
+            text: 'Called when it is pressed, to remember the choice.',
+          },
         }}
       />
     </>

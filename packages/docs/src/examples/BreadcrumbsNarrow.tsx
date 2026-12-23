@@ -1,4 +1,4 @@
-import { Breadcrumbs } from '@studiolambda/design'
+import { Box, Breadcrumbs } from '@studiolambda/design'
 
 const items = [
   { label: 'Home', href: '#home' },
@@ -10,8 +10,8 @@ const items = [
 
 export function BreadcrumbsNarrow() {
   return (
-    <div style={{ width: 272 }}>
+    <Box size="small">
       <Breadcrumbs items={items} />
-    </div>
+    </Box>
   )
 }

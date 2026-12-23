@@ -1,5 +1,5 @@
 import { type ReactNode } from 'react'
-import { Card, Heading, Stack, Text } from '@studiolambda/design'
+import { Box, Grid, GridItem, Heading, Stack, Text } from '@studiolambda/design'
 import { Code } from 'docs:components/Code'
 import { Stage } from 'docs:components/Stage'
 import { getExample } from 'docs:examples'
@@ -41,15 +41,17 @@ export function Example({ name, title, children }: ExampleProps) {
   const { Preview, code } = getExample(name)
 
   return (
-    <section className={styles.root}>
-      <Stack gap="small" className={styles.text}>
-        <Heading level={2}>{title}</Heading>
-        <Text>{children}</Text>
-      </Stack>
-      <Card className={styles.panel}>
+    <Grid as="section" columns={{ base: 1, wide: '2:3' }} gap={{ base: 'large', wide: 'huge' }}>
+      <GridItem sticky>
+        <Stack gap="small">
+          <Heading level={2}>{title}</Heading>
+          <Text>{children}</Text>
+        </Stack>
+      </GridItem>
+      <Box surface="panel" className={styles.panel}>
         <Stage Preview={Preview} />
         <Code code={code} />
-      </Card>
-    </section>
+      </Box>
+    </Grid>
   )
 }

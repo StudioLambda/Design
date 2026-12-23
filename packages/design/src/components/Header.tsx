@@ -9,7 +9,7 @@ import styles from './Header.module.css'
  * @example
  * const props: HeaderProps = {
  *   brand: <a href="/">Studio</a>,
- *   children: <HeaderLink href="/work/">Work</HeaderLink>,
+ *   children: <NavigationLink href="/work/">Work</NavigationLink>,
  * }
  * const view = <Header {...props} />
  */
@@ -40,12 +40,12 @@ export interface HeaderProps extends ComponentProps<'header'> {
   readonly label?: string
 
   /**
-   * The main navigation, made of HeaderLink elements.
+   * The main navigation, made of NavigationLink elements.
    *
    * @example
    * const view = (
    *   <Header>
-   *     <HeaderLink href="/work/">Work</HeaderLink>
+   *     <NavigationLink href="/work/">Work</NavigationLink>
    *   </Header>
    * )
    */
@@ -65,10 +65,10 @@ export interface HeaderProps extends ComponentProps<'header'> {
  * @example
  * const view = (
  *   <Header brand={<a href="/">Studio</a>} actions={<Button>Sign in</Button>}>
- *     <HeaderLink href="/work/" aria-current="page">
+ *     <NavigationLink href="/work/" aria-current="page">
  *       Work
- *     </HeaderLink>
- *     <HeaderLink href="/about/">About</HeaderLink>
+ *     </NavigationLink>
+ *     <NavigationLink href="/about/">About</NavigationLink>
  *   </Header>
  * )
  */

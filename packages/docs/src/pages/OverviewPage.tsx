@@ -1,4 +1,4 @@
-import { Heading, Stack, Text, Tile } from '@studiolambda/design'
+import { Section, Tile } from '@studiolambda/design'
 import { catalogue, type Entry } from 'docs:catalogue'
 import { toStageName } from 'docs:components/Specimen'
 import { toStageStyle } from 'docs:components/Stage'
@@ -11,29 +11,21 @@ import styles from './OverviewPage.module.css'
  */
 export function OverviewPage() {
   return (
-    <Stack gap="section">
-      <Stack gap="small">
-        <Heading level={1}>Design system</Heading>
-        <Text tone="soft">
-          React components in black, white and opacity. Every one here is running.
-        </Text>
-      </Stack>
+    <Section
+      level={1}
+      title="Design system"
+      description="React components in black, white and opacity. Every one here is running."
+      gap="section">
       {catalogue.map((group) => (
-        <section key={group.title} aria-label={group.title}>
-          <Stack gap="large">
-            <Stack gap="small">
-              <Heading level={2}>{group.title}</Heading>
-              <Text tone="soft">{group.summary}</Text>
-            </Stack>
-            <ul className={styles.gallery}>
-              {group.entries.map((entry) => (
-                <Piece key={entry.path} entry={entry} />
-              ))}
-            </ul>
-          </Stack>
-        </section>
+        <Section key={group.title} title={group.title} description={group.summary}>
+          <ul className={styles.gallery}>
+            {group.entries.map((entry) => (
+              <Piece key={entry.path} entry={entry} />
+            ))}
+          </ul>
+        </Section>
       ))}
-    </Stack>
+    </Section>
   )
 }
 

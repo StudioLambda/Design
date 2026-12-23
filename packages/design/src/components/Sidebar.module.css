@@ -1,26 +1,10 @@
 /*
- * Everything here asks for the width of `.layout`, the nearest container.
- * 32rem is where the sidebar and a readable page fit side by side.
+ * Everything here asks for the width of the AppShell around it, the nearest
+ * container. 32rem is where the sidebar and a readable page fit side by side.
  */
 @layer λ.components {
-  .layout {
-    container-type: inline-size;
-    /* A size container has no width of its own, so it would collapse in a flex row. */
-    width: 100%;
-  }
-
-  .columns {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--λ-space-medium) var(--λ-space-large);
-
-    @container (width >= 32rem) {
-      grid-template-columns: 12rem minmax(0, 1fr);
-    }
-  }
-
-  /* One class more than Button has, so the order of the stylesheets does not matter. */
-  .columns > .opener {
+  /* More than the one class that Button has, so the order of the stylesheets does not matter. */
+  .opener:has(+ .root) {
     justify-self: start;
 
     @container (width >= 32rem) {
@@ -124,7 +108,7 @@
         position: sticky;
         inset: var(--λ-sidebar-top, 0px) auto auto;
         align-self: start;
-        width: auto;
+        width: 12rem;
         max-height: calc(100dvh - var(--λ-sidebar-top, 0px));
         padding: 0;
         border: 0;
@@ -134,11 +118,27 @@
         opacity: 1;
         translate: none;
         transition: none;
+
+        /* Only for a press, so that a new page or a new width shows at once. */
+        @media (prefers-reduced-motion: no-preference) {
+          &:has(> .toggle:is(:hover, :focus)) {
+            transition: width var(--λ-motion-state);
+          }
+        }
+
+        /* As wide as an icon. The rest stays where it is, so the icons do not move. */
+        &:has(> .toggle[aria-pressed='true']) {
+          --_label-opacity: 0;
+
+          width: var(--λ-size-target);
+          scrollbar-width: none;
+          white-space: nowrap;
+        }
       }
     }
   }
 
-  .group + .group {
+  .group + :is(.group, .toggle) {
     margin-block-start: var(--λ-space-medium);
   }
 
@@ -148,58 +148,33 @@
     color: var(--λ-color-soft);
     font-size: var(--λ-text-caption);
     font-weight: 500;
+    overflow: hidden;
+    opacity: var(--_label-opacity, 1);
+    transition: opacity var(--λ-motion-state);
   }
 
   .list {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2px;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .link {
-    display: flex;
-    align-items: center;
-    gap: var(--λ-space-small);
-    min-height: var(--λ-size-target);
-    padding: var(--λ-space-small) 12px;
-    border-radius: var(--λ-radius-control);
-    color: inherit;
+  /* Two classes, to win over those of NavigationLink in any order. */
+  .root > .toggle {
+    display: none;
+    width: 100%;
+    border: 0;
+    background-color: transparent;
+    font: inherit;
     font-weight: 500;
-    text-decoration: none;
-    transition: background-color var(--λ-motion-hover);
+    text-align: start;
+    cursor: pointer;
 
-    & > svg {
-      flex: none;
-    }
-
-    /* The sidebar scrolls, so it clips what is outside of it. */
-    &:focus-visible {
-      outline-offset: -2px;
-    }
-
-    @media (hover: hover) {
-      &:hover {
-        background: var(--λ-color-hover);
-      }
-    }
-
-    /* The press shows at once, and fades when it is let go. */
-    &:active {
-      background: var(--λ-color-thumb);
-      transition: none;
-    }
-
-    &[aria-current] {
-      background: var(--λ-color-thumb);
-      font-weight: 600;
-
-      @media (forced-colors: active) {
-        background: SelectedItem;
-        color: SelectedItemText;
-        forced-color-adjust: none;
-      }
+    @container (width >= 32rem) {
+      display: flex;
     }
   }
 }
