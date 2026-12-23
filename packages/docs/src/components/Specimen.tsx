@@ -20,7 +20,7 @@ export interface SpecimenProps {
  */
 const environments = {
   server: 'Renders on the server, sends no JavaScript',
-  fallback: 'Renders on the server, with a small script for older browsers',
+  fallback: 'Server, plus a script for old browsers',
   client: 'Client component',
 }
 

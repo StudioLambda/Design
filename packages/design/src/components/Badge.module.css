@@ -1,6 +1,10 @@
 @layer λ.components {
   .root {
     display: inline-block;
+    /* A long text ends in an ellipsis. `clip` keeps the baseline, which `hidden` moves. */
+    max-width: 100%;
+    overflow: clip;
+    text-overflow: ellipsis;
     padding: 3px 8px;
     /* Shows only in forced colors, where the fill disappears. */
     border: 1px solid transparent;

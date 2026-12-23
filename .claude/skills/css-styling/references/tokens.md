@@ -25,7 +25,7 @@ setting `color-scheme` on any element.
 | `--λ-color-warning`      | `#a34a05`                 | `#fbbf24`                 | Something to be careful with       |
 | `--λ-color-warning-fill` | `rgb(217 119 6 / 0.12)`   | `rgb(251 191 36 / 0.14)`  | Behind warning text                |
 | `--λ-color-current`      | `rgb(0 0 0 / 0.17)`       | `rgb(255 255 255 / 0.26)` | Current page in a bar              |
-| `--λ-color-glass`        | `rgb(255 255 255 / 0.45)` | `rgb(24 24 24 / 0.28)`    | Glass tint                         |
+| `--λ-color-glass`        | `rgb(255 255 255 / 0.45)` | `rgb(11 11 11 / 0.6)`     | Glass tint                         |
 | `--λ-color-lip`          | `rgb(255 255 255 / 0.8)`  | `rgb(255 255 255 / 0.2)`  | Bright edge of glass               |
 | `--λ-color-veil`         | `rgb(255 255 255 / 0.4)`  | `rgb(21 21 21 / 0.5)`     | Over the page, behind a dialog     |
 
@@ -77,9 +77,9 @@ main breakpoint is 700px. Components use container queries instead.
 The blur has two tokens: `--λ-blur-glass` (12px) and `--λ-blur-veil` (8px), for the page behind a
 dialog.
 
-Glass also needs `backdrop-filter: var(--λ-filter-glass)`. In dark it adds `brightness(0.55)`, so labels
-stay readable over bright photographs. A filter cannot follow `color-scheme`, so it switches with
-`prefers-color-scheme`, and an app that forces a theme sets the token itself.
+Glass also needs `backdrop-filter: var(--λ-filter-glass)`. The dark tint is stronger than the light one,
+so labels stay readable over bright photographs. Do it with the tint and not in the filter: a color
+follows a forced `color-scheme` through `light-dark()`, and a filter cannot.
 
 ## Type
 

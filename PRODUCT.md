@@ -33,7 +33,8 @@ need it. Styling is plain CSS and the only runtime dependency is `motion`.
 - React 19.3 or later, Vite, Oxc and CSS Modules.
 - Light and dark follow the visitor's system setting. An app can force either.
 - The package ships no font. An app sets its own.
-- Undecided: where the site is hosted, and the license.
+- MIT license, as Query and router.
+- Undecided: where the site is hosted.
 
 ## Brand Commitments
 

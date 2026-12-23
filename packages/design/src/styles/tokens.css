@@ -32,8 +32,8 @@
     --λ-color-warning-fill: light-dark(rgb(217 119 6 / 0.12), rgb(251 191 36 / 0.14));
     /** The current page in a bar. */
     --λ-color-current: light-dark(rgb(0 0 0 / 0.17), rgb(255 255 255 / 0.26));
-    /** The tint of glass. */
-    --λ-color-glass: light-dark(rgb(255 255 255 / 0.45), rgb(24 24 24 / 0.28));
+    /** The tint of glass. In dark it also dims, so labels stay readable over bright content. */
+    --λ-color-glass: light-dark(rgb(255 255 255 / 0.45), rgb(11 11 11 / 0.6));
     /** The bright edge of glass. */
     --λ-color-lip: light-dark(rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.2));
     /** What covers the page behind a dialog, over its blur. */
@@ -141,14 +141,5 @@
         0.999,
         1
       );
-
-    /*
-     * Dims what shows through, so labels stay readable over bright content.
-     * A filter cannot follow `color-scheme`, so an app that forces the dark
-     * theme sets this value itself.
-     */
-    @media (prefers-color-scheme: dark) {
-      --λ-filter-glass: blur(var(--λ-blur-glass)) saturate(1.4) brightness(0.55);
-    }
   }
 }
