@@ -119,6 +119,8 @@
   }
 
   .body {
+    /* Responsive props inside follow the width of the dialog, and not that of the window. */
+    container-type: inline-size;
     padding: var(--λ-space-small) var(--λ-space-large) var(--λ-space-large);
     overflow-wrap: break-word;
   }

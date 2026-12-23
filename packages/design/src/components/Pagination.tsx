@@ -1,4 +1,5 @@
 import { type ComponentProps, type CSSProperties } from 'react'
+import { Icon } from 'design:components/Icon'
 import { joinClassNames } from 'design:joinClassNames'
 import styles from './Pagination.module.css'
 
@@ -145,18 +146,7 @@ function StepLink({ label, path, href }: StepLinkProps) {
       href={href}
       aria-label={label}
       {...(href === undefined && { 'role': 'link', 'aria-disabled': true })}>
-      <svg
-        width="18"
-        height="18"
-        viewBox="0 0 18 18"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.75"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true">
-        <path d={path} />
-      </svg>
+      <Icon path={path} />
     </a>
   )
 }

@@ -4,7 +4,9 @@ import { useRef, useState, type MouseEvent, type Ref } from 'react'
 import { AnimatePresence, motion, useIsPresent, type PanInfo } from 'motion/react'
 import { Button } from 'design:components/Button'
 import { Icon } from 'design:components/Icon'
+import { Progress } from 'design:components/Progress'
 import { Spinner } from 'design:components/Spinner'
+import { StatusIcon } from 'design:components/StatusIcon'
 import { toastStore } from 'design:components/toast'
 import { isHeld, type Toast } from 'design:components/toastStore'
 import styles from './ToastItem.module.css'
@@ -177,55 +179,14 @@ export function ToastItem({ toast, placement, dismissLabel, onDismiss, ref }: To
   )
 }
 
-/**
- * What is around the mark of a status. A warning has its own shape, so
- * that it does not depend on its color.
- */
-const circle = 'M9 2a7 7 0 1 1 0 14a7 7 0 1 1 0-14Z'
-const triangle =
-  'M7.7 3.2 2.2 12.7a1.5 1.5 0 0 0 1.3 2.3h11a1.5 1.5 0 0 0 1.3-2.3L10.3 3.2a1.5 1.5 0 0 0-2.6 0Z'
-
-/**
- * The mark of each status.
- */
-const marks = {
-  info: 'M9 8.5v4M9 5.5v.01',
-  success: 'M6 9.25l2.1 2.1L12 7',
-  warning: 'M9 7v3M9 12.4v.01',
-  error: 'M9 5.25v4.25M9 12.5v.01',
-}
-
 function ToastIcon({ status, progress, title }: Pick<Toast, 'status' | 'progress' | 'title'>) {
   if (status !== 'loading') {
-    return <Icon path={`${status === 'warning' ? triangle : circle}${marks[status]}`} />
+    return <StatusIcon status={status} />
   }
 
-  if (progress === undefined) {
-    return <Spinner />
-  }
-
-  return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 18 18"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinecap="round"
-      role="progressbar"
-      aria-label={title}
-      aria-valuenow={Math.round(progress * 100)}>
-      <circle className={styles.track} cx="9" cy="9" r="7" />
-      <circle
-        className={styles.ring}
-        cx="9"
-        cy="9"
-        r="7"
-        pathLength="1"
-        strokeDasharray="1 1"
-        strokeDashoffset={1 - progress}
-      />
-    </svg>
+  return progress === undefined ? (
+    <Spinner />
+  ) : (
+    <Progress variant="ring" label={title} value={progress} />
   )
 }

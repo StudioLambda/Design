@@ -65,25 +65,10 @@
 
   /* Along the bottom, under the words. */
   .progress {
+    --_height: 2px;
+
     position: absolute;
     inset-block-end: 0;
     inset-inline: 62px 6px;
-    height: 2px;
-    overflow: hidden;
-    border-radius: 2px;
-    background: var(--λ-color-thumb);
-
-    &::before {
-      content: '';
-      display: block;
-      width: calc(var(--_progress) * 100%);
-      height: 100%;
-      background: var(--λ-color-ink);
-      transition: width var(--λ-motion-hover);
-
-      @media (forced-colors: active) {
-        background: Highlight;
-      }
-    }
   }
 }

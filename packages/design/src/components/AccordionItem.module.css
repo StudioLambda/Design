@@ -50,6 +50,7 @@
   }
 
   .icon {
+    display: grid;
     flex-shrink: 0;
     color: var(--λ-color-soft);
     transition:

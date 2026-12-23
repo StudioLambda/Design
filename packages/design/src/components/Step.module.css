@@ -1,0 +1,130 @@
+@layer λ.components {
+  .root {
+    --_marker: 28px;
+    --_block: var(--λ-space-small);
+
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    min-height: var(--λ-size-target);
+    padding-block: var(--_block);
+    counter-increment: step;
+    color: var(--λ-color-soft);
+    line-height: 1.4;
+
+    /* The line to the next one. It is strong once this step is done. */
+    &:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      inset-block: calc(50% + var(--_marker) / 2 + 4px) calc(-50% + var(--_marker) / 2 + 4px);
+      inset-inline-start: calc(var(--_marker) / 2 - 0.5px);
+      border: 0 solid var(--λ-color-thumb);
+      border-inline-start-width: 1px;
+    }
+
+    &[data-state='done'] {
+      color: var(--λ-color-ink);
+
+      &::after {
+        border-color: var(--λ-color-ink);
+      }
+    }
+
+    &[data-state='current'] {
+      color: var(--λ-color-ink);
+      font-weight: 600;
+    }
+
+    @container (width >= 32rem) {
+      flex-direction: column;
+      align-items: start;
+      gap: var(--λ-space-small);
+      padding-inline-end: var(--λ-space-medium);
+
+      &:not(:last-child)::after {
+        inset-block: calc(var(--_block) + var(--_marker) / 2 - 0.5px) auto;
+        inset-inline: calc(var(--_marker) + 8px) 8px;
+        border-inline-start-width: 0;
+        border-block-start-width: 1px;
+      }
+    }
+  }
+
+  .marker {
+    display: grid;
+    flex: none;
+    place-content: center;
+    box-sizing: border-box;
+    width: var(--_marker);
+    height: var(--_marker);
+    /* Shows only in forced colors, where the fill disappears. */
+    border: 1px solid transparent;
+    border-radius: 50%;
+    background: var(--λ-color-fill);
+    font-size: var(--λ-text-caption);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+
+    [data-state='current'] > & {
+      background: var(--λ-color-ink);
+      color: var(--λ-color-bg);
+    }
+
+    [data-state]:not([data-state='done']) > &::before {
+      content: counter(step);
+    }
+  }
+
+  .label {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: break-word;
+
+    /* A link or a button in a step covers all of it. */
+    > :is(a, button) {
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      text-align: start;
+      text-decoration: none;
+      cursor: pointer;
+
+      &::before {
+        content: '';
+        position: absolute;
+        z-index: 1;
+        inset: 0;
+        border-radius: var(--λ-radius-small);
+      }
+
+      &:focus-visible {
+        outline: none;
+
+        &::before {
+          outline: 2px solid var(--λ-color-ink);
+          outline-offset: -2px;
+        }
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          text-decoration: underline;
+          text-underline-offset: 3px;
+        }
+      }
+    }
+  }
+
+  .spoken {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+}

@@ -17,6 +17,7 @@
   }
 
   .arrow {
+    display: grid;
     justify-self: end;
     margin-inline-end: 14px;
     color: var(--λ-color-soft);

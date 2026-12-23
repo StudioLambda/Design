@@ -1,8 +1,8 @@
 'use client'
 
-import { type CSSProperties } from 'react'
 import { Button } from 'design:components/Button'
 import { Icon } from 'design:components/Icon'
+import { Progress } from 'design:components/Progress'
 import { Spinner } from 'design:components/Spinner'
 import styles from './FileUploadItem.module.css'
 
@@ -139,13 +139,9 @@ export function FileUploadItem({
         />
       </span>
       {progress !== undefined && status === 'uploading' && (
-        <span
-          className={styles.progress}
-          style={{ '--_progress': progress } as CSSProperties}
-          role="progressbar"
-          aria-label={file.name}
-          aria-valuenow={Math.round(progress * 100)}
-        />
+        <span className={styles.progress}>
+          <Progress label={file.name} value={progress} />
+        </span>
       )}
     </div>
   )

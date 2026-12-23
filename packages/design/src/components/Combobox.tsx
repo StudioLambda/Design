@@ -14,6 +14,7 @@ import {
   type MouseEvent,
 } from 'react'
 import { FieldContext } from 'design:components/FieldContext'
+import { Icon } from 'design:components/Icon'
 import { Input } from 'design:components/Input'
 import { Listbox } from 'design:components/Listbox'
 import { ListboxStatus } from 'design:components/ListboxStatus'
@@ -392,19 +393,9 @@ export function Combobox({
           <Spinner />
         </span>
       ) : (
-        <svg
-          className={styles.arrow}
-          width="18"
-          height="18"
-          viewBox="0 0 18 18"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.75"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true">
-          <path d="M5 7.25l4 4 4-4" />
-        </svg>
+        <span className={styles.arrow}>
+          <Icon path="M5 7.25l4 4 4-4" />
+        </span>
       )}
       {resolvedName !== undefined && (
         <input

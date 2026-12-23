@@ -1,5 +1,6 @@
 import { useId, type ComponentProps } from 'react'
 import { Button } from 'design:components/Button'
+import { Icon } from 'design:components/Icon'
 import { joinClassNames } from 'design:joinClassNames'
 import styles from './Sidebar.module.css'
 
@@ -61,18 +62,7 @@ export function Sidebar({ label = 'Menu', id, className, ...props }: SidebarProp
   return (
     <>
       <Button className={styles.opener} popoverTarget={resolvedId}>
-        <svg
-          width="18"
-          height="18"
-          viewBox="0 0 18 18"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.75"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true">
-          <path d="M3 5h12M3 9h12M3 13h12" />
-        </svg>
+        <Icon path="M3 5h12M3 9h12M3 13h12" />
         {label}
       </Button>
       <nav

@@ -1,0 +1,16 @@
+@layer λ.components {
+  .root {
+    display: grid;
+    flex: none;
+    width: 18px;
+    height: 18px;
+
+    &[data-status='warning'] {
+      color: var(--λ-color-warning);
+    }
+
+    &[data-status='error'] {
+      color: var(--λ-color-danger);
+    }
+  }
+}

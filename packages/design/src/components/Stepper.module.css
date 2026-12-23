@@ -1,0 +1,21 @@
+@layer λ.components {
+  /* An element cannot ask for its own width, so this one measures the room. */
+  .root {
+    container-type: inline-size;
+    width: 100%;
+  }
+
+  .list {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    counter-reset: step;
+    list-style: none;
+    font-size: var(--λ-text-small);
+
+    @container (width >= 32rem) {
+      grid-auto-columns: minmax(0, 1fr);
+      grid-auto-flow: column;
+    }
+  }
+}

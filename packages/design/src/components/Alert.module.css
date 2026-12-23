@@ -1,0 +1,55 @@
+@layer λ.components {
+  .root {
+    display: flex;
+    gap: 12px;
+    padding: 12px;
+    /* Shows only in forced colors, where the fill disappears. */
+    border: 1px solid transparent;
+    border-radius: var(--λ-radius-control);
+    background: var(--λ-color-fill);
+    color: var(--λ-color-ink);
+    font-size: var(--λ-text-small);
+    line-height: 1.5;
+
+    &[data-status='warning'] {
+      background: var(--λ-color-warning-fill);
+    }
+
+    &[data-status='error'] {
+      background: var(--λ-color-danger-fill);
+    }
+  }
+
+  /* Centers it on the first line. */
+  .icon {
+    flex: none;
+    height: 1lh;
+    align-content: center;
+  }
+
+  /* The actions go below the words when there is no room beside them. */
+  .content {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--λ-space-small) var(--λ-space-medium);
+    min-width: 0;
+  }
+
+  .words {
+    flex: 1 1 14rem;
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  .title {
+    font-weight: 600;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--λ-space-small);
+  }
+}

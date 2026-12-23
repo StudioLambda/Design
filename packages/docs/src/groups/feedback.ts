@@ -1,5 +1,7 @@
+import { AlertPage } from 'docs:pages/AlertPage'
 import { ErrorBoundaryPage } from 'docs:pages/ErrorBoundaryPage'
 import { IndicatorPage } from 'docs:pages/IndicatorPage'
+import { ProgressPage } from 'docs:pages/ProgressPage'
 import { RevealPage } from 'docs:pages/RevealPage'
 import { SkeletonPage } from 'docs:pages/SkeletonPage'
 import { SpinnerPage } from 'docs:pages/SpinnerPage'
@@ -10,6 +12,24 @@ export const feedback: Group = {
   title: 'Feedback',
   summary: 'What is loading, what is done and what went wrong.',
   entries: [
+    {
+      title: 'Alert',
+      path: '/components/alert/',
+      summary: 'Says something that matters, and stays on the page.',
+      environment: 'server',
+      preview: 'AlertPreview',
+      span: 4,
+      Content: AlertPage,
+    },
+    {
+      title: 'Progress',
+      path: '/components/progress/',
+      summary: 'Shows how far something is.',
+      environment: 'server',
+      preview: 'ProgressPreview',
+      span: 2,
+      Content: ProgressPage,
+    },
     {
       title: 'Spinner',
       path: '/components/spinner/',

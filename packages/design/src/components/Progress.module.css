@@ -1,0 +1,92 @@
+@layer λ.components {
+  .bar {
+    display: block;
+    width: 100%;
+    /* A component that renders a Progress sets --_height. FileUploadItem does. */
+    height: var(--_height, 6px);
+    overflow: hidden;
+    border-radius: 6px;
+    background: var(--λ-color-thumb);
+
+    &::before {
+      content: '';
+      display: block;
+      width: calc(var(--_value, 0.3) * 100%);
+      height: 100%;
+      border-radius: inherit;
+      background: var(--λ-color-ink);
+      transition: width var(--λ-motion-state);
+
+      @media (forced-colors: active) {
+        background: Highlight;
+      }
+    }
+
+    /* Under way: a part of the bar goes along it. The motion tokens are for
+       changes that end, and this one repeats. */
+    &:not([aria-valuenow])::before {
+      animation: pass 1400ms ease-in-out infinite;
+
+      @media (prefers-reduced-motion: reduce) {
+        width: 100%;
+        animation: fade 1600ms ease-in-out infinite alternate;
+      }
+    }
+
+    &:dir(rtl) {
+      --_direction: -1;
+    }
+  }
+
+  /* As large as the text around it, like Spinner. */
+  .ring {
+    display: inline-block;
+    flex: none;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+
+    > svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      /* Starts at the top. */
+      rotate: -90deg;
+    }
+  }
+
+  .track {
+    stroke-opacity: 0.17;
+  }
+
+  .arc {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: calc(1 - var(--_value));
+    transition: stroke-dashoffset var(--λ-motion-state);
+  }
+
+  @keyframes pass {
+    from {
+      translate: calc(-100% * var(--_direction, 1)) 0;
+    }
+
+    to {
+      /* In widths of the part itself, which is 0.3 of the bar. */
+      translate: calc(334% * var(--_direction, 1)) 0;
+    }
+  }
+
+  @keyframes fade {
+    from {
+      opacity: 0.8;
+    }
+
+    to {
+      opacity: 0.2;
+    }
+  }
+}

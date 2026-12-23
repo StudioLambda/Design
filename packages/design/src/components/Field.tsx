@@ -2,6 +2,7 @@
 
 import { use, useId, type ComponentProps, type ReactNode } from 'react'
 import { FieldContext, FormErrorsContext } from 'design:components/FieldContext'
+import { StatusIcon } from 'design:components/StatusIcon'
 import { joinClassNames } from 'design:joinClassNames'
 import styles from './Field.module.css'
 
@@ -125,19 +126,9 @@ export function Field({
       <div aria-live="polite">
         {errorId !== undefined && (
           <div id={errorId} className={styles.error}>
-            <svg
-              className={styles.icon}
-              width="18"
-              height="18"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.75"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true">
-              <circle cx="9" cy="9" r="7" />
-              <path d="M9 5.5v4M9 12.4v.1" />
-            </svg>
+            <span className={styles.icon}>
+              <StatusIcon status="error" />
+            </span>
             <span>{resolvedError}</span>
           </div>
         )}

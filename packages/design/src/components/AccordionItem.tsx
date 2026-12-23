@@ -1,4 +1,5 @@
 import { type ComponentProps, type ReactNode } from 'react'
+import { Icon } from 'design:components/Icon'
 import { joinClassNames } from 'design:joinClassNames'
 import styles from './AccordionItem.module.css'
 
@@ -45,18 +46,9 @@ export function AccordionItem({ summary, className, children, ...props }: Accord
     <details className={joinClassNames(styles.root, className)} {...props}>
       <summary className={styles.summary}>
         {summary}
-        <svg
-          className={styles.icon}
-          width="18"
-          height="18"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.75"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true">
-          <path d="M5 7.25l4 4 4-4" />
-        </svg>
+        <span className={styles.icon}>
+          <Icon path="M5 7.25l4 4 4-4" />
+        </span>
       </summary>
       <div className={styles.content}>{children}</div>
     </details>

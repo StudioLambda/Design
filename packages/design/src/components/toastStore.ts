@@ -1,3 +1,5 @@
+import { type Status } from 'design:components/StatusIcon'
+
 /**
  * What happened, which picks the icon of a toast and its color. An `error` stays until
  * it is dismissed, and `loading` until it is updated.
@@ -5,7 +7,7 @@
  * @example
  * const status: ToastStatus = 'success'
  */
-export type ToastStatus = 'info' | 'success' | 'warning' | 'error' | 'loading'
+export type ToastStatus = Status | 'loading'
 
 /**
  * Options for a toast. All of them are optional.

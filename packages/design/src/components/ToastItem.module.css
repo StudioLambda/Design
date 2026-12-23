@@ -26,14 +26,6 @@
   }
 
   .icon {
-    [data-status='warning'] > & {
-      color: var(--λ-color-warning);
-    }
-
-    [data-status='error'] > & {
-      color: var(--λ-color-danger);
-    }
-
     position: relative;
     display: grid;
     flex: none;
@@ -48,16 +40,6 @@
     height: 18px;
     /* Spinner is as large as the text around it. */
     font-size: 18px;
-  }
-
-  .track {
-    stroke: var(--λ-color-thumb);
-  }
-
-  .ring {
-    transform: rotate(-90deg);
-    transform-origin: center;
-    transition: stroke-dashoffset var(--λ-motion-state);
   }
 
   .words {

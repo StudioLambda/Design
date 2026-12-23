@@ -2,6 +2,7 @@ import { BreadcrumbsPage } from 'docs:pages/BreadcrumbsPage'
 import { HeaderPage } from 'docs:pages/HeaderPage'
 import { PaginationPage } from 'docs:pages/PaginationPage'
 import { SidebarPage } from 'docs:pages/SidebarPage'
+import { StepperPage } from 'docs:pages/StepperPage'
 import { TabsPage } from 'docs:pages/TabsPage'
 import { type Group } from 'docs:catalogue'
 
@@ -53,6 +54,15 @@ export const navigation: Group = {
       preview: 'TabsPreview',
       span: 2,
       Content: TabsPage,
+    },
+    {
+      title: 'Stepper',
+      path: '/components/stepper/',
+      summary: 'The steps of something, and which one it is at.',
+      environment: 'server',
+      preview: 'StepperPreview',
+      span: 6,
+      Content: StepperPage,
     },
   ],
 }

@@ -1,6 +1,7 @@
 'use client'
 
 import { type MouseEvent, type ReactNode } from 'react'
+import { Icon } from 'design:components/Icon'
 import { Spinner } from 'design:components/Spinner'
 import { type useListbox } from 'design:hooks/useListbox'
 import styles from './Listbox.module.css'
@@ -130,20 +131,7 @@ export function Listbox({ listbox, label, groups, isBusy, emptyLabel }: ListboxP
         <span className={styles.label}>{item.label}</span>
         {item.hint !== undefined && <span className={styles.hint}>{item.hint}</span>}
         {item.isRunning && <Spinner />}
-        {item.isSelected && (
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 18 18"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.75"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true">
-            <path d="m4 9.5 3.5 3.5L14 5.5" />
-          </svg>
-        )}
+        {item.isSelected && <Icon path="m4 9.5 3.5 3.5L14 5.5" />}
       </Element>
     )
   }

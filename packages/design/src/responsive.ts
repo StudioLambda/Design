@@ -16,7 +16,8 @@ export type Space = 'tiny' | 'small' | 'medium' | 'large' | 'huge' | 'section'
  * out keeps the value of the one before it.
  *
  * The room is that of the nearest container around the component:
- * AppShell, Container, GridItem and the stage of a Tile are containers.
+ * AppShell, Container, GridItem, the body of a Dialog and the stage of a
+ * Tile are containers.
  * Without one it is the window. The component never measures itself,
  * because an element cannot ask for its own width in CSS.
  *
