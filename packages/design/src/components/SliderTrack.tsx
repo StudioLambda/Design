@@ -34,7 +34,7 @@ export interface SliderTrackProps extends ComponentProps<'div'> {
 
 /**
  * Renders the bar of a slider, with a mark for each step, below the
- * inputs in `children`. It is internal: Slider and RangeSlider share it.
+ * inputs in `children`. It is internal to Slider.
  *
  * @param props - Native `div` attributes, the filled part and the step.
  */

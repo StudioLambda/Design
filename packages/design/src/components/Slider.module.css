@@ -3,13 +3,42 @@
     display: flex;
     align-items: center;
     gap: var(--λ-space-medium);
+    font-size: var(--λ-text-small);
+
+    /* Two numbers go below their ends of the track. */
+    &[data-range] {
+      display: block;
+    }
   }
 
   .output {
     flex: none;
-    font-size: var(--λ-text-small);
     font-weight: 500;
     font-variant-numeric: tabular-nums;
     text-align: end;
+
+    [data-range] > & {
+      display: flex;
+      justify-content: space-between;
+      margin-block-start: calc(var(--λ-space-small) * -1);
+    }
+  }
+
+  /* Between two thumbs, the track takes the press. */
+  [data-range] > .track:not(:has(:disabled)) {
+    cursor: pointer;
+  }
+
+  [data-range] .input {
+    position: relative;
+    pointer-events: none;
+
+    &:not(:disabled)::-webkit-slider-thumb {
+      pointer-events: auto;
+    }
+
+    &:not(:disabled)::-moz-range-thumb {
+      pointer-events: auto;
+    }
   }
 }

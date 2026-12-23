@@ -1,9 +1,9 @@
-import { Field, RangeSlider } from '@studiolambda/design'
+import { Field, Slider } from '@studiolambda/design'
 
 export function SliderRange() {
   return (
     <Field label="Price" name="price" style={{ width: 320, maxWidth: '100%' }}>
-      <RangeSlider
+      <Slider
         max={500}
         step={20}
         defaultValue={[80, 260]}

@@ -35,7 +35,7 @@ export interface RangeInputProps extends Omit<
 
 /**
  * Renders a native range input in the look of the library. It is
- * internal: Slider, RangeSlider and ColorPicker share it. The track
+ * internal: Slider and ColorPicker share it. The track
  * belongs to them, and here there is only the thumb.
  *
  * @param props - Native input attributes, the value and its limits.

@@ -1,18 +1,55 @@
 @layer λ.components {
-  .root {
-    display: grid;
-    align-items: center;
-
-    > * {
-      grid-area: 1 / 1;
-    }
+  /* An element as well, to win over Control in any order of the stylesheets. */
+  div.root {
+    gap: var(--λ-space-small);
+    padding-block: 0;
+    /* The button reaches the edge. */
+    padding-inline-end: 0;
   }
 
   .input {
-    --_padding-end: var(--λ-size-target);
+    /* The whole box when there is one, and what the date needs when there are two. */
+    flex: 1 1 auto;
+    height: 42px;
+    /* Safari on iOS draws a date input as a button otherwise. */
+    appearance: none;
+
+    .root:has(.dash) > & {
+      flex-grow: 0;
+    }
+
+    /* The button of the browser, which ours replaces. */
+    &::-webkit-calendar-picker-indicator {
+      display: none;
+    }
+
+    /* As high as a line of text, so that all inputs have one height. */
+    &::-webkit-datetime-edit,
+    &::-webkit-date-and-time-value {
+      margin: 0;
+      padding-block: 0;
+      text-align: start;
+    }
+  }
+
+  .dash {
+    color: var(--λ-color-soft);
   }
 
   .button {
-    justify-self: end;
+    flex: none;
+    /* Over the transparent border of the box. */
+    margin-block: -1px;
+    margin-inline: auto -1px;
+  }
+
+  /* An attribute as well, to win over Popover in any order of the stylesheets. */
+  .popover[popover] {
+    --_padding: 6px;
+    /* The end of the calendar lines up with the end of the input. */
+    --_area: block-end span-inline-start;
+    --_margin: var(--λ-space-small) 0;
+
+    width: min(100vw - 2 * var(--λ-space-small), 336px);
   }
 }

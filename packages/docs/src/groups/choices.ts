@@ -2,7 +2,6 @@ import { CheckboxPage } from 'docs:pages/CheckboxPage'
 import { ColorPickerPage } from 'docs:pages/ColorPickerPage'
 import { ComboboxPage } from 'docs:pages/ComboboxPage'
 import { DatePickerPage } from 'docs:pages/DatePickerPage'
-import { DateRangePickerPage } from 'docs:pages/DateRangePickerPage'
 import { RadioGroupPage } from 'docs:pages/RadioGroupPage'
 import { RadioPage } from 'docs:pages/RadioPage'
 import { SegmentedControlPage } from 'docs:pages/SegmentedControlPage'
@@ -36,20 +35,11 @@ export const choices: Group = {
     {
       title: 'DatePicker',
       path: '/components/date-picker/',
-      summary: 'A date to type or to pick from a calendar.',
+      summary: 'A date, or a range of them, to type or to pick from a calendar.',
       environment: 'client',
       preview: 'DatePickerPreview',
       span: 2,
       Content: DatePickerPage,
-    },
-    {
-      title: 'DateRangePicker',
-      path: '/components/date-range-picker/',
-      summary: 'Two dates, in one calendar.',
-      environment: 'client',
-      preview: 'DateRangePickerPreview',
-      span: 2,
-      Content: DateRangePickerPage,
     },
     {
       title: 'Slider',
@@ -57,7 +47,7 @@ export const choices: Group = {
       summary: 'A number, or a range, on a track.',
       environment: 'client',
       preview: 'SliderPreview',
-      span: 2,
+      span: 4,
       Content: SliderPage,
     },
     {

@@ -8,6 +8,10 @@ import { PropList } from 'docs:components/PropList'
 export function DatePickerPage() {
   return (
     <>
+      <Example name="DatePickerRange" title="A range">
+        Pass a pair of dates, which can be empty. The first press in the calendar chooses one end
+        and the second the other, in any order. The form gets both dates under one name.
+      </Example>
       <Example name="DatePickerLimits" title="Limits">
         A press on the input opens the calendar, and the date can still be typed. The calendar stops
         at min and max. A date outside them can still be typed, and the browser reports it when the
@@ -21,19 +25,19 @@ export function DatePickerPage() {
         element="input"
         items={{
           value: {
-            type: 'string',
+            type: 'string | readonly [string, string]',
             initial: 'none',
-            text: 'The date, as YYYY-MM-DD, when the caller keeps it. An empty text when there is none.',
+            text: 'The date as YYYY-MM-DD, or both ends of a range, when the caller keeps it. An empty text when there is none.',
           },
           defaultValue: {
-            type: 'string',
+            type: 'string | readonly [string, string]',
             initial: 'none',
-            text: 'The value at first, when the component keeps its own.',
+            text: 'The value at first, when the component keeps its own. A pair makes it a range.',
           },
           onChange: {
-            type: '(value: string) => void',
+            type: '(value: string | readonly [string, string]) => void',
             initial: 'none',
-            text: 'Called with the date as YYYY-MM-DD, and not with an event.',
+            text: 'Called with the date as YYYY-MM-DD, or with both, and not with an event.',
           },
           min: { type: 'string', initial: 'none', text: 'The first date allowed, as YYYY-MM-DD.' },
           max: { type: 'string', initial: 'none', text: 'The last date allowed, as YYYY-MM-DD.' },
@@ -42,9 +46,19 @@ export function DatePickerPage() {
             initial: 'the language of the browser',
             text: 'Language of the calendar, and what sets its first day of the week.',
           },
+          startLabel: {
+            type: 'string',
+            initial: "'From'",
+            text: 'Accessible name of the input for the first date of a range.',
+          },
+          endLabel: {
+            type: 'string',
+            initial: "'To'",
+            text: 'Accessible name of the input for the last date of a range.',
+          },
           openLabel: {
             type: 'string',
-            initial: "'Choose a date'",
+            initial: "'Choose a date', or 'Choose the dates'",
             text: 'Accessible name of the button and of the calendar it opens.',
           },
           previousLabel: {

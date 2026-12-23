@@ -19,8 +19,11 @@ export {
   type CommandGroup,
   type CommandPaletteProps,
 } from 'design:components/CommandPalette'
-export { DatePicker, type DatePickerProps } from 'design:components/DatePicker'
-export { DateRangePicker, type DateRangePickerProps } from 'design:components/DateRangePicker'
+export {
+  DatePicker,
+  type DatePickerProps,
+  type DatePickerValue,
+} from 'design:components/DatePicker'
 export { Dialog, type DialogProps } from 'design:components/Dialog'
 export { Drawer, type DrawerProps } from 'design:components/Drawer'
 export { ErrorBoundary, type ErrorBoundaryProps } from 'design:components/ErrorBoundary'
@@ -45,7 +48,6 @@ export { Pagination, type PaginationProps } from 'design:components/Pagination'
 export { Popover, type PopoverProps } from 'design:components/Popover'
 export { Radio, type RadioProps } from 'design:components/Radio'
 export { RadioGroup, type RadioGroupProps } from 'design:components/RadioGroup'
-export { RangeSlider, type RangeSliderProps } from 'design:components/RangeSlider'
 export { Reveal, type RevealProps } from 'design:components/Reveal'
 export {
   SegmentedControl,
@@ -59,7 +61,7 @@ export { SidebarGroup, type SidebarGroupProps } from 'design:components/SidebarG
 export { SidebarLayout, type SidebarLayoutProps } from 'design:components/SidebarLayout'
 export { SidebarLink, type SidebarLinkProps } from 'design:components/SidebarLink'
 export { Skeleton, type SkeletonProps } from 'design:components/Skeleton'
-export { Slider, type SliderProps } from 'design:components/Slider'
+export { Slider, type SliderProps, type SliderValue } from 'design:components/Slider'
 export { Spinner, type SpinnerProps } from 'design:components/Spinner'
 export { Stack, type StackProps } from 'design:components/Stack'
 export { Switch, type SwitchProps } from 'design:components/Switch'

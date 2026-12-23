@@ -65,9 +65,9 @@ export interface CalendarProps {
 }
 
 /**
- * Renders one month as a grid of days. It is internal to DatePicker
- * and DateRangePicker, which mount it when it opens. It reads the clock and the locale of
- * the visitor, so it must never render on the server.
+ * Renders one month as a grid of days. It is internal to
+ * DatePicker, which mounts it when it opens. It reads the clock and the
+ * locale of the visitor, so it must never render on the server.
  *
  * One day takes focus. The arrows move by day and week, Home and End to
  * the ends of the week, Page Up and Page Down by month, and with Shift
