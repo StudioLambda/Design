@@ -3,6 +3,11 @@
  * stage of a component grows from the gallery into its page. The rule
  * that turns this on is in `Document.tsx`.
  */
+/* What is under the pictures can be used before they arrive. */
+::view-transition {
+  pointer-events: none;
+}
+
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation-duration: 200ms;
@@ -16,7 +21,7 @@
 ::view-transition-group(.stage) {
   overflow: clip;
   border-radius: var(--λ-radius-surface);
-  animation-duration: 450ms;
+  animation-duration: 320ms;
   animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
@@ -42,7 +47,7 @@
 
 ::view-transition-group(dock-highlight) {
   z-index: 2;
-  animation-duration: 500ms;
+  animation-duration: 320ms;
   animation-timing-function: linear(
     0,
     0.093,

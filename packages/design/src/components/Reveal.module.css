@@ -13,6 +13,19 @@
     }
   }
 
+  /* Takes no part in the layout, so the content has the size it would have on its own. */
+  .lazy {
+    display: contents;
+
+    & > * {
+      animation: appear var(--λ-motion-state) both;
+
+      @media (prefers-reduced-motion: no-preference) {
+        animation-name: appear, rise;
+      }
+    }
+  }
+
   @keyframes disappear {
     to {
       opacity: 0;

@@ -26,7 +26,8 @@
     overflow: clip;
 
     /* An overlay floats, so the stage does not limit it. */
-    > :where(:not([popover], dialog)) {
+    > :where(:not([popover], dialog)),
+    > [data-lazy] > :where(:not([popover], dialog)) {
       max-width: 100%;
     }
   }

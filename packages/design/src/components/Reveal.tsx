@@ -32,8 +32,7 @@ export interface RevealProps {
    * Waits to render the content until its fallback is scrolled into view,
    * so what the content loads is not requested before. The fallback needs
    * a size, or everything is in view at once. The HTML has only the
-   * fallback, so leave it out for what search engines should find. Content
-   * with nothing to load does not fade in, and Animate is for that.
+   * fallback, so leave it out for what search engines should find.
    * Defaults to `false`.
    *
    * @example
@@ -64,7 +63,11 @@ export interface RevealProps {
  * )
  */
 export function Reveal({ fallback, children, lazy = false }: RevealProps) {
-  const content = (
+  if (lazy) {
+    return <WhenVisible fallback={fallback}>{children}</WhenVisible>
+  }
+
+  return (
     <Suspense
       fallback={
         <ViewTransition default="none" exit={styles.leave}>
@@ -76,6 +79,4 @@ export function Reveal({ fallback, children, lazy = false }: RevealProps) {
       </ViewTransition>
     </Suspense>
   )
-
-  return lazy ? <WhenVisible fallback={fallback}>{content}</WhenVisible> : content
 }

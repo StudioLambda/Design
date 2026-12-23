@@ -1,6 +1,14 @@
 'use client'
 
-import { Fragment, useEffect, useRef, useState, type FragmentInstance, type ReactNode } from 'react'
+import {
+  Fragment,
+  startTransition,
+  Suspense,
+  useState,
+  type FragmentInstance,
+  type ReactNode,
+} from 'react'
+import styles from './Reveal.module.css'
 
 /**
  * Props for the WhenVisible component.
@@ -18,9 +26,11 @@ export interface WhenVisibleProps {
 }
 
 /**
- * Renders its fallback until that is scrolled into view, and its children
- * from then on. It is internal, and apart from Reveal so that only a
- * `lazy` one sends JavaScript.
+ * Renders its fallback until that is scrolled into view and the children
+ * are ready, and then fades those in. It does so in CSS, because a view
+ * transition paints over the page, and stays behind when that scrolls.
+ * It is internal, and apart from Reveal so that only a `lazy` one sends
+ * JavaScript.
  *
  * @param props - The content and its fallback.
  *
@@ -28,23 +38,31 @@ export interface WhenVisibleProps {
  * const view = <WhenVisible fallback={<Skeleton />}><Comments /></WhenVisible>
  */
 export function WhenVisible({ fallback, children }: WhenVisibleProps) {
-  const fallbackReference = useRef<FragmentInstance>(null)
   const [isVisible, setIsVisible] = useState(false)
 
-  useEffect(function () {
+  function observe(fragment: FragmentInstance | null) {
     const observer = new IntersectionObserver(function (entries) {
       if (entries.some((entry) => entry.isIntersecting)) {
         observer.disconnect()
-        // Not a transition: each would wait for the animation of the one before it,
-        // and so would what the content loads.
-        setIsVisible(true)
+        // A transition keeps the fallback until the content is ready.
+        startTransition(() => setIsVisible(true))
       }
     })
 
-    fallbackReference.current?.observeUsing(observer)
+    fragment?.observeUsing(observer)
 
     return () => observer.disconnect()
-  }, [])
+  }
 
-  return isVisible ? children : <Fragment ref={fallbackReference}>{fallback}</Fragment>
+  return (
+    <Suspense fallback={fallback}>
+      {isVisible ? (
+        <div className={styles.lazy} data-lazy>
+          {children}
+        </div>
+      ) : (
+        <Fragment ref={observe}>{fallback}</Fragment>
+      )}
+    </Suspense>
+  )
 }
