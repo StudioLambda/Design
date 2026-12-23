@@ -25,6 +25,8 @@ export interface BadgeProps extends ComponentProps<'span'> {
 /**
  * Renders a short label. It cannot be pressed, and the difference
  * between variants is only visual, so the text has to carry the meaning.
+ * It takes its own place in the layout. To mark the corner of an element,
+ * such as a button with unread messages, use Indicator.
  *
  * @param props - Native span attributes and the variant.
  *
