@@ -31,6 +31,8 @@
   /* Room for six weeks, so the panel keeps its size from month to month. */
   .month {
     min-height: calc(var(--_weekdays) + 6 * var(--_row));
+    /* A month that slides in would make the panel scroll. */
+    overflow-x: clip;
   }
 
   .grid {
@@ -64,6 +66,12 @@
       &:hover {
         background: var(--λ-color-fill);
       }
+    }
+
+    /* The press shows at once, and fades when it is let go. */
+    &:active {
+      background: var(--λ-color-thumb);
+      transition: none;
     }
 
     /* Inside, because the days touch. */

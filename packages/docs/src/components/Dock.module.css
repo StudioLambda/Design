@@ -78,7 +78,7 @@
 
   & svg {
     flex: none;
-    transition: rotate var(--λ-motion-state);
+    transition: rotate var(--λ-motion-glide);
   }
 
   /* The one highlight. Its name makes it slide when the page changes. */

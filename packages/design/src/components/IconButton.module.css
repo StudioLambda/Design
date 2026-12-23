@@ -3,6 +3,7 @@
      stylesheets does not matter. */
   .root {
     --_padding-inline: 0;
+    --_held-scale: 0.92;
 
     width: var(--λ-size-target);
     flex-shrink: 0;

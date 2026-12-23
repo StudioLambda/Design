@@ -2,11 +2,12 @@
 
 import { useEffect } from 'react'
 import { followAnchor } from 'design:followAnchor'
+import { growFromAnchor } from 'design:growFromAnchor'
 
 /**
- * Props for the PopoverFallback component.
+ * Props for the PopoverAnchor component.
  */
-export interface PopoverFallbackProps {
+export interface PopoverAnchorProps {
   /**
    * The `id` of the popover.
    */
@@ -14,11 +15,11 @@ export interface PopoverFallbackProps {
 }
 
 /**
- * Renders nothing, and places a popover beside its opener in a browser
- * without anchor positioning. It is apart from Popover, so that Popover
- * itself renders on the server.
+ * Renders nothing, and ties a popover to its opener: the panel grows out
+ * of it, and stays beside it in a browser without anchor positioning. It
+ * is apart from Popover, so that Popover itself renders on the server.
  */
-export function PopoverFallback({ id }: PopoverFallbackProps) {
+export function PopoverAnchor({ id }: PopoverAnchorProps) {
   useEffect(
     function () {
       const popover = document.getElementById(id)
@@ -28,6 +29,7 @@ export function PopoverFallback({ id }: PopoverFallbackProps) {
 
         if (popover !== null && opener !== null) {
           followAnchor(popover, opener, 'below')
+          growFromAnchor(popover, opener)
         }
       }
 

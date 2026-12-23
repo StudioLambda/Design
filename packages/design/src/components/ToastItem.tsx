@@ -1,6 +1,6 @@
 'use client'
 
-import { startTransition, useRef, type MouseEvent, type Ref } from 'react'
+import { startTransition, useRef, useState, type MouseEvent, type Ref } from 'react'
 import { AnimatePresence, motion, type PanInfo } from 'motion/react'
 import { Button } from 'design:components/Button'
 import { IconButton } from 'design:components/IconButton'
@@ -15,6 +15,12 @@ import styles from './ToastItem.module.css'
  */
 const dismissDistance = 60
 const dismissSpeed = 500
+
+/**
+ * How a button comes into a toast that is already there, such as when
+ * what was loading fails.
+ */
+const appear = { initial: { opacity: 0 }, animate: { opacity: 1 } }
 
 /**
  * Props for the ToastItem component.
@@ -54,6 +60,8 @@ export interface ToastItemProps {
 export function ToastItem({ toast, placement, dismissLabel, onDismiss, ref }: ToastItemProps) {
   const { id, title, description, status, action, progress, count } = toast
   const wasDragged = useRef(false)
+  // Where a swipe was heading, so the toast leaves that way and does not turn back.
+  const [swipe, setSwipe] = useState<{ readonly x: number; readonly y: number }>()
   const edge = placement === 'top' ? -1 : 1
   const away = { opacity: 0, scale: 0.9, y: edge * 32 }
 
@@ -77,6 +85,7 @@ export function ToastItem({ toast, placement, dismissLabel, onDismiss, ref }: To
     toastStore.resume('drag')
 
     if (isFar || isFast) {
+      setSwipe({ x: offset.x * 2 + velocity.x * 0.1, y: offset.y * 2 + velocity.y * 0.1 })
       onDismiss(id)
     }
   }
@@ -107,7 +116,7 @@ export function ToastItem({ toast, placement, dismissLabel, onDismiss, ref }: To
       tabIndex={-1}
       initial={away}
       animate={{ opacity: 1, scale: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.9 }}
+      exit={{ opacity: 0, scale: 0.9, ...swipe }}
       onDragStart={onDragStart}
       onDragEnd={onDragEnd}
       onPointerDownCapture={onPointerDownCapture}
@@ -138,16 +147,23 @@ export function ToastItem({ toast, placement, dismissLabel, onDismiss, ref }: To
       </motion.div>
       {count > 1 && (
         <motion.span layout="position" className={styles.count}>
-          ×{count}
+          {/* A new key each time, so that every repeat shows. */}
+          <motion.span
+            key={count}
+            className={styles.bump}
+            initial={{ scale: 1.4 }}
+            animate={{ scale: 1 }}>
+            ×{count}
+          </motion.span>
         </motion.span>
       )}
       {action !== undefined && (
-        <motion.span layout="position" className={styles.control}>
+        <motion.span layout="position" className={styles.control} {...appear}>
           <Button onClick={onAction}>{action.label}</Button>
         </motion.span>
       )}
       {isHeld(toast) && status !== 'loading' && (
-        <motion.span layout="position" className={styles.control}>
+        <motion.span layout="position" className={styles.control} {...appear}>
           <IconButton
             label={dismissLabel}
             icon={<Icon path="m4.5 4.5 9 9m0-9-9 9" />}
@@ -170,7 +186,7 @@ const marks = {
 
 function ToastIcon({ status, progress, title }: Pick<Toast, 'status' | 'progress' | 'title'>) {
   if (status !== 'loading') {
-    return <Icon path={`M9 1.75a7.25 7.25 0 1 1 0 14.5a7.25 7.25 0 1 1 0-14.5Z${marks[status]}`} />
+    return <Icon path={`M9 2a7 7 0 1 1 0 14a7 7 0 1 1 0-14Z${marks[status]}`} />
   }
 
   if (progress === undefined) {
@@ -189,12 +205,12 @@ function ToastIcon({ status, progress, title }: Pick<Toast, 'status' | 'progress
       role="progressbar"
       aria-label={title}
       aria-valuenow={Math.round(progress * 100)}>
-      <circle className={styles.track} cx="9" cy="9" r="7.25" />
+      <circle className={styles.track} cx="9" cy="9" r="7" />
       <circle
         className={styles.ring}
         cx="9"
         cy="9"
-        r="7.25"
+        r="7"
         pathLength="1"
         strokeDasharray="1 1"
         strokeDashoffset={1 - progress}

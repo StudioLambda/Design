@@ -2,6 +2,7 @@
 
 import { useEffect, type ComponentProps } from 'react'
 import { followAnchor } from 'design:followAnchor'
+import { growFromAnchor } from 'design:growFromAnchor'
 import { joinClassNames } from 'design:joinClassNames'
 import styles from './Tooltip.module.css'
 
@@ -16,6 +17,17 @@ const showDelay = 400
  * time to cross the gap from the control to the tooltip.
  */
 const hideDelay = 150
+
+/**
+ * How long after one tooltip closes the next one shows at once, in
+ * milliseconds. Someone who reads along a toolbar waits only the first time.
+ */
+const warmTime = 300
+
+/**
+ * The tooltip on screen, for all of them, since only one shows at a time.
+ */
+const shown: { hide?: () => void; closedAt: number } = { closedAt: -Infinity }
 
 /**
  * Props for the Tooltip component, extending the native `div`
@@ -82,6 +94,8 @@ export function Tooltip({ id, className, ...props }: TooltipProps) {
 
         if (element.matches(':popover-open')) {
           element.hidePopover()
+          shown.hide = undefined
+          shown.closedAt = performance.now()
         }
       }
 
@@ -113,14 +127,18 @@ export function Tooltip({ id, className, ...props }: TooltipProps) {
           return
         }
 
+        const isWarm = shown.hide !== undefined || performance.now() - shown.closedAt < warmTime
+
         timer = setTimeout(
           function () {
-            hide()
+            shown.hide?.()
             control = next
             element.showPopover({ source: next })
+            shown.hide = hide
             followAnchor(element, next, 'above')
+            growFromAnchor(element, next)
           },
-          event instanceof PointerEvent ? showDelay : 0
+          event instanceof PointerEvent && !isWarm ? showDelay : 0
         )
       }
 

@@ -25,7 +25,8 @@
     cursor: pointer;
     transition:
       background-color var(--λ-motion-hover),
-      color var(--λ-motion-hover);
+      color var(--λ-motion-hover),
+      scale var(--λ-motion-glide);
 
     > svg {
       flex-shrink: 0;
@@ -40,7 +41,21 @@
     /* The press shows at once, and fades when it is let go. */
     &:active {
       background: var(--_press);
-      transition: none;
+      transition: scale var(--λ-motion-glide);
+    }
+
+    /* Held, it gives way a little. Leaving with the pointer lets go. */
+    @media (prefers-reduced-motion: no-preference) {
+      &:active:not(:disabled, [aria-disabled='true']) {
+        /* A component that renders a Button sets --_held-scale. IconButton does, being small. */
+        scale: var(--_held-scale, 0.97);
+
+        @media (hover: hover) {
+          &:not(:hover) {
+            scale: 1;
+          }
+        }
+      }
     }
 
     /* Busy is work under way, so the label keeps its strength. */

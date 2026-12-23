@@ -72,8 +72,19 @@ when the component still works without it. Check status at [webstatus.dev](https
 ## Held controls
 
 A control changes shape while it is held, and finishes the change when it is let go: the thumb of a
-switch stretches towards where it will go. Do it in CSS with `:active` and `--λ-motion-glide`. Leaving
+switch stretches towards where it will go, and a button gives way a little. Do it in CSS with `:active` and `--λ-motion-glide`. Leaving
 with the pointer undoes it, and reduced motion leaves it out. `Choice.module.css` has the pattern.
+
+## Things that come and go
+
+- **From where it belongs.** A popover or tooltip grows out of its control (`src/growFromAnchor.ts`),
+  and a tab panel or a month comes in from the side it is on.
+- **Leaving is faster than coming**, and what leaves keeps its content until it is gone.
+- **A change can be interrupted.** What turns around does so from where it is.
+- **What appears makes its own room** when there is something below it, such as the error of a field.
+- **What waits comes in softly and leaves softly**, such as the label of a busy button.
+- **Everything of one kind moves alike.** Chevrons turn with `--λ-motion-glide`, and every layer
+  over the page has the same veil and blur.
 
 ## Accessibility
 

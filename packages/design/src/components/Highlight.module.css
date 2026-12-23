@@ -14,6 +14,12 @@
     @media (prefers-reduced-motion: no-preference) {
       :active > & {
         scale: 0.94;
+
+        @media (hover: hover) {
+          :not(:hover) > & {
+            scale: 1;
+          }
+        }
       }
     }
   }

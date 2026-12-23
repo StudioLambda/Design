@@ -25,6 +25,27 @@
     margin-block-start: var(--λ-space-small);
     font-weight: 500;
     overflow-wrap: anywhere;
+    transition: opacity var(--λ-motion-state);
+
+    @starting-style {
+      opacity: 0;
+    }
+
+    /* Makes its own room, where a height can go to "auto". */
+    @media (prefers-reduced-motion: no-preference) {
+      interpolate-size: allow-keywords;
+      block-size: auto;
+      overflow-y: clip;
+      transition:
+        opacity var(--λ-motion-state),
+        block-size var(--λ-motion-state),
+        margin-block-start var(--λ-motion-state);
+
+      @starting-style {
+        block-size: 0;
+        margin-block-start: 0;
+      }
+    }
   }
 
   .icon {

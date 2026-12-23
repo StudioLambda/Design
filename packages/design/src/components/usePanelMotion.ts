@@ -1,6 +1,6 @@
 'use client'
 
-import { useLayoutEffect, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { animate } from 'motion/react'
 import { toTabsId } from 'design:components/useTabs'
 import { glide } from 'design:springs'
@@ -13,8 +13,8 @@ const distance = 24
 /**
  * Moves the panels of a Tabs in the direction of the change. For a tab
  * further right, the old panel leaves to the left while the new one comes
- * in from the right, and the other way around. With reduced motion they
- * only fade.
+ * in from the right, and the other way around. The height follows, so what
+ * is below does not jump. With reduced motion they only fade.
  *
  * @param id - Identifies the set of tabs.
  * @param shownValue - Value of the panel to show.
@@ -27,6 +27,8 @@ const distance = 24
 export function usePanelMotion(id: string, shownValue: string) {
   const [currentValue, setCurrentValue] = useState(shownValue)
   const [leavingValue, setLeavingValue] = useState<string>()
+  // The panel that was still on its way out when the next change came.
+  const interruptedValue = useRef<string>(undefined)
 
   // During the render, so the old panel is never hidden in between.
   if (shownValue !== currentValue) {
@@ -57,29 +59,67 @@ export function usePanelMotion(id: string, shownValue: string) {
 
       const isReduced = matchMedia('(prefers-reduced-motion: reduce)').matches
       const offset = isReduced ? 0 : distance * getDirection(id, leavingValue, shownValue)
-      const leave = animate(
-        leaving,
-        { opacity: 0, x: -offset },
-        { ...glide, opacity: { duration: 0.15 } }
-      )
-
-      const animations = [leave]
+      const animations = [
+        animate(leaving, { opacity: 0, x: -offset }, { ...glide, opacity: { duration: 0.15 } }),
+      ]
 
       if (entering !== null) {
-        // Motion starts on the next frame, which would show the panel in place first.
-        entering.style.opacity = '0'
-        animations.push(animate(entering, { opacity: [0, 1], x: [offset, 0] }, glide))
+        // Coming back before it was gone, it turns around from where it is.
+        const isReturning = interruptedValue.current === shownValue
+
+        if (!isReturning) {
+          // Motion starts on the next frame, which would show the panel in place first.
+          entering.style.opacity = '0'
+        }
+
+        animations.push(
+          animate(
+            entering,
+            isReturning ? { opacity: 1, x: 0 } : { opacity: [0, 1], x: [offset, 0] },
+            glide
+          )
+        )
+
+        // A change that was interrupted leaves a height behind, so the old one is read first.
+        const from = leaving.offsetHeight
+
+        leaving.style.height = ''
+        entering.style.height = ''
+
+        const to = entering.offsetHeight
+
+        if (!isReduced && from !== to) {
+          entering.style.height = `${from}px`
+
+          animations.push(
+            animate(from, to, {
+              ...glide,
+              onUpdate: (height) => (entering.style.height = `${height}px`),
+            })
+          )
+        }
       }
+
+      interruptedValue.current = undefined
 
       let isStopped = false
 
       void Promise.all(animations).then(function () {
-        if (!isStopped) {
-          setLeavingValue(undefined)
+        if (isStopped) {
+          return
         }
+
+        // From here on the content sets the height again.
+        entering?.style.removeProperty('height')
+        isStopped = true
+        setLeavingValue(undefined)
       })
 
       return function () {
+        if (!isStopped) {
+          interruptedValue.current = leavingValue
+        }
+
         isStopped = true
         animations.forEach((animation) => animation.stop())
       }

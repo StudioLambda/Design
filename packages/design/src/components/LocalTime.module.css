@@ -3,4 +3,13 @@
   .placeholder {
     visibility: hidden;
   }
+
+  /* Takes the place of the fallback softly. */
+  .late {
+    transition: opacity var(--λ-motion-state);
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
 }

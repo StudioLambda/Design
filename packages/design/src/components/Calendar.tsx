@@ -3,6 +3,7 @@
 import { useId, useRef, useState, type KeyboardEvent } from 'react'
 import { flushSync } from 'react-dom'
 import { IconButton } from 'design:components/IconButton'
+import { useMonthMotion } from 'design:components/useMonthMotion'
 import {
   addDays,
   addMonths,
@@ -81,6 +82,8 @@ export function Calendar({
   const gridReference = useRef<HTMLTableElement>(null)
   const [today] = useState(() => getToday())
   const [activeDate, setActiveDate] = useState(() => clampDate(value || today, min, max))
+
+  useMonthMotion(gridReference, activeDate.slice(0, 7))
 
   const firstDay = getFirstDayOfWeek(locale)
   const weeks = getMonthWeeks(activeDate, firstDay)

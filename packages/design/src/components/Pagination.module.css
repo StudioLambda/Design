@@ -70,6 +70,12 @@
       }
     }
 
+    /* The press shows at once, and fades when it is let go. */
+    &[href]:active {
+      background: var(--λ-color-thumb);
+      transition: none;
+    }
+
     &[aria-disabled] {
       color: var(--λ-color-soft);
       opacity: 0.5;
@@ -81,7 +87,7 @@
     }
 
     &[aria-current],
-    &[aria-current]:hover {
+    &[aria-current]:is(:hover, :active) {
       background: var(--λ-color-ink);
       color: var(--λ-color-bg);
 

@@ -61,12 +61,20 @@
     }
 
     &::backdrop {
-      background: var(--λ-color-current);
+      background: var(--λ-color-veil);
+      backdrop-filter: blur(var(--λ-blur-veil));
       opacity: 0;
       transition:
-        opacity var(--λ-motion-state),
+        opacity var(--λ-motion-leave),
         overlay var(--λ-motion-leave) allow-discrete,
         display var(--λ-motion-leave) allow-discrete;
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      &::backdrop {
+        background: var(--λ-color-bg);
+        backdrop-filter: none;
+      }
     }
 
     /* Fades where it would slide. */
@@ -90,6 +98,7 @@
 
       &::backdrop {
         opacity: 1;
+        transition: opacity var(--λ-motion-enter);
       }
 
       @starting-style {
@@ -138,6 +147,7 @@
     padding: var(--λ-space-small) 12px var(--λ-space-tiny);
     color: var(--λ-color-soft);
     font-size: var(--λ-text-caption);
+    font-weight: 500;
   }
 
   .list {
@@ -173,6 +183,12 @@
       &:hover {
         background: var(--λ-color-hover);
       }
+    }
+
+    /* The press shows at once, and fades when it is let go. */
+    &:active {
+      background: var(--λ-color-thumb);
+      transition: none;
     }
 
     &[aria-current] {

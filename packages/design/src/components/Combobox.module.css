@@ -22,6 +22,15 @@
     color: var(--λ-color-soft);
     /* A press on the arrow opens the list of the input below it. */
     pointer-events: none;
+
+    /* Up while the list is open. */
+    .input[aria-expanded='true'] + & {
+      rotate: 180deg;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: rotate var(--λ-motion-glide);
+    }
   }
 
   /* The input opens the list, so it is the anchor that gives the width. An

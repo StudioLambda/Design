@@ -4,11 +4,13 @@
 
     &::details-content {
       block-size: 0;
+      opacity: 0;
       /* Only this axis, so focus outlines at the sides are not cut off. */
       overflow-y: clip;
       /* Keeps the content visible until the height has closed over it. */
       transition:
         block-size var(--λ-motion-leave),
+        opacity var(--λ-motion-state),
         content-visibility var(--λ-motion-leave) allow-discrete;
 
       @media (prefers-reduced-motion: reduce) {
@@ -18,8 +20,10 @@
 
     &[open]::details-content {
       block-size: auto;
+      opacity: 1;
       transition:
         block-size var(--λ-motion-enter),
+        opacity var(--λ-motion-enter),
         content-visibility var(--λ-motion-enter) allow-discrete;
 
       @media (prefers-reduced-motion: reduce) {
@@ -50,7 +54,7 @@
     color: var(--λ-color-soft);
     transition:
       color var(--λ-motion-hover),
-      rotate var(--λ-motion-state);
+      rotate var(--λ-motion-glide);
 
     .root[open] > .summary > & {
       rotate: 180deg;

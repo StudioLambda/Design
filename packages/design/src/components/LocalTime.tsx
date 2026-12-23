@@ -2,6 +2,7 @@
 
 import { Suspense, use, type ComponentProps, type ReactNode } from 'react'
 import { browser } from 'react-dom'
+import { joinClassNames } from 'design:joinClassNames'
 import styles from './LocalTime.module.css'
 
 /**
@@ -70,9 +71,12 @@ function LocalTimeText({
   locale,
   timeZone,
   format,
+  className,
   ...props
 }: Omit<LocalTimeProps, 'fallback'>) {
-  if (locale === undefined || timeZone === undefined) {
+  const isLate = locale === undefined || timeZone === undefined
+
+  if (isLate) {
     use(browser('LocalTime needs the locale and the time zone of the visitor.'))
   }
 
@@ -85,6 +89,7 @@ function LocalTimeText({
     <time
       lang={formatter.resolvedOptions().locale}
       {...props}
+      className={isLate ? joinClassNames(styles.late, className) : className}
       dateTime={date.toISOString()}
       suppressHydrationWarning>
       {formatter.format(date)}

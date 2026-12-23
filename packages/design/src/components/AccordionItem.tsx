@@ -55,7 +55,7 @@ export function AccordionItem({ summary, className, children, ...props }: Accord
           strokeLinecap="round"
           strokeLinejoin="round"
           aria-hidden="true">
-          <path d="m4.5 7 4.5 4.5L13.5 7" />
+          <path d="M5 7.25l4 4 4-4" />
         </svg>
       </summary>
       <div className={styles.content}>{children}</div>

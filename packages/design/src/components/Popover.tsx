@@ -1,5 +1,5 @@
 import { useId, type ComponentProps } from 'react'
-import { PopoverFallback } from 'design:components/PopoverFallback'
+import { PopoverAnchor } from 'design:components/PopoverAnchor'
 import { joinClassNames } from 'design:joinClassNames'
 import styles from './Popover.module.css'
 
@@ -46,7 +46,7 @@ export function Popover({ id, className, children, ...props }: PopoverProps) {
       className={joinClassNames(styles.root, className)}
       {...props}>
       {children}
-      <PopoverFallback id={resolvedId} />
+      <PopoverAnchor id={resolvedId} />
     </div>
   )
 }

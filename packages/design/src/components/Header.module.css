@@ -113,6 +113,12 @@
       }
     }
 
+    /* The press shows at once, and fades when it is let go. */
+    &:active {
+      background: var(--λ-color-thumb);
+      transition: none;
+    }
+
     &[aria-current] {
       background: var(--λ-color-current);
       font-weight: 600;

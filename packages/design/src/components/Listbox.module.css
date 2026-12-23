@@ -23,7 +23,7 @@
     gap: var(--λ-space-small);
     min-height: var(--λ-size-target);
     padding: var(--λ-space-small) 12px;
-    border-radius: var(--λ-radius-small);
+    border-radius: var(--λ-radius-control);
     color: var(--λ-color-soft);
     font-size: var(--λ-text-small);
     line-height: 1.4;
@@ -48,6 +48,10 @@
       /* Shows only in forced colors, where the fill disappears. */
       outline: 2px solid transparent;
       outline-offset: -2px;
+    }
+
+    &:active {
+      background: var(--λ-color-current);
     }
   }
 

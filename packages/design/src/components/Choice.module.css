@@ -33,6 +33,10 @@
       }
     }
 
+    &:has([aria-busy='true']) {
+      cursor: progress;
+    }
+
     &:has(:disabled) {
       color: var(--λ-color-soft);
       cursor: default;

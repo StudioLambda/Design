@@ -79,6 +79,12 @@
         content: '↑' / '';
         opacity: 0;
         transition: opacity var(--λ-motion-hover);
+
+        @media (prefers-reduced-motion: no-preference) {
+          transition:
+            opacity var(--λ-motion-hover),
+            rotate var(--λ-motion-glide);
+        }
       }
 
       @media (hover: hover) {
@@ -107,7 +113,7 @@
     }
 
     & [aria-sort='descending'] > :is(a, button)::after {
-      content: '↓' / '';
+      rotate: 180deg;
     }
   }
 

@@ -281,7 +281,7 @@ function ToastList({
             {waiting > 0 && (
               <motion.li
                 key="waiting"
-                layout
+                layout="position"
                 className={styles.waiting}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}

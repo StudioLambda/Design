@@ -11,16 +11,34 @@
     line-height: 1.4;
     text-wrap: pretty;
     opacity: 0;
+    /* Tooltip.tsx sets the origin, at its control. */
+    scale: 0.96;
     transition:
       opacity var(--λ-motion-hover),
+      scale var(--λ-motion-hover),
       overlay var(--λ-motion-hover) allow-discrete,
       display var(--λ-motion-hover) allow-discrete;
 
     &:popover-open {
       opacity: 1;
+      scale: 1;
 
       @starting-style {
         opacity: 0;
+        scale: 0.92;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &,
+      &:popover-open {
+        scale: 1;
+      }
+
+      &:popover-open {
+        @starting-style {
+          scale: 1;
+        }
       }
     }
 

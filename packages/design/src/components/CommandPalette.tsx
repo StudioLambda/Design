@@ -256,10 +256,17 @@ export function CommandPalette({
     listbox.reset()
   }
 
-  function onDialogClose(event: SyntheticEvent<HTMLDialogElement>) {
+  async function onDialogClose(event: SyntheticEvent<HTMLDialogElement>) {
+    const dialog = event.currentTarget
+
+    onClose?.(event)
+
+    // The list must not change while the dialog fades out. Opening it again
+    // cancels the fade, which also ends the wait.
+    await Promise.allSettled(dialog.getAnimations().map((animation) => animation.finished))
+
     setQuery('')
     listbox.reset()
-    onClose?.(event)
   }
 
   return (

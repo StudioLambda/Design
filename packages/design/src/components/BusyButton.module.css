@@ -12,6 +12,8 @@
     align-items: inherit;
     justify-content: inherit;
     gap: inherit;
+    /* Comes back as softly as it left. */
+    transition: opacity var(--λ-motion-hover);
 
     > svg {
       flex-shrink: 0;
@@ -29,10 +31,16 @@
     inset: 0;
     display: grid;
     place-content: center;
-    transition: opacity var(--λ-motion-hover) var(--_spinner-delay);
+    transition:
+      opacity var(--λ-motion-hover) var(--_spinner-delay),
+      scale var(--λ-motion-glide) var(--_spinner-delay);
 
     @starting-style {
       opacity: 0;
+
+      @media (prefers-reduced-motion: no-preference) {
+        scale: 0.6;
+      }
     }
   }
 }

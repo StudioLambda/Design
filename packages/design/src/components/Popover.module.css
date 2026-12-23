@@ -14,19 +14,23 @@
     box-shadow: var(--λ-shadow-raise);
     opacity: 0;
     scale: 0.96;
+    /* Leaves faster than it comes. PopoverAnchor sets the origin, at its opener. */
     transition:
-      opacity var(--λ-motion-state),
-      scale var(--λ-motion-state),
-      overlay var(--λ-motion-state) allow-discrete,
-      display var(--λ-motion-state) allow-discrete;
+      opacity var(--λ-motion-hover),
+      scale var(--λ-motion-hover),
+      overlay var(--λ-motion-hover) allow-discrete,
+      display var(--λ-motion-hover) allow-discrete;
 
     &:popover-open {
       opacity: 1;
       scale: 1;
+      transition:
+        opacity var(--λ-motion-hover),
+        scale var(--λ-motion-glide);
 
       @starting-style {
         opacity: 0;
-        scale: 0.96;
+        scale: 0.92;
       }
     }
 
@@ -43,7 +47,16 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      transition-property: opacity, overlay, display;
+      &,
+      &:popover-open {
+        scale: 1;
+      }
+
+      &:popover-open {
+        @starting-style {
+          scale: 1;
+        }
+      }
     }
   }
 }

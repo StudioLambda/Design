@@ -84,6 +84,11 @@
     font-variant-numeric: tabular-nums;
   }
 
+  /* A span on its own does not scale. */
+  .bump {
+    display: inline-block;
+  }
+
   .control {
     display: flex;
     flex: none;
