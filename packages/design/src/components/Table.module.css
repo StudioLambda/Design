@@ -204,6 +204,7 @@
   .highlight {
     /* Inside the row, clear of the lines around it. */
     --_gap: var(--λ-space-tiny);
+    --_fade: 150ms;
 
     position: absolute;
     position-anchor: --λ-table-row;
@@ -223,12 +224,12 @@
     pointer-events: none;
     /* It leaves from where it is: its place changes only once it is gone. */
     transition:
-      opacity var(--λ-motion-hover),
-      scale var(--λ-motion-hover),
-      display 200ms allow-discrete,
-      inset-block-start 0s 200ms,
-      width 0s 200ms,
-      height 0s 200ms;
+      opacity var(--_fade) ease,
+      scale var(--_fade) ease,
+      display var(--_fade) allow-discrete,
+      inset-block-start 0s var(--_fade),
+      width 0s var(--_fade),
+      height 0s var(--_fade);
 
     /* Only the hovered row of a device with a pointer has the anchor. */
     .root:has(tbody > tr:hover) > & {
@@ -236,10 +237,12 @@
       opacity: 1;
       scale: 1;
       transition:
-        opacity var(--λ-motion-hover),
+        opacity var(--_fade) ease,
         scale var(--λ-motion-glide),
         inset-block-start var(--λ-motion-glide),
         height var(--λ-motion-glide);
+      /* The same spring, but quicker, to keep up with a pointer that crosses many rows. */
+      transition-duration: var(--_fade), 300ms, 300ms, 300ms;
 
       @starting-style {
         opacity: 0;
@@ -251,7 +254,7 @@
       scale: 1;
 
       .root:has(tbody > tr:hover) > & {
-        transition: opacity var(--λ-motion-hover);
+        transition: opacity var(--_fade) ease;
 
         @starting-style {
           scale: 1;
