@@ -202,17 +202,20 @@
    * follows the row under the pointer, which carries the anchor.
    */
   .highlight {
+    /* Inside the row, clear of the lines around it. */
+    --_gap: var(--λ-space-tiny);
+
     position: absolute;
     position-anchor: --λ-table-row;
     position-visibility: always;
     z-index: -1;
     /* Without a row under the pointer there is no anchor, and only the fallbacks count. */
-    inset-block-start: anchor(top, 0px);
-    inset-inline-start: var(--_inset);
+    inset-block-start: calc(anchor(top, 0px) + var(--_gap));
+    inset-inline-start: calc(var(--_inset) + var(--_gap));
     display: none;
-    width: anchor-size(width, 0px);
-    /* Leaves out the line below the row. */
-    height: calc(anchor-size(height, 1px) - 1px);
+    width: calc(anchor-size(width, 0px) - 2 * var(--_gap));
+    /* The line below belongs to the row, and is not part of what it fills. */
+    height: calc(anchor-size(height, 0px) - 1px - 2 * var(--_gap));
     border-radius: var(--_radius);
     background: var(--λ-color-hover);
     opacity: 0;
