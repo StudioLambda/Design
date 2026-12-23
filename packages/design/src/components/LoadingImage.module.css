@@ -1,0 +1,18 @@
+@layer λ.components {
+  .root {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    /* Only hidden from sight, so that screen readers still find its text. */
+    &:is([data-status='loading'], [data-status='failed']) {
+      opacity: 0;
+    }
+
+    &[data-status='loaded'] {
+      transition: opacity var(--λ-motion-state);
+    }
+  }
+}

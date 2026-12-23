@@ -1,0 +1,69 @@
+@layer λ.components {
+  .root {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--λ-space-small);
+    width: 100%;
+    margin: 0;
+  }
+
+  .frame {
+    position: relative;
+    isolation: isolate;
+    aspect-ratio: var(--_ratio);
+    overflow: clip;
+    border-radius: var(--λ-radius-photo);
+  }
+
+  /* Above the placeholder, which comes after it for the selectors below. */
+  .image {
+    z-index: 1;
+  }
+
+  /* Two classes, so the order of the stylesheets does not matter. */
+  .frame > .placeholder {
+    position: absolute;
+    inset: 0;
+    border-radius: 0;
+
+    /* It stays until the picture has faded in over it. */
+    .image[data-status='loaded'] ~ & {
+      visibility: hidden;
+      transition: visibility var(--λ-motion-state);
+    }
+
+    .image[data-status='failed'] ~ & {
+      display: none;
+    }
+  }
+
+  .fallback {
+    position: absolute;
+    inset: 0;
+    display: none;
+    place-content: center;
+    justify-items: center;
+    gap: var(--λ-space-small);
+    padding: var(--λ-space-medium);
+    /* Shows only in forced colors, where the fill disappears. */
+    border: 1px solid transparent;
+    border-radius: inherit;
+    background: var(--λ-color-fill);
+    color: var(--λ-color-soft);
+    font-size: var(--λ-text-caption);
+    line-height: 1.5;
+    text-align: center;
+    text-wrap: balance;
+
+    .image[data-status='failed'] ~ & {
+      display: grid;
+    }
+  }
+
+  .caption {
+    color: var(--λ-color-soft);
+    font-size: var(--λ-text-caption);
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+}

@@ -8,6 +8,7 @@ import { forms } from 'docs:groups/forms'
 import { layout } from 'docs:groups/layout'
 import { navigation } from 'docs:groups/navigation'
 import { overlays } from 'docs:groups/overlays'
+import { people } from 'docs:groups/people'
 
 /**
  * A component on display.
@@ -78,6 +79,7 @@ export const catalogue: readonly Group[] = [
   content,
   layout,
   data,
+  people,
   actions,
   forms,
   choices,

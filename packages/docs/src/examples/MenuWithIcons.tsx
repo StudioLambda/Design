@@ -34,9 +34,9 @@ export function MenuWithIcons() {
           <Icon path="M5 6h8a3 3 0 0 1 0 6H5a3 3 0 0 1 0-6Z" />
           Button
         </MenuItem>
-        <MenuItem href="/components/card/">
+        <MenuItem href="/components/tile/">
           <Icon path="M3 4h12v10H3z" />
-          Card
+          Tile
         </MenuItem>
       </Menu>
     </div>

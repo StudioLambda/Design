@@ -1,5 +1,7 @@
 import { AccordionPage } from 'docs:pages/AccordionPage'
 import { HeadingPage } from 'docs:pages/HeadingPage'
+import { ImagePage } from 'docs:pages/ImagePage'
+import { KbdPage } from 'docs:pages/KbdPage'
 import { LinkPage } from 'docs:pages/LinkPage'
 import { TextPage } from 'docs:pages/TextPage'
 import { TilePage } from 'docs:pages/TilePage'
@@ -53,6 +55,24 @@ export const content: Group = {
       preview: 'AccordionPreview',
       span: 2,
       Content: AccordionPage,
+    },
+    {
+      title: 'Image',
+      path: '/components/image/',
+      summary: 'A picture that keeps its place while it loads.',
+      environment: 'client',
+      preview: 'ImagePreview',
+      span: 4,
+      Content: ImagePage,
+    },
+    {
+      title: 'Kbd',
+      path: '/components/kbd/',
+      summary: 'A key to press, in a text.',
+      environment: 'server',
+      preview: 'KbdPreview',
+      span: 2,
+      Content: KbdPage,
     },
   ],
 }
