@@ -51,10 +51,12 @@
 
     /* Follows the eye across a wide row. */
     & tbody > tr > * {
-      /* The corners stay round until the fill is gone. At rest they would bend the line. */
+      /* Round corners bend the line. So they stay until the fill is gone, and only then
+         does the line come back. */
       transition:
         background-color var(--λ-motion-hover),
-        border-radius 0s 200ms;
+        border-radius 0s 200ms,
+        border-color var(--λ-motion-hover) 200ms;
     }
 
     @media (hover: hover) {
@@ -71,6 +73,13 @@
           border-start-end-radius: var(--_radius);
           border-end-end-radius: var(--_radius);
         }
+      }
+
+      /* The row above lets go of its line at once, but may still have a fill to lose. */
+      & tbody > tr:has(+ tr:hover) > * {
+        transition:
+          background-color var(--λ-motion-hover),
+          border-radius 0s 200ms;
       }
 
       /* The fill has its own edges, so the lines around it step back. */
