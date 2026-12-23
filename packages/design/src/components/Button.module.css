@@ -26,7 +26,8 @@
     transition:
       background-color var(--λ-motion-hover),
       color var(--λ-motion-hover),
-      scale var(--λ-motion-glide);
+      box-shadow var(--λ-motion-hover),
+      scale var(--λ-motion-hover);
 
     > svg {
       flex-shrink: 0;
@@ -38,23 +39,20 @@
       }
     }
 
-    /* The press shows at once, and fades when it is let go. */
-    &:active {
+    /* It sinks quickly under the press, and comes back slower. It stays down until
+       it is let go: with ":hover" as well, it would shrink away from a pointer at
+       its edge and flicker. */
+    &:active:not(:disabled, [aria-disabled='true']) {
       background: var(--_press);
-      transition: scale var(--λ-motion-glide);
-    }
+      box-shadow: var(--λ-shadow-press);
+      transition:
+        background-color var(--λ-motion-press),
+        box-shadow var(--λ-motion-press),
+        scale var(--λ-motion-press);
 
-    /* Held, it gives way a little. Leaving with the pointer lets go. */
-    @media (prefers-reduced-motion: no-preference) {
-      &:active:not(:disabled, [aria-disabled='true']) {
+      @media (prefers-reduced-motion: no-preference) {
         /* A component that renders a Button sets --_held-scale. IconButton does, being small. */
         scale: var(--_held-scale, 0.97);
-
-        @media (hover: hover) {
-          &:not(:hover) {
-            scale: 1;
-          }
-        }
       }
     }
 

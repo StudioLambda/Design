@@ -87,6 +87,8 @@
     --λ-shadow-glass:
       inset 0 0 0 0.5px var(--λ-color-lip), inset 0 1px 0 var(--λ-color-lip),
       0 1px 2px rgb(0 0 0 / 0.14), 0 16px 40px -8px rgb(0 0 0 / 0.32);
+    /** Something held down, which sinks into the page. */
+    --λ-shadow-press: inset 0 1px 2px light-dark(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.35));
     /** How much glass blurs the content behind it. */
     --λ-blur-glass: 12px;
     /** How much a dialog blurs the page behind it. */
@@ -94,6 +96,8 @@
     /** What glass does to the content behind it. */
     --λ-filter-glass: blur(var(--λ-blur-glass)) saturate(1.4);
 
+    /** A press, which answers at once. */
+    --λ-motion-press: 100ms cubic-bezier(0.2, 0, 0, 1);
     /** Hover and color. */
     --λ-motion-hover: 200ms ease;
     /** A change of state. */
