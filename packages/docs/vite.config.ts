@@ -14,7 +14,7 @@ const design = fileURLToPath(new URL('../design/src', import.meta.url))
  */
 const designSource: Alias[] = [
   { find: /^@studiolambda\/design$/, replacement: `${design}/index.ts` },
-  { find: /^@studiolambda\/design\/styles\.css$/, replacement: `${design}/styles/index.css` },
+  { find: /^@studiolambda\/design\/styles\.css$/, replacement: `${source}/styles/source.ts` },
   { find: /^design:(.*)/, replacement: `${design}/$1` },
 ]
 
