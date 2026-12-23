@@ -5,11 +5,13 @@ import {
   createContext,
   useImperativeHandle,
   useRef,
+  ViewTransition,
   type ComponentProps,
   type ErrorInfo,
   type ReactNode,
   type RefObject,
 } from 'react'
+import revealStyles from './Reveal.module.css'
 
 /**
  * Clears the failure of the nearest boundary. It is `null` outside the
@@ -98,12 +100,26 @@ class Catcher extends Component<CatcherProps, { readonly hasFailed: boolean }> {
 
   render() {
     if (!this.state.hasFailed) {
-      return this.props.children
+      return (
+        <ViewTransition
+          key="content"
+          default="none"
+          enter={revealStyles.enter}
+          exit={revealStyles.leave}>
+          {this.props.children}
+        </ViewTransition>
+      )
     }
 
     return (
       <RetryContext value={this.retry}>
-        <div role="alert">{this.props.fallback}</div>
+        <ViewTransition
+          key="fallback"
+          default="none"
+          enter={revealStyles.enter}
+          exit={revealStyles.leave}>
+          <div role="alert">{this.props.fallback}</div>
+        </ViewTransition>
       </RetryContext>
     )
   }
@@ -113,6 +129,11 @@ class Catcher extends Component<CatcherProps, { readonly hasFailed: boolean }> {
  * Shows a fallback when something inside it fails to render, or when an
  * action inside it rejects. The rest of the page keeps working. Errors
  * in event handlers do not reach it, as with any error boundary.
+ *
+ * The content and the fallback fade into each other as in Reveal, both on
+ * a failure and on a new attempt. With a Reveal inside, every step is
+ * animated: from the skeleton to the error, back to the skeleton, and to
+ * the content. A failure in an urgent update swaps them at once.
  *
  * It renders a `div` that stays in place. When a failure or a new
  * attempt removes the element that had focus, focus moves to that `div`,
