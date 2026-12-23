@@ -35,6 +35,7 @@ export const navigation: Group = {
       environment: 'server',
       preview: 'SidebarPreview',
       span: 4,
+      height: 182,
       Content: SidebarPage,
     },
     {

@@ -1,13 +1,30 @@
 import { renderToReadableStream } from '@vitejs/plugin-rsc/rsc/server'
+import { catalogue } from 'docs:catalogue'
 import { Document } from 'docs:components/Document'
+import { getExample } from 'docs:examples'
 import { pages, type Page } from 'docs:pages'
 import { NotFoundPage } from 'docs:pages/NotFoundPage'
-import { parsePath, toPayloadPath } from 'docs:payload'
+import { parsePath, toPayloadPath, toPreviewPath } from 'docs:payload'
 
 /**
  * Shown when no page matches. Hosts serve its file, `404.html`.
  */
 const notFound: Page = { path: '/404/', title: 'Not found', Content: NotFoundPage }
+
+/**
+ * Names of the examples that the gallery loads on scroll.
+ */
+const previews = catalogue.flatMap((group) => group.entries.map((entry) => entry.preview))
+
+/**
+ * Renders an example of the gallery to a React Server Components payload.
+ * The prefix keeps its ids apart from those of the others.
+ */
+function renderPreview(name: string) {
+  const { Preview } = getExample(name)
+
+  return renderToReadableStream(<Preview />, { identifierPrefix: name })
+}
 
 /**
  * Renders a page to a React Server Components payload.
@@ -34,6 +51,14 @@ async function renderPage(page: Page) {
  */
 export default async function handler(request: Request) {
   const { path, isPayload } = parsePath(new URL(request.url).pathname)
+  const preview = previews.find((name) => toPreviewPath(name) === path)
+
+  if (preview !== undefined && isPayload) {
+    return new Response(renderPreview(preview), {
+      headers: { 'content-type': 'text/x-component;charset=utf-8' },
+    })
+  }
+
   const page = pages.find((page) => page.path === path) ?? notFound
   const status = page === notFound && path !== notFound.path ? 404 : 200
 
@@ -52,7 +77,7 @@ export default async function handler(request: Request) {
 
 /**
  * Renders the files of the static site: the HTML and the payload of
- * every page, plus `404.html`.
+ * every page, the payload of every preview, and `404.html`.
  *
  * @returns Each file, with its path relative to the output folder.
  */
@@ -64,6 +89,13 @@ export async function* renderFiles() {
     yield {
       path: toPayloadPath(page.path),
       body: await new Response(renderPayload(page)).text(),
+    }
+  }
+
+  for (const name of previews) {
+    yield {
+      path: toPayloadPath(toPreviewPath(name)),
+      body: await new Response(renderPreview(name)).text(),
     }
   }
 }

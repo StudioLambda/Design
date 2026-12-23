@@ -16,11 +16,25 @@ export function RevealPage() {
           </Text>
         </Stack>
       </section>
+      <section>
+        <Stack gap="small">
+          <Heading level={2}>Loading on scroll</Heading>
+          <Text>
+            With <code>lazy</code>, the content is not rendered until its fallback is in view, so
+            nothing it needs is requested before. The gallery of this site loads this way.
+          </Text>
+        </Stack>
+      </section>
       <PropList<RevealProps>
         items={{
           fallback: {
             type: 'ReactNode',
             text: 'What to show while the content waits. Give it the size of the content, so nothing moves.',
+          },
+          lazy: {
+            type: 'boolean',
+            initial: 'false',
+            text: 'Waits until the fallback is scrolled into view. The HTML then has only the fallback.',
           },
           children: {
             type: 'ReactNode',

@@ -46,6 +46,13 @@ export interface Entry {
   readonly span: 2 | 4 | 6
 
   /**
+   * How tall its example is in the gallery, in pixels, so that nothing
+   * moves when it loads. Defaults to 160, which is right for any smaller
+   * one, because a tile is at least that tall.
+   */
+  readonly height?: number
+
+  /**
    * Server component with the examples and the props.
    */
   readonly Content: ComponentType

@@ -51,6 +51,7 @@ export const content: Group = {
       environment: 'server',
       preview: 'TilePreview',
       span: 4,
+      height: 349,
       Content: TilePage,
     },
     {
@@ -60,6 +61,7 @@ export const content: Group = {
       environment: 'server',
       preview: 'AccordionPreview',
       span: 2,
+      height: 192,
       Content: AccordionPage,
     },
     {
@@ -69,6 +71,7 @@ export const content: Group = {
       environment: 'client',
       preview: 'ImagePreview',
       span: 4,
+      height: 308,
       Content: ImagePage,
     },
     {
@@ -87,6 +90,7 @@ export const content: Group = {
       environment: 'client',
       preview: 'CodeBlockPreview',
       span: 4,
+      height: 195,
       Content: CodeBlockPage,
     },
     {
@@ -114,6 +118,7 @@ export const content: Group = {
       environment: 'client',
       preview: 'CarouselPreview',
       span: 4,
+      height: 196,
       Content: CarouselPage,
     },
     {
@@ -132,6 +137,7 @@ export const content: Group = {
       environment: 'server',
       preview: 'AnimatePreview',
       span: 2,
+      height: 240,
       Content: AnimatePage,
     },
   ],

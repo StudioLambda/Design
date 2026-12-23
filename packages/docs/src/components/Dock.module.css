@@ -88,6 +88,10 @@
     inset: 0;
     border-radius: inherit;
     background: var(--λ-color-current);
+  }
+
+  /* Only between pages, because it is slow and would hold up the transitions inside one. */
+  :root:active-view-transition-type(page) &:is([aria-current], [data-current='true'])::before {
     view-transition-name: dock-highlight;
   }
 

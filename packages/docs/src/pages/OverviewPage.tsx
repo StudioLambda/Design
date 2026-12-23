@@ -1,14 +1,15 @@
-import { Grid, Item, Section, Tile } from '@studiolambda/design'
+import { Grid, Item, Reveal, Section, Skeleton, Tile } from '@studiolambda/design'
 import { catalogue, type Entry } from 'docs:catalogue'
+import { LazyPreview } from 'docs:components/LazyPreview'
 import { toStageName } from 'docs:components/Specimen'
 import { toStageStyle } from 'docs:components/Stage'
-import { getExample } from 'docs:examples'
 import { recipes } from 'docs:recipes'
 import styles from './OverviewPage.module.css'
 
 /**
  * Renders the gallery: every component, running, as a way into its
- * page, in one section for each purpose, and then the recipes.
+ * page, in one section for each purpose, and then the recipes. Each one
+ * loads when it is scrolled into view.
  */
 export function OverviewPage() {
   return (
@@ -41,8 +42,6 @@ export function OverviewPage() {
  * Renders a component of the gallery, as a link to its page.
  */
 function Piece({ entry }: { readonly entry: Entry }) {
-  const { Preview } = getExample(entry.preview)
-
   return (
     <Tile
       as="li"
@@ -52,7 +51,13 @@ function Piece({ entry }: { readonly entry: Entry }) {
       description={entry.summary}
       href={entry.path}
       stageStyle={toStageStyle(toStageName(entry))}>
-      <Preview />
+      <Reveal
+        lazy
+        fallback={
+          <Skeleton shape="block" className={styles.skeleton} style={{ height: entry.height }} />
+        }>
+        <LazyPreview name={entry.preview} />
+      </Reveal>
     </Tile>
   )
 }

@@ -8,6 +8,11 @@
   animation-duration: 200ms;
 }
 
+:root:active-view-transition-type(page) [style*='--stage-name'] {
+  view-transition-name: var(--stage-name);
+  view-transition-class: stage;
+}
+
 ::view-transition-group(.stage) {
   overflow: clip;
   border-radius: var(--λ-radius-surface);

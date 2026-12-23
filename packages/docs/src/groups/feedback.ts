@@ -46,6 +46,7 @@ export const feedback: Group = {
       environment: 'server',
       preview: 'SkeletonPreview',
       span: 2,
+      height: 240,
       Content: SkeletonPage,
     },
     {

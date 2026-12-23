@@ -9,10 +9,11 @@ import styles from './Document.module.css'
 /**
  * Turns on view transitions between pages. It is written into the HTML
  * because, from the stylesheet, Chrome aborted the transition into pages
- * that load a second stylesheet.
+ * that load a second stylesheet. Its type tells it from the transitions
+ * of React inside a page.
  */
 const pageTransitions =
-  '@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto } }'
+  '@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; types: page } }'
 
 /**
  * Ends the transition as soon as the visitor scrolls. The pictures that

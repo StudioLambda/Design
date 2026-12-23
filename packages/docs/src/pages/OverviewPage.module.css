@@ -26,3 +26,8 @@
     }
   }
 }
+
+.skeleton {
+  width: min(100%, 280px);
+  height: 160px;
+}

@@ -56,10 +56,12 @@ export function Stage({ Preview, hasThemes = false, name }: StageProps) {
 
 /**
  * Lets a surface move into the one with the same name on another page.
+ * `site.css` turns it into a transition name only between pages, so that
+ * the stages stay out of the transitions inside one.
  *
  * @param name - Name of the stage, unique on every page.
  * @returns The style for the surface.
  */
 export function toStageStyle(name: string): CSSProperties {
-  return { viewTransitionName: name, viewTransitionClass: 'stage' }
+  return { '--stage-name': name } as CSSProperties
 }

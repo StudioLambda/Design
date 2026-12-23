@@ -17,6 +17,7 @@ export const data: Group = {
       environment: 'server',
       preview: 'TablePreview',
       span: 2,
+      height: 246,
       Content: TablePage,
     },
     {
@@ -44,6 +45,7 @@ export const data: Group = {
       environment: 'server',
       preview: 'DescriptionListPreview',
       span: 2,
+      height: 172,
       Content: DescriptionListPage,
     },
     {

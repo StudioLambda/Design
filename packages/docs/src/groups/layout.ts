@@ -19,6 +19,7 @@ export const layout: Group = {
       environment: 'server',
       preview: 'AppShellPreview',
       span: 6,
+      height: 296,
       Content: AppShellPage,
     },
     {
@@ -37,6 +38,7 @@ export const layout: Group = {
       environment: 'server',
       preview: 'StackPreview',
       span: 2,
+      height: 243,
       Content: StackPage,
     },
     {
@@ -46,6 +48,7 @@ export const layout: Group = {
       environment: 'server',
       preview: 'BoxPreview',
       span: 2,
+      height: 177,
       Content: BoxPage,
     },
     {
@@ -73,6 +76,7 @@ export const layout: Group = {
       environment: 'server',
       preview: 'ScrollAreaPreview',
       span: 2,
+      height: 240,
       Content: ScrollAreaPage,
     },
     {

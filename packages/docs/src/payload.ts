@@ -18,6 +18,20 @@ export function toPayloadPath(path: string) {
 }
 
 /**
+ * Builds the path of an example that loads on its own. It has a payload
+ * and no page.
+ *
+ * @param name - Name of the example, as in `examples/`.
+ * @returns The path, with a trailing slash.
+ *
+ * @example
+ * toPreviewPath('ButtonPreview') // '/previews/ButtonPreview/'
+ */
+export function toPreviewPath(name: string) {
+  return `/previews/${name}/`
+}
+
+/**
  * Splits a requested path into the page it is about and whether it asks
  * for the payload or for the HTML.
  *

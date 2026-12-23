@@ -19,6 +19,7 @@ export const forms: Group = {
       environment: 'client',
       preview: 'FormPreview',
       span: 4,
+      height: 248,
       Content: FormPage,
     },
     {
