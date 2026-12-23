@@ -146,6 +146,7 @@ These choices have reasons that the config files do not show:
 ## Hosting
 
 Cloudflare Pages builds the site from `main` and serves it at
-[design.lambda-studio.com](https://design.lambda-studio.com). It has no version. A push deploys it when it
+[design.λ.studio](https://design.xn--wxa.studio). It has no version. A push deploys it when it
 changes either package, the root `package.json`, the lockfile, `tsconfig.base.json` or `.nvmrc`. Those paths
-are set in the Pages project, `design`, not in this repository.
+are set in the Pages project, `design`, not in this repository. `lambda-studio.com` and its
+subdomains redirect to `λ.studio`, always with a temporary redirect.
