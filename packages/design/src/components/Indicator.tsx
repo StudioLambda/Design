@@ -1,4 +1,4 @@
-import { type ComponentProps } from 'react'
+import { type ComponentProps, type ReactNode } from 'react'
 import { IndicatorMark } from 'design:components/IndicatorMark'
 import { joinClassNames } from 'design:joinClassNames'
 import styles from './Indicator.module.css'
@@ -39,6 +39,16 @@ export interface IndicatorProps extends ComponentProps<'span'> {
   readonly count?: number | boolean
 
   /**
+   * Icon to show in place of the number, in a neutral circle that grows
+   * with the element. Draw it in `currentColor`. `count` still shows and
+   * hides it. Defaults to none.
+   *
+   * @example
+   * const view = <Indicator icon={<LockIcon />} label="Private"><Avatar name="Ana Puig" /></Indicator>
+   */
+  readonly icon?: ReactNode
+
+  /**
    * Corner that the mark is on. The sides follow the direction of the
    * text. Defaults to `top-end`.
    *
@@ -49,8 +59,8 @@ export interface IndicatorProps extends ComponentProps<'span'> {
 }
 
 /**
- * Attaches a mark to a corner of an element, such as a button, to say
- * that something is there. The element keeps its size, its place and its
+ * Attaches a mark to a corner of an element, such as a button or an
+ * Avatar: a dot, a number or an icon. The element keeps its size, its place and its
  * presses, and stays rendered on the server: only the mark sends
  * JavaScript, to animate. Around plain text, such as the label of a tab,
  * the mark sits after the last letter and not over it.
@@ -63,7 +73,7 @@ export interface IndicatorProps extends ComponentProps<'span'> {
  * stretches an element of a fixed width, set `align` on that Stack, or
  * the mark goes to the edge of the column.
  *
- * @param props - Native span attributes, the label, the count and the corner.
+ * @param props - Native span attributes, the label, the corner and what the mark shows.
  *
  * @example
  * const view = (
@@ -71,10 +81,18 @@ export interface IndicatorProps extends ComponentProps<'span'> {
  *     <Button label="Inbox" icon={<InboxIcon />} />
  *   </Indicator>
  * )
+ *
+ * @example
+ * const view = (
+ *   <Indicator icon={<LockIcon />} label="Private">
+ *     <Avatar name="Ana Puig" />
+ *   </Indicator>
+ * )
  */
 export function Indicator({
   label,
   count = true,
+  icon,
   placement = 'top-end',
   className,
   children,
@@ -87,7 +105,7 @@ export function Indicator({
       {children}
       <span className={styles.frame} data-placement={placement} aria-hidden="true">
         <span className={styles.corner}>
-          <IndicatorMark isShown={isShown} count={count} />
+          <IndicatorMark isShown={isShown} count={count} icon={icon} />
         </span>
       </span>
       {isShown && <span className={styles.label}>{label}</span>}

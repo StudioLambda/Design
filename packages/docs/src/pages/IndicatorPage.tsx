@@ -17,6 +17,9 @@ export function IndicatorPage() {
         Leave the count out when the number does not matter, or pass <code>true</code> and{' '}
         <code>false</code> to show and hide the dot.
       </Example>
+      <Example name="IndicatorIcon" title="An icon">
+        It sits on any component, such as an avatar, and its circle grows with it.
+      </Example>
       <Example name="IndicatorPlacement" title="Corners">
         The start and the end follow the direction of the text.
       </Example>
@@ -35,6 +38,11 @@ export function IndicatorPage() {
             type: 'number | boolean',
             initial: 'true, which is a plain dot',
             text: 'The number inside the mark. With false, zero or less there is no mark.',
+          },
+          icon: {
+            type: 'ReactNode',
+            initial: 'none',
+            text: 'Icon in place of the number, such as a lock. Draw it in currentColor. count still shows and hides it.',
           },
           placement: {
             type: "'top-start' | 'top-end' | 'bottom-start' | 'bottom-end'",

@@ -14,7 +14,8 @@ export function AvatarPage() {
       </Example>
       <Example name="AvatarStatus" title="With a status">
         The dot is amber for away and rose for offline, and screen readers get it in words. Say it
-        in your own words with statusLabel.
+        in your own words with statusLabel. For an icon on a corner, such as a lock, put an
+        Indicator around it.
       </Example>
       <PropList<AvatarProps, 'span'>
         element="span"

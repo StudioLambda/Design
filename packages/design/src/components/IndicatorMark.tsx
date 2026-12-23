@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import {
   AnimatePresence,
   motion,
@@ -53,6 +53,11 @@ export interface IndicatorMarkProps {
    * Number to show, or `true` for a plain dot.
    */
   readonly count: number | boolean
+
+  /**
+   * Icon to show in place of the number.
+   */
+  readonly icon?: ReactNode
 }
 
 /**
@@ -60,17 +65,17 @@ export interface IndicatorMarkProps {
  * It is internal, and apart from Indicator because only this part needs
  * JavaScript. With reduced motion, only the opacity changes over time.
  *
- * @param props - The number, and whether to show it.
+ * @param props - The number or the icon, and whether to show it.
  *
  * @example
  * const view = <IndicatorMark isShown={count > 0} count={count} />
  */
-export function IndicatorMark({ isShown, count }: IndicatorMarkProps) {
+export function IndicatorMark({ isShown, count, icon }: IndicatorMarkProps) {
   return (
     <MotionConfig transition={glide} reducedMotion="user">
       {/* What leaves keeps its last count, since AnimatePresence holds the old element. */}
       <AnimatePresence initial={false}>
-        {isShown && <Mark key="mark" count={count} />}
+        {isShown && <Mark key={icon ? 'icon' : 'count'} count={count} icon={icon} />}
       </AnimatePresence>
     </MotionConfig>
   )
@@ -83,7 +88,7 @@ export function IndicatorMark({ isShown, count }: IndicatorMarkProps) {
  * which would hold all of those that pass in a quick run of changes. Here
  * there are never more than two: the last ones and the new ones.
  */
-function Mark({ count }: Pick<IndicatorMarkProps, 'count'>) {
+function Mark({ count, icon }: Omit<IndicatorMarkProps, 'isShown'>) {
   const value = Number(count)
   const text = count === true ? '' : value > 99 ? '+99' : String(value)
   const [roll, setRoll] = useState({ value, direction: 1, faces: [{ id: 0, text }] })
@@ -105,30 +110,32 @@ function Mark({ count }: Pick<IndicatorMarkProps, 'count'>) {
   }
 
   // A count is a whole number, so its text has at most three characters.
-  const size = sizes[text.length]
+  const size = icon ? undefined : sizes[text.length]
   // Reduced motion makes a scale jump to its end, so a mark that shrinks would not fade.
   const hidden = isStill ? { opacity: 0 } : { opacity: 0, scale: 0 }
 
   return (
     <motion.span
       className={styles.root}
+      data-icon={icon ? true : undefined}
       initial={{ ...size, ...hidden }}
       animate={{ ...size, opacity: 1, scale: 1 }}
       exit={{ ...hidden, transition: leave }}>
       {/* The AnimatePresence around the mark also stops what mounts later inside it from coming in. */}
       <PresenceContext value={null}>
-        {roll.faces.map((face) => (
-          <motion.span
-            key={face.id}
-            className={styles.digits}
-            custom={isStill ? 0 : roll.direction}
-            variants={digits}
-            initial={roll.faces.length === 1 ? false : 'before'}
-            animate={face === current ? 'shown' : 'after'}
-            onAnimationComplete={onAnimationComplete}>
-            {face.text}
-          </motion.span>
-        ))}
+        {icon ||
+          roll.faces.map((face) => (
+            <motion.span
+              key={face.id}
+              className={styles.digits}
+              custom={isStill ? 0 : roll.direction}
+              variants={digits}
+              initial={roll.faces.length === 1 ? false : 'before'}
+              animate={face === current ? 'shown' : 'after'}
+              onAnimationComplete={onAnimationComplete}>
+              {face.text}
+            </motion.span>
+          ))}
       </PresenceContext>
     </motion.span>
   )
