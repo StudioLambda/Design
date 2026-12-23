@@ -11,18 +11,36 @@ const planets = [
 ]
 
 export function TableSorting() {
-  const [isDescending, setIsDescending] = useState(true)
-  const rows = planets.toSorted((a, b) =>
-    isDescending ? b.diameter - a.diameter : a.diameter - b.diameter
+  const [{ column, direction }, setSort] = useState({ column: 'diameter', direction: 'descending' })
+
+  const ascending = planets.toSorted((a, b) =>
+    column === 'name' ? a.name.localeCompare(b.name) : a.diameter - b.diameter
   )
+
+  const rows = direction === 'ascending' ? ascending : ascending.toReversed()
+
+  function getSort(name: string) {
+    return name === column ? (direction as 'ascending' | 'descending') : 'none'
+  }
+
+  function sortBy(name: string) {
+    setSort({
+      column: name,
+      direction: getSort(name) === 'ascending' ? 'descending' : 'ascending',
+    })
+  }
 
   return (
     <Table caption="Inner planets">
       <thead>
         <tr>
-          <th scope="col">Name</th>
-          <th scope="col" data-numeric aria-sort={isDescending ? 'descending' : 'ascending'}>
-            <button type="button" onClick={() => setIsDescending(!isDescending)}>
+          <th scope="col" aria-sort={getSort('name')}>
+            <button type="button" onClick={() => sortBy('name')}>
+              Name
+            </button>
+          </th>
+          <th scope="col" data-numeric aria-sort={getSort('diameter')}>
+            <button type="button" onClick={() => sortBy('diameter')}>
               Diameter, km
             </button>
           </th>

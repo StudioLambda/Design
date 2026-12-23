@@ -1,5 +1,9 @@
 @layer λ.components {
   .root {
+    /* Around the rows, so that their corners follow those of the surface. */
+    --_inset: 6px;
+    --_radius: calc(var(--λ-radius-panel) - var(--_inset));
+
     /* Keeps the z-index of the header row inside. */
     isolation: isolate;
     max-height: 80dvh;
@@ -7,6 +11,8 @@
     border: 1px solid transparent;
     border-radius: var(--λ-radius-panel);
     overflow: auto;
+    /* The track would show the color of the page. */
+    scrollbar-color: var(--λ-color-soft) transparent;
     background: var(--λ-color-panel);
     box-shadow: var(--λ-shadow-raise);
     color: var(--λ-color-ink);
@@ -14,6 +20,7 @@
 
   .table {
     width: 100%;
+    padding: 0 var(--_inset) var(--_inset);
     /* Collapsed borders do not follow a header that sticks. */
     border-collapse: separate;
     border-spacing: 0;
@@ -21,18 +28,20 @@
     line-height: 1.5;
 
     & :is(th, td) {
-      padding: 12px var(--λ-space-medium);
-      border-block-end: 1px solid var(--λ-color-thumb);
+      padding: 11px 12px;
+      border-block-end: 1px solid var(--λ-color-fill);
       font-weight: 400;
       text-align: start;
+      /* Keeps a row on one line of text when a cell has several. */
+      vertical-align: baseline;
     }
 
-    & tbody th {
+    & :is(tbody th, tfoot :is(th, td)) {
       font-weight: 500;
     }
 
     & :is(tbody, tfoot):last-child > tr:last-child > * {
-      border-block-end: 0;
+      border-block-end-color: transparent;
     }
 
     & [data-numeric] {
@@ -40,18 +49,81 @@
       text-align: end;
     }
 
+    /* Follows the eye across a wide row. */
+    & tbody > tr > * {
+      /* The corners stay round until the fill is gone. At rest they would bend the line. */
+      transition:
+        background-color var(--λ-motion-hover),
+        border-radius 0s 200ms;
+    }
+
+    @media (hover: hover) {
+      & tbody > tr:hover > * {
+        background: var(--λ-color-hover);
+        transition: background-color var(--λ-motion-hover);
+
+        &:first-child {
+          border-start-start-radius: var(--_radius);
+          border-end-start-radius: var(--_radius);
+        }
+
+        &:last-child {
+          border-start-end-radius: var(--_radius);
+          border-end-end-radius: var(--_radius);
+        }
+      }
+
+      /* The fill has its own edges, so the lines around it step back. */
+      & tbody > tr:is(:hover, :has(+ tr:hover)) > * {
+        border-block-end-color: transparent;
+      }
+    }
+
+    /* The header is one band. It is drawn over an opaque cell, which hides the rows below it. */
     & thead th {
       position: sticky;
       z-index: 1;
       inset-block-start: 0;
+      height: calc(var(--λ-size-target) + var(--_inset) + var(--λ-space-tiny));
+      padding-block: var(--_inset) var(--λ-space-tiny);
+      border: 0;
       background: var(--λ-color-panel);
       color: var(--λ-color-soft);
+      font-size: var(--λ-text-caption);
       font-weight: 500;
       white-space: nowrap;
+      vertical-align: middle;
+
+      &::before {
+        content: '';
+        position: absolute;
+        z-index: -1;
+        inset: var(--_inset) 0 var(--λ-space-tiny);
+        background: linear-gradient(var(--λ-color-fill), var(--λ-color-fill)) var(--λ-color-panel);
+      }
+
+      /* Over the cell before it, so that no seam shows between two. */
+      &:not(:first-child)::before {
+        inset-inline-start: -1px;
+      }
+
+      &:first-child::before {
+        border-start-start-radius: var(--_radius);
+        border-end-start-radius: var(--_radius);
+      }
+
+      &:last-child::before {
+        border-start-end-radius: var(--_radius);
+        border-end-end-radius: var(--_radius);
+      }
+
+      @media (forced-colors: active) {
+        border-block-end: 1px solid;
+      }
     }
 
     & [aria-sort]:has(> :is(a, button)) {
-      padding: 0;
+      padding-inline: 0;
     }
 
     & [aria-sort] > :is(a, button) {
@@ -60,23 +132,33 @@
       gap: var(--λ-space-tiny);
       width: 100%;
       min-height: var(--λ-size-target);
-      padding: 0 var(--λ-space-medium);
+      padding: 0 12px;
       border: 0;
+      border-radius: var(--_radius);
       background: none;
       color: inherit;
       font: inherit;
       text-decoration: none;
       cursor: pointer;
-      transition: color var(--λ-motion-hover);
+      transition:
+        background-color var(--λ-motion-hover),
+        color var(--λ-motion-hover);
 
       /* The surface clips what is outside of it. */
       &:focus-visible {
-        outline-offset: -4px;
+        outline-offset: -2px;
       }
 
       /* Always there, so that sorting does not change the width of a column. */
       &::after {
-        content: '↑' / '';
+        --_arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 14.5v-11M4.5 8 9 3.5 13.5 8'/%3E%3C/svg%3E");
+
+        content: '';
+        flex: none;
+        width: 14px;
+        height: 14px;
+        background: currentColor;
+        mask: var(--_arrow) center / contain no-repeat;
         opacity: 0;
         transition: opacity var(--λ-motion-hover);
 
@@ -85,16 +167,35 @@
             opacity var(--λ-motion-hover),
             rotate var(--λ-motion-glide);
         }
+
+        /* Without a pointer to find it, the arrow has to say that the column sorts. */
+        @media (hover: none) {
+          opacity: 0.5;
+        }
+
+        @media (forced-colors: active) {
+          background: ButtonText;
+          forced-color-adjust: none;
+        }
+      }
+
+      &:focus-visible::after {
+        opacity: 1;
       }
 
       @media (hover: hover) {
         &:hover {
+          background: var(--λ-color-hover);
           color: var(--λ-color-ink);
 
           &::after {
             opacity: 1;
           }
         }
+      }
+
+      &:active {
+        background: var(--λ-color-fill);
       }
     }
 
@@ -118,14 +219,16 @@
   }
 
   .caption {
-    padding: var(--λ-space-medium);
+    padding: 14px 18px var(--λ-space-small);
+    font-size: var(--λ-text-body);
     font-weight: 600;
+    letter-spacing: -0.01em;
     text-align: start;
 
     /* Stays in place while the columns scroll. */
     & > span {
       position: sticky;
-      inset-inline-start: var(--λ-space-medium);
+      inset-inline-start: 18px;
     }
   }
 }
