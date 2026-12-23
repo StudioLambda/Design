@@ -20,7 +20,14 @@ export default defineConfig({
   },
   plugins: [
     react({ include: clientFiles, compiler: { reportDiagnostics: true } }),
-    dts({ include: ['src'], exclude: ['**/*.test.*', '**/test-helpers.ts'] }),
+    dts({
+      include: ['src'],
+      exclude: ['**/*.test.*', '**/test-helpers.ts'],
+      // Node resolution finds no types without the extension.
+      beforeWriteFile: (_path, content) => ({
+        content: content.replace(/(['"])(\.{1,2}\/[^'"]+)\1/g, '$1$2.js$1'),
+      }),
+    }),
   ],
   build: {
     sourcemap: true,
