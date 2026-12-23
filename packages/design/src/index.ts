@@ -91,6 +91,11 @@ export { Tab, type TabProps } from 'design:components/Tab'
 export { Table, type TableOrder, type TableProps, type TableRow } from 'design:components/Table'
 export { TableAction, type TableActionProps } from 'design:components/TableAction'
 export { TableBar, type TableBarProps } from 'design:components/TableBar'
+export {
+  TableOfContents,
+  type TableOfContentsHeading,
+  type TableOfContentsProps,
+} from 'design:components/TableOfContents'
 export { TableRows, type TableRowsProps } from 'design:components/TableRows'
 export { TableSelect, type TableSelectProps } from 'design:components/TableSelect'
 export { TableSort, type TableSortProps } from 'design:components/TableSort'
