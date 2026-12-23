@@ -1,7 +1,16 @@
-import { catalogue } from 'docs:catalogue'
+import { catalogue, type Entry } from 'docs:catalogue'
 import { Icon } from 'docs:components/Icon'
 import { type Page } from 'docs:pages'
+import { recipes, type Recipe } from 'docs:recipes'
 import styles from './Dock.module.css'
+
+/**
+ * What the list holds: the recipes, and then the components by purpose.
+ */
+const groups: readonly { title: string; entries: readonly (Entry | Recipe)[] }[] = [
+  { title: 'Recipes', entries: recipes },
+  ...catalogue,
+]
 
 /**
  * Props for the Dock component.
@@ -14,12 +23,14 @@ export interface DockProps {
 }
 
 /**
- * Renders the floating bar and the list of components it opens. The
+ * Renders the floating bar and the list it opens, of recipes and components. The
  * list is a native popover, so it works before JavaScript loads.
  *
  * @param props - The page being shown.
  */
 export function Dock({ page }: DockProps) {
+  const current = groups.flatMap((group) => group.entries).find(({ path }) => path === page.path)
+
   return (
     <nav className={styles.root} aria-label="Site">
       <div className={styles.bar}>
@@ -36,14 +47,14 @@ export function Dock({ page }: DockProps) {
           type="button"
           className={styles.tab}
           popoverTarget="components"
-          aria-label={page.entry && `${page.entry.title}, show all components`}
-          data-current={page.entry !== undefined}>
-          <span>{page.entry?.title ?? 'Components'}</span>
+          aria-label={current && `${current.title}, show all components`}
+          data-current={current !== undefined}>
+          <span>{current?.title ?? 'Components'}</span>
           <Icon name="up" />
         </button>
       </div>
       <div id="components" popover="auto" className={styles.menu}>
-        {catalogue.map((group) => (
+        {groups.map((group) => (
           <section key={group.title} className={styles.group} aria-label={group.title}>
             <h2 className={styles.title}>{group.title}</h2>
             <ul className={styles.list}>
