@@ -3,11 +3,6 @@
  * stage of a component grows from the gallery into its page. The rule
  * that turns this on is in `Document.tsx`.
  */
-/* What is under the pictures can be used before they arrive. */
-::view-transition {
-  pointer-events: none;
-}
-
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation-duration: 200ms;

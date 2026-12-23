@@ -112,6 +112,9 @@ These choices have reasons that the config files do not show:
 - **The site uses the library's source in `dev` and its built files in `build`.** So `dev` updates
   live, and `build` proves that the published package renders on the server. A missing `'use client'`
   passes the library build and fails only there.
+- **`dev` joins the library's styles and skips its index**, through two small plugins in
+  `packages/docs/vite.config.ts`. Vite serves every module on its own, so a visit took over 350 requests,
+  and the payload carried a stack trace for every element. Count the requests after changing either.
 - **The site is static.** The build writes the HTML and the React Server Components payload of each
   page, so any host can serve it. It has no server, so examples use client functions as actions.
 

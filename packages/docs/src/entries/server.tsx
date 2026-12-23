@@ -12,6 +12,13 @@ import { parsePath, toPayloadPath, toPreviewPath } from 'docs:payload'
 const notFound: Page = { path: '/404/', title: 'Not found', Content: NotFoundPage }
 
 /**
+ * Leaves out where each element was made. During development that was most
+ * of the payload, and React and its developer tools go through all of it
+ * before the page answers.
+ */
+const options = { filterStackFrame: () => false }
+
+/**
  * Names of the examples that the gallery loads on scroll.
  */
 const previews = catalogue.flatMap((group) => group.entries.map((entry) => entry.preview))
@@ -23,14 +30,14 @@ const previews = catalogue.flatMap((group) => group.entries.map((entry) => entry
 function renderPreview(name: string) {
   const { Preview } = getExample(name)
 
-  return renderToReadableStream(<Preview />, { identifierPrefix: name })
+  return renderToReadableStream(<Preview />, { ...options, identifierPrefix: name })
 }
 
 /**
  * Renders a page to a React Server Components payload.
  */
 function renderPayload(page: Page) {
-  return renderToReadableStream(<Document page={page} />)
+  return renderToReadableStream(<Document page={page} />, options)
 }
 
 /**
