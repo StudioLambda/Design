@@ -15,6 +15,21 @@ const pageTransitions =
   '@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto } }'
 
 /**
+ * Ends the transition as soon as the visitor scrolls. The pictures that
+ * move are fixed to the screen, so they would cover the page that moves
+ * under them. It is inline, to be there before the page first shows.
+ */
+const endOnScroll = `addEventListener('pagereveal', function ({ viewTransition }) {
+  if (!viewTransition) return
+  const listeners = new AbortController()
+  const skip = () => viewTransition.skipTransition()
+  viewTransition.ready.catch(() => {})
+  viewTransition.finished.finally(() => listeners.abort())
+  for (const type of ['wheel', 'touchmove', 'keydown'])
+    addEventListener(type, skip, { passive: true, signal: listeners.signal })
+})`
+
+/**
  * Props for the Document component.
  */
 export interface DocumentProps {
@@ -42,6 +57,7 @@ export function Document({ page }: DocumentProps) {
         <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151515" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <style>{pageTransitions}</style>
+        <script dangerouslySetInnerHTML={{ __html: endOnScroll }} />
         <title>{`${page.title} · @studiolambda/design`}</title>
       </head>
       <body>
