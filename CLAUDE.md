@@ -89,35 +89,34 @@ the component in the site.
 
 ## Toolchain
 
-Vite 8, Vitest 5 with happy-dom, oxfmt, oxlint, npm workspaces, Node 26. The oxfmt and oxlint rules come
+tsdown for the library, Vite 8 for the site, TypeScript 7, Vitest 5 with happy-dom, oxfmt, oxlint, npm workspaces, Node 26. The oxfmt and oxlint rules come
 from Query.
 
 These choices have reasons that the config files do not show:
 
 - **React `^19.3.0` is the peer range.** `browser` and `<ViewTransition>` arrived in 19.3.
-- **The build keeps one file per module** (`preserveModules`), ESM only. `'use client'` applies to a
+- **The build keeps one file per module** (`unbundle`), ESM only. `'use client'` applies to a
   file, so bundling would merge server and client components.
 - **CSS ships as one file**, `@studiolambda/design/styles.css`, which apps import once
-  (`cssCodeSplit: false`, `cssFileName: 'styles'`). Vite's library mode emits CSS without importing it
-  from the JavaScript.
-- **`cssTarget` is `esnext`.** The default rewrites `light-dark()` into helper variables, which breaks
-  themes set through `color-scheme`.
+  (`css.splitting: false`). `@tsdown/css` is experimental, so compare the order of the rules in the built file
+  when upgrading it.
+- **`css.target` is `false`**, and `cssTarget` is `esnext` in the site. The default rewrites `light-dark()`
+  into helper variables, which breaks themes set through `color-scheme`.
 - **`sideEffects` is `["**/*.css"]`**, so bundlers drop unused components and keep the styles.
 - **React Compiler runs through Oxc, with no Babel in the project**, using `oxc-transform-react`. This
   differs from Query and router, so copy no Babel plugin from them. `@vitejs/plugin-react` still marks
   it experimental and accepts a narrow range of `oxc-transform-react`, so upgrade the two together.
 - **The library compiles only files that start with `'use client'`.** Compiled code calls a runtime
   that throws in a server component.
-- **TypeScript stays on 6.** Query and router found that the declaration tooling does not support 7.
+- **The compiler is set up in `packages/design/compiler.ts`**, for tsdown and Vitest, so the tests run what
+  is published.
 - **The site uses the library's source in `dev` and its built files in `build`.** So `dev` updates
   live, and `build` proves that the published package renders on the server. A missing `'use client'`
   passes the library build and fails only there.
 - **`dev` joins the library's styles and skips its index**, through two small plugins in
   `packages/docs/vite.config.ts`. Vite serves every module on its own, so a visit took over 350 requests,
   and the payload carried a stack trace for every element. Count the requests after changing either.
-- **The types name their imports with `.js`**, which `vite.config.ts` adds. Without it, an app that uses
-  Node resolution gets no types. `styles.d.ts` is there because TypeScript 6 rejects the import of
-  a stylesheet that has no types.
+- **`styles.d.ts` is there** because TypeScript rejects the import of a stylesheet that has no types.
 - **The site is static.** The build writes the HTML and the React Server Components payload of each
   page, so any host can serve it. It has no server, so examples use client functions as actions.
 

@@ -1,6 +1,6 @@
 {
   "extends": "../../tsconfig.base.json",
-  "include": ["src", "setupTests.ts", "vite.config.ts"],
+  "include": ["src", "*.ts"],
   "compilerOptions": {
     "paths": {
       "design:*": ["./src/*"]
