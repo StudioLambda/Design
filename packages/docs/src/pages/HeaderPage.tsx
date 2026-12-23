@@ -13,6 +13,11 @@ export function HeaderPage() {
         page. Mark the current page with aria-current on its NavigationLink, which takes every
         attribute of a link.
       </Example>
+      <Example name="HeaderBottom" title="At the bottom">
+        With placement it floats above the bottom edge, as wide as its links. Put it last in the
+        element that holds the page. The highlight slides when aria-current moves to another link,
+        as long as the router of the app keeps the Header on the page.
+      </Example>
       <Example name="HeaderNarrow" title="In a narrow space">
         The navigation moves to its own row. Links that do not fit scroll sideways.
       </Example>
@@ -33,6 +38,11 @@ export function HeaderPage() {
             type: 'string',
             initial: "'Main'",
             text: 'Name of the navigation for screen readers.',
+          },
+          placement: {
+            type: "'top' | 'bottom'",
+            initial: "'top'",
+            text: 'The edge of the screen it stays at.',
           },
         }}
       />

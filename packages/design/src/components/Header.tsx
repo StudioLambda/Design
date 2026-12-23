@@ -1,4 +1,5 @@
 import { type ComponentProps, type ReactNode } from 'react'
+import { HeaderNavigation } from 'design:components/HeaderNavigation'
 import { joinClassNames } from 'design:joinClassNames'
 import styles from './Header.module.css'
 
@@ -40,6 +41,21 @@ export interface HeaderProps extends ComponentProps<'header'> {
   readonly label?: string
 
   /**
+   * The edge of the screen it stays at. At the `bottom` it is as wide as
+   * what is in it, in the middle and above the home indicator of a
+   * phone. It then goes last in the element that holds the page.
+   * Defaults to `top`.
+   *
+   * @example
+   * const view = (
+   *   <Header placement="bottom">
+   *     <NavigationLink href="/work/">Work</NavigationLink>
+   *   </Header>
+   * )
+   */
+  readonly placement?: 'top' | 'bottom'
+
+  /**
    * The main navigation, made of NavigationLink elements.
    *
    * @example
@@ -55,7 +71,13 @@ export interface HeaderProps extends ComponentProps<'header'> {
 /**
  * Renders the bar of an app, on glass, which stays in view while its
  * parent scrolls. Put it directly in the element that holds the page: it
- * cannot stay in view beyond the end of its parent.
+ * cannot stay in view beyond the end of its parent. At the bottom, that
+ * element also has to be as tall as the screen, and a flex column then
+ * keeps the bar at the edge on a short page.
+ *
+ * The highlight slides to the link with `aria-current="page"` when that
+ * changes, as long as the Header stays on the page. The bar renders on the
+ * server, and only the navigation ships JavaScript.
  *
  * In a narrow container the navigation takes its own row. Links that do
  * not fit scroll sideways, so all of them stay reachable.
@@ -76,19 +98,19 @@ export function Header({
   brand,
   actions,
   label = 'Main',
+  placement = 'top',
   className,
   children,
   ...props
 }: HeaderProps) {
   return (
-    <header className={joinClassNames(styles.root, className)} {...props}>
+    <header
+      className={joinClassNames(styles.root, className)}
+      data-placement={placement}
+      {...props}>
       <div className={styles.bar}>
         {brand !== undefined && <div className={styles.brand}>{brand}</div>}
-        {children !== undefined && (
-          <nav className={styles.navigation} aria-label={label}>
-            <ul className={styles.list}>{children}</ul>
-          </nav>
-        )}
+        {children !== undefined && <HeaderNavigation label={label}>{children}</HeaderNavigation>}
         {actions !== undefined && <div className={styles.actions}>{actions}</div>}
       </div>
     </header>

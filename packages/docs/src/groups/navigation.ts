@@ -14,7 +14,7 @@ export const navigation: Group = {
       title: 'Header',
       path: '/components/header/',
       summary: 'The bar of an app, always in view.',
-      environment: 'server',
+      environment: 'client',
       preview: 'HeaderPreview',
       span: 6,
       Content: HeaderPage,

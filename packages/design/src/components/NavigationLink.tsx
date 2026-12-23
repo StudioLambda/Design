@@ -1,4 +1,5 @@
 import { type ComponentProps, type ReactNode } from 'react'
+import { NavigationMark } from 'design:components/NavigationMark'
 import { joinClassNames } from 'design:joinClassNames'
 import styles from './NavigationLink.module.css'
 
@@ -30,7 +31,8 @@ export interface NavigationLinkProps extends ComponentProps<'a'> {
 
 /**
  * Renders a link of the main navigation, as an item of the list around
- * it: that of a Header or of a SidebarGroup, which decide how it looks.
+ * it: that of a Header or of a SidebarGroup, which decide how it looks. In a
+ * Header, the highlight behind the current page slides from the last one.
  *
  * @param props - Native anchor attributes and the icon.
  *
@@ -47,6 +49,7 @@ export function NavigationLink({ icon, className, children, ...props }: Navigati
   return (
     <li>
       <a className={joinClassNames(styles.root, className)} {...props}>
+        {props['aria-current'] === 'page' && <NavigationMark />}
         {icon}
         <span className={styles.label}>{children}</span>
       </a>
