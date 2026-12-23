@@ -34,7 +34,7 @@ need it. Styling is plain CSS and the only runtime dependency is `motion`.
 - Light and dark follow the visitor's system setting. An app can force either.
 - The package ships no font. An app sets its own.
 - MIT license, as Query and router.
-- Undecided: where the site is hosted.
+- The site is hosted on Cloudflare Pages, at design.lambda-studio.com.
 
 ## Brand Commitments
 
