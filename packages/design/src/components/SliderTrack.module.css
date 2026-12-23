@@ -1,7 +1,8 @@
 @layer λ.components {
   .root {
-    /* The middle of a thumb, which never leaves the track. */
-    --_from: calc(10px + var(--_start) * (100% - 20px));
+    /* The middle of a thumb, which never leaves the track. A fill from 0 has no
+       thumb there, so it takes the edge as well: `min` is 0 only at 0. */
+    --_from: calc(min(10px, var(--_start) * 9999px) + var(--_start) * (100% - 20px));
     --_to: calc(10px + var(--_end) * (100% - 20px));
 
     display: grid;
@@ -65,7 +66,7 @@
       --_tile: calc(100% / var(--_marks));
       --_all: calc(var(--_tile) / var(--_step));
       --_dot: color-mix(in srgb, var(--λ-color-bg) 60%, transparent);
-      --_before: calc(var(--_tile) / 2 + var(--_start) * var(--_all));
+      --_before: calc(min(var(--_tile) / 2, var(--_start) * 9999%) + var(--_start) * var(--_all));
       --_after: calc(100% - var(--_tile) / 2 - var(--_end) * var(--_all));
 
       clip-path: inset(0 var(--_after) 0 var(--_before));
