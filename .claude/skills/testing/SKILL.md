@@ -81,10 +81,10 @@ Assert on what a user or a screen reader would notice.
 ```tsx
 import { describe, it } from 'vitest'
 import { act } from 'react'
-import { ActionButton } from 'design:components/ActionButton'
+import { Button } from 'design:components/Button'
 import { mount } from 'design:test-helpers'
 
-describe('ActionButton', function () {
+describe('Button', function () {
   it('stays busy and ignores presses until the action settles', async function ({
     expect,
     onTestFinished,
@@ -98,7 +98,7 @@ describe('ActionButton', function () {
       return promise
     }
 
-    const container = mount(<ActionButton action={action}>Save</ActionButton>, { onTestFinished })
+    const container = mount(<Button action={action}>Save</Button>, { onTestFinished })
     const button = container.querySelector('button')
 
     act(function () {

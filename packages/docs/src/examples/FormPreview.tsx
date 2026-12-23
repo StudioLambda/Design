@@ -1,7 +1,7 @@
 'use client'
 
 import { useActionState } from 'react'
-import { Button, Field, Form, Input, Stack } from '@studiolambda/design'
+import { Box, Button, Field, Form, Input, Stack } from '@studiolambda/design'
 
 interface Errors {
   readonly [name: string]: string
@@ -21,18 +21,20 @@ export function FormPreview() {
   const [errors, action] = useActionState(signUp, {})
 
   return (
-    <Form action={action} errors={errors} style={{ width: 320 }}>
-      <Stack gap="medium">
-        <Field label="Name" name="name">
-          <Input autoComplete="off" defaultValue="Ada Lovelace" />
-        </Field>
-        <Field label="Username" name="username" hint="ada is taken." required>
-          <Input autoComplete="off" defaultValue="ada" />
-        </Field>
-        <Button type="submit" variant="solid">
-          Sign up
-        </Button>
-      </Stack>
-    </Form>
+    <Box size="small">
+      <Form action={action} errors={errors}>
+        <Stack gap="medium">
+          <Field label="Name" name="name">
+            <Input autoComplete="off" defaultValue="Ada Lovelace" />
+          </Field>
+          <Field label="Username" name="username" hint="ada is taken." required>
+            <Input autoComplete="off" defaultValue="ada" />
+          </Field>
+          <Button type="submit" variant="solid">
+            Sign up
+          </Button>
+        </Stack>
+      </Form>
+    </Box>
   )
 }

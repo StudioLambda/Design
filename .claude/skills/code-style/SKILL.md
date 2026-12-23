@@ -33,17 +33,17 @@ when a second caller needs it.
 
 ## Names
 
-| Thing              | Convention             | Example                   |
-| ------------------ | ---------------------- | ------------------------- |
-| Component file     | PascalCase             | `ActionButton.tsx`        |
-| Its styles, tests  | Same name, same folder | `ActionButton.module.css` |
-| Other modules      | camelCase              | `useControlled.ts`        |
-| Props              | `*Props` interface     | `ActionButtonProps`       |
-| Function types     | `*Function`            | `FormatFunction`          |
-| Booleans           | `is`, `has`            | `isPending`               |
-| Computed from prop | `resolved*`            | `resolvedValue`           |
-| Event handlers     | `on*`                  | `onClick`                 |
-| Transition props   | `action` or `*Action`  | `changeAction`            |
+| Thing              | Convention             | Example               |
+| ------------------ | ---------------------- | --------------------- |
+| Component file     | PascalCase             | `TagInput.tsx`        |
+| Its styles, tests  | Same name, same folder | `TagInput.module.css` |
+| Other modules      | camelCase              | `useControlled.ts`    |
+| Props              | `*Props` interface     | `TagInputProps`       |
+| Function types     | `*Function`            | `FormatFunction`      |
+| Booleans           | `is`, `has`            | `isPending`           |
+| Computed from prop | `resolved*`            | `resolvedValue`       |
+| Event handlers     | `on*`                  | `onClick`             |
+| Transition props   | `action` or `*Action`  | `changeAction`        |
 
 Spell words out: `container`, `reference`, `event`.
 

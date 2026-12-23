@@ -1,7 +1,7 @@
 'use client'
 
 import { use, useState } from 'react'
-import { Button, ErrorBoundary, Reveal, Skeleton, Stack, Text } from '@studiolambda/design'
+import { Box, Button, ErrorBoundary, Reveal, Skeleton, Stack, Text } from '@studiolambda/design'
 
 function load(isOnline: boolean) {
   return new Promise<string>(function (resolve, reject) {
@@ -17,30 +17,32 @@ export function ErrorBoundaryRequest() {
   const [request, setRequest] = useState<Promise<string>>()
 
   return (
-    <Stack style={{ width: 260 }}>
-      <Button onClick={() => setRequest(request ? undefined : load(false))}>
-        {request ? 'Hide the forecast' : 'Show the forecast'}
-      </Button>
-      {request && (
-        <ErrorBoundary
-          fallback={
-            <Stack align="start" gap="small">
-              <Text>The forecast did not load.</Text>
-              <Button action={async () => setRequest(load(true))} command="--retry">
-                Try again
-              </Button>
-            </Stack>
-          }>
-          <Reveal
+    <Box size="small">
+      <Stack>
+        <Button onClick={() => setRequest(request ? undefined : load(false))}>
+          {request ? 'Hide the forecast' : 'Show the forecast'}
+        </Button>
+        {request && (
+          <ErrorBoundary
             fallback={
-              <Text>
-                <Skeleton />
-              </Text>
+              <Stack align="start" gap="small">
+                <Text>The forecast did not load.</Text>
+                <Button action={async () => setRequest(load(true))} command="--retry">
+                  Try again
+                </Button>
+              </Stack>
             }>
-            <Forecast request={request} />
-          </Reveal>
-        </ErrorBoundary>
-      )}
-    </Stack>
+            <Reveal
+              fallback={
+                <Text>
+                  <Skeleton />
+                </Text>
+              }>
+              <Forecast request={request} />
+            </Reveal>
+          </ErrorBoundary>
+        )}
+      </Stack>
+    </Box>
   )
 }

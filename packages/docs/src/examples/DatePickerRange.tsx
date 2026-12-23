@@ -1,9 +1,11 @@
-import { DatePicker, Field } from '@studiolambda/design'
+import { Box, DatePicker, Field } from '@studiolambda/design'
 
 export function DatePickerRange() {
   return (
-    <Field label="Stay" name="stay" style={{ width: 320 }}>
-      <DatePicker defaultValue={['', '']} />
-    </Field>
+    <Box size="small">
+      <Field label="Stay" name="stay">
+        <DatePicker defaultValue={['', '']} />
+      </Field>
+    </Box>
   )
 }

@@ -73,7 +73,7 @@ The site imports only from `@studiolambda/design`, as an app would. `tokens.ts` 
 
 Run them from the root: `dev` (the site), `test`, `typecheck`, `lint`, `format`, `format:check` and
 `build` (the library, then the site). For one test file, from `packages/design`:
-`npx vitest run src/components/ActionButton.test.tsx`.
+`npx vitest run src/components/Button.test.tsx`.
 
 If `dev` answers with a 500 that says `invalid client reference`, restart it.
 

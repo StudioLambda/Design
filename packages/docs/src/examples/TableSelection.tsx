@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import {
   Badge,
+  Item,
   Table,
   TableAction,
   TableBar,
@@ -67,7 +68,15 @@ export function TableSelection() {
           </TableSort>
         </tr>
       </thead>
-      <TableRows empty="No files left" />
+      <TableRows
+        empty={
+          <Item
+            direction="column"
+            title="No files left"
+            description="What you archive or delete goes away from here."
+          />
+        }
+      />
     </Table>
   )
 }

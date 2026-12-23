@@ -25,7 +25,16 @@ or `browser()`. Put it on that file, never on `src/index.ts`.
 (`useTransition is not a function`), so give every new component a page in
 `packages/docs`, which renders it from a server component.
 
-## 2. Design props that cross the boundary
+## 2. Compose before you add
+
+One component for each thing. What differs is a prop, its children, or what is put around it: a
+drawer is a `Dialog` with a `side`, and a confirmation is a `Dialog` with a danger `Button` in it. A
+separate name is right only when the element, the semantics and the use all differ, as with `Menu` and
+`Popover`. When one component would take props that mean nothing together, keep two and share their
+parts. Parts that belong together share context, as those of `Table` do, and an app takes only the
+ones it needs.
+
+## 3. Design props that cross the boundary
 
 A server component must be able to use every public component, so props have to be serializable.
 
@@ -40,12 +49,12 @@ A server component must be able to use every public component, so props have to 
 - `ref` is an ordinary prop, included in `ComponentProps`. Spread `...props` onto the root element.
 - Read context with `use(Context)` and provide it with `<Context value={value}>`.
 
-## 3. Support both controlled and uncontrolled state
+## 4. Support both controlled and uncontrolled state
 
 Form-like components work uncontrolled with `defaultValue`, and submit with a plain `<form>` through
 native inputs and `name`. They also accept `value` with a change handler.
 
-## 4. Run async work in transitions
+## 5. Run async work in transitions
 
 - A callback that runs inside a transition is named `action`, or ends in `Action`. It returns a promise,
   `() => Promise<void>`, so that the component knows when the work ends.
@@ -55,18 +64,19 @@ native inputs and `name`. They also accept `value` with a change handler.
   `Spinner` in what was pressed, at once and with no change of size. Dimming alone is not enough.
 - Keep the control focusable while busy: `aria-disabled` plus an early return, since `disabled` drops
   focus.
-- Show the new value at once with `useOptimistic` when a selection has an action.
-- Inside a form, a submit button reads `useFormStatus`.
+- A control that holds a value takes an `action` too, through `useSavedValue`, which shows the new
+  value at once. Never add a second component for it.
+- Inside a form, a Button with `type="submit"` reads `useFormStatus`.
 - React resets a form after its action, and ignores its own event handlers while it does. `Form` listens
   to the native `reset` event for that reason.
 - Let a rejection reach the caller's error boundary.
 - After an `await`, wrap further state updates in `startTransition` again.
 - Transitions render independently since 19.3. Updates that must land together go in one transition.
 
-See `src/components/ActionButton.tsx` for the whole pattern, including a caller's own `aria-disabled` and
+See `src/components/BusyButton.tsx` for the whole pattern, including a caller's own `aria-disabled` and
 a spinner that covers the label without moving anything.
 
-## 5. Suspend well
+## 6. Suspend well
 
 - Accept promises where data may be late, and read them with `use(promise)`. The promise comes from
   the caller: one created during a client render is new each time and never settles.
@@ -75,7 +85,7 @@ a spinner that covers the label without moving anything.
 - Keep hidden state with `<Activity mode="hidden">`, as in tab panels. Its effects are cleaned up
   while hidden, so every effect must undo what it did, such as closing a dialog it opened.
 
-## 6. Defer to the browser with `use(browser())`
+## 7. Defer to the browser with `use(browser())`
 
 `browser` comes from `react-dom`. During a server render, `use(browser(reason))` leaves the nearest
 Suspense fallback in the HTML. In the browser it returns `undefined` and rendering continues. It
@@ -99,7 +109,7 @@ Rules:
 
 `src/components/LocalTime.tsx` follows every one of these.
 
-## 7. Animate changes
+## 8. Animate changes
 
 CSS transitions with `@starting-style` cover hover, press, open and close. Use `<ViewTransition>` when
 React adds, removes or moves elements.
