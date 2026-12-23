@@ -1,6 +1,15 @@
 'use client'
 
-import { useEffect, useEffectEvent, useRef, useState, type ComponentProps } from 'react'
+import {
+  useEffect,
+  useEffectEvent,
+  useImperativeHandle,
+  useRef,
+  useState,
+  type ComponentProps,
+  type FocusEvent,
+  type MouseEvent,
+} from 'react'
 import { Button } from 'design:components/Button'
 import { Icon } from 'design:components/Icon'
 import { ScrollArea } from 'design:components/ScrollArea'
@@ -35,6 +44,33 @@ export interface CarouselProps extends ComponentProps<'div'> {
   readonly columns?: Responsive<1 | 2 | 3 | 4>
 
   /**
+   * Shows one slide in the middle, over those at its sides, which are
+   * smaller and tuck behind it. A press on one of those brings it to the
+   * middle. Each `<li>` then holds one element, and `columns` says how
+   * narrow it is: with 3 it takes a quarter of the row. Best for pictures
+   * of the same shape. Browsers without scroll-driven animations, and
+   * pages that are written from right to left, show them side by side.
+   * Defaults to `false`.
+   *
+   * @example
+   * const view = <Carousel label="Photographs" columns={3} overlap>{slides}</Carousel>
+   */
+  readonly overlap?: boolean
+
+  /**
+   * How long each slide stays before the next one comes, in milliseconds.
+   * It adds a button to pause. After the last slide it starts again.
+   *
+   * It waits while the pointer or the focus is on it, while it is touched,
+   * and while nobody can see it. It never moves for someone who prefers
+   * reduced motion. Defaults to none, which only moves when asked to.
+   *
+   * @example
+   * const view = <Carousel label="Photographs" interval={4000}>{slides}</Carousel>
+   */
+  readonly interval?: number
+
+  /**
    * Name of the button that goes back. Defaults to `Previous`.
    *
    * @example
@@ -49,19 +85,38 @@ export interface CarouselProps extends ComponentProps<'div'> {
    * const view = <Carousel label="Fotografies" nextLabel="Següent">{slides}</Carousel>
    */
   readonly nextLabel?: string
+
+  /**
+   * Name of the button that stops it, with an `interval`. Defaults to
+   * `Pause`.
+   *
+   * @example
+   * const view = <Carousel label="Fotografies" interval={4000} pauseLabel="Atura" />
+   */
+  readonly pauseLabel?: string
+
+  /**
+   * Name of the button that lets it go on, with an `interval`. Defaults to
+   * `Play`.
+   *
+   * @example
+   * const view = <Carousel label="Fotografies" interval={4000} playLabel="Continua" />
+   */
+  readonly playLabel?: string
 }
 
 /**
  * Renders slides in a row that scrolls and stops at each one, with buttons
  * and the numbers of those in view. A part of the next slide shows that
- * there is more. It never moves on its own.
+ * there is more. It moves on its own only with an `interval`.
  *
  * It is a ScrollArea, so touch, the wheel and the arrow keys come from the
  * browser, and it works before JavaScript loads. It clips what is outside
  * of it, which includes the shadow of a `panel`, so give the slides a
- * `fill` or a picture.
+ * `fill` or a picture. With `overlap` it makes room for the shadows.
  *
- * @param props - Native `div` attributes, the name and the columns.
+ * @param props - Native `div` attributes, the name, the columns and how
+ * it moves.
  *
  * @example
  * const view = (
@@ -70,22 +125,40 @@ export interface CarouselProps extends ComponentProps<'div'> {
  *     <li><Image src="/porto.jpg" alt="The bridge of Porto" /></li>
  *   </Carousel>
  * )
+ *
+ * @example
+ * const view = (
+ *   <Carousel label="Photographs" columns={{ base: 1, medium: 3 }} overlap interval={4000}>
+ *     <li><Image src="/lisbon.jpg" alt="Roofs of Lisbon at dusk" ratio={5 / 7} /></li>
+ *     <li><Image src="/porto.jpg" alt="The bridge of Porto" ratio={5 / 7} /></li>
+ *   </Carousel>
+ * )
  */
 export function Carousel({
   label,
   columns = 1,
+  overlap = false,
+  interval,
   previousLabel = 'Previous',
   nextLabel = 'Next',
+  pauseLabel = 'Pause',
+  playLabel = 'Play',
   className,
   children,
+  ref,
   ...props
 }: CarouselProps) {
+  const root = useRef<HTMLDivElement>(null)
+  const toggle = useRef<HTMLButtonElement>(null)
   const scroller = useRef<HTMLDivElement>(null)
   const slides = useRef<HTMLUListElement>(null)
   // Counted from 1. Nothing is known until the browser has laid it out.
   const [view, setView] = useState({ first: 1, last: 0, total: 0 })
+  const [isPaused, setIsPaused] = useState(false)
   const isStart = view.first === 1
   const isEnd = view.last === view.total
+
+  useImperativeHandle(ref, () => root.current as HTMLDivElement)
 
   function measure() {
     if (scroller.current === null || slides.current === null) {
@@ -93,13 +166,16 @@ export function Carousel({
     }
 
     const area = scroller.current.getBoundingClientRect()
+    const middle = area.left + area.width / 2
     const inView: number[] = []
 
     for (const [index, slide] of Array.from(slides.current.children).entries()) {
       const { left, width } = slide.getBoundingClientRect()
       const center = left + width / 2
+      // Several are in view with overlap, and only the one in the middle counts.
+      const reach = overlap ? width / 2 : area.width / 2
 
-      if (center > area.left && center < area.right) {
+      if (Math.abs(center - middle) < reach) {
         inView.push(index + 1)
       }
     }
@@ -127,6 +203,54 @@ export function Carousel({
     return () => observer.disconnect()
   }, [])
 
+  const goOn = useEffectEvent(function () {
+    const isHeld =
+      root.current?.matches(':hover') ||
+      // Its own button does not hold it, or it could not start while that has the focus.
+      (root.current?.contains(document.activeElement) && document.activeElement !== toggle.current)
+
+    if (!isHeld && isVisible(root.current)) {
+      goTo(isEnd ? 1 : view.last + 1)
+    }
+  })
+
+  useEffect(
+    function () {
+      const element = root.current
+
+      if (element === null || interval === undefined || isPaused) {
+        return undefined
+      }
+
+      const listeners = new AbortController()
+      const options = { signal: listeners.signal, capture: true, passive: true }
+      let timer: ReturnType<typeof setInterval> | undefined
+
+      function stop() {
+        clearInterval(timer)
+      }
+
+      // Every slide gets its whole time, also after the visitor moved it or let it go.
+      function restart() {
+        stop()
+        timer = setInterval(() => goOn(), interval)
+      }
+
+      restart()
+      element.addEventListener('touchstart', stop, options)
+
+      for (const type of ['touchend', 'touchcancel', 'pointerleave', 'focusout', 'scroll']) {
+        element.addEventListener(type, restart, options)
+      }
+
+      return function () {
+        stop()
+        listeners.abort()
+      }
+    },
+    [interval, isPaused]
+  )
+
   function goTo(number: number) {
     const slide = slides.current?.children[Math.max(number, 1) - 1]
 
@@ -138,14 +262,49 @@ export function Carousel({
     const area = scroller.current.getBoundingClientRect()
     const target = slide.getBoundingClientRect()
     const isReversed = getComputedStyle(scroller.current).direction === 'rtl'
+    const start = isReversed ? target.right - area.right : target.left - area.left
+    const middle = target.left + target.width / 2 - area.left - area.width / 2
 
-    scroller.current.scrollBy({
-      left: isReversed ? target.right - area.right : target.left - area.left,
-    })
+    scroller.current.scrollBy({ left: overlap ? middle : start })
+  }
+
+  /**
+   * Finds the number of the slide at one side that something happened in.
+   */
+  function findSide(target: EventTarget) {
+    const index = Array.from(slides.current?.children ?? []).findIndex((slide) =>
+      slide.contains(target as Node)
+    )
+
+    return overlap && index !== -1 && index + 1 !== view.first ? index + 1 : undefined
+  }
+
+  function onClickCapture(event: MouseEvent<HTMLUListElement>) {
+    const number = findSide(event.target)
+
+    // What is in the slide, such as a link, answers once it is in the middle.
+    if (number !== undefined) {
+      event.preventDefault()
+      event.stopPropagation()
+      goTo(number)
+    }
+  }
+
+  function onFocus(event: FocusEvent<HTMLUListElement>) {
+    const number = findSide(event.target)
+
+    // Only from the keyboard. With a pointer the press does it.
+    if (number !== undefined && event.target.matches(':focus-visible')) {
+      goTo(number)
+    }
   }
 
   return (
-    <div className={joinClassNames(styles.root, className)} {...props}>
+    <div
+      ref={root}
+      className={joinClassNames(styles.root, className)}
+      data-overlap={overlap || undefined}
+      {...props}>
       <ScrollArea
         ref={scroller}
         label={label}
@@ -155,7 +314,9 @@ export function Carousel({
         <ul
           ref={slides}
           className={joinClassNames(styles.slides, responsive.root)}
-          style={toVariables('columns', columns, String)}>
+          style={toVariables('columns', columns, String)}
+          onClickCapture={onClickCapture}
+          onFocus={onFocus}>
           {children}
         </ul>
       </ScrollArea>
@@ -165,6 +326,15 @@ export function Carousel({
             <bdi dir="ltr">{`${toRange(view.first, view.last)} / ${view.total}`}</bdi>
           )}
         </span>
+        {interval !== undefined && (
+          <Button
+            ref={toggle}
+            label={isPaused ? playLabel : pauseLabel}
+            icon={<Icon path={isPaused ? 'M6 4v10l8-5Z' : 'M6.5 4.5v9m5-9v9'} />}
+            className={styles.toggle}
+            onClick={() => setIsPaused(!isPaused)}
+          />
+        )}
         {/* Not `disabled`, which would drop the focus at the last slide. */}
         <Button
           label={previousLabel}
@@ -180,6 +350,26 @@ export function Carousel({
         />
       </div>
     </div>
+  )
+}
+
+/**
+ * Tells whether someone can see an element move: it is on screen, in the
+ * tab they look at, not behind a dialog, and they do not mind.
+ */
+function isVisible(element: Element | null) {
+  if (element === null || document.hidden) {
+    return false
+  }
+
+  const { top, bottom } = element.getBoundingClientRect()
+  const dialogs = [...document.querySelectorAll('dialog:modal')]
+
+  return (
+    bottom > 0 &&
+    top < window.innerHeight &&
+    dialogs.every((dialog) => dialog.contains(element)) &&
+    !matchMedia('(prefers-reduced-motion: reduce)').matches
   )
 }
 

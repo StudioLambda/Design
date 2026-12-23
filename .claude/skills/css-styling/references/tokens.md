@@ -62,10 +62,17 @@ main breakpoint is 700px. Components use container queries instead.
   0 2px 4px light-dark(rgb(0 0 0 / 0.06), rgb(0 0 0 / 0.4)),
   0 22px 48px -14px light-dark(rgb(0 0 0 / 0.24), rgb(0 0 0 / 0.8));
 
+--λ-shadow-lift:
+  0 2px 4px light-dark(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.5)),
+  0 10px 20px -4px light-dark(rgb(0 0 0 / 0.26), rgb(0 0 0 / 0.65)),
+  0 28px 48px -12px light-dark(rgb(0 0 0 / 0.42), rgb(0 0 0 / 0.9));
+
 --λ-shadow-glass:
   inset 0 0 0 0.5px var(--λ-color-lip), inset 0 1px 0 var(--λ-color-lip),
   0 1px 2px rgb(0 0 0 / 0.14), 0 16px 40px -8px rgb(0 0 0 / 0.32);
 ```
+
+`--λ-shadow-lift` is for one picture in front of others, as in a Carousel with `overlap`.
 
 The blur has two tokens: `--λ-blur-glass` (12px) and `--λ-blur-veil` (8px), for the page behind a
 dialog.

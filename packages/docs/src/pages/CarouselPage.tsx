@@ -12,6 +12,11 @@ export function CarouselPage() {
         Without columns each slide takes the row, and a part of the next one shows. Each child is a
         list item.
       </Example>
+      <Example name="CarouselOverlap" title="One in front of the others">
+        With overlap the one in the middle is the largest, and a press on another one brings it
+        there. With an interval it goes on by itself, until someone holds it or presses pause. The
+        two work without each other. Around it, a Lightbox opens the picture in the middle.
+      </Example>
       <PropList<CarouselProps, 'div'>
         element="div"
         items={{
@@ -20,6 +25,16 @@ export function CarouselPage() {
             type: 'Responsive<1 | 2 | 3 | 4>',
             initial: '1',
             text: 'How many slides are side by side.',
+          },
+          overlap: {
+            type: 'boolean',
+            initial: 'false',
+            text: 'Shows one slide in the middle, over smaller ones at its sides. Each list item then holds one element.',
+          },
+          interval: {
+            type: 'number',
+            initial: 'none, which only moves when asked to',
+            text: 'How long each slide stays before the next one comes, in milliseconds. It never moves with reduced motion.',
           },
           previousLabel: {
             type: 'string',
@@ -30,6 +45,16 @@ export function CarouselPage() {
             type: 'string',
             initial: "'Next'",
             text: 'Name of the button that goes on.',
+          },
+          pauseLabel: {
+            type: 'string',
+            initial: "'Pause'",
+            text: 'Name of the button that stops it, with an interval.',
+          },
+          playLabel: {
+            type: 'string',
+            initial: "'Play'",
+            text: 'Name of the button that lets it go on, with an interval.',
           },
         }}
       />
