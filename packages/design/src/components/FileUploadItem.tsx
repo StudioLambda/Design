@@ -1,8 +1,8 @@
 'use client'
 
 import { type CSSProperties } from 'react'
+import { Button } from 'design:components/Button'
 import { Icon } from 'design:components/Icon'
-import { IconButton } from 'design:components/IconButton'
 import { Spinner } from 'design:components/Spinner'
 import styles from './FileUploadItem.module.css'
 
@@ -126,13 +126,13 @@ export function FileUploadItem({
       )}
       <span className={styles.buttons}>
         {status === 'failed' && (
-          <IconButton
+          <Button
             label={`${retryLabel} ${file.name}`}
             icon={<Icon path="M14.5 9a5.5 5.5 0 1 1-1.6-3.9L14.5 6.7M14.5 3v3.7h-3.7" />}
             onClick={onRetry}
           />
         )}
-        <IconButton
+        <Button
           label={`${removeLabel} ${file.name}`}
           icon={<Icon path="m4.5 4.5 9 9m0-9-9 9" />}
           onClick={onRemove}

@@ -8,8 +8,8 @@ import {
   type ComponentProps,
   type MouseEvent,
 } from 'react'
+import { Button } from 'design:components/Button'
 import { Icon } from 'design:components/Icon'
-import { IconButton } from 'design:components/IconButton'
 import { Input } from 'design:components/Input'
 import { useControlled } from 'design:hooks/useControlled'
 import { useFormReset } from 'design:hooks/useFormReset'
@@ -252,7 +252,7 @@ export function NumberField({
     }
 
     return (
-      <IconButton
+      <Button
         // The arrow keys of the input do the same.
         tabIndex={-1}
         className={styles.button}

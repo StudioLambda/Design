@@ -1,10 +1,9 @@
 'use client'
 
-import { useTransition, useRef, useState, type MouseEvent, type Ref } from 'react'
+import { useRef, useState, type MouseEvent, type Ref } from 'react'
 import { AnimatePresence, motion, useIsPresent, type PanInfo } from 'motion/react'
-import { BusyButton } from 'design:components/BusyButton'
+import { Button } from 'design:components/Button'
 import { Icon } from 'design:components/Icon'
-import { IconButton } from 'design:components/IconButton'
 import { Spinner } from 'design:components/Spinner'
 import { toastStore } from 'design:components/toast'
 import { isHeld, type Toast } from 'design:components/toastStore'
@@ -62,22 +61,17 @@ export function ToastItem({ toast, placement, dismissLabel, onDismiss, ref }: To
   const { id, title, description, status, action, progress, count } = toast
   const wasDragged = useRef(false)
   const isPresent = useIsPresent()
-  const [isRunning, startTransition] = useTransition()
   // Where a swipe was heading, so the toast leaves that way and does not turn back.
   const [swipe, setSwipe] = useState<{ readonly x: number; readonly y: number }>()
   const edge = placement === 'top' ? -1 : 1
   const away = { opacity: 0, scale: 0.9, y: edge * 32 }
 
-  function onAction() {
+  async function runAction() {
     // It can still be pressed while it fades out.
-    if (!isPresent) {
-      return
-    }
-
-    startTransition(async function () {
+    if (isPresent) {
       await action?.run()
       onDismiss(id)
-    })
+    }
   }
 
   function onDragStart() {
@@ -167,14 +161,12 @@ export function ToastItem({ toast, placement, dismissLabel, onDismiss, ref }: To
       )}
       {action !== undefined && (
         <motion.span layout="position" className={styles.control} {...appear}>
-          <BusyButton isBusy={isRunning} onClick={onAction}>
-            {action.label}
-          </BusyButton>
+          <Button action={runAction}>{action.label}</Button>
         </motion.span>
       )}
       {isHeld(toast) && status !== 'loading' && (
         <motion.span layout="position" className={styles.control} {...appear}>
-          <IconButton
+          <Button
             label={dismissLabel}
             icon={<Icon path="m4.5 4.5 9 9m0-9-9 9" />}
             onClick={() => onDismiss(id)}

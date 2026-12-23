@@ -1,9 +1,5 @@
 @layer λ.components {
-  .root {
-    position: relative;
-  }
-
-  /* Lays out its children as Button would, since it stands between them. */
+  /* Lays out its children as its parent would, since it stands between them. */
   .label {
     display: flex;
     align-items: inherit;
@@ -15,11 +11,11 @@
     > svg {
       flex-shrink: 0;
     }
-  }
 
-  /* Opacity keeps the size and the accessible name, unlike visibility. */
-  .root[aria-busy='true'] .label {
-    opacity: 0;
+    /* Opacity keeps the size and the accessible name, unlike visibility. */
+    &[data-busy] {
+      opacity: 0;
+    }
   }
 
   .spinner {
@@ -27,6 +23,7 @@
     inset: 0;
     display: grid;
     place-content: center;
+    pointer-events: none;
     transition:
       opacity var(--λ-motion-hover),
       scale var(--λ-motion-glide);

@@ -1,6 +1,6 @@
 'use client'
 
-import { ActionButton, ErrorBoundary, RetryButton, Stack, Text } from '@studiolambda/design'
+import { Button, ErrorBoundary, Stack, Text } from '@studiolambda/design'
 
 function publish() {
   return new Promise<void>(function (_resolve, reject) {
@@ -8,16 +8,16 @@ function publish() {
   })
 }
 
-export function ActionButtonFailure() {
+export function ButtonFailure() {
   return (
     <ErrorBoundary
       fallback={
         <Stack direction="row" gap="medium">
           <Text>Your post was not published.</Text>
-          <RetryButton>Go back</RetryButton>
+          <Button command="--retry">Go back</Button>
         </Stack>
       }>
-      <ActionButton action={publish}>Publish</ActionButton>
+      <Button action={publish}>Publish</Button>
     </ErrorBoundary>
   )
 }

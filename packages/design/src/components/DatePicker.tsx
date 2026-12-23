@@ -1,9 +1,9 @@
 'use client'
 
 import { useId, useRef, type ChangeEvent, type ComponentProps } from 'react'
+import { Button } from 'design:components/Button'
 import { Calendar } from 'design:components/Calendar'
 import { Icon } from 'design:components/Icon'
-import { IconButton } from 'design:components/IconButton'
 import { Input } from 'design:components/Input'
 import { Popover } from 'design:components/Popover'
 import { useCalendarPopover } from 'design:hooks/useCalendarPopover'
@@ -172,7 +172,7 @@ export function DatePicker({
         value={resolvedValue}
         onChange={onInput}
       />
-      <IconButton
+      <Button
         className={styles.button}
         label={openLabel}
         aria-haspopup="dialog"

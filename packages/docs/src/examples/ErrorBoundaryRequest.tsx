@@ -1,15 +1,7 @@
 'use client'
 
 import { use, useState } from 'react'
-import {
-  Button,
-  ErrorBoundary,
-  RetryButton,
-  Reveal,
-  Skeleton,
-  Stack,
-  Text,
-} from '@studiolambda/design'
+import { Button, ErrorBoundary, Reveal, Skeleton, Stack, Text } from '@studiolambda/design'
 
 function load(isOnline: boolean) {
   return new Promise<string>(function (resolve, reject) {
@@ -34,7 +26,9 @@ export function ErrorBoundaryRequest() {
           fallback={
             <Stack align="start" gap="small">
               <Text>The forecast did not load.</Text>
-              <RetryButton action={async () => setRequest(load(true))}>Try again</RetryButton>
+              <Button action={async () => setRequest(load(true))} command="--retry">
+                Try again
+              </Button>
             </Stack>
           }>
           <Reveal

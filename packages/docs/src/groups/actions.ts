@@ -1,7 +1,5 @@
-import { ActionButtonPage } from 'docs:pages/ActionButtonPage'
 import { ButtonPage } from 'docs:pages/ButtonPage'
 import { CommandPalettePage } from 'docs:pages/CommandPalettePage'
-import { IconButtonPage } from 'docs:pages/IconButtonPage'
 import { MenuPage } from 'docs:pages/MenuPage'
 import { type Group } from 'docs:catalogue'
 
@@ -12,20 +10,11 @@ export const actions: Group = {
     {
       title: 'Button',
       path: '/components/button/',
-      summary: 'Does something on this page.',
+      summary: 'Does something, and waits until it is done.',
       environment: 'server',
       preview: 'ButtonPreview',
       span: 2,
       Content: ButtonPage,
-    },
-    {
-      title: 'IconButton',
-      path: '/components/icon-button/',
-      summary: 'A button that is only an icon.',
-      environment: 'server',
-      preview: 'IconButtonPreview',
-      span: 2,
-      Content: IconButtonPage,
     },
     {
       title: 'Menu',
@@ -35,15 +24,6 @@ export const actions: Group = {
       preview: 'MenuPreview',
       span: 2,
       Content: MenuPage,
-    },
-    {
-      title: 'ActionButton',
-      path: '/components/action-button/',
-      summary: 'A button that waits for its action.',
-      environment: 'client',
-      preview: 'ActionButtonPreview',
-      span: 4,
-      Content: ActionButtonPage,
     },
     {
       title: 'CommandPalette',

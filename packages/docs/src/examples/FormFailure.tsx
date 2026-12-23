@@ -1,7 +1,7 @@
 'use client'
 
 import { useActionState } from 'react'
-import { Field, Form, Stack, SubmitButton, Text, Textarea } from '@studiolambda/design'
+import { Button, Field, Form, Stack, Text, Textarea } from '@studiolambda/design'
 
 interface Errors {
   readonly [name: string]: string
@@ -23,7 +23,7 @@ export function FormFailure() {
           <Textarea />
         </Field>
         <Text role="status">{errors.form}</Text>
-        <SubmitButton>Send</SubmitButton>
+        <Button type="submit">Send</Button>
       </Stack>
     </Form>
   )

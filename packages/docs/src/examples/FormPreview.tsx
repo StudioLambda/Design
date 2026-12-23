@@ -1,7 +1,7 @@
 'use client'
 
 import { useActionState } from 'react'
-import { Field, Form, Input, Stack, SubmitButton } from '@studiolambda/design'
+import { Button, Field, Form, Input, Stack } from '@studiolambda/design'
 
 interface Errors {
   readonly [name: string]: string
@@ -29,7 +29,9 @@ export function FormPreview() {
         <Field label="Username" name="username" hint="ada is taken." required>
           <Input autoComplete="off" defaultValue="ada" />
         </Field>
-        <SubmitButton variant="solid">Sign up</SubmitButton>
+        <Button type="submit" variant="solid">
+          Sign up
+        </Button>
       </Stack>
     </Form>
   )

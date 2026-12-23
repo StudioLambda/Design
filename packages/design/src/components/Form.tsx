@@ -50,7 +50,7 @@ export interface FormProps extends ComponentProps<'form'> {
  * Renders a native form that shows the errors of its action in the
  * matching Field components. After a failed submit it keeps what the
  * person typed and moves focus to the first invalid control. After one
- * that works, React resets the fields. Put a SubmitButton inside.
+ * that works, React resets the fields. Put a Button with `type="submit"` inside.
  *
  * The action goes to the native form as it is. So with a Server Function
  * the form also works before JavaScript loads. The page then renders
@@ -66,7 +66,7 @@ export interface FormProps extends ComponentProps<'form'> {
  *     <Field label="Email" name="email">
  *       <Input type="email" />
  *     </Field>
- *     <SubmitButton>Sign up</SubmitButton>
+ *     <Button type="submit">Sign up</Button>
  *   </Form>
  * )
  */

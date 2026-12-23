@@ -12,7 +12,25 @@ export function ButtonPage() {
         Use one solid button in each view, for the main action. Bare has no fill until it is
         hovered, so it suits the action that matters least.
       </Example>
-      <Example name="ButtonWithIcon" title="With an icon">
+      <Example name="ButtonAction" title="With an action">
+        The spinner shows at once, with no change of size. Until the promise settles, the button
+        keeps focus and ignores further presses.
+      </Example>
+      <Example name="ButtonFailure" title="When the action fails">
+        A rejected action reaches the nearest ErrorBoundary, which shows its fallback in place of
+        the button. Say what happened there. A button with the <code>--retry</code> command brings
+        the first one back.
+      </Example>
+      <Example name="ButtonSubmit" title="Sending a form">
+        With the type submit it stays busy while the action of the form around it runs, and the
+        Enter key cannot send the form twice.
+      </Example>
+      <Example name="ButtonIcon" title="Only an icon">
+        Pass the icon apart, with a label for screen readers. The button is then square, and bare
+        unless you say otherwise. The label names the action and not the icon: “Add photo”, never
+        “Plus”.
+      </Example>
+      <Example name="ButtonWithIcon" title="An icon and a label">
         Put the icon beside the label. The space between them is built in. Hide the icon from screen
         readers, since the label already names the button.
       </Example>
@@ -25,13 +43,28 @@ export function ButtonPage() {
         items={{
           variant: {
             type: "'solid' | 'soft' | 'bare' | 'danger'",
-            initial: "'soft'",
+            initial: "'soft', and 'bare' with an icon",
             text: 'Visual weight, from the strongest to the quietest. Use danger for what cannot be undone.',
+          },
+          action: {
+            type: '() => Promise<void>',
+            initial: 'none',
+            text: 'Runs in a transition when pressed. Until it settles, the button keeps focus and ignores further presses. It can be a Server Function.',
+          },
+          icon: {
+            type: 'ReactNode',
+            initial: 'none',
+            text: 'The icon, in place of children. Draw it in currentColor so that it follows the variant.',
+          },
+          label: {
+            type: 'string',
+            initial: 'none, and required with an icon',
+            text: 'Name of a button with an icon, for screen readers. It is not shown.',
           },
           command: {
             type: "'show-modal' | 'close' | 'request-close' | `--${string}`",
             initial: 'none',
-            text: 'What to do to the element named by commandFor, such as opening a dialog. It needs no JavaScript.',
+            text: 'What to do to the element named by commandFor, such as opening a dialog. It needs no JavaScript. With an action, it waits until that is done. The one for an ErrorBoundary is --retry, which needs no commandFor.',
           },
           commandFor: {
             type: 'string',

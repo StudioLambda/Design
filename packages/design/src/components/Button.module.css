@@ -1,5 +1,7 @@
 @layer λ.components {
   .root {
+    /* Contains the spinner that covers the label. */
+    position: relative;
     /* The fill in each state. A variant changes these and leaves the state rules alone. */
     --_rest: var(--λ-color-fill);
     --_hover: var(--λ-color-thumb);
@@ -11,7 +13,6 @@
     gap: var(--λ-space-small);
     min-height: var(--λ-size-target);
     padding-block: var(--λ-space-small);
-    /* A component that renders a Button sets --_padding-inline. IconButton does, to be square. */
     padding-inline: var(--_padding-inline, 18px);
     /* Shows only in forced colors, where the fill disappears. */
     border: 1px solid transparent;
@@ -48,7 +49,6 @@
         scale var(--λ-motion-press);
 
       @media (prefers-reduced-motion: no-preference) {
-        /* A component that renders a Button sets --_held-scale. IconButton does, being small. */
         scale: var(--_held-scale, 0.97);
       }
     }
@@ -67,6 +67,20 @@
       @media (forced-colors: active) {
         color: GrayText;
       }
+    }
+  }
+
+  /* Square. With ":where", the class of a caller still wins over it. */
+  .root:where([data-icon]) {
+    --_padding-inline: 0;
+    /* Being small, it has to shrink more to show it. */
+    --_held-scale: 0.94;
+
+    flex-shrink: 0;
+    width: var(--λ-size-target);
+
+    > * {
+      flex-shrink: 0;
     }
   }
 

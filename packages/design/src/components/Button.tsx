@@ -1,20 +1,18 @@
-import { type ComponentProps } from 'react'
+import { type ComponentProps, type ReactNode } from 'react'
+import { BusyButton } from 'design:components/BusyButton'
 import { joinClassNames } from 'design:joinClassNames'
 import styles from './Button.module.css'
 
 /**
- * Props for the Button component, extending the native button
- * attributes, including `ref`.
- *
- * @example
- * const props: ButtonProps = { variant: 'solid', children: 'Save' }
- * const view = <Button {...props} />
+ * Props that every Button takes, extending the native button attributes,
+ * including `ref`.
  */
-export interface ButtonProps extends ComponentProps<'button'> {
+export interface ButtonBaseProps extends ComponentProps<'button'> {
   /**
    * Visual weight of the button. Use one `solid` button per view, and
    * `bare` for a quiet one with no fill until it is hovered. `danger`
-   * is for what cannot be undone, such as deleting. Defaults to `soft`.
+   * is for what cannot be undone, such as deleting. Defaults to `soft`,
+   * and to `bare` with an `icon`.
    *
    * @example
    * const view = <Button variant="solid">Save</Button>
@@ -22,11 +20,33 @@ export interface ButtonProps extends ComponentProps<'button'> {
   readonly variant?: 'solid' | 'soft' | 'bare' | 'danger'
 
   /**
+   * Runs inside a transition when the button is pressed. The button shows
+   * a spinner and ignores presses until the promise settles. Accepts a
+   * Server Function. A rejection reaches the nearest error boundary. An
+   * `onClick` runs before it, and stops it with `preventDefault()`.
+   *
+   * @example
+   * const view = <Button action={save}>Save</Button>
+   */
+  readonly action?: () => Promise<void>
+
+  /**
    * What to do to the element named by `commandFor`, with no
    * JavaScript. The native attribute, which React does not type yet.
+   * With an `action` it waits until that is done, and does not happen
+   * when it fails.
+   *
+   * `--retry` needs no `commandFor`. It makes the ErrorBoundary around it
+   * try its content again, and throws outside of its `fallback`.
    *
    * @example
    * const view = <Button command="show-modal" commandFor="details">Details</Button>
+   *
+   * @example
+   * const view = <Button action={remove} command="close" commandFor="confirm">Delete</Button>
+   *
+   * @example
+   * const fallback = <Button command="--retry">Try again</Button>
    */
   readonly command?: 'show-modal' | 'close' | 'request-close' | `--${string}`
 
@@ -40,34 +60,113 @@ export interface ButtonProps extends ComponentProps<'button'> {
 }
 
 /**
- * Renders a native button. It has no state, so it renders on the
- * server and ships no JavaScript unless a client component uses it.
- * An icon goes in `children`, before or after the label. The `type` is
- * `button`, so pass `submit` for one that sends a form.
+ * Props of a Button with a text.
+ */
+interface ButtonTextProps {
+  readonly icon?: undefined
+  readonly label?: undefined
+}
+
+/**
+ * Props of a Button that shows only an icon.
+ */
+interface ButtonIconProps {
+  /**
+   * The icon to show in place of `children`, in a square button. Draw it
+   * in `currentColor` so that it follows the variant and the disabled
+   * state. An icon beside a text goes in `children` with it.
+   *
+   * @example
+   * const view = <Button label="Close" icon={<CloseIcon />} />
+   */
+  readonly icon: ReactNode
+
+  /**
+   * Accessible name of a button with an `icon`, which is not shown. Name
+   * the action and not the icon: `Close`, never `Cross`.
+   *
+   * @example
+   * const view = <Button label="Close" icon={<CloseIcon />} />
+   */
+  readonly label: string
+
+  readonly children?: undefined
+}
+
+/**
+ * Props for the Button component, extending the native button
+ * attributes, including `ref`. It has either `children`, or an `icon`
+ * with a `label`.
  *
- * `aria-disabled` looks the same as `disabled` and keeps focus, but the
- * caller has to ignore the press. With `aria-busy` as well, the button
- * looks at work and not unavailable.
+ * @example
+ * const props: ButtonProps = { variant: 'solid', children: 'Save' }
+ * const view = <Button {...props} />
+ */
+export type ButtonProps = ButtonBaseProps & (ButtonTextProps | ButtonIconProps)
+
+/**
+ * Renders a native button. It renders on the server, and ships JavaScript
+ * only when it has something to wait for:
  *
- * @param props - Native button attributes and the visual variant.
+ * - With an `action`, until the promise settles.
+ * - With `type="submit"`, while the action of the form around it runs.
+ *   That is a Form, or a plain `<form>` with an `action` function.
+ * - With the `--retry` command, until the content is ready or fails again.
+ *
+ * It then keeps its focus, size and accessible name under a spinner, and
+ * ignores presses. The `type` is `button`, so pass `submit` for one that
+ * sends a form.
+ *
+ * `aria-disabled` looks the same as `disabled` and keeps focus. In a
+ * button without any of the above, the caller has to ignore the press.
+ *
+ * @param props - Native button attributes, the variant and the action.
  *
  * @example
  * const view = <Button variant="solid">Save</Button>
+ *
+ * @example
+ * const view = <Button label="Close" icon={<CloseIcon />} />
+ *
+ * @example
+ * const view = (
+ *   <Form action={signUp}>
+ *     <Button type="submit" variant="solid">Sign up</Button>
+ *   </Form>
+ * )
  */
 export function Button({
-  variant = 'soft',
-  className,
-  type = 'button',
+  icon,
+  label,
+  variant = icon === undefined ? 'soft' : 'bare',
+  action,
+  command,
   commandFor,
+  type = 'button',
+  className,
+  children,
   ...props
 }: ButtonProps) {
+  const attributes = {
+    ...props,
+    type,
+    'className': joinClassNames(styles.root, className),
+    'aria-label': label ?? props['aria-label'],
+    'data-variant': variant,
+    'data-icon': icon === undefined ? undefined : true,
+  }
+
+  if (action !== undefined || type === 'submit' || (command === '--retry' && !commandFor)) {
+    return (
+      <BusyButton {...attributes} action={action} command={command} commandFor={commandFor}>
+        {icon ?? children}
+      </BusyButton>
+    )
+  }
+
   return (
-    <button
-      type={type}
-      className={joinClassNames(styles.root, className)}
-      data-variant={variant}
-      {...{ commandfor: commandFor }}
-      {...props}
-    />
+    <button {...attributes} {...{ command, commandfor: commandFor }}>
+      {icon ?? children}
+    </button>
   )
 }

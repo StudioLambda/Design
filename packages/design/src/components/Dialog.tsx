@@ -1,7 +1,8 @@
 import { useId, type ComponentProps, type ReactNode } from 'react'
+import { Button } from 'design:components/Button'
 import { DialogFallback } from 'design:components/DialogFallback'
 import { Heading } from 'design:components/Heading'
-import { IconButton } from 'design:components/IconButton'
+import { Icon } from 'design:components/Icon'
 import { joinClassNames } from 'design:joinClassNames'
 import styles from './Dialog.module.css'
 
@@ -91,24 +92,11 @@ export function Dialog({
         <Heading level={2} size="subhead" id={titleId} className={styles.title}>
           {title}
         </Heading>
-        <IconButton
+        <Button
           label={closeLabel}
           command="request-close"
           commandFor={resolvedId}
-          icon={
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 18 18"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.75"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true">
-              <path d="m4.5 4.5 9 9m0-9-9 9" />
-            </svg>
-          }
+          icon={<Icon path="m4.5 4.5 9 9m0-9-9 9" />}
         />
       </div>
       <div className={styles.body}>{children}</div>

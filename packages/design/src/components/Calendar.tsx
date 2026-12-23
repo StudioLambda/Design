@@ -2,8 +2,8 @@
 
 import { useId, useRef, useState, type KeyboardEvent } from 'react'
 import { flushSync } from 'react-dom'
+import { Button } from 'design:components/Button'
 import { Icon } from 'design:components/Icon'
-import { IconButton } from 'design:components/IconButton'
 import { useMonthMotion } from 'design:components/useMonthMotion'
 import {
   addDays,
@@ -183,7 +183,7 @@ export function Calendar({
   return (
     <div className={styles.root}>
       <div className={styles.header}>
-        <IconButton
+        <Button
           className={styles.arrow}
           label={previousLabel}
           onClick={() => moveMonth(-1)}
@@ -192,7 +192,7 @@ export function Calendar({
         <div id={titleId} className={styles.title} aria-live="polite">
           {monthFormat.format(toUtcDate(activeDate))}
         </div>
-        <IconButton
+        <Button
           className={styles.arrow}
           label={nextLabel}
           onClick={() => moveMonth(1)}

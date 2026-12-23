@@ -1,6 +1,6 @@
 'use client'
 
-import { Form, SubmitButton } from '@studiolambda/design'
+import { Button, Form } from '@studiolambda/design'
 
 function save() {
   return new Promise<void>(function (resolve) {
@@ -8,10 +8,12 @@ function save() {
   })
 }
 
-export function SubmitButtonPreview() {
+export function ButtonSubmit() {
   return (
     <Form action={save}>
-      <SubmitButton variant="solid">Save changes</SubmitButton>
+      <Button type="submit" variant="solid">
+        Save changes
+      </Button>
     </Form>
   )
 }

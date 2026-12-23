@@ -1,7 +1,7 @@
 import { describe, it, vi } from 'vitest'
 import { act, useState } from 'react'
+import { Button } from 'design:components/Button'
 import { ErrorBoundary } from 'design:components/ErrorBoundary'
-import { RetryButton } from 'design:components/RetryButton'
 import { mount } from 'design:test-helpers'
 
 describe('ErrorBoundary', function () {
@@ -31,7 +31,7 @@ describe('ErrorBoundary', function () {
     }
 
     const container = mount(
-      <ErrorBoundary fallback={<RetryButton>Try again</RetryButton>} onCatch={onCatch}>
+      <ErrorBoundary fallback={<Button command="--retry">Try again</Button>} onCatch={onCatch}>
         <Content />
       </ErrorBoundary>,
       { onTestFinished }
@@ -97,7 +97,12 @@ describe('ErrorBoundary', function () {
     }
 
     const container = mount(
-      <ErrorBoundary fallback={<RetryButton action={repair}>Try again</RetryButton>}>
+      <ErrorBoundary
+        fallback={
+          <Button action={repair} command="--retry">
+            Try again
+          </Button>
+        }>
         <Content />
       </ErrorBoundary>,
       { onTestFinished }
@@ -140,7 +145,7 @@ describe('ErrorBoundary', function () {
     const container = mount(
       <>
         <input />
-        <ErrorBoundary fallback={<RetryButton>Try again</RetryButton>}>
+        <ErrorBoundary fallback={<Button command="--retry">Try again</Button>}>
           <Content />
         </ErrorBoundary>
       </>,

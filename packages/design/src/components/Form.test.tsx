@@ -1,9 +1,9 @@
 import { describe, it } from 'vitest'
 import { act, useActionState, type ReactNode } from 'react'
+import { Button } from 'design:components/Button'
 import { Field } from 'design:components/Field'
 import { Form } from 'design:components/Form'
 import { Input } from 'design:components/Input'
-import { SubmitButton } from 'design:components/SubmitButton'
 import { mount } from 'design:test-helpers'
 
 type Errors = Record<string, ReactNode>
@@ -23,7 +23,7 @@ function SignUp({ submit }: SignUpProps) {
       <Field label="Email" name="email">
         <Input />
       </Field>
-      <SubmitButton>Sign up</SubmitButton>
+      <Button type="submit">Sign up</Button>
     </Form>
   )
 }

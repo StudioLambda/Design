@@ -4,7 +4,6 @@ import { FormPage } from 'docs:pages/FormPage'
 import { InlineEditPage } from 'docs:pages/InlineEditPage'
 import { InputPage } from 'docs:pages/InputPage'
 import { NumberFieldPage } from 'docs:pages/NumberFieldPage'
-import { SubmitButtonPage } from 'docs:pages/SubmitButtonPage'
 import { TagInputPage } from 'docs:pages/TagInputPage'
 import { TextareaPage } from 'docs:pages/TextareaPage'
 import { type Group } from 'docs:catalogue'
@@ -21,15 +20,6 @@ export const forms: Group = {
       preview: 'FormPreview',
       span: 4,
       Content: FormPage,
-    },
-    {
-      title: 'SubmitButton',
-      path: '/components/submit-button/',
-      summary: 'Sends the form around it.',
-      environment: 'client',
-      preview: 'SubmitButtonPreview',
-      span: 2,
-      Content: SubmitButtonPage,
     },
     {
       title: 'Field',
@@ -82,7 +72,7 @@ export const forms: Group = {
       summary: 'A text to change where it is.',
       environment: 'client',
       preview: 'InlineEditPreview',
-      span: 2,
+      span: 4,
       Content: InlineEditPage,
     },
     {

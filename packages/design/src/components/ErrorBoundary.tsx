@@ -2,7 +2,6 @@
 
 import {
   Component,
-  createContext,
   useImperativeHandle,
   useRef,
   ViewTransition,
@@ -11,13 +10,8 @@ import {
   type ReactNode,
   type RefObject,
 } from 'react'
+import { RetryContext } from 'design:components/RetryContext'
 import revealStyles from './Reveal.module.css'
-
-/**
- * Clears the failure of the nearest boundary. It is `null` outside the
- * fallback of an ErrorBoundary.
- */
-export const RetryContext = createContext<(() => void) | null>(null)
 
 /**
  * Props for the ErrorBoundary component, extending the native `div`
@@ -30,11 +24,11 @@ export const RetryContext = createContext<(() => void) | null>(null)
 export interface ErrorBoundaryProps extends ComponentProps<'div'> {
   /**
    * What to show in place of content that failed. Say what happened, and
-   * put a RetryButton in it when trying again can help. It is announced
-   * to screen readers as an alert.
+   * put a Button with the `--retry` command in it when trying again can
+   * help. It is announced to screen readers as an alert.
    *
    * @example
-   * const fallback = <Text>Not loaded. <RetryButton>Try again</RetryButton></Text>
+   * const fallback = <Button command="--retry">Try again</Button>
    * const view = <ErrorBoundary fallback={fallback}><Article /></ErrorBoundary>
    */
   readonly fallback: ReactNode
@@ -143,6 +137,9 @@ class Catcher extends Component<CatcherProps, { readonly hasFailed: boolean }> {
  * Suspense fallback and renders the content again in the browser, so put
  * a Suspense boundary around content that can fail there.
  *
+ * A promise that was rejected stays rejected. Give the button an `action`
+ * that replaces it, and the content renders again once that is done.
+ *
  * @param props - Native `div` attributes, the fallback and the reporter.
  *
  * @example
@@ -151,7 +148,7 @@ class Catcher extends Component<CatcherProps, { readonly hasFailed: boolean }> {
  *     fallback={
  *       <Stack align="start">
  *         <Text>The article did not load.</Text>
- *         <RetryButton>Try again</RetryButton>
+ *         <Button command="--retry">Try again</Button>
  *       </Stack>
  *     }>
  *     <Article />

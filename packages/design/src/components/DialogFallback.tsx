@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react'
 import { requestClose } from 'design:requestClose'
+import { runCommand } from 'design:runCommand'
 
 /**
  * Props for the DialogFallback component.
@@ -43,15 +44,7 @@ export function DialogFallback({ id }: DialogFallbackProps) {
           return
         }
 
-        const command = button.getAttribute('command')
-
-        if (command === 'show-modal' && !dialog.open) {
-          dialog.showModal()
-        } else if (command === 'close') {
-          dialog.close()
-        } else if (command === 'request-close') {
-          requestClose(dialog)
-        }
+        runCommand(dialog, button.getAttribute('command') ?? '', button)
       }
 
       function onPointerDown(event: PointerEvent) {

@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { IconButton, Menu, MenuItem } from '@studiolambda/design'
+import { Button, Menu, MenuItem } from '@studiolambda/design'
 
 function Icon({ path }: { readonly path: string }) {
   return (
@@ -23,7 +23,7 @@ export function MenuWithIcons() {
 
   return (
     <div>
-      <IconButton
+      <Button
         label="Go to"
         icon={<Icon path="M4 9v.01M9 9v.01M14 9v.01" />}
         popoverTarget={id}

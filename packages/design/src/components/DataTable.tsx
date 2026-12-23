@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion, MotionConfig } from 'motion/react'
 import {
+  startTransition,
   useId,
   useOptimistic,
   useRef,
@@ -10,10 +11,9 @@ import {
   type ComponentProps,
   type ReactNode,
 } from 'react'
-import { BusyButton } from 'design:components/BusyButton'
+import { Button } from 'design:components/Button'
 import { Checkbox } from 'design:components/Checkbox'
 import { Icon } from 'design:components/Icon'
-import { IconButton } from 'design:components/IconButton'
 import { Spinner } from 'design:components/Spinner'
 import { Table } from 'design:components/Table'
 import { useControlled } from 'design:hooks/useControlled'
@@ -407,8 +407,7 @@ export function DataTable({
   const [ownSort, setOwnSort] = useState(sort)
   const [loadedSort, setLoadingSort] = useOptimistic(sort)
   const [isSorting, startSorting] = useTransition()
-  const [isActing, startActing] = useTransition()
-  const [running, setRunning] = useOptimistic<string | undefined>(undefined)
+  const [isActing, setIsActing] = useOptimistic(false)
   const [selected, setSelected] = useControlled({
     value: selection,
     defaultValue: defaultSelection,
@@ -461,16 +460,10 @@ export function DataTable({
     rootReference.current?.querySelector('input')?.focus()
   }
 
-  function run({ label, action }: DataTableBulkAction) {
-    if (isActing) {
-      return
-    }
-
-    startActing(async function () {
-      setRunning(label)
-      await action(selected)
-      startActing(clear)
-    })
+  async function run({ action }: DataTableBulkAction) {
+    setIsActing(true)
+    await action(selected)
+    startTransition(clear)
   }
 
   return (
@@ -568,16 +561,15 @@ export function DataTable({
                 </motion.span>
                 <motion.span className={styles.actions} initial={{ y: 6 }} animate={{ y: 0 }}>
                   {bulkActions.map((bulkAction) => (
-                    <BusyButton
+                    <Button
                       key={bulkAction.label}
                       variant={bulkAction.variant === 'danger' ? 'danger' : 'bare'}
-                      isBusy={running === bulkAction.label}
                       aria-disabled={isActing}
-                      onClick={() => run(bulkAction)}>
+                      action={() => run(bulkAction)}>
                       {bulkAction.label}
-                    </BusyButton>
+                    </Button>
                   ))}
-                  <IconButton
+                  <Button
                     label={clearLabel}
                     icon={<Icon path="m4.5 4.5 9 9m0-9-9 9" />}
                     disabled={isActing}

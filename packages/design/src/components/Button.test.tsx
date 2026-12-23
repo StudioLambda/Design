@@ -1,6 +1,7 @@
 import { describe, it, vi } from 'vitest'
 import { act, Component, type ReactNode } from 'react'
-import { ActionButton } from 'design:components/ActionButton'
+import { Button } from 'design:components/Button'
+import { Dialog } from 'design:components/Dialog'
 import { mount } from 'design:test-helpers'
 
 class ErrorBoundary extends Component<{ readonly children: ReactNode }> {
@@ -15,7 +16,7 @@ class ErrorBoundary extends Component<{ readonly children: ReactNode }> {
   }
 }
 
-describe('ActionButton', function () {
+describe('Button', function () {
   it('stays busy and ignores presses until the action settles', async function ({
     expect,
     onTestFinished,
@@ -29,7 +30,7 @@ describe('ActionButton', function () {
       return promise
     }
 
-    const container = mount(<ActionButton action={action}>Save</ActionButton>, { onTestFinished })
+    const container = mount(<Button action={action}>Save</Button>, { onTestFinished })
     const button = container.querySelector('button')
 
     act(function () {
@@ -68,7 +69,7 @@ describe('ActionButton', function () {
 
     const container = mount(
       <ErrorBoundary>
-        <ActionButton action={action}>Save</ActionButton>
+        <Button action={action}>Save</Button>
       </ErrorBoundary>,
       { onTestFinished }
     )
@@ -90,9 +91,9 @@ describe('ActionButton', function () {
 
     const container = mount(
       <form onSubmit={onSubmit}>
-        <ActionButton type="submit" aria-disabled="true" action={action}>
+        <Button type="submit" aria-disabled="true" action={action}>
           Save
-        </ActionButton>
+        </Button>
       </form>,
       { onTestFinished }
     )
@@ -106,5 +107,30 @@ describe('ActionButton', function () {
     expect(action).not.toHaveBeenCalled()
     expect(onSubmit).not.toHaveBeenCalled()
     expect(button?.getAttribute('aria-disabled')).toBe('true')
+  })
+  it('closes its dialog once the action is done', async function ({ expect, onTestFinished }) {
+    const { promise, resolve } = Promise.withResolvers<void>()
+    const container = mount(
+      <Dialog id="confirm-delete" title="Delete the project?" open>
+        <Button action={() => promise} command="close" commandFor="confirm-delete">
+          Delete
+        </Button>
+      </Dialog>,
+      { onTestFinished }
+    )
+    const dialog = container.querySelector('dialog')
+
+    act(function () {
+      container.querySelector<HTMLElement>('[data-variant="soft"]')?.click()
+    })
+
+    expect(dialog?.open).toBe(true)
+
+    await act(async function () {
+      resolve()
+      await promise
+    })
+
+    expect(dialog?.open).toBe(false)
   })
 })

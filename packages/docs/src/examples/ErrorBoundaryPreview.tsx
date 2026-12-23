@@ -1,6 +1,6 @@
 'use client'
 
-import { ActionButton, ErrorBoundary, RetryButton, Stack, Text } from '@studiolambda/design'
+import { Button, ErrorBoundary, Stack, Text } from '@studiolambda/design'
 
 async function fail() {
   throw new Error('This was on purpose')
@@ -12,10 +12,10 @@ export function ErrorBoundaryPreview() {
       fallback={
         <Stack direction="row" gap="medium">
           <Text>Something went wrong.</Text>
-          <RetryButton>Try again</RetryButton>
+          <Button command="--retry">Try again</Button>
         </Stack>
       }>
-      <ActionButton action={fail}>Cause an error</ActionButton>
+      <Button action={fail}>Cause an error</Button>
     </ErrorBoundary>
   )
 }

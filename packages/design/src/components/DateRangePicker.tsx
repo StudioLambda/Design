@@ -1,10 +1,10 @@
 'use client'
 
 import { use, useId, useRef, type ComponentProps } from 'react'
+import { Button } from 'design:components/Button'
 import { Calendar } from 'design:components/Calendar'
 import { FieldContext } from 'design:components/FieldContext'
 import { Icon } from 'design:components/Icon'
-import { IconButton } from 'design:components/IconButton'
 import { Popover } from 'design:components/Popover'
 import { useCalendarPopover } from 'design:hooks/useCalendarPopover'
 import { useControlled } from 'design:hooks/useControlled'
@@ -244,7 +244,7 @@ export function DateRangePicker({
           value={end}
           onChange={(event) => setValue([start, event.currentTarget.value])}
         />
-        <IconButton
+        <Button
           className={styles.button}
           label={openLabel}
           aria-haspopup="dialog"

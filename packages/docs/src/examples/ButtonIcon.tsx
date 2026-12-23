@@ -1,4 +1,4 @@
-import { IconButton, Stack } from '@studiolambda/design'
+import { Button, Stack } from '@studiolambda/design'
 
 function PlusIcon() {
   return (
@@ -17,12 +17,12 @@ function PlusIcon() {
   )
 }
 
-export function IconButtonVariants() {
+export function ButtonIcon() {
   return (
     <Stack direction="row" gap="small">
-      <IconButton label="Add photo" icon={<PlusIcon />} />
-      <IconButton variant="soft" label="Add photo" icon={<PlusIcon />} />
-      <IconButton variant="solid" label="Add photo" icon={<PlusIcon />} />
+      <Button label="Add photo" icon={<PlusIcon />} />
+      <Button variant="soft" label="Add photo" icon={<PlusIcon />} />
+      <Button variant="solid" label="Add photo" icon={<PlusIcon />} />
     </Stack>
   )
 }
