@@ -43,10 +43,11 @@
     }
   }
 
-  /* Larger than the frame, which cuts off the soft edges of the blur. */
+  /* Larger than the frame, which cuts off the soft edges of the blur. A component that
+     renders an Image sets the variables. Lightbox does. */
   img.placeholder {
-    scale: 1.1;
-    filter: blur(var(--λ-blur-glass));
+    scale: var(--_preview-scale, 1.1);
+    filter: blur(var(--_preview-blur, var(--λ-blur-glass)));
   }
 
   .fallback {
