@@ -1,4 +1,5 @@
 import { DialogPage } from 'docs:pages/DialogPage'
+import { LightboxPage } from 'docs:pages/LightboxPage'
 import { PopoverPage } from 'docs:pages/PopoverPage'
 import { TooltipPage } from 'docs:pages/TooltipPage'
 import { type Group } from 'docs:catalogue'
@@ -33,6 +34,16 @@ export const overlays: Group = {
       preview: 'TooltipPreview',
       span: 2,
       Content: TooltipPage,
+    },
+    {
+      title: 'Lightbox',
+      path: '/components/lightbox/',
+      summary: 'Pictures at full size, each out of its place in the page.',
+      environment: 'client',
+      preview: 'LightboxPreview',
+      span: 6,
+      height: 208,
+      Content: LightboxPage,
     },
   ],
 }

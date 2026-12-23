@@ -108,7 +108,8 @@ A button answers within 100ms (`--λ-motion-press`) and comes back slower. Never
   `transition-delay`.
 - **What waits comes in softly and leaves softly**, such as the label of a busy button.
 - **Everything of one kind moves alike.** Chevrons turn with `--λ-motion-glide`, and every layer
-  over the page has the same veil and blur.
+  over the page has the same veil and blur. Only Lightbox covers the page, because nothing should
+  compete with a picture.
 
 ## Accessibility
 

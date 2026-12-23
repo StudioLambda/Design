@@ -1,0 +1,180 @@
+@layer λ.components {
+  /* Keeps the page still. The gutter keeps its width when a scrollbar goes away. */
+  :root:has(.dialog:modal) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
+
+  .root {
+    /* An Image has no width of its own, so it would collapse in a flex row. */
+    width: 100%;
+  }
+
+  /* As large as its picture, so that the whole of it takes the press and the focus. */
+  .root a:has(img) {
+    display: block;
+    border-radius: var(--λ-radius-photo);
+    cursor: zoom-in;
+  }
+
+  /* Opaque, and not the veil of the other layers: nothing competes with the picture. */
+  .dialog {
+    container-type: size;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: clip;
+    border: 0;
+    background: transparent;
+    color: var(--λ-color-ink);
+    transition: background-color var(--λ-motion-state);
+
+    &::backdrop {
+      background: none;
+    }
+
+    &[data-shown] {
+      background: var(--λ-color-bg);
+    }
+  }
+
+  .stage {
+    /* What is around the picture, and the bar below it. */
+    --_margin: var(--λ-space-huge);
+    --_bar: 64px;
+
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    padding-block-end: var(--_bar);
+    cursor: zoom-out;
+    /* A swipe belongs to the pictures. Two fingers still zoom. */
+    touch-action: pinch-zoom;
+    user-select: none;
+
+    /* From edge to edge, with the bar clear of it. */
+    @container (width < 700px) {
+      --_margin: 0px;
+      --_bar: 0px;
+    }
+  }
+
+  .frame {
+    /* How far another picture moves as it comes in. */
+    --_travel: 48px;
+    --_height: calc(100cqh - 2 * var(--_margin) - var(--_bar));
+
+    width: min(100cqw - 2 * var(--_margin), var(--_height) * var(--_ratio));
+    /* Over its link in the page. Lightbox.tsx measures the way there. */
+    clip-path: inset(var(--_crop-y, 0px) var(--_crop-x, 0px) round var(--λ-radius-photo));
+    scale: var(--_scale, 1);
+    translate: var(--_x, 0) var(--_y, 0);
+    transition:
+      clip-path var(--λ-motion-glide),
+      scale var(--λ-motion-glide),
+      translate var(--λ-motion-glide);
+
+    @container (width < 700px) {
+      --_height: calc(100cqh - 180px);
+    }
+
+    .dialog[data-shown] & {
+      /* With room at the sides, for a picture that comes in. */
+      clip-path: inset(0px calc(var(--_travel) * -1));
+      scale: 1;
+      translate: 0 0;
+    }
+
+    /* Fades where it would grow. */
+    @media (prefers-reduced-motion: reduce) {
+      clip-path: none;
+      scale: 1;
+      translate: 0 0;
+      opacity: 0;
+      transition: opacity var(--λ-motion-state);
+
+      .dialog[data-shown] & {
+        opacity: 1;
+      }
+    }
+
+    /* Another picture comes in from the side it is on. */
+    & > * {
+      /* The small file is large enough to show as it is. */
+      --_preview-blur: 0px;
+      --_preview-scale: 1;
+
+      &[data-direction='1'] {
+        --_from: var(--_travel);
+      }
+
+      &[data-direction='-1'] {
+        --_from: calc(var(--_travel) * -1);
+      }
+
+      &:not([data-direction='0']) {
+        animation: arrive var(--λ-motion-glide);
+
+        &:dir(rtl) {
+          --_side: -1;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          --_side: 0;
+        }
+      }
+    }
+  }
+
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      translate: calc(var(--_from) * var(--_side, 1)) 0;
+    }
+  }
+
+  .bar {
+    position: absolute;
+    inset: auto 0 calc(20px + env(safe-area-inset-bottom, 0px));
+    display: flex;
+    width: fit-content;
+    margin-inline: auto;
+    padding: 6px;
+    /* Shows only in forced colors, where the glass disappears. */
+    border: 1px solid transparent;
+    border-radius: var(--λ-radius-surface);
+    background: var(--λ-color-glass);
+    backdrop-filter: var(--λ-filter-glass);
+    box-shadow: var(--λ-shadow-glass);
+    opacity: 0;
+    transition: opacity var(--λ-motion-state);
+
+    .dialog[data-shown] > & {
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      background: var(--λ-color-bg);
+      backdrop-filter: none;
+    }
+
+    /* An arrow points to where it goes. */
+    & svg:dir(rtl) {
+      scale: -1 1;
+    }
+  }
+
+  /* Only for screen readers. */
+  .status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}

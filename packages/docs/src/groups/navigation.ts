@@ -3,6 +3,7 @@ import { HeaderPage } from 'docs:pages/HeaderPage'
 import { PaginationPage } from 'docs:pages/PaginationPage'
 import { SidebarPage } from 'docs:pages/SidebarPage'
 import { StepperPage } from 'docs:pages/StepperPage'
+import { TableOfContentsPage } from 'docs:pages/TableOfContentsPage'
 import { TabsPage } from 'docs:pages/TabsPage'
 import { type Group } from 'docs:catalogue'
 
@@ -14,7 +15,7 @@ export const navigation: Group = {
       title: 'Header',
       path: '/components/header/',
       summary: 'The bar of an app, always in view.',
-      environment: 'server',
+      environment: 'client',
       preview: 'HeaderPreview',
       span: 6,
       Content: HeaderPage,
@@ -64,6 +65,16 @@ export const navigation: Group = {
       preview: 'StepperPreview',
       span: 6,
       Content: StepperPage,
+    },
+    {
+      title: 'TableOfContents',
+      path: '/components/table-of-contents/',
+      summary: 'The headings of an article, and which one is being read.',
+      environment: 'client',
+      preview: 'TableOfContentsPreview',
+      span: 6,
+      height: 311,
+      Content: TableOfContentsPage,
     },
   ],
 }

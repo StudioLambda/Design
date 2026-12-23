@@ -1,6 +1,8 @@
 /* SidebarToggle looks the same, so it uses these classes too. */
 @layer λ.components {
   .root {
+    /* Contains the highlight of a Header. */
+    position: relative;
     display: flex;
     align-items: center;
     gap: var(--λ-space-small);

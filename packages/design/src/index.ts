@@ -54,6 +54,7 @@ export { InlineEdit, type InlineEditProps } from 'design:components/InlineEdit'
 export { Input, type InputProps } from 'design:components/Input'
 export { Item, type ItemProps } from 'design:components/Item'
 export { Kbd, type KbdProps } from 'design:components/Kbd'
+export { Lightbox, type LightboxProps } from 'design:components/Lightbox'
 export { Link, type LinkProps } from 'design:components/Link'
 export { LocalTime, type LocalTimeProps } from 'design:components/LocalTime'
 export { Marquee, type MarqueeProps } from 'design:components/Marquee'
@@ -91,6 +92,11 @@ export { Tab, type TabProps } from 'design:components/Tab'
 export { Table, type TableOrder, type TableProps, type TableRow } from 'design:components/Table'
 export { TableAction, type TableActionProps } from 'design:components/TableAction'
 export { TableBar, type TableBarProps } from 'design:components/TableBar'
+export {
+  TableOfContents,
+  type TableOfContentsHeading,
+  type TableOfContentsProps,
+} from 'design:components/TableOfContents'
 export { TableRows, type TableRowsProps } from 'design:components/TableRows'
 export { TableSelect, type TableSelectProps } from 'design:components/TableSelect'
 export { TableSort, type TableSortProps } from 'design:components/TableSort'

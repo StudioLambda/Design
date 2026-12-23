@@ -40,6 +40,113 @@
     }
   }
 
+  /* One in the middle, over those at its sides. The slides stay side by side, so the browser
+     still scrolls and snaps, and what is in them moves with the scroll. */
+  .root[data-overlap] {
+    container-type: inline-size;
+
+    .slides {
+      --_slide: calc(75cqi / var(--_columns));
+
+      grid-auto-columns: calc(var(--_slide) - var(--_space));
+      width: max-content;
+      /* The first and the last one reach the middle, and the shadows fit. */
+      padding-block: var(--λ-space-medium) calc(var(--λ-space-huge) + var(--λ-space-medium));
+      padding-inline: calc((100cqi - var(--_slide) + var(--_space)) / 2);
+      isolation: isolate;
+
+      > * {
+        scroll-snap-align: center;
+      }
+
+      @supports (animation-timeline: view()) {
+        /* From right to left, Chromium follows the wrong slide, so there they stay side by side. */
+        &:dir(ltr) {
+          --_space: 0px;
+
+          > *,
+          > * > * {
+            /* Not the shorthand: the build would put the timeline in it, which no browser takes. */
+            animation-timing-function: linear;
+            animation-fill-mode: both;
+            animation-timeline: --slide;
+            /* From three slides after the middle to three before it. */
+            animation-range: cover calc(50% - 3 * var(--_slide)) cover calc(50% + 3 * var(--_slide));
+          }
+
+          /* What is in a slide moves out of it, and takes the press where it is. */
+          > * {
+            z-index: 0;
+            view-timeline: --slide inline;
+            animation-name: raise;
+            pointer-events: none;
+          }
+
+          > * > * {
+            animation-name: gather;
+            pointer-events: auto;
+          }
+        }
+      }
+    }
+  }
+
+  @keyframes raise {
+    50% {
+      z-index: 30;
+    }
+  }
+
+  /* Every slide touches the next one, and the further it is the more it tucks in. */
+  @keyframes gather {
+    0% {
+      box-shadow: var(--λ-shadow-raise);
+      scale: 0.8;
+      translate: -52%;
+    }
+
+    16.667% {
+      scale: 0.8;
+      translate: -30%;
+    }
+
+    33.333% {
+      box-shadow: var(--λ-shadow-raise);
+      scale: 0.86;
+      translate: -10%;
+    }
+
+    50% {
+      box-shadow: var(--λ-shadow-lift);
+      scale: 1;
+      translate: 0;
+    }
+
+    66.667% {
+      box-shadow: var(--λ-shadow-raise);
+      scale: 0.86;
+      translate: 10%;
+    }
+
+    83.333% {
+      scale: 0.8;
+      translate: 30%;
+    }
+
+    100% {
+      box-shadow: var(--λ-shadow-raise);
+      scale: 0.8;
+      translate: 52%;
+    }
+  }
+
+  /* It never moves there, so there is nothing to pause. */
+  .controls > .toggle {
+    @media (prefers-reduced-motion: reduce) {
+      display: none;
+    }
+  }
+
   .controls {
     display: flex;
     align-items: center;
