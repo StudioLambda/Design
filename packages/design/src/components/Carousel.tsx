@@ -61,7 +61,7 @@ export interface CarouselProps extends ComponentProps<'div'> {
    * How long each slide stays before the next one comes, in milliseconds.
    * It adds a button to pause. After the last slide it starts again.
    *
-   * It waits while the pointer or the focus is on it, while it is touched,
+   * It waits while the pointer or the focus of the keyboard is on it, while it is touched,
    * and while nobody can see it. It never moves for someone who prefers
    * reduced motion. Defaults to none, which only moves when asked to.
    *
@@ -204,10 +204,11 @@ export function Carousel({
   }, [])
 
   const goOn = useEffectEvent(function () {
+    const focused = root.current?.querySelector(':focus-visible') ?? null
     const isHeld =
       root.current?.matches(':hover') ||
       // Its own button does not hold it, or it could not start while that has the focus.
-      (root.current?.contains(document.activeElement) && document.activeElement !== toggle.current)
+      (focused !== null && focused !== toggle.current)
 
     if (!isHeld && isVisible(root.current)) {
       goTo(isEnd ? 1 : view.last + 1)
