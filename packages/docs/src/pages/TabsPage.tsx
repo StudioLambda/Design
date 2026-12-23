@@ -10,8 +10,8 @@ export function TabsPage() {
     <>
       <Example name="TabsSlowPanel" title="A slow panel">
         The tab shows as selected at once. If its panel suspends, the one before it stays until the
-        next is ready, and the two move in the direction of the change. A hidden panel keeps its
-        state, such as text typed into a field.
+        next is ready, and a spinner slides into the new tab. The two panels then move in the
+        direction of the change. A hidden panel keeps its state, such as text typed into a field.
       </Example>
       <Example name="TabsOverflow" title="More than fit">
         The bar scrolls sideways and keeps the selected tab in view. The arrow keys skip a disabled

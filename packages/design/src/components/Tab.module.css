@@ -47,4 +47,60 @@
       }
     }
   }
+
+  /* Slides out from behind the label, towards the start, and back in once the panel is there.
+     The tab grows and shrinks with it. */
+  .spinner {
+    --_behind: 100%;
+
+    display: flex;
+    width: 0;
+    /* Takes back the gap of the tab. */
+    margin-inline-end: calc(var(--λ-space-small) * -1);
+    overflow: clip;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      width var(--λ-motion-glide),
+      margin-inline-end var(--λ-motion-glide),
+      opacity var(--λ-motion-hover),
+      visibility var(--λ-motion-hover);
+
+    &:dir(rtl) {
+      --_behind: -100%;
+    }
+
+    > * {
+      translate: var(--_behind);
+      transition: translate var(--λ-motion-glide);
+    }
+
+    .root[aria-busy='true'] > & {
+      width: 1em;
+      margin-inline-end: 0;
+      opacity: 1;
+      visibility: visible;
+      /* The same wait as the panel, so a fast change shows nothing. */
+      transition-delay: 300ms;
+
+      > * {
+        translate: 0;
+        transition-delay: 300ms;
+      }
+    }
+
+    /* The room is made at once, and the spinner only fades. */
+    @media (prefers-reduced-motion: reduce) {
+      transition:
+        width 0s,
+        margin-inline-end 0s,
+        opacity var(--λ-motion-hover),
+        visibility var(--λ-motion-hover);
+
+      > * {
+        translate: 0;
+        transition: none;
+      }
+    }
+  }
 }
