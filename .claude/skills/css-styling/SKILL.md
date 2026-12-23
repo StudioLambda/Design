@@ -72,7 +72,7 @@ when the component still works without it. Check status at [webstatus.dev](https
 ## Held controls
 
 A control changes shape while it is held, and finishes the change when it is let go: the thumb of a
-switch stretches towards where it will go, and a button sinks. Do it in CSS with `:active` and `--λ-motion-glide`. Leaving
+switch stretches towards where it will go, and a button shrinks a little. Do it in CSS with `:active` and `--λ-motion-glide`. Leaving
 with the pointer undoes it, and reduced motion leaves it out. `Choice.module.css` has the pattern.
 
 A button answers within 100ms (`--λ-motion-press`) and comes back slower. Never undo a scale with

@@ -26,7 +26,6 @@
     transition:
       background-color var(--λ-motion-hover),
       color var(--λ-motion-hover),
-      box-shadow var(--λ-motion-hover),
       scale var(--λ-motion-hover);
 
     > svg {
@@ -39,15 +38,13 @@
       }
     }
 
-    /* It sinks quickly under the press, and comes back slower. It stays down until
+    /* It shrinks quickly under the press, and comes back slower. It stays down until
        it is let go: with ":hover" as well, it would shrink away from a pointer at
        its edge and flicker. */
     &:active:not(:disabled, [aria-disabled='true']) {
       background: var(--_press);
-      box-shadow: var(--λ-shadow-press);
       transition:
         background-color var(--λ-motion-press),
-        box-shadow var(--λ-motion-press),
         scale var(--λ-motion-press);
 
       @media (prefers-reduced-motion: no-preference) {

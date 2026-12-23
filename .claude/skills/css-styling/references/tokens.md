@@ -56,7 +56,6 @@ main breakpoint is 700px. Components use container queries instead.
   0 2px 4px light-dark(rgb(0 0 0 / 0.06), rgb(0 0 0 / 0.4)),
   0 22px 48px -14px light-dark(rgb(0 0 0 / 0.24), rgb(0 0 0 / 0.8));
 
---λ-shadow-press: inset 0 1px 2px light-dark(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.35));
 --λ-shadow-glass:
   inset 0 0 0 0.5px var(--λ-color-lip), inset 0 1px 0 var(--λ-color-lip),
   0 1px 2px rgb(0 0 0 / 0.14), 0 16px 40px -8px rgb(0 0 0 / 0.32);
