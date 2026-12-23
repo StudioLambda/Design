@@ -1,0 +1,23 @@
+@layer λ.components {
+  .root {
+    position: relative;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* Each digit is a box of its own, so without this the order would turn around in a text
+     from right to left. */
+  .digits {
+    display: inline-block;
+    direction: ltr;
+  }
+
+  /* What screen readers and find in page get. */
+  .label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+}

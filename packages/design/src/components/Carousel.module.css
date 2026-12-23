@@ -1,0 +1,60 @@
+@layer λ.components {
+  .root {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--λ-space-small);
+    /* What scrolls has no width of its own, so it would collapse in a flex row. */
+    width: 100%;
+  }
+
+  /* An element and an attribute of ScrollArea more, so the order does not matter. */
+  .root > .scroller {
+    scroll-snap-type: inline mandatory;
+    scrollbar-width: none;
+
+    @media (prefers-reduced-motion: no-preference) {
+      scroll-behavior: smooth;
+    }
+  }
+
+  .slides {
+    /* How much of the next slide shows. ScrollArea fades most of it. */
+    --_peek: var(--λ-space-huge);
+    --_space: var(--λ-space-medium);
+
+    display: grid;
+    grid-auto-columns: calc((100% - var(--_peek)) / var(--_columns) - var(--_space));
+    grid-auto-flow: column;
+    gap: var(--_space);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    > * {
+      min-width: 0;
+      scroll-snap-align: start;
+    }
+
+    > :last-child {
+      scroll-snap-align: end;
+    }
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: end;
+
+    /* An arrow points to where it goes. */
+    & svg:dir(rtl) {
+      scale: -1 1;
+    }
+  }
+
+  .position {
+    margin-inline-end: auto;
+    color: var(--λ-color-soft);
+    font-size: var(--λ-text-small);
+    font-variant-numeric: tabular-nums;
+  }
+}

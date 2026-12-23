@@ -1,0 +1,12 @@
+@layer λ.components {
+  .root {
+    display: inline-grid;
+  }
+
+  /* The text that leaves and the one that enters share one place. */
+  .face {
+    grid-area: 1 / 1;
+    text-align: center;
+    white-space: pre;
+  }
+}

@@ -19,10 +19,4 @@
       forced-color-adjust: none;
     }
   }
-
-  /* The digits that leave and those that enter share one place. */
-  .digits {
-    grid-area: 1 / 1;
-    text-align: center;
-  }
 }
