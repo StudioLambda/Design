@@ -14,6 +14,7 @@ setting `color-scheme` on any element.
 | ------------------- | ------------------------- | ------------------------- | ---------------------------------- |
 | `--λ-color-bg`      | `#fff`                    | `#151515`                 | Page                               |
 | `--λ-color-panel`   | `#fff`                    | `#1f1f1f`                 | Raised surface                     |
+| `--λ-color-floor`   | `#f4f4f4`                 | `#0e0e0e`                 | Recessed surface                   |
 | `--λ-color-ink`     | `#111`                    | `#f5f5f5`                 | Text, icons, focus, selected fill  |
 | `--λ-color-soft`    | `rgb(0 0 0 / 0.6)`        | `rgb(255 255 255 / 0.64)` | Secondary text                     |
 | `--λ-color-hover`   | `rgb(0 0 0 / 0.04)`       | `rgb(255 255 255 / 0.06)` | Hover on a bare item               |

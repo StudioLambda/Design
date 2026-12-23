@@ -63,6 +63,7 @@ export { TabsList, type TabsListProps } from 'design:components/TabsList'
 export { TabsPanel, type TabsPanelProps } from 'design:components/TabsPanel'
 export { Text, type TextProps } from 'design:components/Text'
 export { Textarea, type TextareaProps } from 'design:components/Textarea'
+export { Tile, type TileProps } from 'design:components/Tile'
 export { toast } from 'design:components/toast'
 export { Toaster, type ToasterProps } from 'design:components/Toaster'
 export {

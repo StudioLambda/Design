@@ -30,8 +30,7 @@ export interface StageProps {
  * @param props - What to display, and how.
  */
 export function Stage({ Preview, hasThemes = false, name }: StageProps) {
-  const style: CSSProperties | undefined =
-    name === undefined ? undefined : { viewTransitionName: name, viewTransitionClass: 'stage' }
+  const style = name === undefined ? undefined : toStageStyle(name)
 
   if (!hasThemes) {
     return (
@@ -53,4 +52,14 @@ export function Stage({ Preview, hasThemes = false, name }: StageProps) {
       </div>
     </div>
   )
+}
+
+/**
+ * Lets a surface move into the one with the same name on another page.
+ *
+ * @param name - Name of the stage, unique on every page.
+ * @returns The style for the surface.
+ */
+export function toStageStyle(name: string): CSSProperties {
+  return { viewTransitionName: name, viewTransitionClass: 'stage' }
 }
