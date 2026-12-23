@@ -19,6 +19,11 @@ export function LinkPage() {
             initial: "'inline'",
             text: 'Whether it sits in a line of text or on its own.',
           },
+          interestFor: {
+            type: 'string',
+            initial: 'none',
+            text: 'The id of a Popover to show on hover and on keyboard focus.',
+          },
         }}
       />
     </>

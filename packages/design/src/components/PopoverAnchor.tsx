@@ -3,6 +3,13 @@
 import { useEffect } from 'react'
 import { followAnchor } from 'design:followAnchor'
 import { growFromAnchor } from 'design:growFromAnchor'
+import { showOnInterest, type InterestGroup } from 'design:showOnInterest'
+
+/**
+ * All popovers that a link shows, since only one of them does at a time.
+ * They are apart from the tooltips, which can be on something inside one.
+ */
+const previews: InterestGroup = { closedAt: -Infinity }
 
 /**
  * Props for the PopoverAnchor component.
@@ -17,7 +24,8 @@ export interface PopoverAnchorProps {
 /**
  * Renders nothing, and ties a popover to its opener: the panel grows out
  * of it, and stays beside it in a browser without anchor positioning. It
- * is apart from Popover, so that Popover itself renders on the server.
+ * also shows it for a Link with `interestFor` where the browser does
+ * not. It is apart from Popover, so that Popover itself renders on the server.
  */
 export function PopoverAnchor({ id }: PopoverAnchorProps) {
   useEffect(
@@ -35,8 +43,14 @@ export function PopoverAnchor({ id }: PopoverAnchorProps) {
 
       popover?.addEventListener('toggle', onToggle)
 
+      const stop =
+        popover === null || 'interestForElement' in HTMLAnchorElement.prototype
+          ? undefined
+          : showOnInterest(popover, `[interestfor="${CSS.escape(id)}"]`, previews)
+
       return function () {
         popover?.removeEventListener('toggle', onToggle)
+        stop?.()
       }
     },
     [id]
@@ -51,7 +65,9 @@ export function PopoverAnchor({ id }: PopoverAnchorProps) {
  * the one that has the focus.
  */
 function findOpener(event: ToggleEvent, id: string) {
-  const buttons = [...document.querySelectorAll(`[popovertarget="${CSS.escape(id)}"]`)]
+  const name = CSS.escape(id)
+  const selector = `[popovertarget="${name}"], [interestfor="${name}"]`
+  const buttons = [...document.querySelectorAll(selector)]
 
   return (
     event.source ??

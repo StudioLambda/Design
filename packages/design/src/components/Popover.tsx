@@ -25,6 +25,10 @@ export interface PopoverProps extends ComponentProps<'div'> {}
  * `showPopover({ source })` on its `ref`. Either one makes the opener
  * its anchor. Escape and a press outside close it.
  *
+ * A Link with `interestFor` shows it on hover and on keyboard focus, for a
+ * preview of where the link goes. Touch may never show that one, so it only
+ * adds to what the link already says.
+ *
  * @param props - Native `div` attributes.
  *
  * @example
@@ -32,6 +36,14 @@ export interface PopoverProps extends ComponentProps<'div'> {}
  *   <>
  *     <Button popoverTarget="filters">Filters</Button>
  *     <Popover id="filters">Only open issues</Popover>
+ *   </>
+ * )
+ *
+ * @example
+ * const view = (
+ *   <>
+ *     <Link href="/ada/" interestFor="ada">Ada</Link>
+ *     <Popover id="ada">Writes about looms.</Popover>
  *   </>
  * )
  */
