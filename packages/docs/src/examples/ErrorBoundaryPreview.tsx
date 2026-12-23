@@ -2,7 +2,7 @@
 
 import { ActionButton, ErrorBoundary, RetryButton, Stack, Text } from '@studiolambda/design'
 
-function fail() {
+async function fail() {
   throw new Error('This was on purpose')
 }
 

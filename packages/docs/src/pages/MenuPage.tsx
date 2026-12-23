@@ -26,9 +26,9 @@ export function MenuPage() {
         element="a"
         items={{
           action: {
-            type: '() => void | Promise<void>',
+            type: '() => Promise<void>',
             initial: 'none',
-            text: 'Runs in a transition when the item is chosen, once the menu has closed. It can be a Server Function.',
+            text: 'Runs in a transition when the item is chosen, once the menu has closed. The item cannot be chosen again until the promise settles. It can be a Server Function.',
           },
           disabled: {
             type: 'boolean',

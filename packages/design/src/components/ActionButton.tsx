@@ -15,13 +15,14 @@ import { type ButtonProps } from 'design:components/Button'
  */
 export interface ActionButtonProps extends Omit<ButtonProps, 'onClick'> {
   /**
-   * Runs inside a transition when the button is pressed. Accepts a
-   * Server Function. A rejection reaches the nearest error boundary.
+   * Runs inside a transition when the button is pressed. The button
+   * ignores presses until the promise settles. Accepts a Server
+   * Function. A rejection reaches the nearest error boundary.
    *
    * @example
    * const view = <ActionButton action={save}>Save</ActionButton>
    */
-  readonly action: () => void | Promise<void>
+  readonly action: () => Promise<void>
 }
 
 /**

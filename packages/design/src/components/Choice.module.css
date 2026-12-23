@@ -16,7 +16,7 @@
     --_held: 0;
 
     @media (prefers-reduced-motion: no-preference) {
-      &:active:not(:has(:disabled)) {
+      &:active:not(:has(:disabled, [aria-disabled='true'])) {
         --_held: 1;
 
         @media (hover: hover) {
@@ -28,7 +28,7 @@
     }
 
     @media (hover: hover) {
-      &:hover:not(:has(:disabled)) {
+      &:hover:not(:has(:disabled, [aria-disabled='true'])) {
         --_rest: var(--λ-color-fill);
       }
     }

@@ -23,7 +23,7 @@ export interface MenuItemProps extends Omit<ComponentProps<'a'>, 'onClick'> {
    * @example
    * const view = <MenuItem action={archive}>Archive</MenuItem>
    */
-  readonly action?: () => void | Promise<void>
+  readonly action?: () => Promise<void>
 
   /**
    * Whether the item cannot be chosen now. It stays in view, and the

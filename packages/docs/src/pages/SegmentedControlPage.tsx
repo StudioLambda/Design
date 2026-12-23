@@ -40,9 +40,9 @@ export function SegmentedControlPage() {
             text: 'Called with every new value, and not with an event.',
           },
           action: {
-            type: '(value: string) => void | Promise<void>',
+            type: '(value: string) => Promise<void>',
             initial: 'none',
-            text: 'Runs in a transition with each value the visitor picks. It can be a Server Function.',
+            text: 'Runs in a transition with each value the visitor picks. No other can be picked until the promise settles. It can be a Server Function.',
           },
         }}
       />

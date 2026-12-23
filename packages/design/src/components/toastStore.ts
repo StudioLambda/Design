@@ -82,9 +82,9 @@ export interface ToastAction {
   readonly label: string
 
   /**
-   * Runs when it is pressed. It may be a Server Function.
+   * Runs once, when it is pressed. It may be a Server Function.
    */
-  readonly run: () => void | Promise<void>
+  readonly run: () => Promise<void>
 }
 
 /**

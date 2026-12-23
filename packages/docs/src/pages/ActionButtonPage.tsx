@@ -16,7 +16,7 @@ export function ActionButtonPage() {
         element="button"
         items={{
           action: {
-            type: '() => void | Promise<void>',
+            type: '() => Promise<void>',
             text: 'Runs in a transition when pressed. Until it settles, the button keeps focus and ignores further presses. It can be a Server Function.',
           },
           variant: {

@@ -1,7 +1,7 @@
 'use client'
 
 import { startTransition, useRef, useState, type MouseEvent, type Ref } from 'react'
-import { AnimatePresence, motion, type PanInfo } from 'motion/react'
+import { AnimatePresence, motion, useIsPresent, type PanInfo } from 'motion/react'
 import { Button } from 'design:components/Button'
 import { IconButton } from 'design:components/IconButton'
 import { Spinner } from 'design:components/Spinner'
@@ -60,12 +60,18 @@ export interface ToastItemProps {
 export function ToastItem({ toast, placement, dismissLabel, onDismiss, ref }: ToastItemProps) {
   const { id, title, description, status, action, progress, count } = toast
   const wasDragged = useRef(false)
+  const isPresent = useIsPresent()
   // Where a swipe was heading, so the toast leaves that way and does not turn back.
   const [swipe, setSwipe] = useState<{ readonly x: number; readonly y: number }>()
   const edge = placement === 'top' ? -1 : 1
   const away = { opacity: 0, scale: 0.9, y: edge * 32 }
 
   function onAction() {
+    // It can still be pressed while it fades out.
+    if (!isPresent) {
+      return
+    }
+
     onDismiss(id)
 
     startTransition(async function () {

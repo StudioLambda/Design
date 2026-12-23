@@ -47,7 +47,7 @@ describe('toast store', function () {
     const { store, getToasts } = setup({ onTestFinished })
 
     store.show('Not saved', { status: 'error' })
-    store.show('Post archived', { action: { label: 'Undo', run() {} } })
+    store.show('Post archived', { action: { label: 'Undo', async run() {} } })
     store.show('Link copied')
 
     expect(getToasts().map((toast) => toast.title)).toEqual([

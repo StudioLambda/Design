@@ -47,7 +47,10 @@ native inputs and `name`. They also accept `value` with a change handler.
 
 ## 4. Run async work in transitions
 
-- A callback that runs inside a transition is named `action`, or ends in `Action`. It may be async.
+- A callback that runs inside a transition is named `action`, or ends in `Action`. It returns a promise,
+  `() => Promise<void>`, so that the component knows when the work ends.
+- **One action at a time.** Until the promise settles, the control ignores every press and change, so
+  nothing runs twice. A list of actions blocks the one that runs, and leaves the others.
 - The component owns the `useTransition`, and shows it through `aria-busy` or `data-pending`.
 - Keep the control focusable while busy: `aria-disabled` plus an early return, since `disabled` drops
   focus.

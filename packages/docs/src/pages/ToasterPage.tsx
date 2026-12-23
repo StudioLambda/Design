@@ -38,7 +38,7 @@ export function ToasterPage() {
           },
           description: { type: 'string', initial: 'none', text: 'A second line.' },
           action: {
-            type: '{ label: string, run: () => void | Promise<void> }',
+            type: '{ label: string, run: () => Promise<void> }',
             initial: 'none',
             text: 'A button that dismisses the toast and then runs in a transition. The toast waits for the person.',
           },

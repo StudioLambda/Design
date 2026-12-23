@@ -35,19 +35,15 @@ describe('ActionSwitch', function () {
     expect(input?.getAttribute('aria-busy')).toBe('false')
   })
 
-  it('saves presses in order and shows the last one meanwhile', async function ({
-    expect,
-    onTestFinished,
-  }) {
-    const saves: { readonly value: boolean; readonly finish: () => void }[] = []
+  it('ignores presses until the save settles', async function ({ expect, onTestFinished }) {
+    const { promise, resolve } = Promise.withResolvers<void>()
+    const saves: boolean[] = []
 
     function Setting() {
       const [isPublic, setIsPublic] = useState(false)
 
       async function save(value: boolean) {
-        const { promise, resolve } = Promise.withResolvers<void>()
-
-        saves.push({ value, finish: resolve })
+        saves.push(value)
         await promise
         setIsPublic(value)
       }
@@ -70,21 +66,19 @@ describe('ActionSwitch', function () {
       input?.click()
     })
 
-    expect(saves.map((save) => save.value)).toEqual([true])
-    expect(input?.checked).toBe(false)
+    expect(saves).toEqual([true])
+    expect(input?.checked).toBe(true)
 
     await act(async function () {
-      saves[0]?.finish()
+      resolve()
     })
 
-    expect(saves.map((save) => save.value)).toEqual([true, false])
-    expect(input?.checked).toBe(false)
+    expect(input?.checked).toBe(true)
 
     await act(async function () {
-      saves[1]?.finish()
+      input?.click()
     })
 
-    expect(input?.checked).toBe(false)
-    expect(input?.getAttribute('aria-busy')).toBe('false')
+    expect(saves).toEqual([true, false])
   })
 })

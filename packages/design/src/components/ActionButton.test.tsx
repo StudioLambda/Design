@@ -85,7 +85,7 @@ describe('ActionButton', function () {
     expect,
     onTestFinished,
   }) {
-    const action = vi.fn<() => void>()
+    const action = vi.fn<() => Promise<void>>()
     const onSubmit = vi.fn<() => void>()
 
     const container = mount(

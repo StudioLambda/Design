@@ -16,7 +16,7 @@ export function MenuPreview() {
         <MenuItem href="/">Go to the overview</MenuItem>
         <MenuItem disabled>Move</MenuItem>
         <Separator />
-        <MenuItem action={() => setIsArchived(!isArchived)}>
+        <MenuItem action={async () => setIsArchived(!isArchived)}>
           {isArchived ? 'Restore' : 'Archive'}
         </MenuItem>
       </Menu>

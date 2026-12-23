@@ -110,13 +110,13 @@ export interface SegmentedControlProps extends Omit<
   /**
    * Runs inside a transition with each value the visitor picks. The
    * choice shows at once, and the control has `aria-busy` until the
-   * action settles. Another option can be picked meanwhile. Accepts a
-   * Server Function. A rejection reaches the nearest error boundary.
+   * promise settles. No other option can be picked meanwhile. Accepts
+   * a Server Function. A rejection reaches the nearest error boundary.
    *
    * @example
    * const view = <SegmentedControl options={ranges} action={saveRange} />
    */
-  readonly action?: (value: string) => void | Promise<void>
+  readonly action?: (value: string) => Promise<void>
 }
 
 /**
@@ -166,6 +166,11 @@ export function SegmentedControl({
   function onSelect(event: ChangeEvent<HTMLInputElement>) {
     const next = event.currentTarget.value
 
+    // React puts a controlled input back when its change is ignored.
+    if (isPending) {
+      return
+    }
+
     if (action === undefined) {
       setCurrentValue(next)
 
@@ -193,6 +198,7 @@ export function SegmentedControl({
             name={name ?? id}
             value={option.value}
             disabled={option.disabled}
+            aria-disabled={isPending || undefined}
             checked={option.value === selectedValue}
             onChange={onSelect}
           />

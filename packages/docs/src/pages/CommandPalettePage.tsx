@@ -17,7 +17,7 @@ export function CommandPalettePage() {
         items={{
           groups: {
             type: 'readonly { title: string; commands: readonly Command[] }[]',
-            text: 'What there is to search. A command has a label, an optional hint for its shortcut, and either an href or an action. An action runs in a transition after the palette closes.',
+            text: 'What there is to search. A command has a label, an optional hint for its shortcut, and either an href or an action. An action returns a promise, and runs in a transition after the palette closes. Its command cannot be chosen again until it settles.',
           },
           shortcut: {
             type: 'string',

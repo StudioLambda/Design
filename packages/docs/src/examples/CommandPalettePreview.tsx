@@ -15,8 +15,8 @@ const groups = [
   {
     title: 'Page',
     commands: [
-      { label: 'Print', action: () => window.print() },
-      { label: 'Go to the top', hint: 'Home', action: () => window.scrollTo(0, 0) },
+      { label: 'Print', action: async () => window.print() },
+      { label: 'Go to the top', hint: 'Home', action: async () => window.scrollTo(0, 0) },
     ],
   },
 ]

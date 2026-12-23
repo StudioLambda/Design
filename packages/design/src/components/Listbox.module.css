@@ -50,8 +50,13 @@
       outline-offset: -2px;
     }
 
-    &:active {
+    &:active:not([aria-disabled='true']) {
       background: var(--λ-color-current);
+    }
+
+    &[aria-busy='true'] {
+      color: var(--λ-color-soft);
+      cursor: progress;
     }
   }
 

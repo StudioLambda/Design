@@ -21,7 +21,7 @@ export interface RetryButtonProps extends Omit<ActionButtonProps, 'action'> {
    * @example
    * const view = <RetryButton action={refresh}>Try again</RetryButton>
    */
-  readonly action?: () => void | Promise<void>
+  readonly action?: () => Promise<void>
 }
 
 /**

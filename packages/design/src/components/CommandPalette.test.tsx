@@ -3,7 +3,7 @@ import { act } from 'react'
 import { CommandPalette, type CommandGroup } from 'design:components/CommandPalette'
 import { mount } from 'design:test-helpers'
 
-function getGroups(action = () => {}): readonly CommandGroup[] {
+function getGroups(action = async () => {}): readonly CommandGroup[] {
   return [
     { title: 'Go to', commands: [{ label: 'Settings', href: '#settings' }] },
     { title: 'Do', commands: [{ label: 'New project', hint: 'N', action }] },
@@ -36,11 +36,12 @@ async function type(input: HTMLInputElement, text: string) {
 }
 
 describe('CommandPalette', function () {
-  it('runs the match with Enter, closes, and opens clean', async function ({
+  it('runs the match with Enter once at a time, closes, and opens clean', async function ({
     expect,
     onTestFinished,
   }) {
-    const action = vi.fn<() => void>()
+    const { promise, resolve } = Promise.withResolvers<void>()
+    const action = vi.fn<() => Promise<void>>(() => promise)
     const container = mount(
       <CommandPalette title="Commands" shortcut="k" groups={getGroups(action)} />,
       { onTestFinished }
@@ -65,6 +66,24 @@ describe('CommandPalette', function () {
     expect(dialog.open).toBe(false)
     expect(input.value).toBe('')
     expect(container.querySelectorAll('[role="option"]')).toHaveLength(2)
+
+    const command = container.querySelectorAll<HTMLElement>('[role="option"]')[1]
+
+    await act(async function () {
+      command?.click()
+    })
+
+    expect(action).toHaveBeenCalledOnce()
+
+    await act(async function () {
+      resolve()
+    })
+
+    await act(async function () {
+      command?.click()
+    })
+
+    expect(action).toHaveBeenCalledTimes(2)
   })
 
   it('leaves the shortcut to whatever handled it first', async function ({

@@ -10,7 +10,7 @@ export function ToasterPreview() {
         onClick={() =>
           toast('Post archived', {
             description: 'Readers cannot see it.',
-            action: { label: 'Undo', run: () => void toast('Post restored') },
+            action: { label: 'Undo', run: async () => void toast('Post restored') },
           })
         }>
         Archive

@@ -47,21 +47,26 @@ describe('SegmentedControl', function () {
     expect(onChange).toHaveBeenCalledExactlyOnceWith('week')
   })
 
-  it('shows the choice at once, and goes back if the action does not keep it', async function ({
+  it('shows the choice at once, ignores others, and goes back if the action does not keep it', async function ({
     expect,
     onTestFinished,
   }) {
     const { promise, resolve } = Promise.withResolvers<void>()
-    const container = mount(
-      <SegmentedControl options={options} value="day" action={() => promise} />,
-      { onTestFinished }
-    )
+    const action = vi.fn<(value: string) => Promise<void>>(() => promise)
+    const container = mount(<SegmentedControl options={options} value="day" action={action} />, {
+      onTestFinished,
+    })
     const fieldset = container.querySelector('fieldset')
 
     pick(container, 'week')
 
     expect(getChecked(container)).toBe('week')
     expect(fieldset?.getAttribute('aria-busy')).toBe('true')
+
+    pick(container, 'month')
+
+    expect(getChecked(container)).toBe('week')
+    expect(action).toHaveBeenCalledExactlyOnceWith('week')
 
     await act(async function () {
       resolve()

@@ -31,6 +31,12 @@ export interface ListboxItem {
   readonly isSelected?: boolean
 
   /**
+   * Whether what the item started is still under way, so that it cannot
+   * be chosen again.
+   */
+  readonly isRunning?: boolean
+
+  /**
    * Called when the item is pressed, or chosen with Enter.
    */
   readonly onChoose: () => void
@@ -116,11 +122,14 @@ export function Listbox({ listbox, label, groups, isBusy, emptyLabel }: ListboxP
         tabIndex={-1}
         href={item.href}
         aria-selected={item.isSelected ?? isActive}
+        aria-disabled={item.isRunning || undefined}
+        aria-busy={item.isRunning || undefined}
         data-active={isActive || undefined}
         onPointerMove={onPointerMove}
         onClick={item.onChoose}>
         <span className={styles.label}>{item.label}</span>
         {item.hint !== undefined && <span className={styles.hint}>{item.hint}</span>}
+        {item.isRunning && <Spinner />}
         {item.isSelected && (
           <svg
             width="18"

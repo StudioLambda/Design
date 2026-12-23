@@ -9,7 +9,7 @@ import { mount } from 'design:test-helpers'
  * has no popover, so closing is a mock.
  */
 function setup(
-  action: () => void | Promise<void>,
+  action: () => Promise<void>,
   { onTestFinished }: Pick<TestContext, 'onTestFinished'>
 ) {
   const container = mount(
@@ -49,7 +49,7 @@ describe('Menu', function () {
     expect,
     onTestFinished,
   }) {
-    const { press, getFocused } = setup(function () {}, { onTestFinished })
+    const { press, getFocused } = setup(async function () {}, { onTestFinished })
 
     expect(getFocused()).toBe('Rename')
 
@@ -61,7 +61,7 @@ describe('Menu', function () {
   })
 
   it('finds an item by its first letters', function ({ expect, onTestFinished }) {
-    const { press, getFocused } = setup(function () {}, { onTestFinished })
+    const { press, getFocused } = setup(async function () {}, { onTestFinished })
 
     press('s')
     expect(getFocused()).toBe('Share')
@@ -74,7 +74,7 @@ describe('Menu', function () {
     expect,
     onTestFinished,
   }) {
-    const { press, getFocused } = setup(function () {}, { onTestFinished })
+    const { press, getFocused } = setup(async function () {}, { onTestFinished })
 
     press('s')
     press('s')
@@ -111,7 +111,7 @@ describe('Menu', function () {
   })
 
   it('stays open when an unavailable item is pressed', function ({ expect, onTestFinished }) {
-    const action = vi.fn<() => void>()
+    const action = vi.fn<() => Promise<void>>()
     const { menu, hidePopover } = setup(action, { onTestFinished })
 
     act(function () {

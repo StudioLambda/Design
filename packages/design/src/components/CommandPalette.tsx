@@ -4,6 +4,7 @@ import {
   useDeferredValue,
   useEffect,
   useEffectEvent,
+  useOptimistic,
   useRef,
   useState,
   useTransition,
@@ -48,10 +49,11 @@ export type Command = {
     }
   | {
       /**
-       * Runs in a transition after the palette closes. Accepts a Server
+       * Runs in a transition after the palette closes. The command cannot
+       * be chosen again until the promise settles. Accepts a Server
        * Function. A rejection reaches the nearest error boundary.
        */
-      readonly action: () => void | Promise<void>
+      readonly action: () => Promise<void>
       readonly href?: undefined
     }
 )
@@ -137,6 +139,18 @@ export interface CommandPaletteProps extends Omit<DialogProps, 'children' | 'act
 }
 
 /**
+ * The commands that run when nothing was chosen.
+ */
+const noCommands: readonly string[] = []
+
+/**
+ * Identifies a command, whose label is unique only in its group.
+ */
+function getCommandKey(group: CommandGroup, command: Command) {
+  return JSON.stringify([group.title, command.label])
+}
+
+/**
  * Marks the field that gets focus when the dialog opens. React focuses
  * an element with `autoFocus` once, when it is mounted, and leaves out
  * the attribute that the browser needs.
@@ -178,16 +192,32 @@ export function CommandPalette({
   const [query, setQuery] = useState('')
   const deferredQuery = useDeferredValue(query)
   const [, startTransition] = useTransition()
+  // Each one leaves by itself when its transition ends.
+  const [runningKeys, addRunningKey] = useOptimistic(
+    noCommands,
+    (keys: readonly string[], key: string) => [...keys, key]
+  )
 
   function getDialog() {
     return contentReference.current?.closest('dialog')
   }
 
-  function choose(command: Command) {
+  function choose(command: Command, key: string) {
+    if (runningKeys.includes(key)) {
+      return
+    }
+
     getDialog()?.close()
 
+    const { action } = command
+
+    if (action === undefined) {
+      return
+    }
+
     startTransition(async function () {
-      await command.action?.()
+      addRunningKey(key)
+      await action()
     })
   }
 
@@ -196,12 +226,17 @@ export function CommandPalette({
       title: group.title,
       items: group.commands
         .filter((command) => matchesText(command.label, deferredQuery))
-        .map((command) => ({
-          label: command.label,
-          hint: command.hint,
-          href: command.href,
-          onChoose: () => choose(command),
-        })),
+        .map(function (command) {
+          const key = getCommandKey(group, command)
+
+          return {
+            label: command.label,
+            hint: command.hint,
+            href: command.href,
+            isRunning: runningKeys.includes(key),
+            onChoose: () => choose(command, key),
+          }
+        }),
     }))
     .filter((group) => group.items.length > 0)
 
