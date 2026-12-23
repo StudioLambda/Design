@@ -2,6 +2,13 @@
   .root {
     min-width: 0;
 
+    /* On its way out, over the panel that comes in. usePanelMotion.ts measures that one. */
+    &[inert] {
+      position: absolute;
+      inset: var(--_top) auto auto var(--_left);
+      width: var(--_width);
+    }
+
     /* Another tab is selected and its panel is late. The wait keeps a fast change from flashing. */
     &[aria-busy='true'] {
       /* Wins over the opacity that motion leaves inline. */

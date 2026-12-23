@@ -23,6 +23,11 @@ export interface TabsContextValue {
   readonly shownValue: string
 
   /**
+   * Value of the panel that is on its way out, if any.
+   */
+  readonly leavingValue: string | undefined
+
+  /**
    * Selects a tab. Does nothing when it is selected already.
    */
   readonly select: (value: string) => void

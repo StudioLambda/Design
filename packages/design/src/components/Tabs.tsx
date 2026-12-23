@@ -57,8 +57,8 @@ export interface TabsProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 
  *
  * A tab shows as selected at once. Its panel follows in the background,
  * so one that is slow or suspends does not hold up the tabs: the panel
- * before it stays, dimmed, until the next one is ready. It then fades in
- * from the side its tab is on.
+ * before it stays, dimmed, until the next one is ready. The two then
+ * move in the direction of the change, one out and the other in.
  *
  * @param props - Native div attributes and the selected value.
  * @throws When it gets neither `defaultValue` nor `value`.
@@ -90,7 +90,7 @@ export function Tabs({ value, defaultValue, onChange, className, ...props }: Tab
   })
   const shownValue = useDeferredValue(selectedValue)
 
-  usePanelMotion(id, shownValue)
+  const leavingValue = usePanelMotion(id, shownValue)
 
   function select(next: string) {
     if (next !== selectedValue) {
@@ -99,7 +99,7 @@ export function Tabs({ value, defaultValue, onChange, className, ...props }: Tab
   }
 
   return (
-    <TabsContext value={{ id, selectedValue, shownValue, select }}>
+    <TabsContext value={{ id, selectedValue, shownValue, leavingValue, select }}>
       <div className={joinClassNames(styles.root, className)} {...props} />
     </TabsContext>
   )

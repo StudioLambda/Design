@@ -40,8 +40,10 @@ export interface TabsPanelProps extends Omit<ComponentProps<'div'>, 'id'> {
  * const view = <TabsPanel value="usage">Nothing used yet.</TabsPanel>
  */
 export function TabsPanel({ value, className, children, ...props }: TabsPanelProps) {
-  const { id, selectedValue, shownValue } = useTabs('TabsPanel')
+  const { id, selectedValue, shownValue, leavingValue } = useTabs('TabsPanel')
   const isShown = value === shownValue
+  const isLeaving = !isShown && value === leavingValue
+  const isVisible = isShown || isLeaving
 
   return (
     <div
@@ -52,8 +54,9 @@ export function TabsPanel({ value, className, children, ...props }: TabsPanelPro
       aria-busy={isShown && selectedValue !== shownValue}
       tabIndex={0}
       {...props}
-      hidden={!isShown}>
-      <Activity mode={isShown ? 'visible' : 'hidden'}>{children}</Activity>
+      inert={isLeaving}
+      hidden={!isVisible}>
+      <Activity mode={isVisible ? 'visible' : 'hidden'}>{children}</Activity>
     </div>
   )
 }

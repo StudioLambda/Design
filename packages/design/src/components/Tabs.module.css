@@ -1,5 +1,7 @@
 @layer λ.components {
   .root {
+    /* Contains a panel on its way out. */
+    position: relative;
     display: grid;
     /* Lets the bar scroll in place of widening the page. */
     grid-template-columns: minmax(0, 1fr);

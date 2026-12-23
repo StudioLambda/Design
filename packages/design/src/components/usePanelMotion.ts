@@ -1,49 +1,104 @@
 'use client'
 
-import { useLayoutEffect, useRef } from 'react'
+import { useLayoutEffect, useState } from 'react'
 import { animate } from 'motion/react'
 import { toTabsId } from 'design:components/useTabs'
 import { glide } from 'design:springs'
 
 /**
- * How far a panel moves as it comes in, in pixels.
+ * How far a panel moves as it comes and goes, in pixels.
  */
-const distance = 12
+const distance = 24
 
 /**
- * Brings in each new panel of a Tabs with a short slide and a fade, from
- * the side that its tab is on. The first panel is there already, so it
- * does not move. With reduced motion a panel only fades.
+ * Moves the panels of a Tabs in the direction of the change. For a tab
+ * further right, the old panel leaves to the left while the new one comes
+ * in from the right, and the other way around. With reduced motion they
+ * only fade.
  *
  * @param id - Identifies the set of tabs.
- * @param shownValue - Value of the panel on screen.
+ * @param shownValue - Value of the panel to show.
+ * @returns Value of the panel that is on its way out, if any. It has to
+ * stay rendered until then.
  *
  * @example
- * usePanelMotion(id, shownValue)
+ * const leavingValue = usePanelMotion(id, shownValue)
  */
 export function usePanelMotion(id: string, shownValue: string) {
-  const previousValue = useRef(shownValue)
+  const [currentValue, setCurrentValue] = useState(shownValue)
+  const [leavingValue, setLeavingValue] = useState<string>()
+
+  // During the render, so the old panel is never hidden in between.
+  if (shownValue !== currentValue) {
+    setCurrentValue(shownValue)
+    setLeavingValue(currentValue)
+  }
 
   useLayoutEffect(
     function () {
-      const previousTab = document.getElementById(toTabsId(id, 'tab', previousValue.current))
-      const tab = document.getElementById(toTabsId(id, 'tab', shownValue))
-      const panel = document.getElementById(toTabsId(id, 'panel', shownValue))
-
-      previousValue.current = shownValue
-
-      if (panel === null || tab === null || previousTab === null || tab === previousTab) {
+      if (leavingValue === undefined) {
         return undefined
       }
 
-      const isReduced = matchMedia('(prefers-reduced-motion: reduce)').matches
-      // The place on screen and not in the page, so it holds from right to left.
-      const isAfter = tab.getBoundingClientRect().left > previousTab.getBoundingClientRect().left
-      const from = isReduced ? 0 : isAfter ? distance : -distance
-      const animation = animate(panel, { opacity: [0, 1], x: [from, 0] }, glide)
+      const entering = document.getElementById(toTabsId(id, 'panel', shownValue))
+      const leaving = document.getElementById(toTabsId(id, 'panel', leavingValue))
 
-      return () => animation.stop()
+      if (leaving === null) {
+        return undefined
+      }
+
+      // The old panel lies over the new one, wherever each is in the page.
+      // A tab without a panel leaves nothing to measure but the old one.
+      const { offsetTop, offsetLeft, offsetWidth } = entering ?? leaving
+
+      leaving.style.setProperty('--_top', `${offsetTop}px`)
+      leaving.style.setProperty('--_left', `${offsetLeft}px`)
+      leaving.style.setProperty('--_width', `${offsetWidth}px`)
+
+      const isReduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+      const offset = isReduced ? 0 : distance * getDirection(id, leavingValue, shownValue)
+      const leave = animate(
+        leaving,
+        { opacity: 0, x: -offset },
+        { ...glide, opacity: { duration: 0.15 } }
+      )
+
+      const animations = [leave]
+
+      if (entering !== null) {
+        // Motion starts on the next frame, which would show the panel in place first.
+        entering.style.opacity = '0'
+        animations.push(animate(entering, { opacity: [0, 1], x: [offset, 0] }, glide))
+      }
+
+      let isStopped = false
+
+      void Promise.all(animations).then(function () {
+        if (!isStopped) {
+          setLeavingValue(undefined)
+        }
+      })
+
+      return function () {
+        isStopped = true
+        animations.forEach((animation) => animation.stop())
+      }
     },
-    [id, shownValue]
+    [id, shownValue, leavingValue]
   )
+
+  return leavingValue
+}
+
+/**
+ * Tells which way a change goes: 1 to a tab further right, and -1 to one
+ * further left. It is the place on screen and not the order in the page,
+ * so it holds when the text runs from right to left.
+ */
+function getDirection(id: string, from: string, to: string) {
+  const [fromLeft = 0, toLeft = 0] = [from, to].map(
+    (value) => document.getElementById(toTabsId(id, 'tab', value))?.getBoundingClientRect().left
+  )
+
+  return toLeft > fromLeft ? 1 : -1
 }

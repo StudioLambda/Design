@@ -40,7 +40,7 @@ function getSelected(container: HTMLElement) {
 }
 
 function getShownPanel(container: HTMLElement) {
-  return container.querySelector('[role="tabpanel"]:not([hidden])')
+  return container.querySelector('[role="tabpanel"]:not([hidden], [inert])')
 }
 
 describe('Tabs', function () {
