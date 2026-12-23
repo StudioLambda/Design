@@ -1,0 +1,80 @@
+/* Registered, so that the avatars and their cuts move as one. */
+@property --_spread {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+@layer λ.components {
+  .root {
+    --_overlap: calc(var(--λ-avatar-size) * 0.2);
+    --_direction: 1;
+
+    display: inline-flex;
+    /* Keeps the order of its avatars inside. */
+    isolation: isolate;
+    vertical-align: middle;
+
+    &[data-size='small'] {
+      --λ-avatar-size: 1.75rem;
+    }
+
+    &[data-size='medium'] {
+      --λ-avatar-size: 2.5rem;
+    }
+
+    &[data-size='large'] {
+      --λ-avatar-size: 4rem;
+    }
+
+    &:dir(rtl) {
+      --_direction: -1;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: --_spread var(--λ-motion-glide);
+
+      &:has(:focus-visible),
+      :focus-visible > & {
+        --_spread: 3px;
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          --_spread: 3px;
+        }
+      }
+    }
+  }
+
+  .item {
+    display: flex;
+    /* The first is on top, so that the status of each one stays in view. */
+    z-index: calc(-1 * var(--_index));
+    /* From the middle, so that they go past each end by the same. */
+    translate: calc((var(--_index) - (var(--_count) - 1) / 2) * var(--_spread) * var(--_direction));
+
+    /* What the one before it covers, and a gap around that. */
+    &:not(:first-child) {
+      --_covered: var(--_overlap);
+      --_away: calc(var(--λ-avatar-size) - var(--_overlap) + var(--_spread));
+
+      margin-inline-start: calc(-1 * var(--_overlap));
+      mask: radial-gradient(
+        circle at calc(50% - var(--_away) * var(--_direction)) 50%,
+        transparent calc(var(--λ-avatar-size) / 2 + 1.5px),
+        #000 calc(var(--λ-avatar-size) / 2 + 2px)
+      );
+    }
+
+    /* The cut would also take part of the outline. */
+    &:has(:focus-visible) {
+      z-index: 1;
+      mask: none;
+    }
+  }
+
+  .more {
+    font-variant-numeric: tabular-nums;
+  }
+}

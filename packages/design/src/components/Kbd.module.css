@@ -1,0 +1,19 @@
+@layer λ.components {
+  .root {
+    display: inline-block;
+    min-width: 1.6em;
+    padding-inline: 0.4em;
+    /* Shows only in forced colors, where the fill disappears. */
+    border: 1px solid transparent;
+    border-radius: 0.4em;
+    /* From the text, so that it also shows on ink. */
+    background: color-mix(in srgb, currentcolor 12%, transparent);
+    font-family: inherit;
+    font-size: 0.85em;
+    font-weight: 500;
+    /* Less than a line of the text around it, so that the line keeps its height. */
+    line-height: 1.5;
+    text-align: center;
+    white-space: nowrap;
+  }
+}

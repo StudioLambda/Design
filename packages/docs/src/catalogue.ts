@@ -7,6 +7,7 @@ import { feedback } from 'docs:groups/feedback'
 import { forms } from 'docs:groups/forms'
 import { navigation } from 'docs:groups/navigation'
 import { overlays } from 'docs:groups/overlays'
+import { people } from 'docs:groups/people'
 
 /**
  * A component on display.
@@ -76,6 +77,7 @@ export interface Group {
 export const catalogue: readonly Group[] = [
   content,
   data,
+  people,
   actions,
   forms,
   choices,

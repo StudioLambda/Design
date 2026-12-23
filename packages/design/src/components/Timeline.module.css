@@ -1,0 +1,83 @@
+@layer λ.components {
+  .root {
+    /* The room of a marker, which is that of a small Avatar. Item reads it. */
+    --_media: 1.75rem;
+    /* The padding of an Item, after which the marker starts. */
+    --_block: var(--λ-space-small);
+    --_inline: 12px;
+    --_gap: var(--λ-space-small);
+
+    display: grid;
+    gap: var(--_gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    &[data-orientation='horizontal'] {
+      grid-auto-columns: minmax(10rem, 1fr);
+      grid-auto-flow: column;
+      border-radius: var(--λ-radius-control);
+      overflow-x: auto;
+    }
+
+    & > li {
+      align-items: start;
+
+      /* The dot of an event without a marker. The border keeps it in forced colors. */
+      &:not(:has(> [data-media]))::before {
+        content: '';
+        position: absolute;
+        inset-block-start: calc(var(--_block) + var(--_media) / 2 - 4px);
+        inset-inline-start: calc(var(--_inline) + var(--_media) / 2 - 4px);
+        border: 4px solid var(--λ-color-ink);
+        border-radius: 50%;
+      }
+
+      /* From one marker to the next, with a small gap at both ends. */
+      &:not(:last-child)::after {
+        content: '';
+        position: absolute;
+        border: 0 solid var(--λ-color-thumb);
+      }
+    }
+
+    &[data-orientation='vertical'] > li {
+      /* Brings one line of text to the middle of the marker. */
+      & > :not([data-media]) {
+        margin-block-start: calc((var(--_media) - 1.5 * var(--λ-text-small)) / 2);
+      }
+
+      &:not(:has(> [data-media])) {
+        padding-inline-start: calc(2 * var(--_inline) + var(--_media));
+      }
+
+      &::after {
+        inset-block: calc(var(--_block) + var(--_media) + var(--λ-space-tiny))
+          calc(var(--λ-space-tiny) - var(--_gap) - var(--_block));
+        inset-inline-start: calc(var(--_inline) + var(--_media) / 2 - 0.5px);
+        border-inline-start-width: 1px;
+      }
+    }
+
+    &[data-orientation='horizontal'] > li {
+      flex-flow: column nowrap;
+
+      & > :not([data-media]) {
+        flex: none;
+        max-width: 100%;
+        margin-inline-start: 0;
+      }
+
+      &:not(:has(> [data-media])) {
+        padding-block-start: calc(2 * var(--_block) + var(--_media));
+      }
+
+      &::after {
+        inset-block-start: calc(var(--_block) + var(--_media) / 2 - 0.5px);
+        inset-inline: calc(var(--_inline) + var(--_media) + var(--λ-space-tiny))
+          calc(var(--λ-space-tiny) - var(--_gap) - var(--_inline));
+        border-block-start-width: 1px;
+      }
+    }
+  }
+}

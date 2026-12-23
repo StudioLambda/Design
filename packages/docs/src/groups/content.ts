@@ -1,6 +1,8 @@
 import { AccordionPage } from 'docs:pages/AccordionPage'
 import { CardPage } from 'docs:pages/CardPage'
 import { HeadingPage } from 'docs:pages/HeadingPage'
+import { ImagePage } from 'docs:pages/ImagePage'
+import { KbdPage } from 'docs:pages/KbdPage'
 import { LinkPage } from 'docs:pages/LinkPage'
 import { SeparatorPage } from 'docs:pages/SeparatorPage'
 import { StackPage } from 'docs:pages/StackPage'
@@ -83,6 +85,24 @@ export const content: Group = {
       preview: 'StackPreview',
       span: 4,
       Content: StackPage,
+    },
+    {
+      title: 'Image',
+      path: '/components/image/',
+      summary: 'A picture that keeps its place while it loads.',
+      environment: 'client',
+      preview: 'ImagePreview',
+      span: 4,
+      Content: ImagePage,
+    },
+    {
+      title: 'Kbd',
+      path: '/components/kbd/',
+      summary: 'A key to press, in a text.',
+      environment: 'server',
+      preview: 'KbdPreview',
+      span: 2,
+      Content: KbdPage,
     },
   ],
 }
