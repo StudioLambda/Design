@@ -3,15 +3,17 @@
     --_width: 40px;
     --_height: 24px;
     --_radius: var(--λ-radius-control);
-    --_justify: start;
+    /* One column as wide as the control, which the margins below measure. */
+    --_justify: stretch;
 
     &::before {
       content: '';
       /* Held, it stretches towards where it will go. */
-      width: calc(15px + var(--_held) * 6px);
-      height: 15px;
+      width: calc(16px + var(--_held) * 6px);
+      /* Even, as the height of the control is, so it is centered on whole pixels. */
+      height: 16px;
       /* A margin and not a translation, so that it follows the direction of the text. */
-      margin-inline-start: 3px;
+      margin-inline-start: calc(50% - 16px);
       border-radius: 8px;
       background: var(--λ-color-soft);
       transition:
@@ -30,7 +32,7 @@
 
     &:checked::before {
       /* The end stays still while the start stretches. */
-      margin-inline-start: calc(19px - var(--_held) * 6px);
+      margin-inline-start: calc(50% - var(--_held) * 6px);
       background: var(--_mark);
     }
   }
