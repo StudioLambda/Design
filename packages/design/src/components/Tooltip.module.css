@@ -1,7 +1,5 @@
 @layer eds.components {
   .root {
-    /* Without anchor positioning, it is at the bottom of the screen. */
-    inset: auto 0 var(--eds-space-large);
     max-width: min(100vw - 2 * var(--eds-space-small), 260px);
     padding: 6px 10px;
     /* Shows only in forced colors, where the fill disappears. */
@@ -26,7 +24,8 @@
       }
     }
 
-    /* The control is the implicit anchor, from `showPopover({ source })`. */
+    /* The control is the implicit anchor, from `showPopover({ source })`.
+       Without support, followAnchor.ts places it. */
     @supports (position-area: block-start) {
       inset: 0;
       margin: var(--eds-space-small);

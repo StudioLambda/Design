@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, type ComponentProps } from 'react'
+import { followAnchor } from 'design:followAnchor'
 import { joinClassNames } from 'design:joinClassNames'
 import styles from './Tooltip.module.css'
 
@@ -117,6 +118,7 @@ export function Tooltip({ id, className, ...props }: TooltipProps) {
             hide()
             control = next
             element.showPopover({ source: next })
+            followAnchor(element, next, 'above')
           },
           event instanceof PointerEvent ? showDelay : 0
         )

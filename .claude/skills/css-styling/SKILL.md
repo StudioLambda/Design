@@ -64,8 +64,16 @@ Each component has a CSS Module: `Button.module.css` beside `Button.tsx`.
 
 Use what is Baseline, including newly available: nesting, `light-dark()`, `@starting-style`, popover,
 anchor positioning, `<details name>`, invoker commands, same-document view transitions. A feature
+newer than about a year that a component cannot work without also gets a small script for the
+browsers that lack it: see `src/followAnchor.ts` and `src/components/DialogFallback.tsx`. A feature
 outside Baseline, such as `interpolate-size` or customizable `<select>`, is allowed as an enhancement
 when the component still works without it. Check status at [webstatus.dev](https://webstatus.dev).
+
+## Held controls
+
+A control changes shape while it is held, and finishes the change when it is let go: the thumb of a
+switch stretches towards where it will go. Do it in CSS with `:active` and `--eds-motion-glide`. Leaving
+with the pointer undoes it, and reduced motion leaves it out. `Choice.module.css` has the pattern.
 
 ## Accessibility
 

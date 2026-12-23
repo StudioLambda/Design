@@ -172,6 +172,30 @@ export function isHeld(toast: ToastOptions) {
   return getDuration(toast) === Infinity
 }
 
+/**
+ * How many toasts show at once.
+ */
+const visibleLimit = 3
+
+/**
+ * Picks the toasts to show, so that they never run off the screen: the
+ * one that counts down, the one that was just announced, and then the
+ * newest. The rest wait, and come back as those are dismissed.
+ *
+ * @param snapshot - Everything the store holds.
+ * @returns The toasts to show, in the order they arrived.
+ *
+ * @example
+ * const visible = pickVisible(store.getSnapshot())
+ */
+export function pickVisible({ toasts, spokenId }: ToastSnapshot) {
+  const urgent = toasts.filter((toast) => !isHeld(toast) || toast.id === spokenId)
+  const newest = toasts.filter((toast) => !urgent.includes(toast)).reverse()
+  const visible = new Set([...urgent, ...newest].slice(0, visibleLimit))
+
+  return toasts.filter((toast) => visible.has(toast))
+}
+
 function getDuration({ duration, status, action }: ToastOptions) {
   const isWaiting = status === 'error' || status === 'loading' || action !== undefined
 

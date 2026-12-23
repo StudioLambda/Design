@@ -1,4 +1,5 @@
-import { type ComponentProps } from 'react'
+import { useId, type ComponentProps } from 'react'
+import { PopoverFallback } from 'design:components/PopoverFallback'
 import { joinClassNames } from 'design:joinClassNames'
 import styles from './Popover.module.css'
 
@@ -17,13 +18,12 @@ export interface PopoverProps extends ComponentProps<'div'> {}
 /**
  * Renders a panel beside the button that opens it: below when there is
  * room, above when there is not, and never past the edge of the screen.
- * The browser opens and closes it, so it renders on the server and
- * ships no JavaScript.
+ * The browser opens and closes it, so it renders on the server. It
+ * ships only a small script, for browsers without anchor positioning.
  *
  * Open it with a button that has a `popoverTarget`, or with
  * `showPopover({ source })` on its `ref`. Either one makes the opener
- * its anchor. Escape and a press outside close it. In a browser without
- * anchor positioning it opens in the middle of the screen.
+ * its anchor. Escape and a press outside close it.
  *
  * @param props - Native `div` attributes.
  *
@@ -35,6 +35,18 @@ export interface PopoverProps extends ComponentProps<'div'> {}
  *   </>
  * )
  */
-export function Popover({ className, ...props }: PopoverProps) {
-  return <div popover="auto" className={joinClassNames(styles.root, className)} {...props} />
+export function Popover({ id, className, children, ...props }: PopoverProps) {
+  const ownId = useId()
+  const resolvedId = id ?? ownId
+
+  return (
+    <div
+      id={resolvedId}
+      popover="auto"
+      className={joinClassNames(styles.root, className)}
+      {...props}>
+      {children}
+      <PopoverFallback id={resolvedId} />
+    </div>
+  )
 }

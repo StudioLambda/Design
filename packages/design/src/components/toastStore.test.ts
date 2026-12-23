@@ -1,5 +1,5 @@
 import { describe, it, vi, type TestContext } from 'vitest'
-import { createToastStore } from 'design:components/toastStore'
+import { createToastStore, pickVisible } from 'design:components/toastStore'
 
 /**
  * Creates a store for one test, on a clock that the test moves.
@@ -187,5 +187,26 @@ describe('toast store', function () {
 
     unregister()
     expect(store.getSnapshot().toaster).toBe(second)
+  })
+
+  it('shows three at once, with the quick and the announced one among them', function ({
+    expect,
+    onTestFinished,
+  }) {
+    const { store } = setup({ onTestFinished })
+    const getVisible = () => pickVisible(store.getSnapshot()).map((toast) => toast.title)
+
+    const upload = store.show('Uploading', { status: 'loading' })
+
+    store.show('First', { status: 'error' })
+    store.show('Second', { status: 'error' })
+    store.show('Third', { status: 'error' })
+    expect(getVisible()).toEqual(['First', 'Second', 'Third'])
+
+    store.show('Link copied')
+    expect(getVisible()).toEqual(['Second', 'Third', 'Link copied'])
+
+    store.update(upload, { title: 'Not uploaded', status: 'error' })
+    expect(getVisible()).toEqual(['Not uploaded', 'Third', 'Link copied'])
   })
 })

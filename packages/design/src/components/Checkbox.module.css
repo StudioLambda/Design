@@ -4,6 +4,9 @@
     --_check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 9.5l3 3 6-7'/%3E%3C/svg%3E");
     --_dash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M5 9h8'/%3E%3C/svg%3E");
 
+    /* Held, the box gives way a little. */
+    scale: calc(1 - var(--_held) * 0.1);
+
     &::before {
       content: '';
       width: 18px;
@@ -11,10 +14,19 @@
       background: var(--_mark);
       mask: var(--_check) center / contain no-repeat;
       opacity: 0;
+      scale: 0.4;
+      transition:
+        opacity var(--eds-motion-hover),
+        scale var(--eds-motion-glide);
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: opacity var(--eds-motion-hover);
+      }
     }
 
     &:is(:checked, :indeterminate)::before {
       opacity: 1;
+      scale: calc(1 - var(--_held) * 0.2);
     }
 
     &:indeterminate {

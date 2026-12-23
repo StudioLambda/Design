@@ -90,7 +90,7 @@ export const forms: Group = {
       title: 'Switch',
       path: '/components/switch/',
       summary: 'Turns a setting on or off.',
-      environment: 'server',
+      environment: 'client',
       preview: 'SwitchPreview',
       span: 2,
       Content: SwitchPage,

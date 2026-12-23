@@ -30,6 +30,8 @@
     --_padding: 6px;
     --_margin: var(--eds-space-small) 0;
 
+    /* The first is for followAnchor.ts, in browsers without the second. */
+    width: var(--_anchor-width);
     width: anchor-size(width);
     max-width: none;
   }

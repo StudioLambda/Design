@@ -146,6 +146,15 @@
   font-size: 0.8125rem;
 }
 
+/* A square whose edges show how far the blur reaches. */
+.blur {
+  width: 48px;
+  height: 48px;
+  margin: 12px;
+  background: var(--eds-color-ink);
+  filter: blur(var(--token));
+}
+
 /* Shape */
 
 .shapes {

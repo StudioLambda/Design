@@ -29,9 +29,10 @@ export interface Entry {
   readonly summary: string
 
   /**
-   * Where the component runs. A `client` one sends JavaScript.
+   * Where the component runs. A `client` one sends JavaScript, and a
+   * `fallback` one only a small script for older browsers.
    */
-  readonly environment: 'server' | 'client'
+  readonly environment: 'server' | 'fallback' | 'client'
 
   /**
    * Name of the example that represents it.

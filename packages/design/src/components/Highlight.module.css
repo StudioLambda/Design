@@ -7,5 +7,14 @@
     /* Shows only in forced colors, where the fill disappears. */
     border: 1px solid transparent;
     background: var(--eds-color-thumb);
+    /* Not `transform`, which belongs to motion. */
+    transition: scale var(--eds-motion-glide);
+
+    /* Held, it gives way a little. */
+    @media (prefers-reduced-motion: no-preference) {
+      :active > & {
+        scale: 0.94;
+      }
+    }
   }
 }

@@ -69,9 +69,9 @@
     }
   }
 
-  /* A veil in the color of the page, since there is no other color to dim with. */
   .root::backdrop {
-    background: color-mix(in srgb, var(--eds-color-bg) 70%, transparent);
+    background: var(--eds-color-veil);
+    backdrop-filter: blur(var(--eds-blur-veil));
     opacity: 0;
     transition:
       opacity var(--eds-motion-leave),
@@ -85,6 +85,13 @@
 
     @starting-style {
       opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .root::backdrop {
+      background: var(--eds-color-bg);
+      backdrop-filter: none;
     }
   }
 

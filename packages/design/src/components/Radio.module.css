@@ -2,6 +2,9 @@
   .control {
     --_radius: 50%;
 
+    /* Held, the box gives way a little. */
+    scale: calc(1 - var(--_held) * 0.1);
+
     &::before {
       content: '';
       width: 8px;
@@ -9,10 +12,19 @@
       border-radius: 50%;
       background: var(--_mark);
       opacity: 0;
+      scale: 0.4;
+      transition:
+        opacity var(--eds-motion-hover),
+        scale var(--eds-motion-glide);
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: opacity var(--eds-motion-hover);
+      }
     }
 
     &:checked::before {
       opacity: 1;
+      scale: calc(1 - var(--_held) * 0.2);
     }
   }
 }

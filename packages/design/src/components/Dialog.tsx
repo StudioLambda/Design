@@ -1,4 +1,5 @@
 import { useId, type ComponentProps, type ReactNode } from 'react'
+import { DialogFallback } from 'design:components/DialogFallback'
 import { Heading } from 'design:components/Heading'
 import { IconButton } from 'design:components/IconButton'
 import { joinClassNames } from 'design:joinClassNames'
@@ -46,8 +47,9 @@ export interface DialogProps extends Omit<ComponentProps<'dialog'>, 'title'> {
 
 /**
  * Renders a modal dialog, which is a sheet from the bottom edge on a
- * narrow screen. The browser opens it, holds the focus and gives it
- * back, so it renders on the server and ships no JavaScript.
+ * narrow screen. It blurs the page behind it. The browser opens it,
+ * holds the focus and gives it back, so it renders on the server. It
+ * ships only a small script, for browsers without `command`.
  *
  * Open it with a button whose `command` is `show-modal`, or with
  * `showModal()` on its `ref`. Escape, a press outside and the close
@@ -111,6 +113,7 @@ export function Dialog({
       </div>
       <div className={styles.body}>{children}</div>
       {actions !== undefined && <div className={styles.actions}>{actions}</div>}
+      <DialogFallback id={resolvedId} />
     </dialog>
   )
 }

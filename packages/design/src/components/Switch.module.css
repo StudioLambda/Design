@@ -7,13 +7,15 @@
 
     &::before {
       content: '';
-      width: 15px;
+      /* Held, it stretches towards where it will go. */
+      width: calc(15px + var(--_held) * 6px);
       height: 15px;
       /* A margin and not a translation, so that it follows the direction of the text. */
       margin-inline-start: 3px;
-      border-radius: 50%;
+      border-radius: 8px;
       background: var(--eds-color-soft);
       transition:
+        width var(--eds-motion-glide),
         margin-inline-start var(--eds-motion-glide),
         background-color var(--eds-motion-hover);
 
@@ -27,7 +29,8 @@
     }
 
     &:checked::before {
-      margin-inline-start: 19px;
+      /* The end stays still while the start stretches. */
+      margin-inline-start: calc(19px - var(--_held) * 6px);
       background: var(--_mark);
     }
   }

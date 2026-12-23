@@ -11,6 +11,22 @@
     line-height: 1.5;
     cursor: pointer;
 
+    /* From 0 to 1 while it is held, for the shape of the mark. Leaving with the
+       pointer lets go, as the browser does with the press. */
+    --_held: 0;
+
+    @media (prefers-reduced-motion: no-preference) {
+      &:active:not(:has(:disabled)) {
+        --_held: 1;
+
+        @media (hover: hover) {
+          &:not(:hover) {
+            --_held: 0;
+          }
+        }
+      }
+    }
+
     @media (hover: hover) {
       &:hover:not(:has(:disabled)) {
         --_rest: var(--eds-color-fill);
@@ -54,7 +70,8 @@
     cursor: inherit;
     transition:
       background-color var(--eds-motion-hover),
-      border-color var(--eds-motion-hover);
+      border-color var(--eds-motion-hover),
+      scale var(--eds-motion-glide);
 
     &:checked {
       border-color: var(--eds-color-ink);

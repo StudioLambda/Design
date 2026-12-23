@@ -30,6 +30,20 @@
     list-style: none;
   }
 
+  /* How many more there are. */
+  .waiting {
+    padding: 2px 10px;
+    /* Shows only in forced colors, where the shadow and the fill disappear. */
+    border: 1px solid transparent;
+    border-radius: var(--eds-radius-control);
+    background: var(--eds-color-panel);
+    box-shadow: var(--eds-shadow-raise);
+    color: var(--eds-color-soft);
+    font-size: var(--eds-text-caption);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.5;
+  }
+
   .spoken {
     position: absolute;
     width: 1px;

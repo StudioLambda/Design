@@ -14,7 +14,7 @@ import { createPortal } from 'react-dom'
 import { AnimatePresence, motion, MotionConfig } from 'motion/react'
 import { ToastItem } from 'design:components/ToastItem'
 import { toastStore } from 'design:components/toast'
-import { type Toast } from 'design:components/toastStore'
+import { pickVisible, type Toast } from 'design:components/toastStore'
 import { joinClassNames } from 'design:joinClassNames'
 import { glide } from 'design:springs'
 import styles from './Toaster.module.css'
@@ -59,7 +59,7 @@ export interface ToasterProps extends Omit<ComponentProps<'section'>, 'aria-labe
 /**
  * Renders the place where `toast` shows its messages. Put one in the
  * layout of the app. When several are mounted, the first one shows
- * every toast.
+ * every toast. At most three show at once, with a count of the rest.
  *
  * It is above everything else, and moves into a modal dialog while one
  * is open, because the browser makes the rest of the page inert. The
@@ -133,10 +133,12 @@ function ToastList({
   className,
   ...props
 }: ToasterProps) {
-  const { toasts, spokenId } = useToasts()
+  const snapshot = useToasts()
+  const visible = pickVisible(snapshot)
+  const waiting = snapshot.toasts.length - visible.length
   const list = useRef<HTMLOListElement>(null)
   const opener = useRef<HTMLElement | null>(null)
-  const spoken = toasts.find((toast) => toast.id === spokenId)
+  const spoken = snapshot.toasts.find((toast) => toast.id === snapshot.spokenId)
 
   useEffect(function () {
     const section = list.current?.parentElement
@@ -193,8 +195,8 @@ function ToastList({
    */
   function dismiss(id: string) {
     if (findItem(list.current, id)?.contains(document.activeElement)) {
-      const index = toasts.findIndex((toast) => toast.id === id)
-      const neighbour = toasts[index - 1] ?? toasts[index + 1]
+      const index = visible.findIndex((toast) => toast.id === id)
+      const neighbour = visible[index - 1] ?? visible[index + 1]
       const target = neighbour === undefined ? opener.current : findItem(list.current, neighbour.id)
 
       target?.focus()
@@ -267,7 +269,7 @@ function ToastList({
           onFocus={onFocus}
           onBlur={onBlur}>
           <AnimatePresence mode="popLayout" initial={false}>
-            {toasts.map((toast) => (
+            {visible.map((toast) => (
               <ToastItem
                 key={toast.key}
                 toast={toast}
@@ -276,6 +278,17 @@ function ToastList({
                 onDismiss={dismiss}
               />
             ))}
+            {waiting > 0 && (
+              <motion.li
+                key="waiting"
+                layout
+                className={styles.waiting}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}>
+                +{waiting}
+              </motion.li>
+            )}
           </AnimatePresence>
         </motion.ol>
       </MotionConfig>

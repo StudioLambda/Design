@@ -17,6 +17,15 @@ export interface SpecimenProps {
 }
 
 /**
+ * What the badge says about where a component runs.
+ */
+const environments = {
+  server: 'Renders on the server, sends no JavaScript',
+  fallback: 'Renders on the server, with a small script for older browsers',
+  client: 'Client component',
+}
+
+/**
  * Renders the page of a component: its name, the component in both
  * themes, and then its examples and props.
  *
@@ -34,11 +43,7 @@ export function Specimen({ entry }: SpecimenProps) {
             <Heading level={1}>{toBreakable(entry.title)}</Heading>
             <Text tone="soft">{entry.summary}</Text>
           </Stack>
-          {entry.environment === 'server' ? (
-            <Badge>Renders on the server, sends no JavaScript</Badge>
-          ) : (
-            <Badge>Client component</Badge>
-          )}
+          <Badge>{environments[entry.environment]}</Badge>
         </div>
         <Stage Preview={Preview} name={toStageName(entry)} hasThemes />
         <div className={styles.code}>

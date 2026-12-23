@@ -172,6 +172,20 @@ export function FoundationPage() {
             </div>
           </div>
         </div>
+        <Stack as="ul">
+          {getTokens('blur').map(({ name, value, use }) => (
+            <li key={name} className={styles.space} style={toStyle(name)}>
+              <div className={styles.token}>
+                <code>{name}</code>
+                <Text size="small" tone="soft">
+                  {use}
+                </Text>
+              </div>
+              <div className={styles.blur} />
+              <code className={styles.value}>{value}</code>
+            </li>
+          ))}
+        </Stack>
       </Section>
 
       <Section

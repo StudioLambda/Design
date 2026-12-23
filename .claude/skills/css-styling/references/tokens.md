@@ -10,18 +10,19 @@ it is for, and the Foundation page of the site shows it.
 Each token is one `light-dark()` value under `color-scheme: light dark`. An app forces a theme by
 setting `color-scheme` on any element.
 
-| Token                 | Light                    | Dark                      | Use                                |
-| --------------------- | ------------------------ | ------------------------- | ---------------------------------- |
-| `--eds-color-bg`      | `#fff`                   | `#151515`                 | Page                               |
-| `--eds-color-panel`   | `#fff`                   | `#1f1f1f`                 | Raised surface                     |
-| `--eds-color-ink`     | `#111`                   | `#f5f5f5`                 | Text, icons, focus, selected fill  |
-| `--eds-color-soft`    | `rgb(0 0 0 / 0.6)`       | `rgb(255 255 255 / 0.64)` | Secondary text                     |
-| `--eds-color-hover`   | `rgb(0 0 0 / 0.04)`      | `rgb(255 255 255 / 0.06)` | Hover on a bare item               |
-| `--eds-color-fill`    | `rgb(0 0 0 / 0.05)`      | `rgb(255 255 255 / 0.08)` | Control at rest                    |
-| `--eds-color-thumb`   | `rgb(0 0 0 / 0.1)`       | `rgb(255 255 255 / 0.17)` | Control on hover, moving highlight |
-| `--eds-color-current` | `rgb(0 0 0 / 0.17)`      | `rgb(255 255 255 / 0.26)` | Current page in a bar              |
-| `--eds-color-glass`   | `rgb(255 255 255 / 0.5)` | `rgb(24 24 24 / 0.42)`    | Glass tint                         |
-| `--eds-color-lip`     | `rgb(255 255 255 / 0.8)` | `rgb(255 255 255 / 0.2)`  | Bright edge of glass               |
+| Token                 | Light                     | Dark                      | Use                                |
+| --------------------- | ------------------------- | ------------------------- | ---------------------------------- |
+| `--eds-color-bg`      | `#fff`                    | `#151515`                 | Page                               |
+| `--eds-color-panel`   | `#fff`                    | `#1f1f1f`                 | Raised surface                     |
+| `--eds-color-ink`     | `#111`                    | `#f5f5f5`                 | Text, icons, focus, selected fill  |
+| `--eds-color-soft`    | `rgb(0 0 0 / 0.6)`        | `rgb(255 255 255 / 0.64)` | Secondary text                     |
+| `--eds-color-hover`   | `rgb(0 0 0 / 0.04)`       | `rgb(255 255 255 / 0.06)` | Hover on a bare item               |
+| `--eds-color-fill`    | `rgb(0 0 0 / 0.05)`       | `rgb(255 255 255 / 0.08)` | Control at rest                    |
+| `--eds-color-thumb`   | `rgb(0 0 0 / 0.1)`        | `rgb(255 255 255 / 0.17)` | Control on hover, moving highlight |
+| `--eds-color-current` | `rgb(0 0 0 / 0.17)`       | `rgb(255 255 255 / 0.26)` | Current page in a bar              |
+| `--eds-color-glass`   | `rgb(255 255 255 / 0.45)` | `rgb(24 24 24 / 0.28)`    | Glass tint                         |
+| `--eds-color-lip`     | `rgb(255 255 255 / 0.8)`  | `rgb(255 255 255 / 0.2)`  | Bright edge of glass               |
+| `--eds-color-veil`    | `rgb(255 255 255 / 0.4)`  | `rgb(21 21 21 / 0.5)`     | Over the page, behind a dialog     |
 
 Contrast on the page background: ink 18.9:1 light and 16.8:1 dark, soft 5.7:1 light and 7.9:1 dark.
 Soft stays above 4.5:1 on fills and panels.
@@ -60,7 +61,10 @@ main breakpoint is 700px. Components use container queries instead.
   0 1px 2px rgb(0 0 0 / 0.14), 0 16px 40px -8px rgb(0 0 0 / 0.32);
 ```
 
-Glass also needs `backdrop-filter: var(--eds-filter-glass)`. In dark it adds `brightness(0.7)`, so labels
+The blur has two tokens: `--eds-blur-glass` (12px) and `--eds-blur-veil` (8px), for the page behind a
+dialog.
+
+Glass also needs `backdrop-filter: var(--eds-filter-glass)`. In dark it adds `brightness(0.55)`, so labels
 stay readable over bright photographs. A filter cannot follow `color-scheme`, so it switches with
 `prefers-color-scheme`, and an app that forces a theme sets the token itself.
 

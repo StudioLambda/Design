@@ -23,9 +23,11 @@
     /** The current page in a bar. */
     --eds-color-current: light-dark(rgb(0 0 0 / 0.17), rgb(255 255 255 / 0.26));
     /** The tint of glass. */
-    --eds-color-glass: light-dark(rgb(255 255 255 / 0.5), rgb(24 24 24 / 0.42));
+    --eds-color-glass: light-dark(rgb(255 255 255 / 0.45), rgb(24 24 24 / 0.28));
     /** The bright edge of glass. */
     --eds-color-lip: light-dark(rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.2));
+    /** What covers the page behind a dialog, over its blur. */
+    --eds-color-veil: light-dark(rgb(255 255 255 / 0.4), rgb(21 21 21 / 0.5));
 
     /** The title of a page. */
     --eds-text-title: clamp(2.375rem, 4.6vw, 3.75rem);
@@ -85,8 +87,12 @@
     --eds-shadow-glass:
       inset 0 0 0 0.5px var(--eds-color-lip), inset 0 1px 0 var(--eds-color-lip),
       0 1px 2px rgb(0 0 0 / 0.14), 0 16px 40px -8px rgb(0 0 0 / 0.32);
+    /** How much glass blurs the content behind it. */
+    --eds-blur-glass: 12px;
+    /** How much a dialog blurs the page behind it. */
+    --eds-blur-veil: 8px;
     /** What glass does to the content behind it. */
-    --eds-filter-glass: blur(22px) saturate(1.4);
+    --eds-filter-glass: blur(var(--eds-blur-glass)) saturate(1.4);
 
     /** Hover and color. */
     --eds-motion-hover: 200ms ease;
@@ -123,7 +129,7 @@
      * theme sets this value itself.
      */
     @media (prefers-color-scheme: dark) {
-      --eds-filter-glass: blur(22px) saturate(1.4) brightness(0.7);
+      --eds-filter-glass: blur(var(--eds-blur-glass)) saturate(1.4) brightness(0.55);
     }
   }
 }

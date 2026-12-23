@@ -16,7 +16,7 @@ import styles from './Field.module.css'
 export interface FieldProps extends ComponentProps<'div'> {
   /**
    * Names the control. Leave it out for a control with a label of its
-   * own, such as a Checkbox or a RadioGroup with a `legend`.
+   * own, such as a Checkbox, a Switch or a RadioGroup with a `legend`.
    *
    * @example
    * const view = <Field label="Email"><Input type="email" /></Field>
@@ -62,11 +62,8 @@ export interface FieldProps extends ComponentProps<'div'> {
 /**
  * Renders a control with its label, hint and error, and connects them
  * through context, so nobody writes an `id`. The control can be an Input,
- * Textarea, Select, Checkbox or RadioGroup, rendered on the server or in
+ * Textarea, Select, Checkbox, Switch or RadioGroup, rendered on the server or in
  * the browser. Props set on the control win.
- *
- * A Switch is always valid and brings its own label and hint, so it goes
- * without a Field.
  *
  * @param props - The texts of the field, and native div attributes.
  *

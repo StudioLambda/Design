@@ -19,6 +19,10 @@ export function ToasterPage() {
         A modal dialog makes the rest of the page inert, so the Toaster moves into the dialog while
         it is open. Press F8 to move the focus to the last toast, and Escape to dismiss it.
       </Example>
+      <Example name="ToasterMany" title="Many at once">
+        Three show at most, with a count of the rest. Those come back as the others are dismissed.
+        Drag a toast to the side or towards the edge to dismiss it.
+      </Example>
       <PropList<ToastOptions>
         title="Options of toast"
         items={{

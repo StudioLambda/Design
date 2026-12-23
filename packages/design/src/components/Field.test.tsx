@@ -3,6 +3,7 @@ import { Field } from 'design:components/Field'
 import { Input } from 'design:components/Input'
 import { Radio } from 'design:components/Radio'
 import { RadioGroup } from 'design:components/RadioGroup'
+import { Switch } from 'design:components/Switch'
 import { mount } from 'design:test-helpers'
 
 describe('Field', function () {
@@ -40,6 +41,25 @@ describe('Field', function () {
     expect(input?.name).toBe('contact')
     expect(input?.required).toBe(false)
     expect(input?.getAttribute('aria-describedby')).toBe('note')
+  })
+
+  it('connects a Switch, which keeps its own hint', function ({ expect, onTestFinished }) {
+    const container = mount(
+      <Field name="digest" error="Not saved">
+        <Switch hint="Every Monday">Weekly summary</Switch>
+      </Field>,
+      { onTestFinished }
+    )
+
+    const input = container.querySelector('input')
+    const texts = input
+      ?.getAttribute('aria-describedby')
+      ?.split(' ')
+      .map((id) => document.getElementById(id)?.textContent)
+
+    expect(input?.name).toBe('digest')
+    expect(input?.getAttribute('aria-invalid')).toBe('true')
+    expect(texts).toEqual(['Every Monday', 'Not saved'])
   })
 
   it('names a group, which a native label cannot do', function ({ expect, onTestFinished }) {
