@@ -1,7 +1,6 @@
 import { Grid, Item, Reveal, Section, Skeleton, Tile } from '@studiolambda/design'
 import { catalogue, type Entry } from 'docs:catalogue'
 import { LazyPreview } from 'docs:components/LazyPreview'
-import { toStageName } from 'docs:components/Specimen'
 import { toStageStyle } from 'docs:components/Stage'
 import { getExample } from 'docs:examples'
 import { recipes } from 'docs:recipes'
@@ -69,7 +68,7 @@ function Piece({ entry, isLazy }: PieceProps) {
       title={entry.title}
       description={entry.summary}
       href={entry.path}
-      stageStyle={toStageStyle(toStageName(entry))}>
+      stageStyle={toStageStyle(entry.path)}>
       {isLazy ? (
         <Reveal
           lazy

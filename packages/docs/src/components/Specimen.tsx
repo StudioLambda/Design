@@ -41,7 +41,7 @@ export function Specimen({ entry }: SpecimenProps) {
         title={toBreakable(entry.title)}
         description={entry.summary}
         actions={<Badge>{environments[entry.environment]}</Badge>}>
-        <Stage Preview={Preview} name={toStageName(entry)} hasThemes />
+        <Stage Preview={Preview} path={entry.path} hasThemes />
         <Box surface="panel" padding="none">
           <Code file={file} code={code} />
         </Box>
@@ -49,17 +49,6 @@ export function Specimen({ entry }: SpecimenProps) {
       <Content />
     </Stack>
   )
-}
-
-/**
- * Names the stage of a component, so that its stage in the gallery
- * turns into the one on its page.
- *
- * @param entry - The component on display.
- * @returns A name that is unique on every page.
- */
-export function toStageName(entry: Entry) {
-  return `stage-${entry.title}`
 }
 
 /**

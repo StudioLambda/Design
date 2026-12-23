@@ -18,10 +18,10 @@ export interface StageProps {
   readonly hasThemes?: boolean
 
   /**
-   * Identifies the stage across pages. Going to a page with a stage of
-   * the same name moves one into the other.
+   * Path of the page of the component. Going between that page and the
+   * gallery moves the stage of one into the other.
    */
-  readonly name?: string
+  readonly path?: string
 }
 
 /**
@@ -29,8 +29,8 @@ export interface StageProps {
  *
  * @param props - What to display, and how.
  */
-export function Stage({ Preview, hasThemes = false, name }: StageProps) {
-  const style = name === undefined ? undefined : toStageStyle(name)
+export function Stage({ Preview, hasThemes = false, path }: StageProps) {
+  const style = path === undefined ? undefined : toStageStyle(path)
 
   if (!hasThemes) {
     return (
@@ -55,13 +55,12 @@ export function Stage({ Preview, hasThemes = false, name }: StageProps) {
 }
 
 /**
- * Lets a surface move into the one with the same name on another page.
- * `site.css` turns it into a transition name only between pages, so that
- * the stages stay out of the transitions inside one.
+ * Marks a surface as the stage of a component, for the script in
+ * `Document.tsx` that moves it between pages.
  *
- * @param name - Name of the stage, unique on every page.
+ * @param path - Path of the page of the component.
  * @returns The style for the surface.
  */
-export function toStageStyle(name: string): CSSProperties {
-  return { '--stage-name': name } as CSSProperties
+export function toStageStyle(path: string): CSSProperties {
+  return { '--stage': path } as CSSProperties
 }

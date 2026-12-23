@@ -16,18 +16,35 @@ const pageTransitions =
   '@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; types: page } }'
 
 /**
- * Ends the transition as soon as the visitor scrolls. The pictures that
- * move are fixed to the screen, so they would cover the page that moves
- * under them. It is inline, to be there before the page first shows.
+ * Names the one stage that both pages have, so that it moves from one to
+ * the other. Every named stage is lifted out of the page as a picture fixed
+ * to the screen, so naming all of them left rows behind on a scroll.
+ *
+ * It also ends the transition as soon as the visitor scrolls. The listeners
+ * are not passive, so the page only starts to move once the pictures are
+ * gone, even while React is busy. It is inline, to be there before the page
+ * first shows.
  */
-const endOnScroll = `addEventListener('pagereveal', function ({ viewTransition }) {
+const pageTransition = `
+const stageSheet = new CSSStyleSheet()
+document.adoptedStyleSheets.push(stageSheet)
+function nameStage(other) {
+  if (!other) return
+  const path = [new URL(other).pathname, location.pathname].find((path) => path !== '/')
+  stageSheet.replaceSync(':root:active-view-transition-type(page) [style*="--stage"][style*="' + path + '"] { view-transition-name: stage }')
+}
+addEventListener('pageswap', function ({ viewTransition, activation }) {
+  if (viewTransition) nameStage(activation?.entry.url)
+})
+addEventListener('pagereveal', function ({ viewTransition }) {
   if (!viewTransition) return
+  nameStage(window.navigation?.activation?.from?.url)
   const listeners = new AbortController()
   const skip = () => viewTransition.skipTransition()
   viewTransition.ready.catch(() => {})
   viewTransition.finished.finally(() => listeners.abort())
   for (const type of ['wheel', 'touchmove', 'keydown'])
-    addEventListener(type, skip, { passive: true, signal: listeners.signal })
+    addEventListener(type, skip, { passive: false, signal: listeners.signal })
 })`
 
 /**
@@ -58,7 +75,7 @@ export function Document({ page }: DocumentProps) {
         <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151515" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <style>{pageTransitions}</style>
-        <script dangerouslySetInnerHTML={{ __html: endOnScroll }} />
+        <script dangerouslySetInnerHTML={{ __html: pageTransition }} />
         <title>{`${page.title} · @studiolambda/design`}</title>
       </head>
       <body>
