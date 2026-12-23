@@ -1,20 +1,23 @@
-import { Sidebar, SidebarGroup, SidebarLayout, SidebarLink, Text } from '@studiolambda/design'
+import { AppShell, Box, NavigationLink, Sidebar, SidebarGroup, Text } from '@studiolambda/design'
 
 export function SidebarSheet() {
   return (
-    <div style={{ width: 272 }}>
-      <SidebarLayout>
-        <Sidebar label="Settings">
-          <SidebarGroup>
-            <SidebarLink href="#profile" aria-current="page">
-              Profile
-            </SidebarLink>
-            <SidebarLink href="#members">Members</SidebarLink>
-            <SidebarLink href="#billing">Billing</SidebarLink>
-          </SidebarGroup>
-        </Sidebar>
+    <Box size="small">
+      <AppShell
+        nested
+        sidebar={
+          <Sidebar label="Settings">
+            <SidebarGroup>
+              <NavigationLink href="#profile" aria-current="page">
+                Profile
+              </NavigationLink>
+              <NavigationLink href="#members">Members</NavigationLink>
+              <NavigationLink href="#billing">Billing</NavigationLink>
+            </SidebarGroup>
+          </Sidebar>
+        }>
         <Text>Your name and photo.</Text>
-      </SidebarLayout>
-    </div>
+      </AppShell>
+    </Box>
   )
 }

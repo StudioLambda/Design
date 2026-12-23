@@ -1,0 +1,26 @@
+@layer λ.components {
+  .root {
+    display: grid;
+    grid-template-columns: var(--_columns);
+    gap: var(--_gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .item {
+    /* So that a layout inside adapts to this item, and not to the whole grid. */
+    container-type: inline-size;
+    /* The content fills the item, and items in a row share their height. */
+    display: grid;
+    grid-column: var(--_span);
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+
+    &[data-sticky] {
+      position: sticky;
+      inset-block-start: var(--λ-sidebar-top, var(--λ-space-huge));
+      align-self: start;
+    }
+  }
+}

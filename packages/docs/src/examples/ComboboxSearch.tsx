@@ -1,6 +1,6 @@
 'use client'
 
-import { Combobox, Field } from '@studiolambda/design'
+import { Box, Combobox, Field } from '@studiolambda/design'
 
 const packages = ['react', 'react-dom', 'react-router', 'motion', 'vite', 'vitest', 'typescript']
 
@@ -14,8 +14,10 @@ function search(query: string) {
 
 export function ComboboxSearch() {
   return (
-    <Field label="Package" hint="Each answer takes 800 ms" name="package" style={{ width: 320 }}>
-      <Combobox searchAction={search} />
-    </Field>
+    <Box size="small">
+      <Field label="Package" hint="Each answer takes 800 ms" name="package">
+        <Combobox searchAction={search} />
+      </Field>
+    </Box>
   )
 }

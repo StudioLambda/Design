@@ -1,9 +1,8 @@
 import { AccordionPage } from 'docs:pages/AccordionPage'
-import { CardPage } from 'docs:pages/CardPage'
 import { HeadingPage } from 'docs:pages/HeadingPage'
+import { ImagePage } from 'docs:pages/ImagePage'
+import { KbdPage } from 'docs:pages/KbdPage'
 import { LinkPage } from 'docs:pages/LinkPage'
-import { SeparatorPage } from 'docs:pages/SeparatorPage'
-import { StackPage } from 'docs:pages/StackPage'
 import { TextPage } from 'docs:pages/TextPage'
 import { TilePage } from 'docs:pages/TilePage'
 import { type Group } from 'docs:catalogue'
@@ -18,7 +17,7 @@ export const content: Group = {
       summary: 'Names a page, a section or an item.',
       environment: 'server',
       preview: 'HeadingPreview',
-      span: 4,
+      span: 2,
       Content: HeadingPage,
     },
     {
@@ -40,15 +39,6 @@ export const content: Group = {
       Content: LinkPage,
     },
     {
-      title: 'Card',
-      path: '/components/card/',
-      summary: 'A surface for content that belongs together.',
-      environment: 'server',
-      preview: 'CardPreview',
-      span: 4,
-      Content: CardPage,
-    },
-    {
       title: 'Tile',
       path: '/components/tile/',
       summary: 'Something on display, and the way to it.',
@@ -67,22 +57,22 @@ export const content: Group = {
       Content: AccordionPage,
     },
     {
-      title: 'Separator',
-      path: '/components/separator/',
-      summary: 'A hairline between two groups.',
-      environment: 'server',
-      preview: 'SeparatorPreview',
-      span: 2,
-      Content: SeparatorPage,
+      title: 'Image',
+      path: '/components/image/',
+      summary: 'A picture that keeps its place while it loads.',
+      environment: 'client',
+      preview: 'ImagePreview',
+      span: 4,
+      Content: ImagePage,
     },
     {
-      title: 'Stack',
-      path: '/components/stack/',
-      summary: 'Even space between things in a line.',
+      title: 'Kbd',
+      path: '/components/kbd/',
+      summary: 'A key to press, in a text.',
       environment: 'server',
-      preview: 'StackPreview',
-      span: 4,
-      Content: StackPage,
+      preview: 'KbdPreview',
+      span: 2,
+      Content: KbdPage,
     },
   ],
 }

@@ -1,58 +1,12 @@
 @layer λ.components {
   .root {
     display: flex;
-    flex-direction: column;
+    flex-flow: var(--_flow);
+    align-items: var(--_align);
+    gap: var(--_gap);
     margin: 0;
     padding: 0;
     list-style: none;
-
-    &[data-direction='row'] {
-      flex-flow: row wrap;
-    }
-
-    &[data-gap='tiny'] {
-      gap: var(--λ-space-tiny);
-    }
-
-    &[data-gap='small'] {
-      gap: var(--λ-space-small);
-    }
-
-    &[data-gap='medium'] {
-      gap: var(--λ-space-medium);
-    }
-
-    &[data-gap='large'] {
-      gap: var(--λ-space-large);
-    }
-
-    &[data-gap='huge'] {
-      gap: var(--λ-space-huge);
-    }
-
-    &[data-gap='section'] {
-      gap: var(--λ-space-section);
-    }
-
-    &[data-align='start'] {
-      align-items: start;
-    }
-
-    &[data-align='center'] {
-      align-items: center;
-    }
-
-    &[data-align='end'] {
-      align-items: end;
-    }
-
-    &[data-align='baseline'] {
-      align-items: baseline;
-    }
-
-    &[data-align='stretch'] {
-      align-items: stretch;
-    }
 
     &[data-justify='center'] {
       justify-content: center;

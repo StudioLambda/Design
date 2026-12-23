@@ -1,0 +1,73 @@
+@layer λ.components {
+  /* A grid gives its item the size and the baseline that it would have on its own. */
+  .root {
+    position: relative;
+    display: inline-grid;
+  }
+
+  /* Covers the element, so that the mark can follow its size and its press. */
+  .frame {
+    position: absolute;
+    inset: 0;
+    container-type: size;
+    pointer-events: none;
+    transition: scale var(--λ-motion-hover);
+
+    /* A button shrinks while it is held, and takes the mark along. */
+    @media (prefers-reduced-motion: no-preference) {
+      .root:has(> button:active:not(:disabled, [aria-disabled='true'])) > & {
+        scale: 0.97;
+        transition: scale var(--λ-motion-press);
+      }
+    }
+  }
+
+  /* A point that the mark is centred on. A tenth of the shorter side is close to the edge
+     of a circle and of a rounded square. */
+  .corner {
+    --_inset: 10cqmin;
+
+    position: absolute;
+    display: grid;
+    place-content: center;
+    width: 0;
+    height: 0;
+
+    [data-placement^='top'] > & {
+      inset-block-start: var(--_inset);
+    }
+
+    [data-placement^='bottom'] > & {
+      inset-block-end: var(--_inset);
+    }
+
+    [data-placement$='start'] > & {
+      inset-inline-start: var(--_inset);
+    }
+
+    [data-placement$='end'] > & {
+      inset-inline-end: var(--_inset);
+    }
+
+    /* With no element before the frame there is only text. The mark then starts where the
+       text ends, to leave its letters readable. */
+    .frame:first-child[data-placement$='start'] > & {
+      inset-inline-start: -2px;
+      justify-content: end;
+    }
+
+    .frame:first-child[data-placement$='end'] > & {
+      inset-inline-end: -2px;
+      justify-content: start;
+    }
+  }
+
+  .label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+}

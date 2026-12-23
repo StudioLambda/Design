@@ -1,4 +1,4 @@
-import { Combobox, Field } from '@studiolambda/design'
+import { Box, Combobox, Field } from '@studiolambda/design'
 
 const towns = [
   { value: 'bcn', label: 'Barcelona' },
@@ -13,8 +13,10 @@ const towns = [
 
 export function ComboboxPreview() {
   return (
-    <Field label="Town" name="town" style={{ width: 320 }}>
-      <Combobox options={towns} placeholder="Search towns" />
-    </Field>
+    <Box size="small">
+      <Field label="Town" name="town">
+        <Combobox options={towns} placeholder="Search towns" />
+      </Field>
+    </Box>
   )
 }

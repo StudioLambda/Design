@@ -1,0 +1,124 @@
+import { type ComponentProps, type ReactNode } from 'react'
+import { joinClassNames } from 'design:joinClassNames'
+import styles from './AppShell.module.css'
+
+/**
+ * Props for the AppShell component, extending the native `div`
+ * attributes, including `ref`. Its children are the page.
+ *
+ * @example
+ * const props: AppShellProps = { navbar: <Header />, children: 'Projects' }
+ * const view = <AppShell {...props} />
+ */
+export interface AppShellProps extends ComponentProps<'div'> {
+  /**
+   * The bar at the top, a Header. It stays in view.
+   *
+   * @example
+   * const view = <AppShell navbar={<Header brand={<a href="/">Studio</a>} />} />
+   */
+  readonly navbar?: ReactNode
+
+  /**
+   * The navigation at the side, a Sidebar. It stays in view, and under
+   * 32rem it becomes a button that opens it as a sheet.
+   *
+   * @example
+   * const view = (
+   *   <AppShell
+   *     sidebar={
+   *       <Sidebar>
+   *         <SidebarGroup />
+   *       </Sidebar>
+   *     }
+   *   />
+   * )
+   */
+  readonly sidebar?: ReactNode
+
+  /**
+   * What goes with the page, such as its contents or details. It stays
+   * in view beside the page from 56rem, and goes below it under that.
+   *
+   * @example
+   * const view = <AppShell aside={<Text>Last edited today</Text>} />
+   */
+  readonly aside?: ReactNode
+
+  /**
+   * What closes the page, at the bottom of the window or lower.
+   *
+   * @example
+   * const view = <AppShell footer={<Text size="small">Studio Lambda</Text>} />
+   */
+  readonly footer?: ReactNode
+
+  /**
+   * Puts the shell inside a page or another shell, such as settings with
+   * a Sidebar of their own. The content is then a `<div>`, because a page
+   * has one `<main>`, and the shell is as tall as what it holds. Defaults
+   * to `false`.
+   *
+   * @example
+   * const view = <AppShell nested sidebar={<Sidebar label="Settings" />}>Profile</AppShell>
+   */
+  readonly nested?: boolean
+}
+
+/**
+ * Renders the frame of an app: a bar, a navigation, the page in a
+ * `<main>`, a panel beside it and a footer. Any of them can be missing.
+ *
+ * The page is what scrolls, so the browser keeps its position between
+ * pages, and the rest stays in view. Everything follows the width of
+ * the shell and not of the window. It sets the margins at the sides of
+ * the screen, so a Container inside it adds none.
+ *
+ * @param props - Native `div` attributes and what goes in each place.
+ *
+ * @example
+ * const view = (
+ *   <AppShell
+ *     navbar={<Header brand={<a href="/">Studio</a>} />}
+ *     sidebar={
+ *       <Sidebar>
+ *         <SidebarGroup>
+ *           <NavigationLink href="/projects/" aria-current="page">
+ *             Projects
+ *           </NavigationLink>
+ *         </SidebarGroup>
+ *       </Sidebar>
+ *     }>
+ *     <Section level={1} title="Projects" />
+ *   </AppShell>
+ * )
+ */
+export function AppShell({
+  navbar,
+  sidebar,
+  aside,
+  footer,
+  nested = false,
+  className,
+  children,
+  ...props
+}: AppShellProps) {
+  const Main = nested ? 'div' : 'main'
+
+  return (
+    <div
+      className={joinClassNames(styles.root, className)}
+      data-nested={nested || undefined}
+      {...props}>
+      {navbar}
+      <div className={styles.columns}>
+        {sidebar}
+        <div className={styles.page}>
+          <Main className={styles.main}>{children}</Main>
+          {aside !== undefined && <aside className={styles.aside}>{aside}</aside>}
+        </div>
+      </div>
+      {footer !== undefined && <footer>{footer}</footer>}
+    </div>
+  )
+}

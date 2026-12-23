@@ -1,0 +1,15 @@
+@layer λ.components {
+  .root {
+    font-size: var(--λ-text-caption);
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    letter-spacing: normal;
+    white-space: nowrap;
+  }
+
+  .arrow > svg {
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+  }
+}

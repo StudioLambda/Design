@@ -1,0 +1,56 @@
+/* SidebarToggle looks the same, so it uses these classes too. */
+@layer λ.components {
+  .root {
+    display: flex;
+    align-items: center;
+    gap: var(--λ-space-small);
+    min-height: var(--λ-size-target);
+    padding: var(--λ-space-small) 12px;
+    border-radius: var(--λ-radius-control);
+    color: inherit;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color var(--λ-motion-hover);
+
+    & > svg {
+      flex: none;
+    }
+
+    /* What is around it scrolls, so it clips what is outside. */
+    &:focus-visible {
+      outline-offset: -2px;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--λ-color-hover);
+      }
+    }
+
+    /* The press shows at once, and fades when it is let go. */
+    &:active {
+      background: var(--λ-color-thumb);
+      transition: none;
+    }
+
+    &[aria-current] {
+      /* Glass needs a stronger one, so Header sets it. */
+      background: var(--_current, var(--λ-color-thumb));
+      font-weight: 600;
+
+      @media (forced-colors: active) {
+        background: SelectedItem;
+        color: SelectedItemText;
+        forced-color-adjust: none;
+      }
+    }
+  }
+
+  .label {
+    min-width: 0;
+    overflow: hidden;
+    /* A collapsed Sidebar hides it from view, and screen readers still read it. */
+    opacity: var(--_label-opacity, 1);
+    transition: opacity var(--λ-motion-state);
+  }
+}

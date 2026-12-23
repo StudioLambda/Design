@@ -1,4 +1,5 @@
 import { ErrorBoundaryPage } from 'docs:pages/ErrorBoundaryPage'
+import { IndicatorPage } from 'docs:pages/IndicatorPage'
 import { RevealPage } from 'docs:pages/RevealPage'
 import { SkeletonPage } from 'docs:pages/SkeletonPage'
 import { SpinnerPage } from 'docs:pages/SpinnerPage'
@@ -53,6 +54,15 @@ export const feedback: Group = {
       preview: 'ToasterPreview',
       span: 4,
       Content: ToasterPage,
+    },
+    {
+      title: 'Indicator',
+      path: '/components/indicator/',
+      summary: 'Marks a corner of an element, to say that something is there.',
+      environment: 'client',
+      preview: 'IndicatorPreview',
+      span: 6,
+      Content: IndicatorPage,
     },
   ],
 }

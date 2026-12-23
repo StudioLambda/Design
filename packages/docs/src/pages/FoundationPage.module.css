@@ -1,7 +1,3 @@
-.intro {
-  max-width: var(--λ-size-column);
-}
-
 .token {
   min-width: 0;
 
@@ -157,15 +153,6 @@
 
 /* Shape */
 
-.shapes {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 32px 24px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
 .corner {
   width: 72px;
   height: 72px;
@@ -175,15 +162,6 @@
 }
 
 /* Elevation */
-
-.surfaces {
-  display: grid;
-  gap: 24px;
-
-  @media (width >= 700px) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
 
 .surface {
   position: relative;

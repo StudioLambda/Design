@@ -1,0 +1,55 @@
+/*
+ * Picks the value of each responsive prop for the room there is. The values
+ * come from `toVariables` in `responsive.ts`, and a component reads the result,
+ * such as `--_gap`.
+ *
+ * The room is that of the nearest container. Without one its queries never
+ * match, so the ones for the window decide. A container is hardly ever wider
+ * than the window, so it only has to take the wider values back.
+ */
+@layer λ.components {
+  .root {
+    --_align: var(--_align-base);
+    --_columns: var(--_columns-base);
+    --_flow: var(--_flow-base);
+    --_gap: var(--_gap-base);
+    --_padding: var(--_padding-base);
+    --_span: var(--_span-base);
+
+    @media (width >= 32rem) {
+      --_align: var(--_align-medium);
+      --_columns: var(--_columns-medium);
+      --_flow: var(--_flow-medium);
+      --_gap: var(--_gap-medium);
+      --_padding: var(--_padding-medium);
+      --_span: var(--_span-medium);
+    }
+
+    @media (width >= 56rem) {
+      --_align: var(--_align-wide);
+      --_columns: var(--_columns-wide);
+      --_flow: var(--_flow-wide);
+      --_gap: var(--_gap-wide);
+      --_padding: var(--_padding-wide);
+      --_span: var(--_span-wide);
+    }
+
+    @container (width < 56rem) {
+      --_align: var(--_align-medium);
+      --_columns: var(--_columns-medium);
+      --_flow: var(--_flow-medium);
+      --_gap: var(--_gap-medium);
+      --_padding: var(--_padding-medium);
+      --_span: var(--_span-medium);
+    }
+
+    @container (width < 32rem) {
+      --_align: var(--_align-base);
+      --_columns: var(--_columns-base);
+      --_flow: var(--_flow-base);
+      --_gap: var(--_gap-base);
+      --_padding: var(--_padding-base);
+      --_span: var(--_span-base);
+    }
+  }
+}

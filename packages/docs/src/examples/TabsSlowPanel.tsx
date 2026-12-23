@@ -1,7 +1,7 @@
 'use client'
 
 import { use, useState } from 'react'
-import { Tab, Tabs, TabsList, TabsPanel, Text } from '@studiolambda/design'
+import { Box, Tab, Tabs, TabsList, TabsPanel, Text } from '@studiolambda/design'
 
 function load() {
   return new Promise<string>(function (resolve) {
@@ -23,15 +23,17 @@ export function TabsSlowPanel() {
   }
 
   return (
-    <Tabs defaultValue="notes" onChange={onChange} style={{ width: 300 }}>
-      <TabsList aria-label="Document">
-        <Tab value="notes">Notes</Tab>
-        <Tab value="history">History</Tab>
-      </TabsList>
-      <TabsPanel value="notes">
-        <Text>This stays until the history is ready.</Text>
-      </TabsPanel>
-      <TabsPanel value="history">{request && <History request={request} />}</TabsPanel>
-    </Tabs>
+    <Box size="small">
+      <Tabs defaultValue="notes" onChange={onChange}>
+        <TabsList aria-label="Document">
+          <Tab value="notes">Notes</Tab>
+          <Tab value="history">History</Tab>
+        </TabsList>
+        <TabsPanel value="notes">
+          <Text>This stays until the history is ready.</Text>
+        </TabsPanel>
+        <TabsPanel value="history">{request && <History request={request} />}</TabsPanel>
+      </Tabs>
+    </Box>
   )
 }

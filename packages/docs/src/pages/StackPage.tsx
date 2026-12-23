@@ -11,6 +11,15 @@ export function StackPage() {
       <Example name="StackRow" title="In a row">
         A row wraps when it runs out of room, so it needs no breakpoint.
       </Example>
+      <Example name="StackResponsive" title="By the room there is">
+        The direction and the gap take one value, or one for each width: medium from 32rem and wide
+        from 56rem. The width is that of the AppShell, Container or GridItem around it, and without
+        one that of the window.
+      </Example>
+      <Example name="BoxGrow" title="One child that grows">
+        Put it in a Box with grow. With wrap set to false, the row stays in one line and the child
+        that grows gives way.
+      </Example>
       <Example name="StackList" title="As a list">
         Render a <code>ul</code> or an <code>ol</code> when the children are items of a list. The
         markers and the indent go away.
@@ -24,14 +33,14 @@ export function StackPage() {
             text: 'Element to render.',
           },
           direction: {
-            type: "'column' | 'row'",
+            type: "Responsive<'column' | 'row'>",
             initial: "'column'",
             text: 'Direction the children flow in.',
           },
           gap: {
-            type: "'tiny' | 'small' | 'medium' | 'large' | 'huge' | 'section'",
+            type: 'Responsive<Space>',
             initial: "'medium'",
-            text: 'Space between the children, from the space tokens.',
+            text: 'Space between the children, from tiny to section in the space tokens.',
           },
           align: {
             type: "'start' | 'center' | 'end' | 'baseline' | 'stretch'",
@@ -42,6 +51,11 @@ export function StackPage() {
             type: "'start' | 'center' | 'end' | 'between'",
             initial: "'start'",
             text: 'Position along the direction.',
+          },
+          wrap: {
+            type: 'boolean',
+            initial: 'true',
+            text: 'Lets a row continue on the next line when it runs out of room.',
           },
         }}
       />

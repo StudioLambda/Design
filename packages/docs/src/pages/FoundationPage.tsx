@@ -1,5 +1,5 @@
 import { type CSSProperties, type ReactNode } from 'react'
-import { Card, Heading, Stack, Text } from '@studiolambda/design'
+import { Box, Grid, Heading, Stack, Text } from '@studiolambda/design'
 import { getTokens, splitThemes } from 'docs:tokens'
 import styles from './FoundationPage.module.css'
 
@@ -30,10 +30,12 @@ function Section({ title, text, children }: SectionProps) {
   return (
     <section>
       <Stack gap="large">
-        <Stack gap="small" className={styles.intro}>
-          <Heading level={2}>{title}</Heading>
-          <Text>{text}</Text>
-        </Stack>
+        <Box size="reading">
+          <Stack gap="small">
+            <Heading level={2}>{title}</Heading>
+            <Text>{text}</Text>
+          </Stack>
+        </Box>
         {children}
       </Stack>
     </section>
@@ -139,7 +141,7 @@ export function FoundationPage() {
       <Section
         title="Shape"
         text="Corners nest. The inner radius is the outer one minus the padding between them, so the two curves stay parallel.">
-        <ul className={styles.shapes}>
+        <Grid as="ul" columns="small" gap="large">
           {getTokens('radius').map(({ name, value, use }) => (
             <li key={name} style={toStyle(name)}>
               <div className={styles.corner} />
@@ -151,18 +153,18 @@ export function FoundationPage() {
               </div>
             </li>
           ))}
-        </ul>
+        </Grid>
       </Section>
 
       <Section
         title="Elevation"
         text="Two raised surfaces. A panel is opaque and holds content. Glass floats above content that moves behind it, and is for nothing else.">
-        <div className={styles.surfaces}>
+        <Grid columns={{ base: 1, medium: 2 }} gap="large">
           <div className={styles.surface}>
-            <Card>
+            <Box surface="panel">
               <Heading level={3}>Panel</Heading>
               <Text tone="soft">Holds content.</Text>
-            </Card>
+            </Box>
           </div>
           <div className={styles.surface}>
             <div className={styles.photo} aria-hidden="true" />
@@ -171,7 +173,7 @@ export function FoundationPage() {
               <Text>Floats above it.</Text>
             </div>
           </div>
-        </div>
+        </Grid>
         <Stack as="ul">
           {getTokens('blur').map(({ name, value, use }) => (
             <li key={name} className={styles.space} style={toStyle(name)}>

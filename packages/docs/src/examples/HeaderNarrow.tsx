@@ -1,16 +1,16 @@
-import { Button, Header, HeaderLink } from '@studiolambda/design'
+import { Box, Button, Header, NavigationLink } from '@studiolambda/design'
 
 export function HeaderNarrow() {
   return (
-    <div style={{ width: 272 }}>
+    <Box size="small">
       <Header brand={<a href="#home">Studio</a>} actions={<Button>Sign in</Button>}>
-        <HeaderLink href="#work" aria-current="page">
+        <NavigationLink href="#work" aria-current="page">
           Work
-        </HeaderLink>
-        <HeaderLink href="#open-source">Open source</HeaderLink>
-        <HeaderLink href="#blog">Blog</HeaderLink>
-        <HeaderLink href="#about">About</HeaderLink>
+        </NavigationLink>
+        <NavigationLink href="#open-source">Open source</NavigationLink>
+        <NavigationLink href="#blog">Blog</NavigationLink>
+        <NavigationLink href="#about">About</NavigationLink>
       </Header>
-    </div>
+    </Box>
   )
 }

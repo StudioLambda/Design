@@ -74,60 +74,26 @@
   }
 
   .list {
+    --_current: var(--λ-color-current);
+
     display: flex;
     gap: 2px;
     margin: 0;
     padding: 0;
     list-style: none;
-  }
-
-  .item {
-    flex: none;
-
-    @container (width < 30rem) {
-      flex: 1 0 auto;
-    }
-  }
-
-  .link {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: var(--λ-size-target);
-    padding-inline: 14px;
-    border-radius: var(--λ-radius-control);
-    color: inherit;
-    font-weight: 500;
-    text-decoration: none;
     white-space: nowrap;
-    transition: background-color var(--λ-motion-hover);
 
-    /* The navigation scrolls, so it clips what is outside of it. */
-    &:focus-visible {
-      outline-offset: -2px;
-    }
+    & > li {
+      flex: none;
 
-    @media (hover: hover) {
-      &:hover {
-        background: var(--λ-color-hover);
+      @container (width < 30rem) {
+        flex: 1 0 auto;
       }
     }
 
-    /* The press shows at once, and fades when it is let go. */
-    &:active {
-      background: var(--λ-color-thumb);
-      transition: none;
-    }
-
-    &[aria-current] {
-      background: var(--λ-color-current);
-      font-weight: 600;
-
-      @media (forced-colors: active) {
-        background: SelectedItem;
-        color: SelectedItemText;
-        forced-color-adjust: none;
-      }
+    & a {
+      justify-content: center;
+      padding-inline: 14px;
     }
   }
 }

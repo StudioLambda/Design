@@ -1,5 +1,7 @@
 import { type ComponentProps } from 'react'
 import { joinClassNames } from 'design:joinClassNames'
+import { toSpace, toVariables, type Responsive, type Space } from 'design:responsive'
+import responsive from './Responsive.module.css'
 import styles from './Stack.module.css'
 
 /**
@@ -21,22 +23,26 @@ export interface StackProps extends ComponentProps<'div'> {
   readonly as?: 'div' | 'section' | 'ul' | 'ol'
 
   /**
-   * Direction the children flow in. A `row` wraps when it runs out of
-   * room. Defaults to `column`.
+   * Direction the children flow in, which can change with the room there
+   * is. Defaults to `column`.
    *
    * @example
-   * const view = <Stack direction="row"><Button>Save</Button></Stack>
+   * const view = (
+   *   <Stack direction={{ base: 'column', medium: 'row' }}>
+   *     <Button>Save</Button>
+   *   </Stack>
+   * )
    */
-  readonly direction?: 'column' | 'row'
+  readonly direction?: Responsive<'column' | 'row'>
 
   /**
    * Space between the children, from the space tokens. Defaults to
    * `medium`.
    *
    * @example
-   * const view = <Stack gap="large"><Text>First</Text></Stack>
+   * const view = <Stack gap={{ base: 'medium', wide: 'huge' }}><Text>First</Text></Stack>
    */
-  readonly gap?: 'tiny' | 'small' | 'medium' | 'large' | 'huge' | 'section'
+  readonly gap?: Responsive<Space>
 
   /**
    * Position of the children across the direction. Defaults to `stretch`
@@ -54,11 +60,29 @@ export interface StackProps extends ComponentProps<'div'> {
    * const view = <Stack direction="row" justify="between"><Text>Writing</Text></Stack>
    */
   readonly justify?: 'start' | 'center' | 'end' | 'between'
+
+  /**
+   * Lets a row continue on the next line when it runs out of room. With
+   * `false` the children shrink instead. A column never wraps. Defaults
+   * to `true`.
+   *
+   * @example
+   * const view = (
+   *   <Stack direction="row" wrap={false}>
+   *     <Box grow>A long title</Box>
+   *     <Button>Edit</Button>
+   *   </Stack>
+   * )
+   */
+  readonly wrap?: boolean
 }
 
 /**
- * Lays its children out in a line with even space between them. It is
- * the only component that puts space between others.
+ * Lays its children out in a line with even space between them. Put a
+ * child in `<Box grow>` to give it the room that the others leave, and
+ * set `align` and `justify` to `center` to center what it holds.
+ *
+ * Use Grid when the children should line up in both directions.
  *
  * @param props - Native `div` attributes, element and layout.
  *
@@ -74,9 +98,11 @@ export function Stack({
   as = 'div',
   direction = 'column',
   gap = 'medium',
-  align = direction === 'row' ? 'center' : 'stretch',
+  align,
   justify = 'start',
+  wrap = true,
   className,
+  style,
   ...props
 }: StackProps) {
   // Every element here takes the same attributes, which its type cannot say.
@@ -84,11 +110,20 @@ export function Stack({
 
   return (
     <Element
-      className={joinClassNames(styles.root, className)}
-      data-direction={direction}
-      data-gap={gap}
-      data-align={align}
+      className={joinClassNames(styles.root, responsive.root, className)}
       data-justify={justify}
+      style={{
+        ...toVariables('flow', direction, (value) =>
+          value === 'row' && wrap ? 'row wrap' : value
+        ),
+        ...toVariables(
+          'align',
+          direction,
+          (value) => align ?? (value === 'row' ? 'center' : 'stretch')
+        ),
+        ...toVariables('gap', gap, toSpace),
+        ...style,
+      }}
       {...props}
     />
   )

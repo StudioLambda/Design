@@ -1,11 +1,11 @@
-import { Card, Stack } from '@studiolambda/design'
+import { Box, Stack } from '@studiolambda/design'
 
 export function StackPreview() {
   return (
     <Stack gap="small">
-      <Card variant="flat">First</Card>
-      <Card variant="flat">Second</Card>
-      <Card variant="flat">Third</Card>
+      <Box surface="fill">First</Box>
+      <Box surface="fill">Second</Box>
+      <Box surface="fill">Third</Box>
     </Stack>
   )
 }

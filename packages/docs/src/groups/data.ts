@@ -1,6 +1,9 @@
 import { BadgePage } from 'docs:pages/BadgePage'
+import { DescriptionListPage } from 'docs:pages/DescriptionListPage'
 import { LocalTimePage } from 'docs:pages/LocalTimePage'
 import { TablePage } from 'docs:pages/TablePage'
+import { TimelinePage } from 'docs:pages/TimelinePage'
+import { TrendPage } from 'docs:pages/TrendPage'
 import { type Group } from 'docs:catalogue'
 
 export const data: Group = {
@@ -33,6 +36,33 @@ export const data: Group = {
       preview: 'LocalTimePreview',
       span: 2,
       Content: LocalTimePage,
+    },
+    {
+      title: 'DescriptionList',
+      path: '/components/description-list/',
+      summary: 'Terms and values, or a few large numbers.',
+      environment: 'server',
+      preview: 'DescriptionListPreview',
+      span: 2,
+      Content: DescriptionListPage,
+    },
+    {
+      title: 'Trend',
+      path: '/components/trend/',
+      summary: 'How a number changed.',
+      environment: 'server',
+      preview: 'TrendPreview',
+      span: 2,
+      Content: TrendPage,
+    },
+    {
+      title: 'Timeline',
+      path: '/components/timeline/',
+      summary: 'Events in order, down or across.',
+      environment: 'server',
+      preview: 'TimelinePreview',
+      span: 2,
+      Content: TimelinePage,
     },
   ],
 }

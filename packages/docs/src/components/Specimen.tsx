@@ -1,10 +1,9 @@
 import { Fragment } from 'react'
-import { Badge, Heading, Stack, Text } from '@studiolambda/design'
+import { Badge, Box, Section, Stack } from '@studiolambda/design'
 import { type Entry } from 'docs:catalogue'
 import { Code } from 'docs:components/Code'
 import { Stage } from 'docs:components/Stage'
 import { getExample } from 'docs:examples'
-import styles from './Specimen.module.css'
 
 /**
  * Props for the Specimen component.
@@ -37,19 +36,16 @@ export function Specimen({ entry }: SpecimenProps) {
 
   return (
     <Stack gap="section">
-      <Stack gap="large">
-        <div className={styles.header}>
-          <Stack gap="small">
-            <Heading level={1}>{toBreakable(entry.title)}</Heading>
-            <Text tone="soft">{entry.summary}</Text>
-          </Stack>
-          <Badge>{environments[entry.environment]}</Badge>
-        </div>
+      <Section
+        level={1}
+        title={toBreakable(entry.title)}
+        description={entry.summary}
+        actions={<Badge>{environments[entry.environment]}</Badge>}>
         <Stage Preview={Preview} name={toStageName(entry)} hasThemes />
-        <div className={styles.code}>
+        <Box surface="panel" padding="none">
           <Code code={code} />
-        </div>
-      </Stack>
+        </Box>
+      </Section>
       <Content />
     </Stack>
   )

@@ -40,8 +40,8 @@ Each component has a CSS Module: `Button.module.css` beside `Button.tsx`.
 - **Component variables start with `--_`** when private. Public ones are `--λ-button-*`, and are
   documented on the props interface.
 - **Use logical properties**: `margin-inline`, `padding-block`, `inset`.
-- **Leave outer margin and width to the parent.** `Stack` is the only component that puts space
-  between others.
+- **Leave outer margin and width to the parent.** `Stack` and `Grid` are the only ones that put space
+  between others, and `Box` and `Container` give things a width.
 - **Give a surface a transparent 1px border.** Forced colors removes fills and shadows, and the border
   then shows.
 - Put hover styles in `@media (hover: hover)`.
@@ -62,6 +62,21 @@ Each component has a CSS Module: `Button.module.css` beside `Button.tsx`.
   }
 }
 ```
+
+## Responsive props
+
+A layout prop such as `gap` or `columns` takes one value or `{ base, medium, wide }`, with the type
+`Responsive` from `src/responsive.ts`. `medium` is 32rem and `wide` is 56rem.
+
+- **The room is that of the nearest container**, never of the component itself, and of the window when
+  there is no container. AppShell, Container, GridItem and the stage of a Tile are containers.
+- `toVariables` writes the values as custom properties in `style`, and the shared class of
+  `Responsive.module.css` picks one as `--_gap`. The component reads only that. A new responsive
+  property goes in both files.
+- **Make something a container only when its width comes from outside.** A size container has no width
+  of its own, so it collapses in a flex row.
+- Keep a longhand such as `animation-timeline` out of a rule with its shorthand. The build merges the
+  two into something that browsers drop.
 
 ## Browser support
 

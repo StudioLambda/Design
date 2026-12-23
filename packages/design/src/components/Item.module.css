@@ -1,0 +1,123 @@
+@layer λ.components {
+  .root {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--λ-space-small) 12px;
+    min-width: 0;
+    min-height: var(--λ-size-target);
+    padding: var(--λ-space-small) 12px;
+    border-radius: var(--λ-radius-control);
+    color: var(--λ-color-ink);
+    list-style: none;
+    transition: background-color var(--λ-motion-hover);
+
+    &[data-direction='row'] {
+      flex-wrap: wrap;
+    }
+
+    &[data-direction='column'] {
+      --_media: 3rem;
+
+      flex-direction: column;
+      justify-content: center;
+      gap: var(--λ-space-medium);
+      padding: var(--λ-space-large);
+      text-align: center;
+    }
+
+    &:has(.link) {
+      @media (hover: hover) {
+        &:hover {
+          background: var(--λ-color-hover);
+        }
+      }
+
+      /* The press shows at once, and fades when it is let go. */
+      &:has(.link:active) {
+        background: var(--λ-color-thumb);
+        transition: none;
+      }
+    }
+  }
+
+  .media {
+    flex: none;
+    display: grid;
+    place-items: center;
+    /* Set by Timeline, to line up what is before the words. */
+    min-width: var(--_media, 0);
+
+    /* As large as an Avatar, so that the two line up in a list. */
+    &:has(> svg) {
+      width: var(--_media, 2.5rem);
+      height: var(--_media, 2.5rem);
+      border-radius: 50%;
+      background: var(--λ-color-fill);
+    }
+  }
+
+  .words {
+    min-width: 0;
+
+    /* Under this width, the actions go to a line of their own. */
+    [data-direction='row'] > & {
+      flex: 1 1 9rem;
+    }
+
+    [data-direction='column'] > & {
+      display: grid;
+      gap: var(--λ-space-tiny);
+      max-width: 24rem;
+    }
+  }
+
+  .title {
+    font-weight: 500;
+
+    [data-direction='column'] > .words > & {
+      font-weight: 600;
+    }
+  }
+
+  .link {
+    color: inherit;
+    text-decoration: none;
+
+    /* The whole item is the link. */
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: var(--λ-radius-control);
+    }
+
+    &:focus-visible {
+      outline: none;
+
+      &::after {
+        outline: 2px solid var(--λ-color-ink);
+        outline-offset: -2px;
+      }
+    }
+  }
+
+  .actions {
+    /* Above the link, which covers the item. */
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--λ-space-small);
+    color: var(--λ-color-soft);
+    font-size: var(--λ-text-small);
+
+    [data-direction='row'] > & {
+      margin-inline-start: auto;
+    }
+
+    [data-direction='column'] > & {
+      justify-content: center;
+    }
+  }
+}

@@ -78,7 +78,7 @@ export interface TileProps extends Omit<ComponentProps<'div'>, 'title'> {
 
 /**
  * Renders a piece of a gallery: something on display on a recessed
- * surface, with its name below. A Card holds content to read, and a Tile
+ * surface, with its name below. A Box holds content to read, and a Tile
  * shows a thing and leads to it.
  *
  * Tiles in one row of a grid share their height.
