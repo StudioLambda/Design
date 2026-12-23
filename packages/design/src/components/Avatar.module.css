@@ -74,21 +74,30 @@
     inset-inline-end: 0;
     width: var(--_dot);
     height: var(--_dot);
-    border: 2px solid;
     border-radius: 50%;
-    color: var(--λ-color-ink);
-
-    [data-status='online'] > & {
-      background: currentcolor;
-    }
+    background: var(--λ-color-ink);
 
     [data-status='away'] > & {
-      background: linear-gradient(transparent 50%, currentcolor 50%);
+      background: var(--λ-color-warning);
     }
 
+    [data-status='offline'] > & {
+      background: var(--λ-color-danger);
+    }
+
+    /* Without the colors, the dot is full, half or hollow. */
     @media (forced-colors: active) {
-      color: CanvasText;
+      border: 2px solid CanvasText;
+      background: CanvasText;
       forced-color-adjust: none;
+
+      [data-status='away'] > & {
+        background: linear-gradient(Canvas 50%, CanvasText 50%);
+      }
+
+      [data-status='offline'] > & {
+        background: Canvas;
+      }
     }
   }
 }

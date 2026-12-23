@@ -12,7 +12,8 @@ value.
 
 **Black, white and opacity.** Hierarchy comes from the strength of one ink, from weight and from
 space. There is no accent color. Color belongs to the content, such as photographs, and to two
-meanings: rose for errors and irreversible actions, amber for warnings.
+meanings: rose for errors, irreversible actions and someone offline, amber for warnings
+and someone away.
 
 - **Fills over borders.** A control is a soft fill. Edges come from a half-pixel ring inside a shadow.
 - **Two raised surfaces.** _Glass_ floats above content that moves behind it, such as a bar. _Panel_

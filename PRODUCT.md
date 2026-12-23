@@ -38,7 +38,8 @@ need it. Styling is plain CSS and the only runtime dependency is `motion`.
 ## Brand Commitments
 
 - The look of [erik.cat](https://erik.cat), kept faithfully: black, white and opacity, soft fills, no
-  accent color. Rose marks errors and irreversible actions, and amber warnings.
+  accent color. Rose marks errors, irreversible actions and someone offline, and amber
+  warnings and someone away.
 - The `.cat` domain stands for Catalan. Use no cat logo, illustration, pun or theme.
 
 ## Evidence on Hand

@@ -49,8 +49,8 @@ export interface AvatarProps extends Omit<ComponentProps<'span'>, 'children'> {
   readonly size?: 'small' | 'medium' | 'large'
 
   /**
-   * Whether the person is here. The dot is full, half or hollow, and
-   * screen readers get it in words. Defaults to none.
+   * Whether the person is here. The dot is amber for `away` and rose for
+   * `offline`, and screen readers get it in words. Defaults to none.
    *
    * @example
    * const view = <Avatar name="Ana Puig" status="online" />

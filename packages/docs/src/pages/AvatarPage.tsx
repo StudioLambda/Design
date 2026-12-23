@@ -13,8 +13,8 @@ export function AvatarPage() {
         has one.
       </Example>
       <Example name="AvatarStatus" title="With a status">
-        The dot is full, half or hollow, and screen readers get the same in words. Say it in your
-        own words with statusLabel.
+        The dot is amber for away and rose for offline, and screen readers get it in words. Say it
+        in your own words with statusLabel.
       </Example>
       <PropList<AvatarProps, 'span'>
         element="span"
