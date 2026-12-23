@@ -18,7 +18,8 @@ import styles from './LoadingImage.module.css'
  *
  * Its state is in `data-status`: `loading`, `loaded` or `failed`. The
  * server cannot know it and leaves it out, and then the picture just
- * shows. One that arrived before hydration stays as it is.
+ * shows. One that arrived before hydration stays as it is, and one that
+ * is not lazy shows as it arrives.
  *
  * @param props - Native image attributes, including `ref`.
  *

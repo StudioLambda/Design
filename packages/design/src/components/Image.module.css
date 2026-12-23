@@ -15,26 +15,38 @@
     border-radius: var(--λ-radius-photo);
   }
 
-  /* Above the placeholder, which comes after it for the selectors below. */
-  .image {
+  /* Two classes here and below, so the order of the stylesheets does not matter. */
+  .frame .image {
     z-index: 1;
   }
 
-  /* Two classes, so the order of the stylesheets does not matter. */
+  .frame[data-fit='contain'] :is(.image, .placeholder) {
+    object-fit: contain;
+  }
+
   .frame > .placeholder {
     position: absolute;
     inset: 0;
+    width: 100%;
+    height: 100%;
     border-radius: 0;
+    object-fit: cover;
 
     /* It stays until the picture has faded in over it. */
-    .image[data-status='loaded'] ~ & {
+    .frame:has(.image[data-status='loaded']) & {
       visibility: hidden;
       transition: visibility var(--λ-motion-state);
     }
 
-    .image[data-status='failed'] ~ & {
+    .frame:has(.image[data-status='failed']) & {
       display: none;
     }
+  }
+
+  /* Larger than the frame, which cuts off the soft edges of the blur. */
+  img.placeholder {
+    scale: 1.1;
+    filter: blur(var(--λ-blur-glass));
   }
 
   .fallback {
@@ -55,7 +67,7 @@
     text-align: center;
     text-wrap: balance;
 
-    .image[data-status='failed'] ~ & {
+    .frame:has(.image[data-status='failed']) & {
       display: grid;
     }
   }

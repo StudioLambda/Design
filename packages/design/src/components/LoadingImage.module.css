@@ -7,7 +7,8 @@
     object-fit: cover;
 
     /* Only hidden from sight, so that screen readers still find its text. */
-    &:is([data-status='loading'], [data-status='failed']) {
+    &[data-status='failed'],
+    &[data-status='loading'][loading='lazy'] {
       opacity: 0;
     }
 
