@@ -389,7 +389,7 @@ export function DataTable({
   sort,
   sortAction,
   bulkActions = [],
-  selectable = bulkActions.length > 0,
+  selectable,
   selection,
   defaultSelection = [],
   onSelectionChange,
@@ -402,6 +402,7 @@ export function DataTable({
   ...props
 }: DataTableProps) {
   const id = useId()
+  const isSelectable = selectable ?? bulkActions.length > 0
   const rootReference = useRef<HTMLDivElement>(null)
   const [ownSort, setOwnSort] = useState(sort)
   const [loadedSort, setLoadingSort] = useOptimistic(sort)
@@ -478,7 +479,7 @@ export function DataTable({
         <Table caption={caption} className={styles.table} aria-busy={isSorting}>
           <thead>
             <tr>
-              {selectable && (
+              {isSelectable && (
                 <th scope="col" className={styles.select}>
                   <Checkbox
                     aria-label={selectAllLabel}
@@ -517,7 +518,7 @@ export function DataTable({
           <tbody className={styles.rows}>
             {shownRows.map((row) => (
               <tr key={row.id} data-selected={selected.includes(row.id) || undefined}>
-                {selectable && (
+                {isSelectable && (
                   <td className={styles.select}>
                     <Checkbox
                       aria-labelledby={`${id}-${row.id}`}
@@ -542,7 +543,7 @@ export function DataTable({
             ))}
             {rows.length === 0 && (
               <tr>
-                <td className={styles.empty} colSpan={columns.length + (selectable ? 1 : 0)}>
+                <td className={styles.empty} colSpan={columns.length + (isSelectable ? 1 : 0)}>
                   {emptyLabel}
                 </td>
               </tr>

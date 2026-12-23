@@ -235,9 +235,9 @@ export function FileUpload({
       updateUpload(id, { status: 'done' })
     } catch {
       updateUpload(id, { status: 'failed' })
-    } finally {
-      controllers.current.delete(id)
     }
+
+    controllers.current.delete(id)
   }
 
   function getError(file: File) {

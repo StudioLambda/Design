@@ -117,7 +117,8 @@ export function Slider({
   const text = numberFormat.format(resolvedValue)
 
   // The widest number, so that the track keeps its length.
-  const size = Math.max(numberFormat.format(min).length, numberFormat.format(max).length)
+  const longest = [min, max].map((limit) => numberFormat.format(limit).length)
+  const size = Math.max(...longest)
 
   useFormReset(rootReference, function () {
     if (value === undefined) {
