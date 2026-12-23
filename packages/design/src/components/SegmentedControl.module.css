@@ -19,8 +19,10 @@
 
   .item {
     position: relative;
-    display: grid;
-    place-content: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--λ-space-small);
     min-height: var(--λ-size-target);
     padding: var(--λ-space-small) var(--λ-space-medium);
     color: var(--λ-color-soft);
@@ -65,42 +67,12 @@
     }
   }
 
-  .label {
-    display: flex;
-    transition: opacity var(--λ-motion-hover);
-    align-items: center;
-    justify-content: center;
-    gap: var(--λ-space-small);
+  .input:disabled ~ .label {
+    opacity: 0.5;
 
-    > svg {
-      flex-shrink: 0;
-    }
-
-    /* The spinner covers the label, which keeps the size and the accessible name. */
-    .root[aria-busy='true'] .input:checked ~ & {
-      opacity: 0;
-    }
-
-    .input:disabled ~ & {
-      opacity: 0.5;
-
-      @media (forced-colors: active) {
-        color: GrayText;
-        opacity: 1;
-      }
-    }
-  }
-
-  .spinner {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-content: center;
-    pointer-events: none;
-    transition: opacity var(--λ-motion-hover);
-
-    @starting-style {
-      opacity: 0;
+    @media (forced-colors: active) {
+      color: GrayText;
+      opacity: 1;
     }
   }
 }

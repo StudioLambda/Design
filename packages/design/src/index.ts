@@ -2,7 +2,6 @@ import './styles/index.css'
 
 export { Accordion, type AccordionProps } from 'design:components/Accordion'
 export { AccordionItem, type AccordionItemProps } from 'design:components/AccordionItem'
-export { ActionSwitch, type ActionSwitchProps } from 'design:components/ActionSwitch'
 export { Badge, type BadgeProps } from 'design:components/Badge'
 export {
   Breadcrumbs,

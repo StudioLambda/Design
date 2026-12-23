@@ -105,4 +105,35 @@
       }
     }
   }
+
+  /* The ring of Spinner, in the box while an action saves. */
+  .control[aria-busy='true']::after {
+    content: '';
+    box-sizing: border-box;
+    grid-area: 1 / 1;
+    align-self: center;
+    justify-self: var(--_ring-justify, center);
+    width: 10px;
+    height: 10px;
+    border: 1.5px solid var(--_ring);
+    border-block-start-color: transparent;
+    border-radius: 50%;
+    animation: turn 800ms linear infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: fade 1600ms ease-in-out infinite alternate;
+    }
+  }
+
+  @keyframes turn {
+    to {
+      rotate: 1turn;
+    }
+  }
+
+  @keyframes fade {
+    to {
+      opacity: 0.4;
+    }
+  }
 }

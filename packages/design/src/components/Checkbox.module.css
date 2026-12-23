@@ -43,4 +43,18 @@
       mask-image: var(--_dash);
     }
   }
+
+  /* The ring takes the place of the mark. */
+  .control[aria-busy='true'] {
+    --_ring: var(--λ-color-ink);
+
+    &:is(:checked, :indeterminate) {
+      --_ring: var(--_mark);
+    }
+
+    &::before {
+      grid-area: 1 / 1;
+      opacity: 0;
+    }
+  }
 }

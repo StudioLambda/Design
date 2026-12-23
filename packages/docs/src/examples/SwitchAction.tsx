@@ -1,9 +1,9 @@
 'use client'
 
 import { useState } from 'react'
-import { ActionSwitch } from '@studiolambda/design'
+import { Switch } from '@studiolambda/design'
 
-export function ActionSwitchPreview() {
+export function SwitchAction() {
   const [isPublic, setIsPublic] = useState(false)
 
   async function save(checked: boolean) {
@@ -12,8 +12,8 @@ export function ActionSwitchPreview() {
   }
 
   return (
-    <ActionSwitch checked={isPublic} action={save}>
+    <Switch checked={isPublic} action={save}>
       Public profile
-    </ActionSwitch>
+    </Switch>
   )
 }

@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { ActionSwitch, Text } from '@studiolambda/design'
+import { Switch, Text } from '@studiolambda/design'
 
 function saveProfile() {
   return new Promise<void>(function (_resolve, reject) {
@@ -9,7 +9,7 @@ function saveProfile() {
   })
 }
 
-export function ActionSwitchFailure() {
+export function SwitchFailure() {
   const [isPublic, setIsPublic] = useState(false)
   const [message, setMessage] = useState('')
 
@@ -24,9 +24,9 @@ export function ActionSwitchFailure() {
 
   return (
     <div>
-      <ActionSwitch checked={isPublic} action={save}>
+      <Switch checked={isPublic} action={save}>
         Public profile
-      </ActionSwitch>
+      </Switch>
       <Text role="status" size="small">
         {message}
       </Text>

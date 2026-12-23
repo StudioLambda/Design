@@ -8,6 +8,14 @@ import { PropList } from 'docs:components/PropList'
 export function SwitchPage() {
   return (
     <>
+      <Example name="SwitchAction" title="Saving at once">
+        With an action the switch moves right away, shows a spinner on its thumb, and ignores
+        presses until the promise settles.
+      </Example>
+      <Example name="SwitchFailure" title="When it fails">
+        Catch the failure, leave checked as it was, and say what happened. The switch goes back by
+        itself. A rejection that is not caught reaches the nearest error boundary.
+      </Example>
       <Example name="SwitchHint" title="With a hint">
         The hint is read after the label.
       </Example>
@@ -18,6 +26,11 @@ export function SwitchPage() {
       <PropList<SwitchProps, 'input'>
         element="input"
         items={{
+          action: {
+            type: '(checked: boolean) => Promise<void>',
+            initial: 'none',
+            text: 'Saves the new value at once, in a transition. It ignores presses until the promise settles. With checked, it has to lead to a new one. It can be a Server Function.',
+          },
           hint: {
             type: 'ReactNode',
             initial: 'none',

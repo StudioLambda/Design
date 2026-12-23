@@ -1,7 +1,8 @@
 'use client'
 
-import { use, useLayoutEffect, useRef, type ComponentProps } from 'react'
+import { use, useLayoutEffect, useRef } from 'react'
 import { FieldContext } from 'design:components/FieldContext'
+import { useSavedCheck, type SavedCheckProps } from 'design:hooks/useSavedCheck'
 import { joinClassNames } from 'design:joinClassNames'
 import choiceStyles from './Choice.module.css'
 import styles from './Checkbox.module.css'
@@ -14,7 +15,7 @@ import styles from './Checkbox.module.css'
  * const props: CheckboxProps = { name: 'terms', children: 'I accept the terms' }
  * const view = <Checkbox {...props} />
  */
-export interface CheckboxProps extends Omit<ComponentProps<'input'>, 'type'> {
+export interface CheckboxProps extends Omit<SavedCheckProps, 'type'> {
   /**
    * Shows a dash in place of the check, for a parent whose children are
    * only partly checked. It changes the look and not the submitted value.
@@ -30,7 +31,8 @@ export interface CheckboxProps extends Omit<ComponentProps<'input'>, 'type'> {
 /**
  * Renders a native checkbox with its label beside it. The whole row can
  * be pressed. It submits with a plain form, as `on` unless it has a
- * `value`. Without `children`, name it with `aria-label`.
+ * `value`. With an `action` it saves at once instead. Without `children`,
+ * name it with `aria-label`.
  *
  * `className` and `style` go to the row, and the rest to the input.
  * Inside a Field it takes the error, the hint and `required` from there.
@@ -47,6 +49,7 @@ export function Checkbox({
   children,
   ...props
 }: CheckboxProps) {
+  const input = useSavedCheck(props)
   const field = use(FieldContext)
   const row = useRef<HTMLLabelElement>(null)
 
@@ -54,10 +57,10 @@ export function Checkbox({
   // reference, because the one of the input belongs to the caller.
   useLayoutEffect(
     function () {
-      const input = row.current?.querySelector('input')
+      const box = row.current?.querySelector('input')
 
-      if (input) {
-        input.indeterminate = indeterminate
+      if (box) {
+        box.indeterminate = indeterminate
       }
     },
     [indeterminate]
@@ -67,7 +70,7 @@ export function Checkbox({
     <label ref={row} className={joinClassNames(choiceStyles.root, className)} style={style}>
       <input
         {...field?.control}
-        {...props}
+        {...input}
         type="checkbox"
         className={joinClassNames(choiceStyles.control, styles.control)}
       />

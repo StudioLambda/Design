@@ -18,10 +18,18 @@
     &:disabled {
       cursor: default;
     }
+
+    &[aria-busy='true'] {
+      cursor: progress;
+    }
   }
 
+  /* The arrow, or the spinner while an action saves. */
   .arrow {
+    display: grid;
+    place-content: center;
     justify-self: end;
+    width: 18px;
     margin-inline-end: 14px;
     color: var(--λ-color-soft);
     /* A press on the arrow opens the select below it. */

@@ -1,4 +1,3 @@
-import { ActionSwitchPage } from 'docs:pages/ActionSwitchPage'
 import { CheckboxPage } from 'docs:pages/CheckboxPage'
 import { ColorPickerPage } from 'docs:pages/ColorPickerPage'
 import { ComboboxPage } from 'docs:pages/ComboboxPage'
@@ -100,20 +99,11 @@ export const choices: Group = {
     {
       title: 'Switch',
       path: '/components/switch/',
-      summary: 'Turns a setting on or off.',
+      summary: 'Turns a setting on or off, and can save it at once.',
       environment: 'client',
       preview: 'SwitchPreview',
       span: 2,
       Content: SwitchPage,
-    },
-    {
-      title: 'ActionSwitch',
-      path: '/components/action-switch/',
-      summary: 'A switch that saves at once.',
-      environment: 'client',
-      preview: 'ActionSwitchPreview',
-      span: 2,
-      Content: ActionSwitchPage,
     },
     {
       title: 'SegmentedControl',
@@ -121,7 +111,7 @@ export const choices: Group = {
       summary: 'Picks one of a few options.',
       environment: 'client',
       preview: 'SegmentedControlPreview',
-      span: 2,
+      span: 4,
       Content: SegmentedControlPage,
     },
   ],

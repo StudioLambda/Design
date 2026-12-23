@@ -3,18 +3,16 @@
 import {
   useId,
   useImperativeHandle,
-  useOptimistic,
   useRef,
   useState,
-  useTransition,
   type ChangeEvent,
   type ComponentProps,
   type ReactNode,
 } from 'react'
+import { BusyLabel } from 'design:components/BusyLabel'
 import { Highlight } from 'design:components/Highlight'
-import { Spinner } from 'design:components/Spinner'
-import { useControlled } from 'design:hooks/useControlled'
 import { useFormReset } from 'design:hooks/useFormReset'
+import { useSavedValue } from 'design:hooks/useSavedValue'
 import { joinClassNames } from 'design:joinClassNames'
 import styles from './SegmentedControl.module.css'
 
@@ -150,39 +148,26 @@ export function SegmentedControl({
 }: SegmentedControlProps) {
   const id = useId()
   const root = useRef<HTMLFieldSetElement>(null)
-  const [isPending, startTransition] = useTransition()
-  const [currentValue, setCurrentValue] = useControlled({
+  const {
+    value: selectedValue,
+    setValue,
+    change,
+    isPending,
+  } = useSavedValue({
     value,
     defaultValue: defaultValue ?? options[0]?.value ?? '',
     onChange,
+    action,
   })
-  const [selectedValue, setSelectedValue] = useOptimistic(currentValue)
 
   // What the inputs go back to when their form is reset.
-  const [initialValue] = useState(currentValue)
+  const [initialValue] = useState(selectedValue)
 
   useImperativeHandle(ref, () => root.current as HTMLFieldSetElement)
-  useFormReset(root, () => setCurrentValue(initialValue))
+  useFormReset(root, () => setValue(initialValue))
 
   function onSelect(event: ChangeEvent<HTMLInputElement>) {
-    const next = event.currentTarget.value
-
-    // React puts a controlled input back when its change is ignored.
-    if (isPending) {
-      return
-    }
-
-    if (action === undefined) {
-      setCurrentValue(next)
-
-      return
-    }
-
-    startTransition(async function () {
-      setSelectedValue(next)
-      setCurrentValue(next)
-      await action(next)
-    })
+    change(event.currentTarget.value)
   }
 
   return (
@@ -204,12 +189,9 @@ export function SegmentedControl({
             onChange={onSelect}
           />
           {option.value === selectedValue && <Highlight layoutId={id} />}
-          <span className={styles.label}>{option.label}</span>
-          {isPending && option.value === selectedValue && (
-            <span className={styles.spinner}>
-              <Spinner />
-            </span>
-          )}
+          <BusyLabel className={styles.label} isBusy={isPending && option.value === selectedValue}>
+            {option.label}
+          </BusyLabel>
         </label>
       ))}
     </fieldset>

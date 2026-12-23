@@ -1,17 +1,10 @@
 'use client'
 
-import {
-  useOptimistic,
-  useRef,
-  useState,
-  useTransition,
-  type ComponentProps,
-  type FocusEvent,
-  type KeyboardEvent,
-} from 'react'
+import { useRef, useState, type ComponentProps, type FocusEvent, type KeyboardEvent } from 'react'
 import { flushSync } from 'react-dom'
 import { Icon } from 'design:components/Icon'
 import { Spinner } from 'design:components/Spinner'
+import { useSavedValue } from 'design:hooks/useSavedValue'
 import { joinClassNames } from 'design:joinClassNames'
 import styles from './InlineEdit.module.css'
 
@@ -82,8 +75,11 @@ export function InlineEdit({
 }: InlineEditProps) {
   const rootReference = useRef<HTMLSpanElement>(null)
   const [draft, setDraft] = useState<string>()
-  const [shownValue, setShownValue] = useOptimistic(value)
-  const [isPending, startTransition] = useTransition()
+  const {
+    value: shownValue,
+    change,
+    isPending,
+  } = useSavedValue({ value, defaultValue: value, action })
   const isEmpty = shownValue === ''
 
   function edit() {
@@ -114,10 +110,7 @@ export function InlineEdit({
       return
     }
 
-    startTransition(async function () {
-      setShownValue(next)
-      await action(next)
-    })
+    change(next)
   }
 
   function onKeyDown(event: KeyboardEvent) {

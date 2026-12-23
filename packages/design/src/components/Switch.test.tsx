@@ -1,9 +1,9 @@
 import { describe, it } from 'vitest'
 import { act, useState } from 'react'
-import { ActionSwitch } from 'design:components/ActionSwitch'
+import { Switch } from 'design:components/Switch'
 import { mount } from 'design:test-helpers'
 
-describe('ActionSwitch', function () {
+describe('Switch', function () {
   it('moves at once, and goes back when the save fails', async function ({
     expect,
     onTestFinished,
@@ -11,9 +11,9 @@ describe('ActionSwitch', function () {
     const { promise, resolve } = Promise.withResolvers<void>()
 
     const container = mount(
-      <ActionSwitch checked={false} action={() => promise}>
+      <Switch checked={false} action={() => promise}>
         Public
-      </ActionSwitch>,
+      </Switch>,
       { onTestFinished }
     )
 
@@ -49,9 +49,9 @@ describe('ActionSwitch', function () {
       }
 
       return (
-        <ActionSwitch checked={isPublic} action={save}>
+        <Switch checked={isPublic} action={save}>
           Public
-        </ActionSwitch>
+        </Switch>
       )
     }
 
@@ -80,5 +80,18 @@ describe('ActionSwitch', function () {
     })
 
     expect(saves).toEqual([true, false])
+  })
+  it('keeps its own value when it starts from defaultChecked', async function ({
+    expect,
+    onTestFinished,
+  }) {
+    const container = mount(<Switch defaultChecked action={async () => {}} />, { onTestFinished })
+    const input = container.querySelector('input')
+
+    await act(async function () {
+      input?.click()
+    })
+
+    expect(input?.checked).toBe(false)
   })
 })
