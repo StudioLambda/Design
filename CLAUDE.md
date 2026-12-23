@@ -11,8 +11,8 @@ An npm workspace with two packages:
 - **`packages/docs`** is the documentation site. It is private, and it is also where components are
   checked by hand.
 
-**Status:** every planned component exists, from the foundation to the data table. The CI workflow,
-`cliff.toml` and releases are not set up. [PRODUCT.md](PRODUCT.md) says who this is for and why.
+**Status:** every planned component exists, from the foundation to the data table. CI
+releases it on every push to `main` that changes it. [PRODUCT.md](PRODUCT.md) says who this is for and why.
 
 ## Principles
 
@@ -90,7 +90,7 @@ the component in the site.
 ## Toolchain
 
 Vite 8, Vitest 5 with happy-dom, oxfmt, oxlint, npm workspaces, Node 26. The oxfmt and oxlint rules come
-from Query. Take `cliff.toml` and the CI workflow from there too, adapted to the workspace.
+from Query.
 
 These choices have reasons that the config files do not show:
 
@@ -115,6 +115,9 @@ These choices have reasons that the config files do not show:
 - **`dev` joins the library's styles and skips its index**, through two small plugins in
   `packages/docs/vite.config.ts`. Vite serves every module on its own, so a visit took over 350 requests,
   and the payload carried a stack trace for every element. Count the requests after changing either.
+- **The types name their imports with `.js`**, which `vite.config.ts` adds. Without it, an app that uses
+  Node resolution gets no types. `styles.d.ts` is there because TypeScript 6 rejects the import of
+  a stylesheet that has no types.
 - **The site is static.** The build writes the HTML and the React Server Components payload of each
   page, so any host can serve it. It has no server, so examples use client functions as actions.
 
@@ -128,7 +131,15 @@ These choices have reasons that the config files do not show:
 | Tests     | happy-dom only   | Speed. Real focus, dialogs and animation are checked by hand in the site                    |
 | Fonts     | None shipped     | Apps set `--λ-font-sans`                                                                    |
 
-## Git
+## Git and releases
 
-[Conventional Commits](https://www.conventionalcommits.org), with git-cliff for the changelog and
-versions. `feat` and `fix` trigger a release, so use `chore` for tooling and CI.
+[Conventional Commits](https://www.conventionalcommits.org). A push to `main` runs every check, and then
+`.github/workflows/main.yml` publishes the library when a commit since the last tag calls for it.
+
+- **Only commits that touch `packages/design` count**, and only `feat`, `fix`, `perf`, `refactor` and
+  `revert`, or any type with a `!`. The site and the tooling never release. `cliff.toml` holds these rules.
+- **git-cliff picks the version and writes `CHANGELOG.md`.** Never edit either by hand.
+- **npm trusts the workflow through OIDC**, so there is no token. It matches the repository and the file
+  name, so renaming either breaks publishing until it is set again on npm.
+- **It publishes before it pushes the tag.** When npm refuses, nothing has changed and the job can run
+  again.
