@@ -4,6 +4,12 @@
     font-weight: 600;
     text-wrap: balance;
 
+    &[data-size='display'] {
+      font-size: var(--λ-text-display);
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+
     &[data-size='title'] {
       font-size: var(--λ-text-title);
       line-height: 1.04;

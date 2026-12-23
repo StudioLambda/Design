@@ -46,7 +46,7 @@ export interface DocumentProps {
  * @param props - The page to show.
  */
 export function Document({ page }: DocumentProps) {
-  const { Content, entry } = page
+  const { Content, entry, isBare = false } = page
 
   return (
     <html lang="en">
@@ -61,15 +61,21 @@ export function Document({ page }: DocumentProps) {
         <title>{`${page.title} · @studiolambda/design`}</title>
       </head>
       <body>
-        <Container as="main" className={styles.content}>
-          {entry === undefined ? <Content /> : <Specimen entry={entry} />}
-        </Container>
-        <Container as="footer" className={styles.footer}>
-          <Text size="small" tone="soft">
-            The look comes from <Link href="https://erik.cat">erik.cat</Link>.
-          </Text>
-        </Container>
-        <Dock page={page} />
+        {isBare ? (
+          <Content />
+        ) : (
+          <>
+            <Container as="main" className={styles.content}>
+              {entry === undefined ? <Content /> : <Specimen entry={entry} />}
+            </Container>
+            <Container as="footer" className={styles.footer}>
+              <Text size="small" tone="soft">
+                The look comes from <Link href="https://erik.cat">erik.cat</Link>.
+              </Text>
+            </Container>
+            <Dock page={page} />
+          </>
+        )}
       </body>
     </html>
   )

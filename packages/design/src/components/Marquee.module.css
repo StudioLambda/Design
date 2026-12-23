@@ -1,0 +1,149 @@
+@layer λ.components {
+  .root {
+    --_space: var(--λ-space-huge);
+
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--λ-space-small);
+    /* What scrolls has no width of its own, so it would collapse in a flex row. */
+    width: 100%;
+    min-width: 0;
+  }
+
+  .track {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 var(--_space),
+      #000 calc(100% - var(--_space)),
+      transparent
+    );
+  }
+
+  .group {
+    --_end: -100%;
+
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-around;
+    gap: var(--_space);
+    /* Fills the track at least, so that the copy starts where the track ends. */
+    min-width: 100%;
+    margin: 0;
+    padding: 0;
+    /* The space between the last item and the first one of the copy. */
+    padding-inline-end: var(--_space);
+    list-style: none;
+    animation: move var(--_duration) linear infinite;
+
+    &:dir(rtl) {
+      --_end: 100%;
+    }
+
+    .root:has(.input:checked) > .track > & {
+      animation-play-state: paused;
+    }
+
+    @media (hover: hover) {
+      .track:hover > & {
+        animation-play-state: paused;
+      }
+    }
+  }
+
+  .control {
+    position: relative;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: var(--λ-size-target);
+    height: var(--λ-size-target);
+    border-radius: var(--λ-radius-control);
+    color: var(--λ-color-soft);
+    transition:
+      background-color var(--λ-motion-hover),
+      color var(--λ-motion-hover);
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--λ-color-fill);
+        color: var(--λ-color-ink);
+      }
+    }
+  }
+
+  /* Covers the control, so the whole of it takes the press and the focus. */
+  .input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    border-radius: inherit;
+    appearance: none;
+    cursor: pointer;
+  }
+
+  .play,
+  .input:checked ~ .pause {
+    display: none;
+  }
+
+  .input:checked ~ .play {
+    display: block;
+  }
+
+  .play,
+  .pause {
+    pointer-events: none;
+  }
+
+  /* All of it at once, for keyboard focus on something inside, which could be out of view. */
+  .track:has(:focus-visible) {
+    mask-image: none;
+
+    > .group {
+      flex-flow: wrap;
+      flex-shrink: 1;
+      gap: var(--λ-space-medium) var(--_space);
+      justify-content: center;
+      padding: 0;
+      animation: none;
+    }
+
+    > [inert] {
+      display: none;
+    }
+  }
+
+  /* The same without motion, where there is nothing to stop. */
+  @media (prefers-reduced-motion: reduce) {
+    .track {
+      mask-image: none;
+    }
+
+    .track > .group {
+      flex-flow: wrap;
+      flex-shrink: 1;
+      gap: var(--λ-space-medium) var(--_space);
+      justify-content: center;
+      padding: 0;
+      animation: none;
+    }
+
+    .track > [inert],
+    .control {
+      display: none;
+    }
+  }
+
+  @keyframes move {
+    to {
+      translate: var(--_end);
+    }
+  }
+}

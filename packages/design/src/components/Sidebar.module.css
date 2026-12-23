@@ -138,7 +138,7 @@
     }
   }
 
-  .group + :is(.group, .toggle) {
+  .root > .group + :is(.group, .toggle) {
     margin-block-start: var(--λ-space-medium);
   }
 

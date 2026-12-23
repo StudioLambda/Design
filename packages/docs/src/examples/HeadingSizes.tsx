@@ -3,6 +3,9 @@ import { Heading, Stack } from '@studiolambda/design'
 export function HeadingSizes() {
   return (
     <Stack gap="large">
+      <Heading level={2} size="display">
+        Welcome
+      </Heading>
       <Heading level={2} size="title">
         Projects
       </Heading>

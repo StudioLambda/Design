@@ -17,10 +17,15 @@
     grid-template-columns: minmax(0, 1fr);
     min-width: 0;
 
+    /* The content sticks, and the item limits it to its row. An item that sticks
+       itself can leave its row, and would cover the next one. */
     &[data-sticky] {
-      position: sticky;
-      inset-block-start: var(--λ-sidebar-top, var(--λ-space-huge));
-      align-self: start;
+      display: block;
+
+      & > * {
+        position: sticky;
+        inset-block-start: var(--λ-sidebar-top, var(--λ-space-huge));
+      }
     }
   }
 }

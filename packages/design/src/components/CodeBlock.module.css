@@ -1,0 +1,43 @@
+@layer λ.components {
+  .root {
+    min-width: 0;
+    margin: 0;
+    /* Shows only in forced colors, where the fill disappears. */
+    border: 1px solid transparent;
+    border-radius: var(--λ-radius-panel);
+    background: var(--λ-color-fill);
+    color: var(--λ-color-ink);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--λ-space-medium);
+    /* The button keeps its corner parallel to that of the block. */
+    padding: 2px 2px 0 20px;
+    color: var(--λ-color-soft);
+    font-size: var(--λ-text-caption);
+    line-height: 1.5;
+  }
+
+  .label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .code {
+    /* Fits the longest line, so that the padding at its end scrolls along. */
+    width: fit-content;
+    margin: 0;
+    padding: var(--λ-space-tiny) 20px 20px;
+    font-family: var(--λ-font-mono);
+    font-size: 0.875rem;
+    line-height: 1.65;
+    tab-size: 2;
+
+    > code {
+      font-size: inherit;
+    }
+  }
+}

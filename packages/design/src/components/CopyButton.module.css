@@ -1,0 +1,8 @@
+@layer λ.components {
+  .root {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--λ-space-small);
+  }
+}

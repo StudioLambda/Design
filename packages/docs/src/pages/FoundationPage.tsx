@@ -92,6 +92,11 @@ export function FoundationPage() {
         title="Type"
         text="Quiet and tight. Weights are 400, 500 and 600. The package ships no typeface, so an app sets its own.">
         <Stack gap="large">
+          <Specimen token="--λ-text-display">
+            <Heading level={3} size="display">
+              Black, white and opacity
+            </Heading>
+          </Specimen>
           <Specimen token="--λ-text-title">
             <Heading level={3} size="title">
               Black, white and opacity

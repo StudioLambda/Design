@@ -1,0 +1,29 @@
+@layer λ.components {
+  .root {
+    /* The content fills it, so items in a row still share their height. */
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+    list-style: none;
+
+    /* Everywhere else, which includes paper, the content is just there. */
+    @media screen and (prefers-reduced-motion: no-preference) {
+      @supports (animation-timeline: view()) {
+        /* Not the shorthand: the build would put the timeline in it, which no browser takes. */
+        animation-name: enter;
+        animation-timing-function: ease-out;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        /* Ends when it is all in view, so what is at the end of a page arrives too. */
+        animation-range: entry 0% entry min(100%, 14rem);
+      }
+    }
+  }
+
+  @keyframes enter {
+    from {
+      opacity: 0;
+      translate: 0 1.5rem;
+    }
+  }
+}

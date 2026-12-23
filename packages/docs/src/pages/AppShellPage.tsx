@@ -35,6 +35,11 @@ export function AppShellPage() {
             initial: 'nothing',
             text: 'What closes the page, at the bottom of the window or lower.',
           },
+          gap: {
+            type: 'Responsive<Space>',
+            initial: "'large'",
+            text: 'Space between the bar, the page and the footer.',
+          },
           nested: {
             type: 'boolean',
             initial: 'false',

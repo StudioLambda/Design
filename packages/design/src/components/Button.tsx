@@ -20,6 +20,16 @@ export interface ButtonBaseProps extends ComponentProps<'button'> {
   readonly variant?: 'solid' | 'soft' | 'bare' | 'danger'
 
   /**
+   * Where it goes. It is then a native link that looks like a button, for
+   * the main step of a page. Only for going somewhere, so `disabled` and
+   * the props below do nothing with it. Defaults to no link.
+   *
+   * @example
+   * const view = <Button variant="solid" href="/sign-up/">Start free</Button>
+   */
+  readonly href?: string
+
+  /**
    * Runs inside a transition when the button is pressed. The button shows
    * a spinner and ignores presses until the promise settles. Accepts a
    * Server Function. A rejection reaches the nearest error boundary. An
@@ -109,8 +119,8 @@ interface ButtonIconProps {
 export type ButtonProps = ButtonBaseProps & (ButtonTextProps | ButtonIconProps)
 
 /**
- * Renders a native button. It renders on the server, and ships JavaScript
- * only when it has something to wait for:
+ * Renders a native button, or a native link with an `href`. It renders on
+ * the server, and ships JavaScript only when it has something to wait for:
  *
  * - With an `action`, until the promise settles.
  * - With `type="submit"`, while the action of the form around it runs.
@@ -143,6 +153,7 @@ export function Button({
   icon,
   label,
   variant = icon === undefined ? 'soft' : 'bare',
+  href,
   action,
   command,
   commandFor,
@@ -159,6 +170,14 @@ export function Button({
     'aria-label': label ?? props['aria-label'],
     'data-variant': variant,
     'data-icon': icon === undefined ? undefined : true,
+  }
+
+  if (href !== undefined) {
+    return (
+      <a {...(attributes as ComponentProps<'a'>)} href={href} type={undefined}>
+        {icon ?? children}
+      </a>
+    )
   }
 
   if (action !== undefined || type === 'submit' || retry) {

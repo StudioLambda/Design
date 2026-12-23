@@ -23,7 +23,7 @@ export interface PopoverAnchorProps {
 
 /**
  * Renders nothing, and ties a popover to its opener: the panel grows out
- * of it, and stays beside it in a browser without anchor positioning. It
+ * of it, closes when a link inside is followed, and stays beside it in a browser without anchor positioning. It
  * also shows it for a Link with `interestFor` where the browser does
  * not. It is apart from Popover, so that Popover itself renders on the server.
  */
@@ -41,7 +41,15 @@ export function PopoverAnchor({ id }: PopoverAnchorProps) {
         }
       }
 
+      // A link to the same page would leave it open over what it goes to.
+      function onClick(event: MouseEvent) {
+        if (event.target instanceof Element && event.target.closest('a[href]') !== null) {
+          popover?.hidePopover()
+        }
+      }
+
       popover?.addEventListener('toggle', onToggle)
+      popover?.addEventListener('click', onClick)
 
       const stop =
         popover === null || 'interestForElement' in HTMLAnchorElement.prototype
@@ -50,6 +58,7 @@ export function PopoverAnchor({ id }: PopoverAnchorProps) {
 
       return function () {
         popover?.removeEventListener('toggle', onToggle)
+        popover?.removeEventListener('click', onClick)
         stop?.()
       }
     },

@@ -11,7 +11,7 @@
     container-type: inline-size;
     display: flex;
     flex-direction: column;
-    gap: var(--λ-space-large);
+    gap: var(--_gap);
     /* A size container has no width of its own, so it would collapse in a flex row. */
     width: 100%;
 

@@ -1,5 +1,7 @@
 import { type ComponentProps, type ReactNode } from 'react'
 import { joinClassNames } from 'design:joinClassNames'
+import { toSpace, toVariables, type Responsive, type Space } from 'design:responsive'
+import responsive from './Responsive.module.css'
 import styles from './AppShell.module.css'
 
 /**
@@ -54,6 +56,15 @@ export interface AppShellProps extends ComponentProps<'div'> {
   readonly footer?: ReactNode
 
   /**
+   * Space between the bar, the page and the footer, from the space tokens.
+   * A landing page wants more than an app. Defaults to `large`.
+   *
+   * @example
+   * const view = <AppShell gap="huge" navbar={<Header />}>Mendry</AppShell>
+   */
+  readonly gap?: Responsive<Space>
+
+  /**
    * Puts the shell inside a page or another shell, such as settings with
    * a Sidebar of their own. The content is then a `<div>`, because a page
    * has one `<main>`, and the shell is as tall as what it holds. Defaults
@@ -98,8 +109,10 @@ export function AppShell({
   sidebar,
   aside,
   footer,
+  gap = 'large',
   nested = false,
   className,
+  style,
   children,
   ...props
 }: AppShellProps) {
@@ -107,8 +120,9 @@ export function AppShell({
 
   return (
     <div
-      className={joinClassNames(styles.root, className)}
+      className={joinClassNames(styles.root, responsive.root, className)}
       data-nested={nested || undefined}
+      style={{ ...toVariables('gap', gap, toSpace), ...style }}
       {...props}>
       {navbar}
       <div className={styles.columns}>

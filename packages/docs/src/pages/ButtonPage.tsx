@@ -34,6 +34,10 @@ export function ButtonPage() {
         Put the icon beside the label. The space between them is built in. Hide the icon from screen
         readers, since the label already names the button.
       </Example>
+      <Example name="ButtonLink" title="Going somewhere">
+        With an <code>href</code> it is a native link. Use it for the main step of a page, and Link
+        for the others.
+      </Example>
       <Example name="ButtonDisabled" title="Disabled">
         Say nearby why it is not available. A disabled button cannot take focus, so it cannot
         explain itself.
@@ -45,6 +49,11 @@ export function ButtonPage() {
             type: "'solid' | 'soft' | 'bare' | 'danger'",
             initial: "'soft', and 'bare' with an icon",
             text: 'Visual weight, from the strongest to the quietest. Use danger for what cannot be undone.',
+          },
+          href: {
+            type: 'string',
+            initial: 'none',
+            text: 'Where it goes. It is then a native link, which cannot be disabled or have an action.',
           },
           action: {
             type: '() => Promise<void>',

@@ -82,6 +82,7 @@ package does not ship: an app sets the token to its own font. `--λ-font-mono` i
 
 | Token              | Size                       | Line height | Weight     | Tracking   |
 | ------------------ | -------------------------- | ----------- | ---------- | ---------- |
+| `--λ-text-display` | `clamp(44px, 6.4vw, 80px)` | 1           | 600        | `-0.04em`  |
 | `--λ-text-title`   | `clamp(38px, 4.6vw, 60px)` | 1.04        | 600        | `-0.032em` |
 | `--λ-text-heading` | `clamp(28px, 2.4vw, 34px)` | 1.15        | 600        | `-0.022em` |
 | `--λ-text-subhead` | `18px`                     | 1.35        | 600        | `-0.015em` |

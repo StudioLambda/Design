@@ -50,9 +50,11 @@ packages/
     entries/        server.tsx, html.tsx, browser.tsx, one per Vite environment
     components/     Document, Dock, Specimen, Stage, Example, PropList, Code
     examples/       ButtonPreview.tsx, one file for each live example
+    recipes/        Hero.tsx, one file for each part of a landing page, and the whole
     pages/          ButtonPage.tsx, its examples and props
     groups/         forms.ts, one file for each purpose
     catalogue.ts    the groups, in order
+    recipes.ts      the recipes, in order
     tokens.ts       reads the tokens from the stylesheet of the library
 ```
 
@@ -66,6 +68,11 @@ TypeScript. Paths in the skills are inside `packages/design` unless they say oth
 2. Write `pages/ButtonPage.tsx` with `Example` and `PropList`. A prop missing from the list is a type
    error.
 3. Add it to the group of its purpose in `groups/`, where the spans of a row add up to six. The gallery, the dock and the page come from there.
+
+**A recipe** is a part of a page to copy, such as a hero or the pricing. It is made of components
+alone, with no CSS, `style` or `className`, and it is never exported from the library. Write it in
+`recipes/`, and add it to `recipes.ts`. When it needs something that a component cannot do, give the
+component a plain prop.
 
 The site imports only from `@studiolambda/design`, as an app would. `tokens.ts` is the one exception.
 

@@ -25,8 +25,9 @@ export interface SidebarGroupProps extends ComponentProps<'div'> {
 }
 
 /**
- * Renders links that belong together in a Sidebar. The title is not a
- * heading, so it stays out of the outline of the page.
+ * Renders links that belong together, in a Sidebar or in the footer of a
+ * page. The title is not a heading, so it stays out of the outline of the
+ * page.
  *
  * @param props - Native `div` attributes and the title.
  *

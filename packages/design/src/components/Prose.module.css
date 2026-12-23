@@ -1,0 +1,221 @@
+/*
+ * Every selector has the weight of its element alone, so a component inside keeps its look.
+ */
+@layer λ.components {
+  .root {
+    min-width: 0;
+    color: var(--λ-color-ink);
+    font-size: var(--λ-text-body);
+    line-height: 1.5;
+    overflow-wrap: break-word;
+  }
+
+  :where(.root) {
+    /* Space comes before an element, and only between two. */
+    > * {
+      margin-block: 0;
+    }
+
+    > * + * {
+      margin-block-start: var(--λ-space-medium);
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-weight: 600;
+      text-wrap: balance;
+    }
+
+    h1 {
+      font-size: var(--λ-text-title);
+      line-height: 1.04;
+      letter-spacing: -0.032em;
+    }
+
+    h2 {
+      font-size: var(--λ-text-heading);
+      line-height: 1.15;
+      letter-spacing: -0.022em;
+    }
+
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-size: var(--λ-text-subhead);
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+    }
+
+    > * + h2 {
+      margin-block-start: var(--λ-space-huge);
+    }
+
+    > * + :is(h3, h4, h5, h6) {
+      margin-block-start: calc(var(--λ-space-large) + var(--λ-space-small));
+    }
+
+    > :is(h1, h2, h3, h4, h5, h6) + * {
+      margin-block-start: var(--λ-space-small);
+    }
+
+    p,
+    li {
+      text-wrap: pretty;
+    }
+
+    a {
+      border-radius: 2px;
+      color: inherit;
+      text-decoration: underline 1px var(--λ-color-soft);
+      text-underline-offset: 0.2em;
+      transition: text-decoration-color var(--λ-motion-hover);
+
+      @media (hover: hover) {
+        &:hover {
+          text-decoration-color: currentcolor;
+        }
+      }
+    }
+
+    strong,
+    b {
+      font-weight: 600;
+    }
+
+    ul,
+    ol {
+      margin-block-end: 0;
+      padding-inline-start: 1.4em;
+    }
+
+    li {
+      padding-inline-start: 0.2em;
+
+      &::marker {
+        color: var(--λ-color-soft);
+      }
+    }
+
+    li + li,
+    li > :is(ul, ol, p + p) {
+      margin-block: var(--λ-space-small) 0;
+    }
+
+    li > p {
+      margin-block: 0;
+    }
+
+    blockquote {
+      margin-inline: 0;
+      padding-inline-start: 20px;
+      border-inline-start: 2px solid var(--λ-color-thumb);
+      color: var(--λ-color-soft);
+
+      > * {
+        margin-block: 0;
+      }
+
+      > * + * {
+        margin-block-start: var(--λ-space-small);
+      }
+    }
+
+    /* As CodeBlock. */
+    pre {
+      padding: 20px;
+      border-radius: var(--λ-radius-panel);
+      overflow-x: auto;
+      background: var(--λ-color-fill);
+      font-size: 0.875rem;
+      line-height: 1.65;
+      direction: ltr;
+      tab-size: 2;
+    }
+
+    pre code {
+      font-size: inherit;
+    }
+
+    :not(pre) > code {
+      padding: 0.15em 0.35em;
+      border-radius: 0.4em;
+      background: var(--λ-color-fill);
+    }
+
+    /* As Kbd. */
+    kbd {
+      display: inline-block;
+      min-width: 1.6em;
+      padding-inline: 0.4em;
+      border-radius: 0.4em;
+      background: color-mix(in srgb, currentcolor 12%, transparent);
+      font-family: inherit;
+      font-size: 0.85em;
+      font-weight: 500;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    /* A block, so that a wide one scrolls and does not stretch the page. */
+    table {
+      display: block;
+      width: fit-content;
+      max-width: 100%;
+      overflow-x: auto;
+      border-spacing: 0;
+      font-size: var(--λ-text-small);
+    }
+
+    th,
+    td {
+      padding: 11px 12px;
+      border-block-end: 1px solid var(--λ-color-thumb);
+      text-align: start;
+      vertical-align: baseline;
+    }
+
+    th {
+      font-weight: 500;
+    }
+
+    thead th {
+      color: var(--λ-color-soft);
+      font-size: var(--λ-text-caption);
+    }
+
+    tbody:last-child > tr:last-child > * {
+      border-block-end-color: transparent;
+    }
+
+    hr {
+      border: 0 solid var(--λ-color-thumb);
+      border-block-start-width: 1px;
+    }
+
+    > * + hr,
+    > hr + * {
+      margin-block-start: var(--λ-space-huge);
+    }
+
+    img,
+    video {
+      max-width: 100%;
+      height: auto;
+      border-radius: var(--λ-radius-photo);
+    }
+
+    figure {
+      margin-inline: 0;
+    }
+
+    figcaption {
+      color: var(--λ-color-soft);
+      font-size: var(--λ-text-caption);
+    }
+  }
+}

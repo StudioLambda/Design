@@ -35,7 +35,8 @@ export interface GridItemProps extends ComponentProps<'div'> {
   /**
    * Keeps it in view while a taller item beside it scrolls, below the
    * bar of an AppShell if there is one. It has no effect when the item
-   * is alone in its row. Defaults to `false`.
+   * is alone in its row. Give it one child, such as a Stack. Defaults to
+   * `false`.
    *
    * @example
    * const view = <GridItem sticky>Summary</GridItem>

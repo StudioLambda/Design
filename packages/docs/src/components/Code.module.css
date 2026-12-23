@@ -1,9 +1,4 @@
 .root {
-  position: relative;
-  min-width: 0;
-}
-
-.code {
   --shiki-foreground: var(--λ-color-ink);
   --shiki-background: transparent;
   --shiki-token-comment: var(--λ-color-soft);
@@ -16,19 +11,8 @@
   --shiki-token-string: var(--λ-color-ink);
   --shiki-token-string-expression: var(--λ-color-ink);
 
-  & pre {
-    margin: 0;
-    padding: 22px 60px 22px 24px;
-    border-radius: var(--λ-radius-panel);
-    overflow-x: auto;
-    font-size: 0.875rem;
-    line-height: 1.65;
-    scrollbar-width: thin;
-  }
-
-  & code {
-    font-size: inherit;
-  }
+  /* It is always on a panel here. */
+  background: none;
 
   & [style*='token-function'] {
     font-weight: 600;
