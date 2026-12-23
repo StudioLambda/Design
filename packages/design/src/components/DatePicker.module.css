@@ -1,4 +1,4 @@
-@layer eds.components {
+@layer λ.components {
   .root {
     display: grid;
     align-items: center;
@@ -9,7 +9,7 @@
   }
 
   .input {
-    --_padding-end: var(--eds-size-target);
+    --_padding-end: var(--λ-size-target);
 
     /* Safari on iOS draws a date input as a button otherwise. */
     appearance: none;
@@ -37,8 +37,8 @@
     --_padding: 6px;
     /* The end of the calendar lines up with the end of the input. */
     --_area: block-end span-inline-start;
-    --_margin: var(--eds-space-small) 0;
+    --_margin: var(--λ-space-small) 0;
 
-    width: min(100vw - 2 * var(--eds-space-small), 336px);
+    width: min(100vw - 2 * var(--λ-space-small), 336px);
   }
 }

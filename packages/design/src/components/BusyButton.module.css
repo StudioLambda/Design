@@ -1,4 +1,4 @@
-@layer eds.components {
+@layer λ.components {
   .root {
     /* How long an action may take before the spinner shows. */
     --_spinner-delay: 300ms;
@@ -21,7 +21,7 @@
   /* Opacity keeps the size and the accessible name, unlike visibility. */
   .root[aria-busy='true'] .label {
     opacity: 0;
-    transition: opacity var(--eds-motion-hover) var(--_spinner-delay);
+    transition: opacity var(--λ-motion-hover) var(--_spinner-delay);
   }
 
   .spinner {
@@ -29,7 +29,7 @@
     inset: 0;
     display: grid;
     place-content: center;
-    transition: opacity var(--eds-motion-hover) var(--_spinner-delay);
+    transition: opacity var(--λ-motion-hover) var(--_spinner-delay);
 
     @starting-style {
       opacity: 0;

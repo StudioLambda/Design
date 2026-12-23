@@ -27,14 +27,14 @@ space. There is no accent color. Color belongs to the content, such as photograp
 
 Each component has a CSS Module: `Button.module.css` beside `Button.tsx`.
 
-- **Wrap everything in `@layer eds.components`.** The order is `eds.tokens, eds.base,
-  eds.components`. An app's own unlayered CSS then always wins, so `!important` is never needed.
+- **Wrap everything in `@layer λ.components`.** The order is `λ.tokens, λ.base,
+  λ.components`. An app's own unlayered CSS then always wins, so `!important` is never needed.
 - **Name classes by role**: `.root` for the outer element, then `.label`, `.icon`, `.panel`.
 - **Style state through attributes**: `[data-variant='solid']`, `[aria-current]`, `[aria-busy='true']`,
   `:disabled`. The accessible state and the visible state are then the same thing.
 - **Nest one level**, for states and media queries of the same element.
 - **Use tokens for every color, radius, shadow, duration and easing.** A one-off size may be literal.
-- **Component variables start with `--_`** when private. Public ones are `--eds-button-*`, and are
+- **Component variables start with `--_`** when private. Public ones are `--λ-button-*`, and are
   documented on the props interface.
 - **Use logical properties**: `margin-inline`, `padding-block`, `inset`.
 - **Leave outer margin and width to the parent.** `Stack` is the only component that puts space
@@ -47,14 +47,14 @@ Each component has a CSS Module: `Button.module.css` beside `Button.tsx`.
   leaves `anchor-name` and `view-transition-name` global, so derive those from `useId` or props.
 
 ```css
-@layer eds.components {
+@layer λ.components {
   .root {
-    min-height: var(--eds-size-target);
-    border-radius: var(--eds-radius-control);
-    background: var(--eds-color-fill);
+    min-height: var(--λ-size-target);
+    border-radius: var(--λ-radius-control);
+    background: var(--λ-color-fill);
 
     &[aria-busy='true'] {
-      color: var(--eds-color-soft);
+      color: var(--λ-color-soft);
     }
   }
 }
@@ -72,7 +72,7 @@ when the component still works without it. Check status at [webstatus.dev](https
 ## Held controls
 
 A control changes shape while it is held, and finishes the change when it is let go: the thumb of a
-switch stretches towards where it will go. Do it in CSS with `:active` and `--eds-motion-glide`. Leaving
+switch stretches towards where it will go. Do it in CSS with `:active` and `--λ-motion-glide`. Leaving
 with the pointer undoes it, and reduced motion leaves it out. `Choice.module.css` has the pattern.
 
 ## Accessibility

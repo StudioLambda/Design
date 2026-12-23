@@ -1,35 +1,35 @@
-@layer eds.components {
+@layer λ.components {
   .root {
     position: relative;
     display: flex;
     flex-shrink: 0;
     align-items: center;
-    gap: var(--eds-space-small);
-    min-height: var(--eds-size-target);
-    padding: var(--eds-space-small) var(--eds-space-medium);
+    gap: var(--λ-space-small);
+    min-height: var(--λ-size-target);
+    padding: var(--λ-space-small) var(--λ-space-medium);
     border: 0;
-    border-radius: var(--eds-radius-control);
+    border-radius: var(--λ-radius-control);
     background: none;
-    color: var(--eds-color-soft);
+    color: var(--λ-color-soft);
     font-family: inherit;
-    font-size: var(--eds-text-small);
+    font-size: var(--λ-text-small);
     font-weight: 500;
     line-height: 1.5;
     white-space: nowrap;
     cursor: pointer;
-    transition: color var(--eds-motion-state);
+    transition: color var(--λ-motion-state);
 
     > svg {
       flex-shrink: 0;
     }
 
     &[aria-selected='true'] {
-      color: var(--eds-color-ink);
+      color: var(--λ-color-ink);
     }
 
     @media (hover: hover) {
       &:hover {
-        color: var(--eds-color-ink);
+        color: var(--λ-color-ink);
       }
     }
 
@@ -39,7 +39,7 @@
     }
 
     &:disabled {
-      color: color-mix(in srgb, var(--eds-color-soft) 50%, transparent);
+      color: color-mix(in srgb, var(--λ-color-soft) 50%, transparent);
       cursor: default;
 
       @media (forced-colors: active) {

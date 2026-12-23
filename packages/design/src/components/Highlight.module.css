@@ -1,4 +1,4 @@
-@layer eds.components {
+@layer λ.components {
   .root {
     position: absolute;
     z-index: -1;
@@ -6,9 +6,9 @@
     inset: 4px;
     /* Shows only in forced colors, where the fill disappears. */
     border: 1px solid transparent;
-    background: var(--eds-color-thumb);
+    background: var(--λ-color-thumb);
     /* Not `transform`, which belongs to motion. */
-    transition: scale var(--eds-motion-glide);
+    transition: scale var(--λ-motion-glide);
 
     /* Held, it gives way a little. */
     @media (prefers-reduced-motion: no-preference) {

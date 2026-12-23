@@ -42,15 +42,15 @@
     content: '';
     position: absolute;
     inset: 0;
-    border-radius: var(--eds-radius-surface);
-    transition: background-color var(--eds-motion-hover);
+    border-radius: var(--λ-radius-surface);
+    transition: background-color var(--λ-motion-hover);
   }
 
   &:focus-visible {
     outline: none;
 
     &::after {
-      outline: 2px solid var(--eds-color-ink);
+      outline: 2px solid var(--λ-color-ink);
       outline-offset: 4px;
     }
   }

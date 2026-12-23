@@ -1,4 +1,4 @@
-@layer eds.components {
+@layer λ.components {
   .control {
     --_radius: 50%;
 
@@ -14,11 +14,11 @@
       opacity: 0;
       scale: 0.4;
       transition:
-        opacity var(--eds-motion-hover),
-        scale var(--eds-motion-glide);
+        opacity var(--λ-motion-hover),
+        scale var(--λ-motion-glide);
 
       @media (prefers-reduced-motion: reduce) {
-        transition: opacity var(--eds-motion-hover);
+        transition: opacity var(--λ-motion-hover);
       }
     }
 

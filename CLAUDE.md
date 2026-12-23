@@ -115,7 +115,7 @@ These choices have reasons that the config files do not show:
 | Behaviour | Native platform  | We own the keyboard and focus work                                                          |
 | Motion    | CSS, then motion | `motion` is for what CSS cannot do, such as a sliding highlight. erik.cat uses it too       |
 | Tests     | happy-dom only   | Speed. Real focus, dialogs and animation are checked by hand in the site                    |
-| Fonts     | None shipped     | Apps set `--eds-font-sans`                                                                  |
+| Fonts     | None shipped     | Apps set `--λ-font-sans`                                                                    |
 
 ## Git
 

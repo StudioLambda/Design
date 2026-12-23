@@ -2,7 +2,7 @@
  * Everything here asks for the width of `.layout`, the nearest container.
  * 32rem is where the sidebar and a readable page fit side by side.
  */
-@layer eds.components {
+@layer λ.components {
   .layout {
     container-type: inline-size;
     /* A size container has no width of its own, so it would collapse in a flex row. */
@@ -12,7 +12,7 @@
   .columns {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--eds-space-medium) var(--eds-space-large);
+    gap: var(--λ-space-medium) var(--λ-space-large);
 
     @container (width >= 32rem) {
       grid-template-columns: 12rem minmax(0, 1fr);
@@ -30,43 +30,43 @@
 
   .root {
     /* Past the edge, with the gap beside it. */
-    --_away: calc(-100% - var(--eds-space-small));
+    --_away: calc(-100% - var(--λ-space-small));
 
     position: fixed;
-    inset-block: var(--eds-space-small);
-    inset-inline: var(--eds-space-small) auto;
+    inset-block: var(--λ-space-small);
+    inset-inline: var(--λ-space-small) auto;
     width: min(20rem, 100% - 4rem);
     height: auto;
     margin: 0;
     padding: 6px;
     /* Shows only in forced colors, where the shadow disappears. */
     border: 1px solid transparent;
-    border-radius: var(--eds-radius-surface);
+    border-radius: var(--λ-radius-surface);
     overflow-y: auto;
     overscroll-behavior: contain;
-    background: var(--eds-color-panel);
-    box-shadow: var(--eds-shadow-raise);
-    color: var(--eds-color-ink);
-    font-size: var(--eds-text-small);
+    background: var(--λ-color-panel);
+    box-shadow: var(--λ-shadow-raise);
+    color: var(--λ-color-ink);
+    font-size: var(--λ-text-small);
     line-height: 1.5;
     translate: var(--_away);
     transition:
-      translate var(--eds-motion-leave),
-      opacity var(--eds-motion-leave),
-      overlay var(--eds-motion-leave) allow-discrete,
-      display var(--eds-motion-leave) allow-discrete;
+      translate var(--λ-motion-leave),
+      opacity var(--λ-motion-leave),
+      overlay var(--λ-motion-leave) allow-discrete,
+      display var(--λ-motion-leave) allow-discrete;
 
     &:dir(rtl) {
-      --_away: calc(100% + var(--eds-space-small));
+      --_away: calc(100% + var(--λ-space-small));
     }
 
     &::backdrop {
-      background: var(--eds-color-current);
+      background: var(--λ-color-current);
       opacity: 0;
       transition:
-        opacity var(--eds-motion-state),
-        overlay var(--eds-motion-leave) allow-discrete,
-        display var(--eds-motion-leave) allow-discrete;
+        opacity var(--λ-motion-state),
+        overlay var(--λ-motion-leave) allow-discrete,
+        display var(--λ-motion-leave) allow-discrete;
     }
 
     /* Fades where it would slide. */
@@ -83,10 +83,10 @@
       opacity: 1;
       translate: 0;
       transition:
-        translate var(--eds-motion-enter),
-        opacity var(--eds-motion-enter),
-        overlay var(--eds-motion-enter) allow-discrete,
-        display var(--eds-motion-enter) allow-discrete;
+        translate var(--λ-motion-enter),
+        opacity var(--λ-motion-enter),
+        overlay var(--λ-motion-enter) allow-discrete,
+        display var(--λ-motion-enter) allow-discrete;
 
       &::backdrop {
         opacity: 1;
@@ -113,10 +113,10 @@
       &:not(:popover-open) {
         display: block;
         position: sticky;
-        inset: var(--eds-sidebar-top, 0px) auto auto;
+        inset: var(--λ-sidebar-top, 0px) auto auto;
         align-self: start;
         width: auto;
-        max-height: calc(100dvh - var(--eds-sidebar-top, 0px));
+        max-height: calc(100dvh - var(--λ-sidebar-top, 0px));
         padding: 0;
         border: 0;
         border-radius: 0;
@@ -130,14 +130,14 @@
   }
 
   .group + .group {
-    margin-block-start: var(--eds-space-medium);
+    margin-block-start: var(--λ-space-medium);
   }
 
   .title {
     margin: 0;
-    padding: var(--eds-space-small) 12px var(--eds-space-tiny);
-    color: var(--eds-color-soft);
-    font-size: var(--eds-text-caption);
+    padding: var(--λ-space-small) 12px var(--λ-space-tiny);
+    color: var(--λ-color-soft);
+    font-size: var(--λ-text-caption);
   }
 
   .list {
@@ -151,14 +151,14 @@
   .link {
     display: flex;
     align-items: center;
-    gap: var(--eds-space-small);
-    min-height: var(--eds-size-target);
-    padding: var(--eds-space-small) 12px;
-    border-radius: var(--eds-radius-control);
+    gap: var(--λ-space-small);
+    min-height: var(--λ-size-target);
+    padding: var(--λ-space-small) 12px;
+    border-radius: var(--λ-radius-control);
     color: inherit;
     font-weight: 500;
     text-decoration: none;
-    transition: background-color var(--eds-motion-hover);
+    transition: background-color var(--λ-motion-hover);
 
     & > svg {
       flex: none;
@@ -171,12 +171,12 @@
 
     @media (hover: hover) {
       &:hover {
-        background: var(--eds-color-hover);
+        background: var(--λ-color-hover);
       }
     }
 
     &[aria-current] {
-      background: var(--eds-color-thumb);
+      background: var(--λ-color-thumb);
       font-weight: 600;
 
       @media (forced-colors: active) {

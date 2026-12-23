@@ -12,10 +12,10 @@
   max-width: calc(100vw - 24px);
   margin-inline: auto;
   padding: 6px;
-  border-radius: var(--eds-radius-surface);
-  background: var(--eds-color-glass);
-  backdrop-filter: var(--eds-filter-glass);
-  box-shadow: var(--eds-shadow-glass);
+  border-radius: var(--λ-radius-surface);
+  background: var(--λ-color-glass);
+  backdrop-filter: var(--λ-filter-glass);
+  box-shadow: var(--λ-shadow-glass);
   view-transition-name: dock;
 
   @media (width < 420px) {
@@ -23,7 +23,7 @@
   }
 
   @media (prefers-reduced-transparency: reduce) {
-    background: var(--eds-color-bg);
+    background: var(--λ-color-bg);
     backdrop-filter: none;
   }
 
@@ -37,19 +37,19 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  min-height: var(--eds-size-target);
+  min-height: var(--λ-size-target);
   padding-inline: 18px;
   border: 0;
-  border-radius: var(--eds-radius-control);
+  border-radius: var(--λ-radius-control);
   background: none;
-  color: var(--eds-color-ink);
+  color: var(--λ-color-ink);
   font: inherit;
-  font-size: var(--eds-text-small);
+  font-size: var(--λ-text-small);
   font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color var(--eds-motion-hover);
+  transition: background-color var(--λ-motion-hover);
 
   @media (width < 420px) {
     gap: 2px;
@@ -68,7 +68,7 @@
 
   @media (hover: hover) {
     &:hover {
-      background: var(--eds-color-hover);
+      background: var(--λ-color-hover);
     }
   }
 
@@ -78,7 +78,7 @@
 
   & svg {
     flex: none;
-    transition: rotate var(--eds-motion-state);
+    transition: rotate var(--λ-motion-state);
   }
 
   /* The one highlight. Its name makes it slide when the page changes. */
@@ -87,7 +87,7 @@
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background: var(--eds-color-current);
+    background: var(--λ-color-current);
     view-transition-name: dock-highlight;
   }
 
@@ -117,14 +117,14 @@
   border-radius: 24px;
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: var(--eds-color-panel);
-  color: var(--eds-color-ink);
-  box-shadow: var(--eds-shadow-raise);
+  background: var(--λ-color-panel);
+  color: var(--λ-color-ink);
+  box-shadow: var(--λ-shadow-raise);
   opacity: 0;
   translate: 0 12px;
   transition:
-    opacity var(--eds-motion-state),
-    translate var(--eds-motion-state),
+    opacity var(--λ-motion-state),
+    translate var(--λ-motion-state),
     display 250ms allow-discrete,
     overlay 250ms allow-discrete;
 
@@ -153,8 +153,8 @@
 .title {
   margin: 0;
   padding: 8px 14px 4px;
-  color: var(--eds-color-soft);
-  font-size: var(--eds-text-caption);
+  color: var(--λ-color-soft);
+  font-size: var(--λ-text-caption);
   font-weight: 400;
 }
 
@@ -167,22 +167,22 @@
 .link {
   display: flex;
   align-items: center;
-  min-height: var(--eds-size-target);
+  min-height: var(--λ-size-target);
   padding-inline: 14px;
-  border-radius: var(--eds-radius-control);
+  border-radius: var(--λ-radius-control);
   color: inherit;
-  font-size: var(--eds-text-small);
+  font-size: var(--λ-text-small);
   font-weight: 500;
   text-decoration: none;
 
   @media (hover: hover) {
     &:hover {
-      background: var(--eds-color-hover);
+      background: var(--λ-color-hover);
     }
   }
 
   &[aria-current] {
-    background: var(--eds-color-thumb);
+    background: var(--λ-color-thumb);
     font-weight: 600;
   }
 }

@@ -10,7 +10,7 @@
   gap: 4px;
 
   @media (width >= 700px) {
-    grid-template-columns: 160px minmax(0, var(--eds-size-column));
+    grid-template-columns: 160px minmax(0, var(--λ-size-column));
   }
 }
 

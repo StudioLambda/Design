@@ -1,8 +1,8 @@
-@layer eds.components {
+@layer λ.components {
   .control {
     --_width: 40px;
     --_height: 24px;
-    --_radius: var(--eds-radius-control);
+    --_radius: var(--λ-radius-control);
     --_justify: start;
 
     &::before {
@@ -13,14 +13,14 @@
       /* A margin and not a translation, so that it follows the direction of the text. */
       margin-inline-start: 3px;
       border-radius: 8px;
-      background: var(--eds-color-soft);
+      background: var(--λ-color-soft);
       transition:
-        width var(--eds-motion-glide),
-        margin-inline-start var(--eds-motion-glide),
-        background-color var(--eds-motion-hover);
+        width var(--λ-motion-glide),
+        margin-inline-start var(--λ-motion-glide),
+        background-color var(--λ-motion-hover);
 
       @media (prefers-reduced-motion: reduce) {
-        transition: background-color var(--eds-motion-hover);
+        transition: background-color var(--λ-motion-hover);
       }
 
       @media (forced-colors: active) {
@@ -38,11 +38,11 @@
   /* Below the label, past the control and the gap. */
   .hint {
     display: block;
-    margin-block-start: calc(var(--eds-space-small) * -1);
-    padding-block-end: var(--eds-space-small);
+    margin-block-start: calc(var(--λ-space-small) * -1);
+    padding-block-end: var(--λ-space-small);
     padding-inline-start: 50px;
-    color: var(--eds-color-soft);
-    font-size: var(--eds-text-small);
+    color: var(--λ-color-soft);
+    font-size: var(--λ-text-small);
     line-height: 1.5;
   }
 }

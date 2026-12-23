@@ -1,8 +1,8 @@
-@layer eds.components {
+@layer λ.components {
   .root {
     /* 6px keeps the corners of the items parallel to those of the panel. */
     --_padding: 6px;
-    --_margin: var(--eds-space-small) 0;
+    --_margin: var(--λ-space-small) 0;
     --_area: block-end span-inline-end;
 
     min-width: 200px;

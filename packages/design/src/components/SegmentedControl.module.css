@@ -1,4 +1,4 @@
-@layer eds.components {
+@layer λ.components {
   .root {
     display: grid;
     /* Equal widths, unless a word needs more. */
@@ -11,8 +11,8 @@
     padding: 0;
     /* Shows only in forced colors, where the fill disappears. */
     border: 1px solid transparent;
-    border-radius: var(--eds-radius-control);
-    background: var(--eds-color-fill);
+    border-radius: var(--λ-radius-control);
+    background: var(--λ-color-fill);
     /* Keeps the highlight above this fill and behind every label. */
     isolation: isolate;
   }
@@ -21,23 +21,23 @@
     position: relative;
     display: grid;
     place-content: center;
-    min-height: var(--eds-size-target);
-    padding: var(--eds-space-small) var(--eds-space-medium);
-    color: var(--eds-color-soft);
-    font-size: var(--eds-text-small);
+    min-height: var(--λ-size-target);
+    padding: var(--λ-space-small) var(--λ-space-medium);
+    color: var(--λ-color-soft);
+    font-size: var(--λ-text-small);
     font-weight: 500;
     line-height: 1.5;
     text-align: center;
     cursor: pointer;
-    transition: color var(--eds-motion-state);
+    transition: color var(--λ-motion-state);
 
     &:has(:checked) {
-      color: var(--eds-color-ink);
+      color: var(--λ-color-ink);
     }
 
     @media (hover: hover) {
       &:hover:not(:has(:disabled)) {
-        color: var(--eds-color-ink);
+        color: var(--λ-color-ink);
       }
     }
 
@@ -55,7 +55,7 @@
     position: absolute;
     inset: 0;
     margin: 0;
-    border-radius: var(--eds-radius-control);
+    border-radius: var(--λ-radius-control);
     appearance: none;
     cursor: inherit;
 
@@ -69,7 +69,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: var(--eds-space-small);
+    gap: var(--λ-space-small);
 
     > svg {
       flex-shrink: 0;

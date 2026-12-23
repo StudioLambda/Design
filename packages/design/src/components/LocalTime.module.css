@@ -1,4 +1,4 @@
-@layer eds.components {
+@layer λ.components {
   /* Hides the text from everyone, screen readers included, and keeps its size. */
   .placeholder {
     visibility: hidden;

@@ -1,12 +1,12 @@
-@layer eds.components {
+@layer λ.components {
   .root {
     min-width: 0;
-    font-size: var(--eds-text-small);
+    font-size: var(--λ-text-small);
     line-height: 1.5;
   }
 
   .text {
-    margin-block-end: var(--eds-space-small);
+    margin-block-end: var(--λ-space-small);
   }
 
   .label {
@@ -16,13 +16,13 @@
   }
 
   .hint {
-    color: var(--eds-color-soft);
+    color: var(--λ-color-soft);
   }
 
   .error {
     display: flex;
-    gap: var(--eds-space-small);
-    margin-block-start: var(--eds-space-small);
+    gap: var(--λ-space-small);
+    margin-block-start: var(--λ-space-small);
     font-weight: 500;
     overflow-wrap: anywhere;
   }

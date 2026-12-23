@@ -4,22 +4,22 @@
 }
 
 .code {
-  --shiki-foreground: var(--eds-color-ink);
+  --shiki-foreground: var(--λ-color-ink);
   --shiki-background: transparent;
-  --shiki-token-comment: var(--eds-color-soft);
-  --shiki-token-keyword: var(--eds-color-soft);
-  --shiki-token-punctuation: var(--eds-color-soft);
-  --shiki-token-constant: var(--eds-color-ink);
-  --shiki-token-function: var(--eds-color-ink);
-  --shiki-token-link: var(--eds-color-ink);
-  --shiki-token-parameter: var(--eds-color-ink);
-  --shiki-token-string: var(--eds-color-ink);
-  --shiki-token-string-expression: var(--eds-color-ink);
+  --shiki-token-comment: var(--λ-color-soft);
+  --shiki-token-keyword: var(--λ-color-soft);
+  --shiki-token-punctuation: var(--λ-color-soft);
+  --shiki-token-constant: var(--λ-color-ink);
+  --shiki-token-function: var(--λ-color-ink);
+  --shiki-token-link: var(--λ-color-ink);
+  --shiki-token-parameter: var(--λ-color-ink);
+  --shiki-token-string: var(--λ-color-ink);
+  --shiki-token-string-expression: var(--λ-color-ink);
 
   & pre {
     margin: 0;
     padding: 22px 60px 22px 24px;
-    border-radius: var(--eds-radius-panel);
+    border-radius: var(--λ-radius-panel);
     overflow-x: auto;
     font-size: 0.875rem;
     line-height: 1.65;

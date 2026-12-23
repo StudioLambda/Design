@@ -1,9 +1,9 @@
-@layer eds.components {
+@layer λ.components {
   .root {
     container-type: inline-size;
     position: sticky;
     z-index: 1;
-    inset-block-start: max(var(--eds-space-small), env(safe-area-inset-top, 0px));
+    inset-block-start: max(var(--λ-space-small), env(safe-area-inset-top, 0px));
     /* A size container has no width of its own, so it would collapse in a flex row. */
     width: 100%;
   }
@@ -15,12 +15,12 @@
     padding: 6px;
     /* Shows only in forced colors, where the glass disappears. */
     border: 1px solid transparent;
-    border-radius: var(--eds-radius-surface);
-    background: var(--eds-color-glass);
-    backdrop-filter: var(--eds-filter-glass);
-    box-shadow: var(--eds-shadow-glass);
-    color: var(--eds-color-ink);
-    font-size: var(--eds-text-small);
+    border-radius: var(--λ-radius-surface);
+    background: var(--λ-color-glass);
+    backdrop-filter: var(--λ-filter-glass);
+    box-shadow: var(--λ-shadow-glass);
+    color: var(--λ-color-ink);
+    font-size: var(--λ-text-small);
     line-height: 1.5;
 
     @container (width < 30rem) {
@@ -28,7 +28,7 @@
     }
 
     @media (prefers-reduced-transparency: reduce) {
-      background: var(--eds-color-bg);
+      background: var(--λ-color-bg);
       backdrop-filter: none;
     }
   }
@@ -36,7 +36,7 @@
   .brand {
     display: flex;
     align-items: center;
-    min-height: var(--eds-size-target);
+    min-height: var(--λ-size-target);
     padding-inline: 12px;
     font-weight: 600;
     white-space: nowrap;
@@ -44,9 +44,9 @@
     & > a {
       display: flex;
       align-items: center;
-      gap: var(--eds-space-small);
+      gap: var(--λ-space-small);
       min-height: inherit;
-      border-radius: var(--eds-radius-control);
+      border-radius: var(--λ-radius-control);
       color: inherit;
       text-decoration: none;
     }
@@ -93,14 +93,14 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: var(--eds-size-target);
+    min-height: var(--λ-size-target);
     padding-inline: 14px;
-    border-radius: var(--eds-radius-control);
+    border-radius: var(--λ-radius-control);
     color: inherit;
     font-weight: 500;
     text-decoration: none;
     white-space: nowrap;
-    transition: background-color var(--eds-motion-hover);
+    transition: background-color var(--λ-motion-hover);
 
     /* The navigation scrolls, so it clips what is outside of it. */
     &:focus-visible {
@@ -109,12 +109,12 @@
 
     @media (hover: hover) {
       &:hover {
-        background: var(--eds-color-hover);
+        background: var(--λ-color-hover);
       }
     }
 
     &[aria-current] {
-      background: var(--eds-color-current);
+      background: var(--λ-color-current);
       font-weight: 600;
 
       @media (forced-colors: active) {

@@ -90,28 +90,28 @@ export function FoundationPage() {
         title="Type"
         text="Quiet and tight. Weights are 400, 500 and 600. The package ships no typeface, so an app sets its own.">
         <Stack gap="large">
-          <Specimen token="--eds-text-title">
+          <Specimen token="--λ-text-title">
             <Heading level={3} size="title">
               Black, white and opacity
             </Heading>
           </Specimen>
-          <Specimen token="--eds-text-heading">
+          <Specimen token="--λ-text-heading">
             <Heading level={3} size="heading">
               Black, white and opacity
             </Heading>
           </Specimen>
-          <Specimen token="--eds-text-subhead">
+          <Specimen token="--λ-text-subhead">
             <Heading level={3} size="subhead">
               Black, white and opacity
             </Heading>
           </Specimen>
-          <Specimen token="--eds-text-body">
+          <Specimen token="--λ-text-body">
             <Text>Black, white and opacity</Text>
           </Specimen>
-          <Specimen token="--eds-text-small">
+          <Specimen token="--λ-text-small">
             <Text size="small">Black, white and opacity</Text>
           </Specimen>
-          <Specimen token="--eds-text-caption">
+          <Specimen token="--λ-text-caption">
             <Text size="caption">Black, white and opacity</Text>
           </Specimen>
         </Stack>

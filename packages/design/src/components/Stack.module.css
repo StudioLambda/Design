@@ -1,4 +1,4 @@
-@layer eds.components {
+@layer λ.components {
   .root {
     display: flex;
     flex-direction: column;
@@ -11,27 +11,27 @@
     }
 
     &[data-gap='tiny'] {
-      gap: var(--eds-space-tiny);
+      gap: var(--λ-space-tiny);
     }
 
     &[data-gap='small'] {
-      gap: var(--eds-space-small);
+      gap: var(--λ-space-small);
     }
 
     &[data-gap='medium'] {
-      gap: var(--eds-space-medium);
+      gap: var(--λ-space-medium);
     }
 
     &[data-gap='large'] {
-      gap: var(--eds-space-large);
+      gap: var(--λ-space-large);
     }
 
     &[data-gap='huge'] {
-      gap: var(--eds-space-huge);
+      gap: var(--λ-space-huge);
     }
 
     &[data-gap='section'] {
-      gap: var(--eds-space-section);
+      gap: var(--λ-space-section);
     }
 
     &[data-align='start'] {

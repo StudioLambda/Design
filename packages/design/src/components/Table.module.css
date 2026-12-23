@@ -1,15 +1,15 @@
-@layer eds.components {
+@layer λ.components {
   .root {
     /* Keeps the z-index of the header row inside. */
     isolation: isolate;
     max-height: 80dvh;
     /* Shows only in forced colors, where the shadow disappears. */
     border: 1px solid transparent;
-    border-radius: var(--eds-radius-panel);
+    border-radius: var(--λ-radius-panel);
     overflow: auto;
-    background: var(--eds-color-panel);
-    box-shadow: var(--eds-shadow-raise);
-    color: var(--eds-color-ink);
+    background: var(--λ-color-panel);
+    box-shadow: var(--λ-shadow-raise);
+    color: var(--λ-color-ink);
   }
 
   .table {
@@ -17,12 +17,12 @@
     /* Collapsed borders do not follow a header that sticks. */
     border-collapse: separate;
     border-spacing: 0;
-    font-size: var(--eds-text-small);
+    font-size: var(--λ-text-small);
     line-height: 1.5;
 
     & :is(th, td) {
-      padding: 12px var(--eds-space-medium);
-      border-block-end: 1px solid var(--eds-color-thumb);
+      padding: 12px var(--λ-space-medium);
+      border-block-end: 1px solid var(--λ-color-thumb);
       font-weight: 400;
       text-align: start;
     }
@@ -44,8 +44,8 @@
       position: sticky;
       z-index: 1;
       inset-block-start: 0;
-      background: var(--eds-color-panel);
-      color: var(--eds-color-soft);
+      background: var(--λ-color-panel);
+      color: var(--λ-color-soft);
       font-weight: 500;
       white-space: nowrap;
     }
@@ -57,17 +57,17 @@
     & [aria-sort] > :is(a, button) {
       display: flex;
       align-items: center;
-      gap: var(--eds-space-tiny);
+      gap: var(--λ-space-tiny);
       width: 100%;
-      min-height: var(--eds-size-target);
-      padding: 0 var(--eds-space-medium);
+      min-height: var(--λ-size-target);
+      padding: 0 var(--λ-space-medium);
       border: 0;
       background: none;
       color: inherit;
       font: inherit;
       text-decoration: none;
       cursor: pointer;
-      transition: color var(--eds-motion-hover);
+      transition: color var(--λ-motion-hover);
 
       /* The surface clips what is outside of it. */
       &:focus-visible {
@@ -78,12 +78,12 @@
       &::after {
         content: '↑' / '';
         opacity: 0;
-        transition: opacity var(--eds-motion-hover);
+        transition: opacity var(--λ-motion-hover);
       }
 
       @media (hover: hover) {
         &:hover {
-          color: var(--eds-color-ink);
+          color: var(--λ-color-ink);
 
           &::after {
             opacity: 1;
@@ -98,7 +98,7 @@
     }
 
     & :is([aria-sort='ascending'], [aria-sort='descending']) {
-      color: var(--eds-color-ink);
+      color: var(--λ-color-ink);
       font-weight: 600;
 
       & > :is(a, button)::after {
@@ -112,14 +112,14 @@
   }
 
   .caption {
-    padding: var(--eds-space-medium);
+    padding: var(--λ-space-medium);
     font-weight: 600;
     text-align: start;
 
     /* Stays in place while the columns scroll. */
     & > span {
       position: sticky;
-      inset-inline-start: var(--eds-space-medium);
+      inset-inline-start: var(--λ-space-medium);
     }
   }
 }

@@ -40,7 +40,7 @@ export function Highlight({ layoutId }: HighlightProps) {
   return (
     <MotionConfig transition={glide} reducedMotion="user">
       {/*
-       * The radius is --eds-radius-small. Motion keeps corners round while
+       * The radius is --λ-radius-small. Motion keeps corners round while
        * the size changes, but only when it gets the radius as a number.
        */}
       <motion.span layoutId={layoutId} className={styles.root} style={{ borderRadius: 8 }} />

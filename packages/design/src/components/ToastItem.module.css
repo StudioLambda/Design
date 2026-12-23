@@ -1,20 +1,20 @@
-@layer eds.components {
+@layer λ.components {
   .root {
     position: relative;
     display: flex;
     align-items: center;
-    gap: var(--eds-space-small);
+    gap: var(--λ-space-small);
     max-width: min(100%, 420px);
-    min-height: var(--eds-size-target);
+    min-height: var(--λ-size-target);
     padding: 5px;
     padding-inline-start: 14px;
     overflow: clip;
     /* Shows only in forced colors, where the shadow and the fill disappear. */
     border: 1px solid transparent;
-    background: var(--eds-color-panel);
-    color: var(--eds-color-ink);
-    box-shadow: var(--eds-shadow-raise);
-    font-size: var(--eds-text-small);
+    background: var(--λ-color-panel);
+    color: var(--λ-color-ink);
+    box-shadow: var(--λ-shadow-raise);
+    font-size: var(--λ-text-small);
     cursor: grab;
     pointer-events: auto;
     touch-action: none;
@@ -43,13 +43,13 @@
   }
 
   .track {
-    stroke: var(--eds-color-thumb);
+    stroke: var(--λ-color-thumb);
   }
 
   .ring {
     transform: rotate(-90deg);
     transform-origin: center;
-    transition: stroke-dashoffset var(--eds-motion-state);
+    transition: stroke-dashoffset var(--λ-motion-state);
   }
 
   .words {
@@ -75,12 +75,12 @@
   }
 
   .description {
-    color: var(--eds-color-soft);
+    color: var(--λ-color-soft);
   }
 
   .count {
     flex: none;
-    color: var(--eds-color-soft);
+    color: var(--λ-color-soft);
     font-variant-numeric: tabular-nums;
   }
 

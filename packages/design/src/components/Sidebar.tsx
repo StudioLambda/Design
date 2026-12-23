@@ -7,7 +7,7 @@ import styles from './Sidebar.module.css'
  * Props for the Sidebar component, extending the native `nav`
  * attributes, including `ref`. Its children are SidebarGroup elements.
  *
- * Set `--eds-sidebar-top` in CSS to keep it below a bar that stays in
+ * Set `--λ-sidebar-top` in CSS to keep it below a bar that stays in
  * view. It is `0px` unless set.
  *
  * @example

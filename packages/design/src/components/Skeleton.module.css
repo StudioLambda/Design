@@ -1,4 +1,4 @@
-@layer eds.components {
+@layer λ.components {
   .root {
     display: inline-grid;
     width: 100%;
@@ -7,11 +7,11 @@
 
     &[data-shape='line'] {
       height: 1lh;
-      border-radius: var(--eds-radius-small);
+      border-radius: var(--λ-radius-small);
     }
 
     &[data-shape='block'] {
-      border-radius: var(--eds-radius-panel);
+      border-radius: var(--λ-radius-panel);
     }
 
     /* What is seen. In a line it is smaller than the box, so that lines stay apart. */
@@ -20,7 +20,7 @@
       /* Shows only in forced colors, where the fill disappears. */
       border: 1px solid transparent;
       border-radius: inherit;
-      background: var(--eds-color-thumb);
+      background: var(--λ-color-thumb);
       /* Only opacity changes, so it stays with reduced motion. */
       animation: wait 1200ms ease-in-out infinite alternate;
     }

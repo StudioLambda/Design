@@ -4,13 +4,13 @@
   inset-inline-end: 6px;
   display: flex;
   align-items: center;
-  border-radius: var(--eds-radius-control);
-  background: var(--eds-color-panel);
+  border-radius: var(--λ-radius-control);
+  background: var(--λ-color-panel);
 }
 
 .message {
-  color: var(--eds-color-soft);
-  font-size: var(--eds-text-caption);
+  color: var(--λ-color-soft);
+  font-size: var(--λ-text-caption);
 
   &:not(:empty) {
     padding-inline: 12px 4px;
@@ -20,22 +20,22 @@
 .button {
   display: grid;
   place-items: center;
-  width: var(--eds-size-target);
-  height: var(--eds-size-target);
+  width: var(--λ-size-target);
+  height: var(--λ-size-target);
   padding: 0;
   border: 1px solid transparent;
-  border-radius: var(--eds-radius-control);
+  border-radius: var(--λ-radius-control);
   background: none;
-  color: var(--eds-color-soft);
+  color: var(--λ-color-soft);
   cursor: pointer;
   transition:
-    background-color var(--eds-motion-hover),
-    color var(--eds-motion-hover);
+    background-color var(--λ-motion-hover),
+    color var(--λ-motion-hover);
 
   @media (hover: hover) {
     &:hover {
-      background: var(--eds-color-fill);
-      color: var(--eds-color-ink);
+      background: var(--λ-color-fill);
+      color: var(--λ-color-ink);
     }
   }
 }

@@ -6,7 +6,7 @@ export function SkeletonBlock() {
       <Skeleton shape="block" style={{ width: 44, height: 44, borderRadius: '50%' }} />
       <Skeleton
         shape="block"
-        style={{ width: 160, aspectRatio: '3 / 2', borderRadius: 'var(--eds-radius-photo)' }}
+        style={{ width: 160, aspectRatio: '3 / 2', borderRadius: 'var(--λ-radius-photo)' }}
       />
     </Stack>
   )

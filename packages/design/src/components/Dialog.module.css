@@ -1,4 +1,4 @@
-@layer eds.components {
+@layer λ.components {
   /* Keeps the page still. The gutter keeps its width when a scrollbar goes away. */
   :root:has(.root:modal) {
     overflow: hidden;
@@ -23,26 +23,26 @@
     scroll-padding-block: 80px;
     /* Shows only in forced colors, where the shadow and the fill disappear. */
     border: 1px solid transparent;
-    border-radius: var(--eds-radius-surface);
-    background: var(--eds-color-panel);
-    color: var(--eds-color-ink);
-    box-shadow: var(--eds-shadow-raise);
+    border-radius: var(--λ-radius-surface);
+    background: var(--λ-color-panel);
+    color: var(--λ-color-ink);
+    box-shadow: var(--λ-shadow-raise);
     opacity: var(--_away-opacity);
     translate: var(--_away);
     transition:
-      opacity var(--eds-motion-leave),
-      translate var(--eds-motion-leave),
-      overlay var(--eds-motion-leave) allow-discrete,
-      display var(--eds-motion-leave) allow-discrete;
+      opacity var(--λ-motion-leave),
+      translate var(--λ-motion-leave),
+      overlay var(--λ-motion-leave) allow-discrete,
+      display var(--λ-motion-leave) allow-discrete;
 
     &[open] {
       opacity: 1;
       translate: 0 0;
       transition:
-        opacity var(--eds-motion-enter),
-        translate var(--eds-motion-enter),
-        overlay var(--eds-motion-enter) allow-discrete,
-        display var(--eds-motion-enter) allow-discrete;
+        opacity var(--λ-motion-enter),
+        translate var(--λ-motion-enter),
+        overlay var(--λ-motion-enter) allow-discrete,
+        display var(--λ-motion-enter) allow-discrete;
 
       @starting-style {
         opacity: var(--_away-opacity);
@@ -70,18 +70,18 @@
   }
 
   .root::backdrop {
-    background: var(--eds-color-veil);
-    backdrop-filter: blur(var(--eds-blur-veil));
+    background: var(--λ-color-veil);
+    backdrop-filter: blur(var(--λ-blur-veil));
     opacity: 0;
     transition:
-      opacity var(--eds-motion-leave),
-      overlay var(--eds-motion-leave) allow-discrete,
-      display var(--eds-motion-leave) allow-discrete;
+      opacity var(--λ-motion-leave),
+      overlay var(--λ-motion-leave) allow-discrete,
+      display var(--λ-motion-leave) allow-discrete;
   }
 
   .root[open]::backdrop {
     opacity: 1;
-    transition: opacity var(--eds-motion-enter);
+    transition: opacity var(--λ-motion-enter);
 
     @starting-style {
       opacity: 0;
@@ -90,7 +90,7 @@
 
   @media (prefers-reduced-transparency: reduce) {
     .root::backdrop {
-      background: var(--eds-color-bg);
+      background: var(--λ-color-bg);
       backdrop-filter: none;
     }
   }
@@ -100,8 +100,8 @@
     position: sticky;
     z-index: 1;
     display: flex;
-    gap: var(--eds-space-small);
-    background: var(--eds-color-panel);
+    gap: var(--λ-space-small);
+    background: var(--λ-color-panel);
   }
 
   /* 6px around the close button keeps its corners parallel to those of the dialog. */
@@ -109,7 +109,7 @@
     inset-block-start: 0;
     align-items: center;
     padding: 6px;
-    padding-inline-start: var(--eds-space-large);
+    padding-inline-start: var(--λ-space-large);
   }
 
   .title {
@@ -119,7 +119,7 @@
   }
 
   .body {
-    padding: var(--eds-space-small) var(--eds-space-large) var(--eds-space-large);
+    padding: var(--λ-space-small) var(--λ-space-large) var(--λ-space-large);
     overflow-wrap: break-word;
   }
 
@@ -127,6 +127,6 @@
     inset-block-end: 0;
     flex-wrap: wrap;
     justify-content: end;
-    padding: var(--eds-space-small) var(--eds-space-large) var(--eds-space-large);
+    padding: var(--λ-space-small) var(--λ-space-large) var(--λ-space-large);
   }
 }

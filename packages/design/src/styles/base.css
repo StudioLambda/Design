@@ -1,4 +1,4 @@
-@layer eds.base {
+@layer λ.base {
   *,
   ::before,
   ::after {
@@ -6,34 +6,34 @@
   }
 
   html {
-    background: var(--eds-color-bg);
-    scrollbar-color: var(--eds-color-soft) var(--eds-color-bg);
+    background: var(--λ-color-bg);
+    scrollbar-color: var(--λ-color-soft) var(--λ-color-bg);
     text-size-adjust: 100%;
   }
 
   body {
     margin: 0;
-    background: var(--eds-color-bg);
-    color: var(--eds-color-ink);
-    font-family: var(--eds-font-sans);
-    font-size: var(--eds-text-body);
+    background: var(--λ-color-bg);
+    color: var(--λ-color-ink);
+    font-family: var(--λ-font-sans);
+    font-size: var(--λ-text-body);
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
   }
 
   code,
   pre {
-    font-family: var(--eds-font-mono);
+    font-family: var(--λ-font-mono);
     font-size: 0.88em;
   }
 
   ::selection {
-    background: var(--eds-color-ink);
-    color: var(--eds-color-bg);
+    background: var(--λ-color-ink);
+    color: var(--λ-color-bg);
   }
 
   :focus-visible {
-    outline: 2px solid var(--eds-color-ink);
+    outline: 2px solid var(--λ-color-ink);
     outline-offset: 2px;
   }
 }

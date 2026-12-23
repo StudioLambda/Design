@@ -1,19 +1,19 @@
-@layer eds.components {
+@layer λ.components {
   .root {
     list-style: none;
-    padding: var(--eds-space-large);
+    padding: var(--λ-space-large);
     /* Shows only in forced colors, where the shadow and the fill disappear. */
     border: 1px solid transparent;
-    border-radius: var(--eds-radius-panel);
-    color: var(--eds-color-ink);
+    border-radius: var(--λ-radius-panel);
+    color: var(--λ-color-ink);
 
     &[data-variant='raised'] {
-      background: var(--eds-color-panel);
-      box-shadow: var(--eds-shadow-raise);
+      background: var(--λ-color-panel);
+      box-shadow: var(--λ-shadow-raise);
     }
 
     &[data-variant='flat'] {
-      background: var(--eds-color-fill);
+      background: var(--λ-color-fill);
     }
   }
 }

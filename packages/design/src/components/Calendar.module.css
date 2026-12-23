@@ -1,9 +1,9 @@
-@layer eds.components {
+@layer λ.components {
   .root {
-    --_row: var(--eds-size-target);
+    --_row: var(--λ-size-target);
     --_weekdays: 32px;
 
-    font-size: var(--eds-text-small);
+    font-size: var(--λ-text-small);
   }
 
   .header {
@@ -42,8 +42,8 @@
   .weekday {
     height: var(--_weekdays);
     padding: 0;
-    color: var(--eds-color-soft);
-    font-size: var(--eds-text-caption);
+    color: var(--λ-color-soft);
+    font-size: var(--λ-text-caption);
     font-weight: 400;
     text-align: center;
   }
@@ -54,15 +54,15 @@
   }
 
   .day {
-    border-radius: var(--eds-radius-control);
+    border-radius: var(--λ-radius-control);
     font-variant-numeric: tabular-nums;
     text-align: center;
     cursor: pointer;
-    transition: background-color var(--eds-motion-hover);
+    transition: background-color var(--λ-motion-hover);
 
     @media (hover: hover) {
       &:hover {
-        background: var(--eds-color-fill);
+        background: var(--λ-color-fill);
       }
     }
 
@@ -79,19 +79,19 @@
 
     &[aria-disabled='true'] {
       background: none;
-      color: var(--eds-color-soft);
+      color: var(--λ-color-soft);
       text-decoration: line-through 1px;
       cursor: default;
     }
 
     &[aria-selected='true'] {
-      background: var(--eds-color-ink);
-      color: var(--eds-color-bg);
+      background: var(--λ-color-ink);
+      color: var(--λ-color-bg);
       font-weight: 600;
 
       /* Against the ink of the day itself. */
       &:focus-visible {
-        outline-color: var(--eds-color-bg);
+        outline-color: var(--λ-color-bg);
         outline-offset: -5px;
       }
 

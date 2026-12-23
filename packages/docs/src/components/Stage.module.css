@@ -1,7 +1,7 @@
 .root {
   display: grid;
   grid-auto-columns: minmax(0, 1fr);
-  border-radius: var(--eds-radius-surface);
+  border-radius: var(--λ-radius-surface);
   overflow: clip;
 
   @media (width >= 700px) {
@@ -20,7 +20,7 @@
   min-height: 240px;
   padding: 40px 24px;
   background: var(--floor);
-  color: var(--eds-color-ink);
+  color: var(--λ-color-ink);
 
   /* An overlay floats, so the stage does not limit it. */
   & > :not([popover], dialog) {

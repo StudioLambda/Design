@@ -1,24 +1,24 @@
-@layer eds.components {
+@layer λ.components {
   .root {
     margin: 0;
-    color: var(--eds-color-ink);
+    color: var(--λ-color-ink);
     line-height: 1.5;
     text-wrap: pretty;
 
     &[data-size='body'] {
-      font-size: var(--eds-text-body);
+      font-size: var(--λ-text-body);
     }
 
     &[data-size='small'] {
-      font-size: var(--eds-text-small);
+      font-size: var(--λ-text-small);
     }
 
     &[data-size='caption'] {
-      font-size: var(--eds-text-caption);
+      font-size: var(--λ-text-caption);
     }
 
     &[data-tone='soft'] {
-      color: var(--eds-color-soft);
+      color: var(--λ-color-soft);
     }
   }
 }

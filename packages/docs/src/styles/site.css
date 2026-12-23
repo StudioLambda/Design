@@ -10,7 +10,7 @@
 
 ::view-transition-group(.stage) {
   overflow: clip;
-  border-radius: var(--eds-radius-surface);
+  border-radius: var(--λ-radius-surface);
   animation-duration: 450ms;
   animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
 }
@@ -23,8 +23,8 @@
 
 ::view-transition-group(dock) {
   z-index: 1;
-  border-radius: var(--eds-radius-surface);
-  backdrop-filter: var(--eds-filter-glass);
+  border-radius: var(--λ-radius-surface);
+  backdrop-filter: var(--λ-filter-glass);
 }
 
 ::view-transition-old(dock) {

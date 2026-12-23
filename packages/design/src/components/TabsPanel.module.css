@@ -1,11 +1,11 @@
-@layer eds.components {
+@layer λ.components {
   .root {
     min-width: 0;
 
     /* Another tab is selected and its panel is late. The wait keeps a fast change from flashing. */
     &[aria-busy='true'] {
       opacity: 0.5;
-      transition: opacity var(--eds-motion-hover) 300ms;
+      transition: opacity var(--λ-motion-hover) 300ms;
     }
   }
 }

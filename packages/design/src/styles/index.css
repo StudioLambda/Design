@@ -1,5 +1,5 @@
 /* The order has to be declared before any layer has content. */
-@layer eds.tokens, eds.base, eds.components;
+@layer λ.tokens, λ.base, λ.components;
 
 @import './tokens.css';
 @import './base.css';

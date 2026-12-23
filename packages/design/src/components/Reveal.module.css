@@ -1,10 +1,10 @@
-@layer eds.components {
+@layer λ.components {
   ::view-transition-old(.leave) {
-    animation: disappear var(--eds-motion-hover) both;
+    animation: disappear var(--λ-motion-hover) both;
   }
 
   ::view-transition-new(.enter) {
-    animation: appear var(--eds-motion-state) both;
+    animation: appear var(--λ-motion-state) both;
   }
 
   @media (prefers-reduced-motion: no-preference) {

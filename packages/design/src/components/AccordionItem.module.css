@@ -1,4 +1,4 @@
-@layer eds.components {
+@layer λ.components {
   .root {
     interpolate-size: allow-keywords;
 
@@ -8,8 +8,8 @@
       overflow-y: clip;
       /* Keeps the content visible until the height has closed over it. */
       transition:
-        block-size var(--eds-motion-leave),
-        content-visibility var(--eds-motion-leave) allow-discrete;
+        block-size var(--λ-motion-leave),
+        content-visibility var(--λ-motion-leave) allow-discrete;
 
       @media (prefers-reduced-motion: reduce) {
         transition: none;
@@ -19,8 +19,8 @@
     &[open]::details-content {
       block-size: auto;
       transition:
-        block-size var(--eds-motion-enter),
-        content-visibility var(--eds-motion-enter) allow-discrete;
+        block-size var(--λ-motion-enter),
+        content-visibility var(--λ-motion-enter) allow-discrete;
 
       @media (prefers-reduced-motion: reduce) {
         transition: none;
@@ -32,8 +32,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--eds-space-medium);
-    min-height: var(--eds-size-target);
+    gap: var(--λ-space-medium);
+    min-height: var(--λ-size-target);
     padding-block: 10px;
     font-weight: 500;
     list-style: none;
@@ -47,10 +47,10 @@
 
   .icon {
     flex-shrink: 0;
-    color: var(--eds-color-soft);
+    color: var(--λ-color-soft);
     transition:
-      color var(--eds-motion-hover),
-      rotate var(--eds-motion-state);
+      color var(--λ-motion-hover),
+      rotate var(--λ-motion-state);
 
     .root[open] > .summary > & {
       rotate: 180deg;
@@ -58,17 +58,17 @@
 
     @media (hover: hover) {
       .summary:hover > & {
-        color: var(--eds-color-ink);
+        color: var(--λ-color-ink);
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      transition: color var(--eds-motion-hover);
+      transition: color var(--λ-motion-hover);
     }
   }
 
   .content {
     /* The top leaves room for the focus outline of a first link. */
-    padding-block: var(--eds-space-tiny) var(--eds-space-large);
+    padding-block: var(--λ-space-tiny) var(--λ-space-large);
   }
 }

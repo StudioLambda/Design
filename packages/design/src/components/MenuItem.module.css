@@ -1,13 +1,13 @@
-@layer eds.components {
+@layer λ.components {
   .root {
     display: flex;
     align-items: center;
-    gap: var(--eds-space-small);
-    min-height: var(--eds-size-target);
-    padding: var(--eds-space-small) 12px;
-    border-radius: var(--eds-radius-control);
-    color: var(--eds-color-ink);
-    font-size: var(--eds-text-small);
+    gap: var(--λ-space-small);
+    min-height: var(--λ-size-target);
+    padding: var(--λ-space-small) 12px;
+    border-radius: var(--λ-radius-control);
+    color: var(--λ-color-ink);
+    font-size: var(--λ-text-small);
     text-decoration: none;
     cursor: pointer;
 
@@ -17,11 +17,11 @@
 
     /* The focus follows the pointer, so there is one highlight and no hover. */
     &:focus {
-      background: var(--eds-color-fill);
+      background: var(--λ-color-fill);
     }
 
     &:active {
-      background: var(--eds-color-thumb);
+      background: var(--λ-color-thumb);
     }
 
     &:focus-visible {
@@ -30,7 +30,7 @@
 
     &[aria-disabled='true'] {
       background: none;
-      color: var(--eds-color-soft);
+      color: var(--λ-color-soft);
       cursor: default;
 
       @media (forced-colors: active) {

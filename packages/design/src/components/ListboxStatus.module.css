@@ -1,4 +1,4 @@
-@layer eds.components {
+@layer λ.components {
   /* Read by screen readers, and not shown. */
   .root {
     position: absolute;

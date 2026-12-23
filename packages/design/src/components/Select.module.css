@@ -1,4 +1,4 @@
-@layer eds.components {
+@layer λ.components {
   .root {
     display: grid;
     align-items: center;
@@ -23,7 +23,7 @@
   .arrow {
     justify-self: end;
     margin-inline-end: 14px;
-    color: var(--eds-color-soft);
+    color: var(--λ-color-soft);
     /* A press on the arrow opens the select below it. */
     pointer-events: none;
   }

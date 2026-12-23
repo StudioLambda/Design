@@ -1,6 +1,6 @@
 /**
  * Space between a panel and its anchor, and the least one to the edges
- * of the screen. The same as `--eds-space-small`.
+ * of the screen. The same as `--λ-space-small`.
  */
 const gap = 8
 

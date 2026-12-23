@@ -7,7 +7,7 @@
 }
 
 .code {
-  border-radius: var(--eds-radius-panel);
-  background: var(--eds-color-panel);
-  box-shadow: var(--eds-shadow-raise);
+  border-radius: var(--λ-radius-panel);
+  background: var(--λ-color-panel);
+  box-shadow: var(--λ-shadow-raise);
 }

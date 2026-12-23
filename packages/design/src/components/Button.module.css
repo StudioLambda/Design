@@ -1,31 +1,31 @@
-@layer eds.components {
+@layer λ.components {
   .root {
     /* The fill in each state. A variant changes these and leaves the state rules alone. */
-    --_rest: var(--eds-color-fill);
-    --_hover: var(--eds-color-thumb);
-    --_press: var(--eds-color-current);
+    --_rest: var(--λ-color-fill);
+    --_hover: var(--λ-color-thumb);
+    --_press: var(--λ-color-current);
 
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: var(--eds-space-small);
-    min-height: var(--eds-size-target);
-    padding-block: var(--eds-space-small);
+    gap: var(--λ-space-small);
+    min-height: var(--λ-size-target);
+    padding-block: var(--λ-space-small);
     /* A component that renders a Button sets --_padding-inline. IconButton does, to be square. */
     padding-inline: var(--_padding-inline, 18px);
     /* Shows only in forced colors, where the fill disappears. */
     border: 1px solid transparent;
-    border-radius: var(--eds-radius-control);
+    border-radius: var(--λ-radius-control);
     background: var(--_rest);
-    color: var(--eds-color-ink);
+    color: var(--λ-color-ink);
     font-family: inherit;
-    font-size: var(--eds-text-small);
+    font-size: var(--λ-text-small);
     font-weight: 500;
     line-height: 1.5;
     cursor: pointer;
     transition:
-      background-color var(--eds-motion-hover),
-      color var(--eds-motion-hover);
+      background-color var(--λ-motion-hover),
+      color var(--λ-motion-hover);
 
     > svg {
       flex-shrink: 0;
@@ -51,7 +51,7 @@
 
     &:is(:disabled, [aria-disabled='true']:not([aria-busy='true'])) {
       background: var(--_rest);
-      color: var(--_label-disabled, var(--eds-color-soft));
+      color: var(--_label-disabled, var(--λ-color-soft));
       cursor: default;
 
       @media (forced-colors: active) {
@@ -61,21 +61,21 @@
   }
 
   .root[data-variant='solid'] {
-    --_rest: var(--eds-color-ink);
-    --_hover: color-mix(in srgb, var(--eds-color-ink) 85%, var(--eds-color-bg));
-    --_press: color-mix(in srgb, var(--eds-color-ink) 70%, var(--eds-color-bg));
-    --_label-disabled: var(--eds-color-bg);
+    --_rest: var(--λ-color-ink);
+    --_hover: color-mix(in srgb, var(--λ-color-ink) 85%, var(--λ-color-bg));
+    --_press: color-mix(in srgb, var(--λ-color-ink) 70%, var(--λ-color-bg));
+    --_label-disabled: var(--λ-color-bg);
 
-    color: var(--eds-color-bg);
+    color: var(--λ-color-bg);
 
     &:is(:disabled, [aria-disabled='true']:not([aria-busy='true'])) {
-      --_rest: var(--eds-color-soft);
+      --_rest: var(--λ-color-soft);
     }
   }
 
   .root[data-variant='bare'] {
     --_rest: transparent;
-    --_hover: var(--eds-color-fill);
-    --_press: var(--eds-color-thumb);
+    --_hover: var(--λ-color-fill);
+    --_press: var(--λ-color-thumb);
   }
 }

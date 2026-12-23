@@ -21,21 +21,21 @@ export interface Token {
 }
 
 const tokens: readonly Token[] = Array.from(
-  source.matchAll(/\/\*\* (.+?) \*\/\s*(--eds-[\w-]+):\s*([^;]+);/gs),
+  source.matchAll(/\/\*\* (.+?) \*\/\s*(--λ-[\w-]+):\s*([^;]+);/gs),
   ([, use = '', name = '', value = '']) => ({ name, use, value: value.replace(/\s+/g, ' ') })
 )
 
 /**
  * Lists the tokens of one kind, in the order of the stylesheet.
  *
- * @param kind - The word after `--eds-`, such as `color`.
+ * @param kind - The word after `--λ-`, such as `color`.
  * @returns The tokens of that kind.
  *
  * @example
  * const colors = getTokens('color')
  */
 export function getTokens(kind: string) {
-  return tokens.filter((token) => token.name.startsWith(`--eds-${kind}-`))
+  return tokens.filter((token) => token.name.startsWith(`--λ-${kind}-`))
 }
 
 /**
