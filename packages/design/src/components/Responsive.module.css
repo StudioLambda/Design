@@ -14,6 +14,7 @@
     --_flow: var(--_flow-base);
     --_gap: var(--_gap-base);
     --_padding: var(--_padding-base);
+    --_row-span: var(--_row-span-base);
     --_span: var(--_span-base);
 
     @media (width >= 32rem) {
@@ -22,6 +23,7 @@
       --_flow: var(--_flow-medium);
       --_gap: var(--_gap-medium);
       --_padding: var(--_padding-medium);
+      --_row-span: var(--_row-span-medium);
       --_span: var(--_span-medium);
     }
 
@@ -31,6 +33,7 @@
       --_flow: var(--_flow-wide);
       --_gap: var(--_gap-wide);
       --_padding: var(--_padding-wide);
+      --_row-span: var(--_row-span-wide);
       --_span: var(--_span-wide);
     }
 
@@ -40,6 +43,7 @@
       --_flow: var(--_flow-medium);
       --_gap: var(--_gap-medium);
       --_padding: var(--_padding-medium);
+      --_row-span: var(--_row-span-medium);
       --_span: var(--_span-medium);
     }
 
@@ -49,6 +53,7 @@
       --_flow: var(--_flow-base);
       --_gap: var(--_gap-base);
       --_padding: var(--_padding-base);
+      --_row-span: var(--_row-span-base);
       --_span: var(--_span-base);
     }
   }

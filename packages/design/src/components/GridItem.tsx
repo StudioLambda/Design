@@ -33,6 +33,15 @@ export interface GridItemProps extends ComponentProps<'div'> {
   readonly span?: Responsive<1 | 2 | 3 | 4 | 5 | 6 | 'full'>
 
   /**
+   * How many rows it takes, for one that is larger than those beside it.
+   * Defaults to 1.
+   *
+   * @example
+   * const view = <GridItem span={2} rowSpan={2}>{photo}</GridItem>
+   */
+  readonly rowSpan?: Responsive<1 | 2 | 3 | 4 | 5 | 6>
+
+  /**
    * Keeps it in view while a taller item beside it scrolls, below the
    * bar of an AppShell if there is one. It has no effect when the item
    * is alone in its row. Give it one child, such as a Stack. Defaults to
@@ -45,11 +54,11 @@ export interface GridItemProps extends ComponentProps<'div'> {
 }
 
 /**
- * Renders an item of a Grid that takes several columns, stays in view,
- * or holds a layout of its own. Responsive props inside it follow the
+ * Renders an item of a Grid that takes several columns or rows, stays in
+ * view, or holds a layout of its own. Responsive props inside it follow the
  * width of the item. Any other child needs no GridItem.
  *
- * @param props - Native `div` attributes, element, span and whether it
+ * @param props - Native `div` attributes, element, spans and whether it
  * stays in view.
  *
  * @example
@@ -63,6 +72,7 @@ export interface GridItemProps extends ComponentProps<'div'> {
 export function GridItem({
   as = 'div',
   span = 1,
+  rowSpan = 1,
   sticky = false,
   className,
   style,
@@ -77,6 +87,7 @@ export function GridItem({
       data-sticky={sticky || undefined}
       style={{
         ...toVariables('span', span, (value) => (value === 'full' ? '1 / -1' : `span ${value}`)),
+        ...toVariables('row-span', rowSpan, (value) => `span ${value}`),
         ...style,
       }}
       {...props}

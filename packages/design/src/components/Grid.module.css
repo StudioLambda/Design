@@ -13,6 +13,7 @@
     container-type: inline-size;
     /* The content fills the item, and items in a row share their height. */
     display: grid;
+    grid-row: var(--_row-span);
     grid-column: var(--_span);
     grid-template-columns: minmax(0, 1fr);
     min-width: 0;

@@ -64,19 +64,19 @@ export interface GridProps extends ComponentProps<'div'> {
   readonly columns?: Responsive<GridColumns>
 
   /**
-   * Space between the items in both directions, from the space tokens.
-   * Defaults to `medium`.
+   * Space between the items in both directions, from the space tokens, or
+   * `none` for pictures that touch. Defaults to `medium`.
    *
    * @example
    * const view = <Grid gap="large"><Text>Lisbon</Text></Grid>
    */
-  readonly gap?: Responsive<Space>
+  readonly gap?: Responsive<Space | 'none'>
 }
 
 /**
  * Lays its children out in columns that line up. Each child is an item
- * as it is. Put it in a GridItem when it should take several columns,
- * stay in view, or hold a layout that adapts to the width of the item.
+ * as it is. Put it in a GridItem when it should take several columns or
+ * rows, stay in view, or hold a layout that adapts to the width of the item.
  *
  * With a ratio it splits a page in two. Start with one column, as in
  * `{ base: 1, wide: '2:3' }`, so that the parts stack in a narrow space.
@@ -107,7 +107,7 @@ export function Grid({
       className={joinClassNames(styles.root, responsive.root, className)}
       style={{
         ...toVariables('columns', columns, toTemplate),
-        ...toVariables('gap', gap, toSpace),
+        ...toVariables('gap', gap, (value) => (value === 'none' ? '0px' : toSpace(value))),
         ...style,
       }}
       {...props}
