@@ -22,22 +22,20 @@ export function BusyButton({
   action,
   command,
   commandFor,
+  retry,
   type,
   children,
   onClick,
   'aria-disabled': ariaDisabled,
   ...props
 }: ButtonBaseProps) {
-  const retry = use(RetryContext)
+  const retryContent = use(RetryContext)
   const { pending: isSending } = useFormStatus()
   const [isRunning, startAction] = useTransition()
   const isBusy = isRunning || (type === 'submit' && isSending)
-  const isRetry = command === '--retry' && commandFor === undefined
 
-  if (isRetry && retry === null) {
-    throw new Error(
-      'Button command="--retry" requires the fallback of an <ErrorBoundary> around it'
-    )
+  if (retry && retryContent === null) {
+    throw new Error('Button retry requires the fallback of an <ErrorBoundary> around it')
   }
 
   function onButtonClick(event: MouseEvent<HTMLButtonElement>) {
@@ -50,26 +48,22 @@ export function BusyButton({
 
     onClick?.(event)
 
-    if (event.defaultPrevented || (action === undefined && !isRetry)) {
+    if (event.defaultPrevented || (action === undefined && !retry)) {
       return
     }
-
-    const button = event.currentTarget
 
     startAction(async function () {
       await action?.()
 
-      if (isRetry && retry !== null) {
+      if (retry && retryContent !== null) {
         // After an await, an update is no longer part of the transition.
-        startTransition(retry)
-
-        return
+        startTransition(retryContent)
       }
 
-      const target = commandFor === undefined ? null : document.getElementById(commandFor)
+      const dialog = commandFor === undefined ? null : document.getElementById(commandFor)
 
-      if (command !== undefined && target !== null) {
-        runCommand(target, command, button)
+      if (dialog instanceof HTMLDialogElement) {
+        runCommand(dialog, command)
       }
     })
   }

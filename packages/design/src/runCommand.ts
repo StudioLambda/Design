@@ -1,36 +1,22 @@
 import { requestClose } from 'design:requestClose'
 
 /**
- * Does what a button with a `command` does to its element, from a
- * script. For a command that has to wait, and for browsers that do not
- * know the attribute. A command of the app itself reaches the element as
- * the native `command` event, where the browser has one.
+ * Does to a dialog what a button with a `command` does, from a script.
+ * For a command that has to wait, and for browsers that do not know the
+ * attribute.
  *
- * @param target - The element that `commandfor` names.
+ * @param dialog - The dialog that `commandfor` names.
  * @param command - The command, such as `close`.
- * @param source - The button, which the event reports.
  *
  * @example
- * runCommand(dialog, 'close', button)
+ * runCommand(dialog, 'close')
  */
-export function runCommand(target: Element, command: string, source: Element) {
-  if (command.startsWith('--')) {
-    if ('CommandEvent' in globalThis) {
-      target.dispatchEvent(new CommandEvent('command', { command, source, cancelable: true }))
-    }
-
-    return
-  }
-
-  if (!(target instanceof HTMLDialogElement)) {
-    return
-  }
-
-  if (command === 'show-modal' && !target.open) {
-    target.showModal()
+export function runCommand(dialog: HTMLDialogElement, command: string | null | undefined) {
+  if (command === 'show-modal' && !dialog.open) {
+    dialog.showModal()
   } else if (command === 'close') {
-    target.close()
+    dialog.close()
   } else if (command === 'request-close') {
-    requestClose(target)
+    requestClose(dialog)
   }
 }

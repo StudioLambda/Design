@@ -38,6 +38,8 @@ ones it needs.
 
 A server component must be able to use every public component, so props have to be serializable.
 
+- Give each behaviour a plain, typed prop that says what it does: `<Button retry>`. A native attribute
+  such as `command` keeps the values the platform gives it.
 - Accept `ReactNode` slots (`icon`, `children`) in place of render props.
 - `className` is a string. Expose state as `data-*` and `aria-*` attributes for CSS to read.
 - Export compound parts by name: `Tabs`, `TabsList`, `TabsPanel`. `Tabs.List` throws on the server,

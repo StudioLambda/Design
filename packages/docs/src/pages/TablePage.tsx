@@ -144,14 +144,14 @@ export function TablePage() {
             text: 'Visual weight, as in Button. Use danger for what cannot be undone.',
           },
           command: {
-            type: "'show-modal' | 'close' | 'request-close' | `--${string}`",
+            type: "'show-modal' | 'close' | 'request-close'",
             initial: 'none',
-            text: 'What to do to the element named by commandFor once the action is done.',
+            text: 'What to do to the dialog named by commandFor once the action is done.',
           },
           commandFor: {
             type: 'string',
             initial: 'none',
-            text: 'The id of the element that command acts on.',
+            text: 'The id of the dialog that command acts on.',
           },
         }}
       />

@@ -12,7 +12,7 @@ export function ErrorBoundaryPreview() {
       fallback={
         <Stack direction="row" gap="medium">
           <Text>Something went wrong.</Text>
-          <Button command="--retry">Try again</Button>
+          <Button retry>Try again</Button>
         </Stack>
       }>
       <Button action={fail}>Cause an error</Button>

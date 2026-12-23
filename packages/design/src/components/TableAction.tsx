@@ -11,7 +11,7 @@ import { useTable } from 'design:components/TableContext'
  * const props: TableActionProps = { action: archive, children: 'Archive' }
  * const view = <TableAction {...props} />
  */
-export interface TableActionProps extends Omit<ButtonBaseProps, 'action'> {
+export interface TableActionProps extends Omit<ButtonBaseProps, 'action' | 'retry'> {
   /**
    * Gets the ids of the selected rows, and accepts a Server Function. The
    * selection is cleared once it is done. Until then it cannot change, and

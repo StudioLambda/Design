@@ -27,7 +27,7 @@ export function ErrorBoundaryRequest() {
             fallback={
               <Stack align="start" gap="small">
                 <Text>The forecast did not load.</Text>
-                <Button action={async () => setRequest(load(true))} command="--retry">
+                <Button action={async () => setRequest(load(true))} retry>
                   Try again
                 </Button>
               </Stack>

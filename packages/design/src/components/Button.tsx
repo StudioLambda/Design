@@ -31,32 +31,36 @@ export interface ButtonBaseProps extends ComponentProps<'button'> {
   readonly action?: () => Promise<void>
 
   /**
-   * What to do to the element named by `commandFor`, with no
+   * What to do to the dialog named by `commandFor`, with no
    * JavaScript. The native attribute, which React does not type yet.
    * With an `action` it waits until that is done, and does not happen
    * when it fails.
-   *
-   * `--retry` needs no `commandFor`. It makes the ErrorBoundary around it
-   * try its content again, and throws outside of its `fallback`.
    *
    * @example
    * const view = <Button command="show-modal" commandFor="details">Details</Button>
    *
    * @example
    * const view = <Button action={remove} command="close" commandFor="confirm">Delete</Button>
-   *
-   * @example
-   * const fallback = <Button command="--retry">Try again</Button>
    */
-  readonly command?: 'show-modal' | 'close' | 'request-close' | `--${string}`
+  readonly command?: 'show-modal' | 'close' | 'request-close'
 
   /**
-   * The `id` of the element that `command` acts on.
+   * The `id` of the dialog that `command` acts on.
    *
    * @example
    * const view = <Button command="close" commandFor="details">Close</Button>
    */
   readonly commandFor?: string
+
+  /**
+   * Makes the ErrorBoundary around the button render its content again.
+   * Only for a button in its `fallback`. With an `action` it waits until
+   * that is done.
+   *
+   * @example
+   * const fallback = <Button retry>Try again</Button>
+   */
+  readonly retry?: boolean
 }
 
 /**
@@ -111,7 +115,7 @@ export type ButtonProps = ButtonBaseProps & (ButtonTextProps | ButtonIconProps)
  * - With an `action`, until the promise settles.
  * - With `type="submit"`, while the action of the form around it runs.
  *   That is a Form, or a plain `<form>` with an `action` function.
- * - With the `--retry` command, until the content is ready or fails again.
+ * - With `retry`, until the content is ready or fails again.
  *
  * It then keeps its focus, size and accessible name under a spinner, and
  * ignores presses. The `type` is `button`, so pass `submit` for one that
@@ -142,6 +146,7 @@ export function Button({
   action,
   command,
   commandFor,
+  retry = false,
   type = 'button',
   className,
   children,
@@ -156,9 +161,14 @@ export function Button({
     'data-icon': icon === undefined ? undefined : true,
   }
 
-  if (action !== undefined || type === 'submit' || (command === '--retry' && !commandFor)) {
+  if (action !== undefined || type === 'submit' || retry) {
     return (
-      <BusyButton {...attributes} action={action} command={command} commandFor={commandFor}>
+      <BusyButton
+        {...attributes}
+        action={action}
+        command={command}
+        commandFor={commandFor}
+        retry={retry}>
         {icon ?? children}
       </BusyButton>
     )

@@ -18,8 +18,8 @@ export function ButtonPage() {
       </Example>
       <Example name="ButtonFailure" title="When the action fails">
         A rejected action reaches the nearest ErrorBoundary, which shows its fallback in place of
-        the button. Say what happened there. A button with the <code>--retry</code> command brings
-        the first one back.
+        the button. Say what happened there. A button with <code>retry</code> brings the first one
+        back.
       </Example>
       <Example name="ButtonSubmit" title="Sending a form">
         With the type submit it stays busy while the action of the form around it runs, and the
@@ -62,14 +62,19 @@ export function ButtonPage() {
             text: 'Name of a button with an icon, for screen readers. It is not shown.',
           },
           command: {
-            type: "'show-modal' | 'close' | 'request-close' | `--${string}`",
+            type: "'show-modal' | 'close' | 'request-close'",
             initial: 'none',
-            text: 'What to do to the element named by commandFor, such as opening a dialog. It needs no JavaScript. With an action, it waits until that is done. The one for an ErrorBoundary is --retry, which needs no commandFor.',
+            text: 'What to do to the dialog named by commandFor. It needs no JavaScript. With an action, it waits until that is done.',
           },
           commandFor: {
             type: 'string',
             initial: 'none',
-            text: 'The id of the element that command acts on.',
+            text: 'The id of the dialog that command acts on.',
+          },
+          retry: {
+            type: 'boolean',
+            initial: 'false',
+            text: 'Makes the ErrorBoundary around it render its content again. Only for a button in its fallback.',
           },
         }}
       />

@@ -24,11 +24,11 @@ import revealStyles from './Reveal.module.css'
 export interface ErrorBoundaryProps extends ComponentProps<'div'> {
   /**
    * What to show in place of content that failed. Say what happened, and
-   * put a Button with the `--retry` command in it when trying again can
-   * help. It is announced to screen readers as an alert.
+   * put a Button with `retry` in it when trying again can help. It is
+   * announced to screen readers as an alert.
    *
    * @example
-   * const fallback = <Button command="--retry">Try again</Button>
+   * const fallback = <Button retry>Try again</Button>
    * const view = <ErrorBoundary fallback={fallback}><Article /></ErrorBoundary>
    */
   readonly fallback: ReactNode
@@ -148,7 +148,7 @@ class Catcher extends Component<CatcherProps, { readonly hasFailed: boolean }> {
  *     fallback={
  *       <Stack align="start">
  *         <Text>The article did not load.</Text>
- *         <Button command="--retry">Try again</Button>
+ *         <Button retry>Try again</Button>
  *       </Stack>
  *     }>
  *     <Article />

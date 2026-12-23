@@ -9,9 +9,9 @@ export function ErrorBoundaryPage() {
   return (
     <>
       <Example name="ErrorBoundaryRequest" title="Loading again">
-        A button with the <code>--retry</code> command belongs in the fallback, and renders the
-        content again. A promise that was rejected stays rejected, so give the button an{' '}
-        <code>action</code> that replaces it. With a Reveal inside, each step fades into the next.
+        A button with <code>retry</code> belongs in the fallback, and renders the content again. A
+        promise that was rejected stays rejected, so give the button an <code>action</code> that
+        replaces it. With a Reveal inside, each step fades into the next.
       </Example>
       <PropList<ErrorBoundaryProps, 'div'>
         element="div"

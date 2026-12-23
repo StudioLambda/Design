@@ -14,7 +14,7 @@ export function ButtonFailure() {
       fallback={
         <Stack direction="row" gap="medium">
           <Text>Your post was not published.</Text>
-          <Button command="--retry">Go back</Button>
+          <Button retry>Go back</Button>
         </Stack>
       }>
       <Button action={publish}>Publish</Button>

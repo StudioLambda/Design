@@ -31,7 +31,7 @@ describe('ErrorBoundary', function () {
     }
 
     const container = mount(
-      <ErrorBoundary fallback={<Button command="--retry">Try again</Button>} onCatch={onCatch}>
+      <ErrorBoundary fallback={<Button retry>Try again</Button>} onCatch={onCatch}>
         <Content />
       </ErrorBoundary>,
       { onTestFinished }
@@ -99,7 +99,7 @@ describe('ErrorBoundary', function () {
     const container = mount(
       <ErrorBoundary
         fallback={
-          <Button action={repair} command="--retry">
+          <Button action={repair} retry>
             Try again
           </Button>
         }>
@@ -145,7 +145,7 @@ describe('ErrorBoundary', function () {
     const container = mount(
       <>
         <input />
-        <ErrorBoundary fallback={<Button command="--retry">Try again</Button>}>
+        <ErrorBoundary fallback={<Button retry>Try again</Button>}>
           <Content />
         </ErrorBoundary>
       </>,

@@ -44,7 +44,7 @@ export function DialogFallback({ id }: DialogFallbackProps) {
           return
         }
 
-        runCommand(dialog, button.getAttribute('command') ?? '', button)
+        runCommand(dialog, button.getAttribute('command'))
       }
 
       function onPointerDown(event: PointerEvent) {
