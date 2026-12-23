@@ -90,7 +90,7 @@ export interface CommandGroup {
  * const props: CommandPaletteProps = { id: 'commands', title: 'Commands', groups: [] }
  * const view = <CommandPalette {...props} />
  */
-export interface CommandPaletteProps extends Omit<DialogProps, 'children' | 'actions'> {
+export interface CommandPaletteProps extends Omit<DialogProps, 'children' | 'actions' | 'side'> {
   /**
    * What there is to search, in groups.
    *

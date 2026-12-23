@@ -25,7 +25,6 @@ export {
   type DatePickerValue,
 } from 'design:components/DatePicker'
 export { Dialog, type DialogProps } from 'design:components/Dialog'
-export { Drawer, type DrawerProps } from 'design:components/Drawer'
 export { ErrorBoundary, type ErrorBoundaryProps } from 'design:components/ErrorBoundary'
 export { Field, type FieldProps } from 'design:components/Field'
 export {

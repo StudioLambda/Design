@@ -1,5 +1,4 @@
 import { DialogPage } from 'docs:pages/DialogPage'
-import { DrawerPage } from 'docs:pages/DrawerPage'
 import { PopoverPage } from 'docs:pages/PopoverPage'
 import { TooltipPage } from 'docs:pages/TooltipPage'
 import { type Group } from 'docs:catalogue'
@@ -11,20 +10,11 @@ export const overlays: Group = {
     {
       title: 'Dialog',
       path: '/components/dialog/',
-      summary: 'Asks for an answer before anything else.',
-      environment: 'fallback',
-      preview: 'DialogPreview',
-      span: 4,
-      Content: DialogPage,
-    },
-    {
-      title: 'Drawer',
-      path: '/components/drawer/',
-      summary: 'Holds more than a dialog, at an edge of the screen.',
+      summary: 'Asks for an answer in the centre, or holds more in a drawer from a side.',
       environment: 'client',
-      preview: 'DrawerPreview',
+      preview: 'DialogPreview',
       span: 2,
-      Content: DrawerPage,
+      Content: DialogPage,
     },
     {
       title: 'Popover',
@@ -41,7 +31,7 @@ export const overlays: Group = {
       summary: 'Describes a control on hover and focus.',
       environment: 'client',
       preview: 'TooltipPreview',
-      span: 4,
+      span: 2,
       Content: TooltipPage,
     },
   ],

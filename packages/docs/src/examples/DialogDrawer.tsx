@@ -1,7 +1,7 @@
 import { useId } from 'react'
-import { Button, Checkbox, Drawer, Stack } from '@studiolambda/design'
+import { Button, Checkbox, Dialog, Stack } from '@studiolambda/design'
 
-export function DrawerPreview() {
+export function DialogDrawer() {
   const id = useId()
 
   return (
@@ -9,7 +9,8 @@ export function DrawerPreview() {
       <Button command="show-modal" commandFor={id}>
         Filters
       </Button>
-      <Drawer
+      <Dialog
+        side="end"
         id={id}
         title="Filters"
         actions={
@@ -22,7 +23,7 @@ export function DrawerPreview() {
           <Checkbox>Terrace</Checkbox>
           <Checkbox>Step-free access</Checkbox>
         </Stack>
-      </Drawer>
+      </Dialog>
     </>
   )
 }

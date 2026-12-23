@@ -1,5 +1,6 @@
 import { useId, type ComponentProps, type ReactNode } from 'react'
 import { Button } from 'design:components/Button'
+import { DialogDrag } from 'design:components/DialogDrag'
 import { DialogFallback } from 'design:components/DialogFallback'
 import { Heading } from 'design:components/Heading'
 import { Icon } from 'design:components/Icon'
@@ -26,6 +27,17 @@ export interface DialogProps extends Omit<ComponentProps<'dialog'>, 'title'> {
   readonly title: ReactNode
 
   /**
+   * Makes it a drawer, which slides in from that edge of the screen and
+   * can be dragged back to it. Use one for something longer, such as
+   * filters or the details of a row. `start` is the left in a language
+   * that is written to the right. Defaults to none, which is the centre.
+   *
+   * @example
+   * const view = <Dialog id="filters" title="Filters" side="end">{filters}</Dialog>
+   */
+  readonly side?: 'start' | 'end' | 'bottom'
+
+  /**
    * Buttons at the bottom, which stay in view while the content
    * scrolls. They are outside `children`, so a button that submits a
    * form in there names it with `form`.
@@ -48,7 +60,7 @@ export interface DialogProps extends Omit<ComponentProps<'dialog'>, 'title'> {
 
 /**
  * Renders a modal dialog, which is a sheet from the bottom edge on a
- * narrow screen. It blurs the page behind it. The browser opens it,
+ * narrow screen, or with a `side` a drawer. It blurs the page behind it. The browser opens it,
  * holds the focus and gives it back, so it renders on the server. It
  * ships only a small script, for browsers without `command`.
  *
@@ -57,6 +69,13 @@ export interface DialogProps extends Omit<ComponentProps<'dialog'>, 'title'> {
  * button all fire `cancel` first, where a client component can call
  * `preventDefault()` to keep it open. Pass `closedby="closerequest"`
  * when a press outside should not close it.
+ *
+ * A drawer can be dragged by its header back to its edge, or from
+ * anywhere with a finger when it is at the start or the end.
+ *
+ * To ask before something that cannot be undone, put a `danger` Button in
+ * `actions` with an `action` and the `close` command. The dialog closes
+ * once that is done.
  *
  * @param props - Native `dialog` attributes, the title and the actions.
  *
@@ -67,9 +86,18 @@ export interface DialogProps extends Omit<ComponentProps<'dialog'>, 'title'> {
  *     <Dialog id="terms" title="Terms">Be kind.</Dialog>
  *   </>
  * )
+ *
+ * @example
+ * const remove = (
+ *   <Button variant="danger" action={removeProject} command="close" commandFor="remove">
+ *     Delete
+ *   </Button>
+ * )
+ * const view = <Dialog id="remove" title="Delete the project?" actions={remove} />
  */
 export function Dialog({
   title,
+  side,
   actions,
   closeLabel = 'Close',
   id,
@@ -87,6 +115,7 @@ export function Dialog({
       className={joinClassNames(styles.root, className)}
       closedby="any"
       aria-labelledby={titleId}
+      data-side={side}
       {...props}>
       <div className={styles.header}>
         <Heading level={2} size="subhead" id={titleId} className={styles.title}>
@@ -102,6 +131,7 @@ export function Dialog({
       <div className={styles.body}>{children}</div>
       {actions !== undefined && <div className={styles.actions}>{actions}</div>}
       <DialogFallback id={resolvedId} />
+      {side !== undefined && <DialogDrag id={resolvedId} side={side} />}
     </dialog>
   )
 }

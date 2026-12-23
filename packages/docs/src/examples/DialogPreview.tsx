@@ -7,22 +7,17 @@ export function DialogPreview() {
   return (
     <>
       <Button command="show-modal" commandFor={id}>
-        Delete project
+        House rules
       </Button>
       <Dialog
         id={id}
-        title="Delete the project?"
+        title="House rules"
         actions={
-          <>
-            <Button command="close" commandFor={id}>
-              Keep it
-            </Button>
-            <Button variant="danger" command="close" commandFor={id}>
-              Delete
-            </Button>
-          </>
+          <Button variant="solid" command="close" commandFor={id}>
+            Got it
+          </Button>
         }>
-        Its pages and drafts go with it. This cannot be undone.
+        Quiet after ten, and the last one to leave waters the plants.
       </Dialog>
     </>
   )

@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
-import { type DrawerProps } from 'design:components/Drawer'
+import { type DialogProps } from 'design:components/Dialog'
 import { requestClose } from 'design:requestClose'
 
 /**
@@ -17,9 +17,9 @@ const closingPart = 0.35
 const closingSpeed = 0.5
 
 /**
- * Props for the DrawerDrag component.
+ * Props for the DialogDrag component.
  */
-export interface DrawerDragProps {
+export interface DialogDragProps {
   /**
    * The `id` of the drawer.
    */
@@ -28,14 +28,15 @@ export interface DrawerDragProps {
   /**
    * The edge it goes back to.
    */
-  readonly side: NonNullable<DrawerProps['side']>
+  readonly side: NonNullable<DialogProps['side']>
 }
 
 /**
  * Renders nothing, and lets a drawer follow the pointer to its edge. It
- * is apart from Drawer, so that Drawer itself renders on the server.
+ * is internal, and apart from Dialog so that Dialog renders on the server
+ * and one in the centre does not load it.
  */
-export function DrawerDrag({ id, side }: DrawerDragProps) {
+export function DialogDrag({ id, side }: DialogDragProps) {
   useEffect(
     function () {
       const element = document.getElementById(id)
