@@ -15,9 +15,9 @@ export function BadgePage() {
         element="span"
         items={{
           variant: {
-            type: "'soft' | 'solid'",
+            type: "'soft' | 'solid' | 'warning' | 'danger'",
             initial: "'soft'",
-            text: 'Use solid for the ones that stand out in a set.',
+            text: 'Use solid for the ones that stand out in a set, and warning or danger for a state that needs care or has failed.',
           },
         }}
       />

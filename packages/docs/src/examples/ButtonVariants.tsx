@@ -6,6 +6,7 @@ export function ButtonVariants() {
       <Button variant="solid">Publish</Button>
       <Button>Save draft</Button>
       <Button variant="bare">Discard</Button>
+      <Button variant="danger">Delete</Button>
     </Stack>
   )
 }

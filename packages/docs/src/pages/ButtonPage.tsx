@@ -24,9 +24,9 @@ export function ButtonPage() {
         element="button"
         items={{
           variant: {
-            type: "'solid' | 'soft' | 'bare'",
+            type: "'solid' | 'soft' | 'bare' | 'danger'",
             initial: "'soft'",
-            text: 'Visual weight, from the strongest to the quietest.',
+            text: 'Visual weight, from the strongest to the quietest. Use danger for what cannot be undone.',
           },
           command: {
             type: "'show-modal' | 'close' | 'request-close' | `--${string}`",

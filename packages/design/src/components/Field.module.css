@@ -23,6 +23,7 @@
     display: flex;
     gap: var(--λ-space-small);
     margin-block-start: var(--λ-space-small);
+    color: var(--λ-color-danger);
     font-weight: 500;
     overflow-wrap: anywhere;
     transition: opacity var(--λ-motion-state);

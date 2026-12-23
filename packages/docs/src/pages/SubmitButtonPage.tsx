@@ -10,7 +10,7 @@ export function SubmitButtonPage() {
       element="button"
       items={{
         variant: {
-          type: "'solid' | 'soft' | 'bare'",
+          type: "'solid' | 'soft' | 'bare' | 'danger'",
           initial: "'soft'",
           text: 'Visual weight. Use one solid button in each view, and bare for a quiet one with no fill until it is hovered.',
         },

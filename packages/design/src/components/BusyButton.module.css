@@ -1,8 +1,5 @@
 @layer λ.components {
   .root {
-    /* How long an action may take before the spinner shows. */
-    --_spinner-delay: 300ms;
-
     position: relative;
   }
 
@@ -23,7 +20,6 @@
   /* Opacity keeps the size and the accessible name, unlike visibility. */
   .root[aria-busy='true'] .label {
     opacity: 0;
-    transition: opacity var(--λ-motion-hover) var(--_spinner-delay);
   }
 
   .spinner {
@@ -32,8 +28,8 @@
     display: grid;
     place-content: center;
     transition:
-      opacity var(--λ-motion-hover) var(--_spinner-delay),
-      scale var(--λ-motion-glide) var(--_spinner-delay);
+      opacity var(--λ-motion-hover),
+      scale var(--λ-motion-glide);
 
     @starting-style {
       opacity: 0;

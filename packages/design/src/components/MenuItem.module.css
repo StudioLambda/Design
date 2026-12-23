@@ -24,6 +24,14 @@
       background: var(--λ-color-thumb);
     }
 
+    &[data-variant='danger'] {
+      color: var(--λ-color-danger);
+
+      &:focus {
+        background: var(--λ-color-danger-fill);
+      }
+    }
+
     &:focus-visible {
       outline-offset: -2px;
     }
@@ -38,7 +46,10 @@
       }
     }
 
+    /* Busy is work under way, so the label keeps its strength. */
     &[aria-busy='true'] {
+      background: var(--λ-color-fill);
+      color: var(--λ-color-ink);
       cursor: progress;
     }
 
@@ -48,5 +59,10 @@
         outline-offset: -2px;
       }
     }
+  }
+
+  .spinner {
+    display: grid;
+    margin-inline-start: auto;
   }
 }

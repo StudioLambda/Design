@@ -10,25 +10,30 @@ it is for, and the Foundation page of the site shows it. The names hold a non-AS
 Each token is one `light-dark()` value under `color-scheme: light dark`. An app forces a theme by
 setting `color-scheme` on any element.
 
-| Token               | Light                     | Dark                      | Use                                |
-| ------------------- | ------------------------- | ------------------------- | ---------------------------------- |
-| `--λ-color-bg`      | `#fff`                    | `#151515`                 | Page                               |
-| `--λ-color-panel`   | `#fff`                    | `#1f1f1f`                 | Raised surface                     |
-| `--λ-color-floor`   | `#f4f4f4`                 | `#0e0e0e`                 | Recessed surface                   |
-| `--λ-color-ink`     | `#111`                    | `#f5f5f5`                 | Text, icons, focus, selected fill  |
-| `--λ-color-soft`    | `rgb(0 0 0 / 0.6)`        | `rgb(255 255 255 / 0.64)` | Secondary text                     |
-| `--λ-color-hover`   | `rgb(0 0 0 / 0.04)`       | `rgb(255 255 255 / 0.06)` | Hover on a bare item               |
-| `--λ-color-fill`    | `rgb(0 0 0 / 0.05)`       | `rgb(255 255 255 / 0.08)` | Control at rest                    |
-| `--λ-color-thumb`   | `rgb(0 0 0 / 0.1)`        | `rgb(255 255 255 / 0.17)` | Control on hover, moving highlight |
-| `--λ-color-current` | `rgb(0 0 0 / 0.17)`       | `rgb(255 255 255 / 0.26)` | Current page in a bar              |
-| `--λ-color-glass`   | `rgb(255 255 255 / 0.45)` | `rgb(24 24 24 / 0.28)`    | Glass tint                         |
-| `--λ-color-lip`     | `rgb(255 255 255 / 0.8)`  | `rgb(255 255 255 / 0.2)`  | Bright edge of glass               |
-| `--λ-color-veil`    | `rgb(255 255 255 / 0.4)`  | `rgb(21 21 21 / 0.5)`     | Over the page, behind a dialog     |
+| Token                    | Light                     | Dark                      | Use                                |
+| ------------------------ | ------------------------- | ------------------------- | ---------------------------------- |
+| `--λ-color-bg`           | `#fff`                    | `#151515`                 | Page                               |
+| `--λ-color-panel`        | `#fff`                    | `#1f1f1f`                 | Raised surface                     |
+| `--λ-color-floor`        | `#f4f4f4`                 | `#0e0e0e`                 | Recessed surface                   |
+| `--λ-color-ink`          | `#111`                    | `#f5f5f5`                 | Text, icons, focus, selected fill  |
+| `--λ-color-soft`         | `rgb(0 0 0 / 0.6)`        | `rgb(255 255 255 / 0.64)` | Secondary text                     |
+| `--λ-color-hover`        | `rgb(0 0 0 / 0.04)`       | `rgb(255 255 255 / 0.06)` | Hover on a bare item               |
+| `--λ-color-fill`         | `rgb(0 0 0 / 0.05)`       | `rgb(255 255 255 / 0.08)` | Control at rest                    |
+| `--λ-color-thumb`        | `rgb(0 0 0 / 0.1)`        | `rgb(255 255 255 / 0.17)` | Control on hover, moving highlight |
+| `--λ-color-danger`       | `#be123c`                 | `#fb7185`                 | Error, irreversible action         |
+| `--λ-color-danger-fill`  | `rgb(190 18 60 / 0.08)`   | `rgb(251 113 133 / 0.14)` | Behind danger text                 |
+| `--λ-color-warning`      | `#a34a05`                 | `#fbbf24`                 | Something to be careful with       |
+| `--λ-color-warning-fill` | `rgb(217 119 6 / 0.12)`   | `rgb(251 191 36 / 0.14)`  | Behind warning text                |
+| `--λ-color-current`      | `rgb(0 0 0 / 0.17)`       | `rgb(255 255 255 / 0.26)` | Current page in a bar              |
+| `--λ-color-glass`        | `rgb(255 255 255 / 0.45)` | `rgb(24 24 24 / 0.28)`    | Glass tint                         |
+| `--λ-color-lip`          | `rgb(255 255 255 / 0.8)`  | `rgb(255 255 255 / 0.2)`  | Bright edge of glass               |
+| `--λ-color-veil`         | `rgb(255 255 255 / 0.4)`  | `rgb(21 21 21 / 0.5)`     | Over the page, behind a dialog     |
 
 Contrast on the page background: ink 18.9:1 light and 16.8:1 dark, soft 5.7:1 light and 7.9:1 dark.
 Soft stays above 4.5:1 on fills and panels.
 
-The site has no error or success color. When a component needs one, settle it with the user first.
+These are the only two hues, and each keeps its meaning: rose for errors and for what cannot be undone,
+amber for warnings. Success and information stay in ink. Text or an icon always says it as well.
 
 ## Shape and size
 

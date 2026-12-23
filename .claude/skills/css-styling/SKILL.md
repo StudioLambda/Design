@@ -11,7 +11,8 @@ value.
 ## The look
 
 **Black, white and opacity.** Hierarchy comes from the strength of one ink, from weight and from
-space. There is no accent color. Color belongs to the content, such as photographs.
+space. There is no accent color. Color belongs to the content, such as photographs, and to two
+meanings: rose for errors and irreversible actions, amber for warnings.
 
 - **Fills over borders.** A control is a soft fill. Edges come from a half-pixel ring inside a shadow.
 - **Two raised surfaces.** _Glass_ floats above content that moves behind it, such as a bar. _Panel_
@@ -87,6 +88,8 @@ A button answers within 100ms (`--λ-motion-press`) and comes back slower. Never
 - **Leaving is faster than coming**, and what leaves keeps its content until it is gone.
 - **A change can be interrupted.** What turns around does so from where it is.
 - **What appears makes its own room** when there is something below it, such as the error of a field.
+- **Loading shows at once.** The spinner or the dimming starts with the press, with no
+  `transition-delay`.
 - **What waits comes in softly and leaves softly**, such as the label of a busy button.
 - **Everything of one kind moves alike.** Chevrons turn with `--λ-motion-glide`, and every layer
   over the page has the same veil and blur.

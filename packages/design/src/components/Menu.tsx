@@ -151,7 +151,10 @@ export function Menu({ label, className, ...props }: MenuProps) {
    * on the button when an action opens a dialog.
    */
   function onClickCapture(event: MouseEvent<HTMLDivElement>) {
-    if (event.target instanceof Element && event.target.closest(itemSelector) !== null) {
+    const item = event.target instanceof Element ? event.target.closest(itemSelector) : null
+
+    // An item with an action closes the menu itself, once it is done.
+    if (item !== null && !item.hasAttribute('data-action')) {
       event.currentTarget.hidePopover()
     }
   }

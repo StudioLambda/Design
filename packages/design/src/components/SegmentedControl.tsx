@@ -12,6 +12,7 @@ import {
   type ReactNode,
 } from 'react'
 import { Highlight } from 'design:components/Highlight'
+import { Spinner } from 'design:components/Spinner'
 import { useControlled } from 'design:hooks/useControlled'
 import { useFormReset } from 'design:hooks/useFormReset'
 import { joinClassNames } from 'design:joinClassNames'
@@ -204,6 +205,11 @@ export function SegmentedControl({
           />
           {option.value === selectedValue && <Highlight layoutId={id} />}
           <span className={styles.label}>{option.label}</span>
+          {isPending && option.value === selectedValue && (
+            <span className={styles.spinner}>
+              <Spinner />
+            </span>
+          )}
         </label>
       ))}
     </fieldset>

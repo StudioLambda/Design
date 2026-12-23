@@ -22,6 +22,14 @@
     --λ-color-fill: light-dark(rgb(0 0 0 / 0.05), rgb(255 255 255 / 0.08));
     /** A control on hover, a moving highlight, a hairline. */
     --λ-color-thumb: light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.17));
+    /** An error, and an action that cannot be undone. */
+    --λ-color-danger: light-dark(#be123c, #fb7185);
+    /** Behind text in the color for danger. */
+    --λ-color-danger-fill: light-dark(rgb(190 18 60 / 0.08), rgb(251 113 133 / 0.14));
+    /** Something to be careful with. */
+    --λ-color-warning: light-dark(#a34a05, #fbbf24);
+    /** Behind text in the color for a warning. */
+    --λ-color-warning-fill: light-dark(rgb(217 119 6 / 0.12), rgb(251 191 36 / 0.14));
     /** The current page in a bar. */
     --λ-color-current: light-dark(rgb(0 0 0 / 0.17), rgb(255 255 255 / 0.26));
     /** The tint of glass. */

@@ -32,7 +32,7 @@ export function ToasterPage() {
             text: 'Names the toast. Another one with the same id changes the first in place.',
           },
           status: {
-            type: "'info' | 'success' | 'error' | 'loading'",
+            type: "'info' | 'success' | 'warning' | 'error' | 'loading'",
             initial: "'info'",
             text: 'Picks the icon. An error stays until it is dismissed, and loading until it is updated.',
           },

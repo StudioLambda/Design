@@ -24,7 +24,7 @@ export function IconButtonPage() {
             text: 'The icon, centred at its own size. Draw it in currentColor so that it follows the variant.',
           },
           variant: {
-            type: "'solid' | 'soft' | 'bare'",
+            type: "'solid' | 'soft' | 'bare' | 'danger'",
             initial: "'bare'",
             text: 'Visual weight, as in Button. A bare one has no fill until it is hovered.',
           },

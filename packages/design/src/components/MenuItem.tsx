@@ -1,6 +1,7 @@
 'use client'
 
-import { useTransition, type ComponentProps } from 'react'
+import { useTransition, type ComponentProps, type MouseEvent } from 'react'
+import { Spinner } from 'design:components/Spinner'
 import { joinClassNames } from 'design:joinClassNames'
 import styles from './MenuItem.module.css'
 
@@ -16,9 +17,10 @@ import styles from './MenuItem.module.css'
  */
 export interface MenuItemProps extends Omit<ComponentProps<'a'>, 'onClick'> {
   /**
-   * Runs inside a transition when the item is chosen, once the menu has
-   * closed. Accepts a Server Function. The item is not available again
-   * until it settles, and a rejection reaches the nearest error boundary.
+   * Runs inside a transition when the item is chosen. Accepts a Server
+   * Function. The item shows a spinner and is not available until the
+   * action settles, and then the menu closes. A rejection reaches the
+   * nearest error boundary.
    *
    * @example
    * const view = <MenuItem action={archive}>Archive</MenuItem>
@@ -33,6 +35,15 @@ export interface MenuItemProps extends Omit<ComponentProps<'a'>, 'onClick'> {
    * const view = <MenuItem disabled action={archive}>Archive</MenuItem>
    */
   readonly disabled?: boolean
+
+  /**
+   * Use `danger` for what cannot be undone, such as deleting. Defaults
+   * to `plain`.
+   *
+   * @example
+   * const view = <MenuItem variant="danger" action={remove}>Delete</MenuItem>
+   */
+  readonly variant?: 'plain' | 'danger'
 }
 
 /**
@@ -49,17 +60,28 @@ export interface MenuItemProps extends Omit<ComponentProps<'a'>, 'onClick'> {
  *   </Menu>
  * )
  */
-export function MenuItem({ action, disabled = false, href, className, ...props }: MenuItemProps) {
+export function MenuItem({
+  action,
+  disabled = false,
+  variant = 'plain',
+  href,
+  className,
+  children,
+  ...props
+}: MenuItemProps) {
   const [isPending, startTransition] = useTransition()
   const isUnavailable = disabled || isPending
 
-  function onClick() {
+  function onClick(event: MouseEvent<HTMLAnchorElement>) {
     if (isUnavailable || action === undefined) {
       return
     }
 
+    const menu = event.currentTarget.closest<HTMLElement>('[role="menu"]')
+
     startTransition(async function () {
       await action()
+      menu?.hidePopover()
     })
   }
 
@@ -71,9 +93,18 @@ export function MenuItem({ action, disabled = false, href, className, ...props }
       // Without one it is not a link, so it cannot be followed either.
       href={isUnavailable ? undefined : href}
       className={joinClassNames(styles.root, className)}
+      data-variant={variant}
       aria-disabled={isUnavailable}
       aria-busy={isPending}
-      onClick={onClick}
-    />
+      // Menu closes at once for the others.
+      data-action={action !== undefined || undefined}
+      onClick={onClick}>
+      {children}
+      {isPending && (
+        <span className={styles.spinner}>
+          <Spinner />
+        </span>
+      )}
+    </a>
   )
 }

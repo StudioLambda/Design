@@ -13,12 +13,13 @@ import styles from './Badge.module.css'
 export interface BadgeProps extends ComponentProps<'span'> {
   /**
    * Use `soft` for a label and `solid` for the ones that stand out in a
-   * set. Defaults to `soft`.
+   * set. `warning` and `danger` add a color to a state that needs care
+   * or has failed. Defaults to `soft`.
    *
    * @example
    * const view = <Badge variant="solid">New</Badge>
    */
-  readonly variant?: 'soft' | 'solid'
+  readonly variant?: 'soft' | 'solid' | 'warning' | 'danger'
 }
 
 /**

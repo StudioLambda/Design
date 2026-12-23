@@ -67,12 +67,18 @@
 
   .label {
     display: flex;
+    transition: opacity var(--λ-motion-hover);
     align-items: center;
     justify-content: center;
     gap: var(--λ-space-small);
 
     > svg {
       flex-shrink: 0;
+    }
+
+    /* The spinner covers the label, which keeps the size and the accessible name. */
+    .root[aria-busy='true'] .input:checked ~ & {
+      opacity: 0;
     }
 
     .input:disabled ~ & {
@@ -82,6 +88,19 @@
         color: GrayText;
         opacity: 1;
       }
+    }
+  }
+
+  .spinner {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    pointer-events: none;
+    transition: opacity var(--λ-motion-hover);
+
+    @starting-style {
+      opacity: 0;
     }
   }
 }

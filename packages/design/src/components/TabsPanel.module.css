@@ -9,12 +9,12 @@
       width: var(--_width);
     }
 
-    /* Another tab is selected and its panel is late. The wait keeps a fast change from flashing.
+    /* Another tab is selected and its panel is late.
        A filter, because opacity belongs to motion, and still there on the way out, so that a
        dimmed panel does not light up again. */
     &:is([aria-busy='true'], [inert]) {
       filter: opacity(0.5);
-      transition: filter var(--λ-motion-hover) 300ms;
+      transition: filter var(--λ-motion-hover);
     }
   }
 }

@@ -84,7 +84,10 @@ describe('Menu', function () {
     expect(getFocused()).toBe('Share')
   })
 
-  it('closes and then runs the action, once', async function ({ expect, onTestFinished }) {
+  it('runs the action once, and closes when it is done', async function ({
+    expect,
+    onTestFinished,
+  }) {
     const { promise, resolve } = Promise.withResolvers<void>()
 
     const action = vi.fn<() => Promise<void>>(function () {
@@ -99,7 +102,7 @@ describe('Menu', function () {
     press('Enter')
     press('Enter')
     expect(action).toHaveBeenCalledOnce()
-    expect(hidePopover).toHaveBeenCalledBefore(action)
+    expect(hidePopover).not.toHaveBeenCalled()
     expect(menu.querySelector('[aria-busy="true"]')?.textContent).toBe('Rename')
 
     await act(async function () {
@@ -108,6 +111,7 @@ describe('Menu', function () {
     })
 
     expect(menu.querySelector('[aria-busy="true"]')).toBeNull()
+    expect(hidePopover).toHaveBeenCalledOnce()
   })
 
   it('stays open when an unavailable item is pressed', function ({ expect, onTestFinished }) {

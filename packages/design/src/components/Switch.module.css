@@ -37,6 +37,50 @@
     }
   }
 
+  /* The ring of Spinner, turning on the thumb while an action saves. */
+  .control[aria-busy='true'] {
+    &::before,
+    &::after {
+      grid-area: 1 / 1;
+    }
+
+    &::after {
+      content: '';
+      box-sizing: border-box;
+      align-self: center;
+      width: 10px;
+      height: 10px;
+      margin-inline-start: calc(50% - 13px);
+      border: 1.5px solid var(--λ-color-bg);
+      border-block-start-color: transparent;
+      border-radius: 50%;
+      animation: turn 800ms linear infinite;
+      transition: margin-inline-start var(--λ-motion-glide);
+
+      @media (prefers-reduced-motion: reduce) {
+        animation: fade 1600ms ease-in-out infinite alternate;
+      }
+    }
+
+    &:checked::after {
+      margin-inline-start: calc(50% + 3px);
+      border-color: var(--λ-color-ink);
+      border-block-start-color: transparent;
+    }
+  }
+
+  @keyframes turn {
+    to {
+      rotate: 1turn;
+    }
+  }
+
+  @keyframes fade {
+    to {
+      opacity: 0.4;
+    }
+  }
+
   /* Below the label, past the control and the gap. */
   .hint {
     display: block;

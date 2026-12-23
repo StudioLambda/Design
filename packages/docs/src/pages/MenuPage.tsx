@@ -28,12 +28,17 @@ export function MenuPage() {
           action: {
             type: '() => Promise<void>',
             initial: 'none',
-            text: 'Runs in a transition when the item is chosen, once the menu has closed. The item cannot be chosen again until the promise settles. It can be a Server Function.',
+            text: 'Runs in a transition when the item is chosen. The item shows a spinner until the promise settles, and then the menu closes. It can be a Server Function.',
           },
           disabled: {
             type: 'boolean',
             initial: 'false',
             text: 'Whether the item cannot be chosen now. It stays in view, and the keyboard skips it.',
+          },
+          variant: {
+            type: "'plain' | 'danger'",
+            initial: "'plain'",
+            text: 'Use danger for what cannot be undone.',
           },
         }}
       />

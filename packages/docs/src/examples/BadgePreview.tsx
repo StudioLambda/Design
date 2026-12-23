@@ -7,8 +7,8 @@ export function BadgePreview() {
       <Badge variant="solid">Validation</Badge>
       <Badge>Sessions</Badge>
       <Badge variant="solid">Database</Badge>
-      <Badge>Storage</Badge>
-      <Badge>Scheduling</Badge>
+      <Badge variant="warning">Trial ends soon</Badge>
+      <Badge variant="danger">Offline</Badge>
     </Stack>
   )
 }

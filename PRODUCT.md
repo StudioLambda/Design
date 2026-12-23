@@ -33,12 +33,12 @@ need it. Styling is plain CSS and the only runtime dependency is `motion`.
 - React 19.3 or later, Vite, Oxc and CSS Modules.
 - Light and dark follow the visitor's system setting. An app can force either.
 - The package ships no font. An app sets its own.
-- Undecided: colors for errors and success, where the site is hosted, and the license.
+- Undecided: where the site is hosted, and the license.
 
 ## Brand Commitments
 
 - The look of [erik.cat](https://erik.cat), kept faithfully: black, white and opacity, soft fills, no
-  accent color.
+  accent color. Rose marks errors and irreversible actions, and amber warnings.
 - The `.cat` domain stands for Catalan. Use no cat logo, illustration, pun or theme.
 
 ## Evidence on Hand

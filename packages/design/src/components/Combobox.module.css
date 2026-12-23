@@ -33,6 +33,14 @@
     }
   }
 
+  /* In the place of the arrow while it searches. */
+  .spinner {
+    display: grid;
+    justify-self: end;
+    margin-inline-end: 15px;
+    pointer-events: none;
+  }
+
   /* The input opens the list, so it is the anchor that gives the width. An
      attribute as well, to win over Popover in any order of the stylesheets. */
   .popover[popover] {

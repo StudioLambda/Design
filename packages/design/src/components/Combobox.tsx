@@ -18,6 +18,7 @@ import { Input } from 'design:components/Input'
 import { Listbox } from 'design:components/Listbox'
 import { ListboxStatus } from 'design:components/ListboxStatus'
 import { Popover } from 'design:components/Popover'
+import { Spinner } from 'design:components/Spinner'
 import { useControlled } from 'design:hooks/useControlled'
 import { useFormReset } from 'design:hooks/useFormReset'
 import { useListbox } from 'design:hooks/useListbox'
@@ -386,19 +387,25 @@ export function Combobox({
         onKeyDown={onKeyDown}
         onBlur={onBlur}
       />
-      <svg
-        className={styles.arrow}
-        width="18"
-        height="18"
-        viewBox="0 0 18 18"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.75"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true">
-        <path d="M5 7.25l4 4 4-4" />
-      </svg>
+      {isSearching ? (
+        <span className={styles.spinner}>
+          <Spinner />
+        </span>
+      ) : (
+        <svg
+          className={styles.arrow}
+          width="18"
+          height="18"
+          viewBox="0 0 18 18"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.75"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true">
+          <path d="M5 7.25l4 4 4-4" />
+        </svg>
+      )}
       {resolvedName !== undefined && (
         <input
           type="hidden"

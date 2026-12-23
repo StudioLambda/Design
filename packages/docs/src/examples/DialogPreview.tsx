@@ -17,7 +17,7 @@ export function DialogPreview() {
             <Button command="close" commandFor={id}>
               Keep it
             </Button>
-            <Button variant="solid" command="close" commandFor={id}>
+            <Button variant="danger" command="close" commandFor={id}>
               Delete
             </Button>
           </>

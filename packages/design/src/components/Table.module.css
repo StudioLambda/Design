@@ -62,7 +62,8 @@
     & thead th {
       position: sticky;
       z-index: 1;
-      inset-block-start: 0;
+      /* DataTable sets it, because its caption stays in view too. */
+      inset-block-start: var(--_header-top, 0px);
       height: calc(var(--λ-size-target) + var(--_inset) + var(--λ-space-tiny));
       padding-block: var(--_inset) var(--λ-space-tiny);
       border: 0;
@@ -160,6 +161,19 @@
 
       &:focus-visible::after {
         opacity: 1;
+      }
+
+      /* A Spinner takes the place of the arrow. */
+      &[aria-busy='true'] {
+        cursor: progress;
+
+        &::after {
+          display: none;
+        }
+
+        > [aria-hidden] {
+          font-size: 14px;
+        }
       }
 
       @media (hover: hover) {

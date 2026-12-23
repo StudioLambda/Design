@@ -26,6 +26,14 @@
   }
 
   .icon {
+    [data-status='warning'] > & {
+      color: var(--λ-color-warning);
+    }
+
+    [data-status='error'] > & {
+      color: var(--λ-color-danger);
+    }
+
     position: relative;
     display: grid;
     flex: none;

@@ -80,12 +80,9 @@
       margin-inline-end: 0;
       opacity: 1;
       visibility: visible;
-      /* The same wait as the panel, so a fast change shows nothing. */
-      transition-delay: 300ms;
 
       > * {
         translate: 0;
-        transition-delay: 300ms;
       }
     }
 

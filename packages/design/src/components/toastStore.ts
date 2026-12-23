@@ -1,11 +1,11 @@
 /**
- * What happened, which picks the icon of a toast. An `error` stays until
+ * What happened, which picks the icon of a toast and its color. An `error` stays until
  * it is dismissed, and `loading` until it is updated.
  *
  * @example
  * const status: ToastStatus = 'success'
  */
-export type ToastStatus = 'info' | 'success' | 'error' | 'loading'
+export type ToastStatus = 'info' | 'success' | 'warning' | 'error' | 'loading'
 
 /**
  * Options for a toast. All of them are optional.
@@ -40,8 +40,8 @@ export interface ToastOptions {
   readonly description?: string
 
   /**
-   * A button in the toast. Pressing it dismisses the toast, then calls
-   * `run` inside a transition. Offer the same thing somewhere else on
+   * A button in the toast. Pressing it calls `run` inside a transition,
+   * with a spinner in the button, and then dismisses the toast. Offer the same thing somewhere else on
    * the page, because a toast goes away.
    *
    * @example

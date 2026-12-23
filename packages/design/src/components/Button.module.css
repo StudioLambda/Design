@@ -83,6 +83,20 @@
     }
   }
 
+  /* For what cannot be undone. As strong as a solid one. */
+  .root[data-variant='danger'] {
+    --_rest: var(--λ-color-danger);
+    --_hover: color-mix(in srgb, var(--λ-color-danger) 88%, var(--λ-color-ink));
+    --_press: color-mix(in srgb, var(--λ-color-danger) 76%, var(--λ-color-ink));
+    --_label-disabled: var(--λ-color-bg);
+
+    color: var(--λ-color-bg);
+
+    &:is(:disabled, [aria-disabled='true']:not([aria-busy='true'])) {
+      --_rest: var(--λ-color-soft);
+    }
+  }
+
   .root[data-variant='bare'] {
     --_rest: transparent;
     --_hover: var(--λ-color-fill);

@@ -20,7 +20,7 @@ export function ActionButtonPage() {
             text: 'Runs in a transition when pressed. Until it settles, the button keeps focus and ignores further presses. It can be a Server Function.',
           },
           variant: {
-            type: "'solid' | 'soft' | 'bare'",
+            type: "'solid' | 'soft' | 'bare' | 'danger'",
             initial: "'soft'",
             text: 'Visual weight. Use one solid button in each view, and bare for a quiet one with no fill until it is hovered.',
           },

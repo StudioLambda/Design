@@ -13,13 +13,13 @@ import styles from './Button.module.css'
 export interface ButtonProps extends ComponentProps<'button'> {
   /**
    * Visual weight of the button. Use one `solid` button per view, and
-   * `bare` for a quiet one with no fill until it is hovered. Defaults
-   * to `soft`.
+   * `bare` for a quiet one with no fill until it is hovered. `danger`
+   * is for what cannot be undone, such as deleting. Defaults to `soft`.
    *
    * @example
    * const view = <Button variant="solid">Save</Button>
    */
-  readonly variant?: 'solid' | 'soft' | 'bare'
+  readonly variant?: 'solid' | 'soft' | 'bare' | 'danger'
 
   /**
    * What to do to the element named by `commandFor`, with no

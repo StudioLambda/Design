@@ -11,6 +11,16 @@
     line-height: 1.5;
     white-space: nowrap;
 
+    &[data-variant='warning'] {
+      background: var(--λ-color-warning-fill);
+      color: var(--λ-color-warning);
+    }
+
+    &[data-variant='danger'] {
+      background: var(--λ-color-danger-fill);
+      color: var(--λ-color-danger);
+    }
+
     &[data-variant='solid'] {
       background: var(--λ-color-ink);
       color: var(--λ-color-bg);

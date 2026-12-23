@@ -83,7 +83,7 @@
     }
 
     &:is(:user-invalid, [aria-invalid='true']) {
-      border-color: var(--λ-color-ink);
+      border-color: var(--λ-color-danger);
       border-width: 2px;
     }
 

@@ -60,10 +60,9 @@
     }
   }
 
-  /* Waits a moment, so that a fast answer does not flicker. */
   .root[aria-busy='true'] {
     opacity: 0.5;
-    transition: opacity var(--λ-motion-state) 300ms;
+    transition: opacity var(--λ-motion-state);
   }
 
   .label {
