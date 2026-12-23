@@ -1,0 +1,25 @@
+@layer eds.components {
+  .root {
+    margin: 0;
+    font-weight: 600;
+    text-wrap: balance;
+
+    &[data-size='title'] {
+      font-size: var(--eds-text-title);
+      line-height: 1.04;
+      letter-spacing: -0.032em;
+    }
+
+    &[data-size='heading'] {
+      font-size: var(--eds-text-heading);
+      line-height: 1.15;
+      letter-spacing: -0.022em;
+    }
+
+    &[data-size='subhead'] {
+      font-size: var(--eds-text-subhead);
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+    }
+  }
+}

@@ -1,0 +1,36 @@
+.root {
+  position: relative;
+  min-width: 0;
+}
+
+.code {
+  --shiki-foreground: var(--eds-color-ink);
+  --shiki-background: transparent;
+  --shiki-token-comment: var(--eds-color-soft);
+  --shiki-token-keyword: var(--eds-color-soft);
+  --shiki-token-punctuation: var(--eds-color-soft);
+  --shiki-token-constant: var(--eds-color-ink);
+  --shiki-token-function: var(--eds-color-ink);
+  --shiki-token-link: var(--eds-color-ink);
+  --shiki-token-parameter: var(--eds-color-ink);
+  --shiki-token-string: var(--eds-color-ink);
+  --shiki-token-string-expression: var(--eds-color-ink);
+
+  & pre {
+    margin: 0;
+    padding: 22px 60px 22px 24px;
+    border-radius: var(--eds-radius-panel);
+    overflow-x: auto;
+    font-size: 0.875rem;
+    line-height: 1.65;
+    scrollbar-width: thin;
+  }
+
+  & code {
+    font-size: inherit;
+  }
+
+  & [style*='token-function'] {
+    font-weight: 600;
+  }
+}

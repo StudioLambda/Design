@@ -1,0 +1,121 @@
+# @studiolambda/design
+
+A React 19 design system: server-first components, plain CSS, and `motion` as the only runtime dependency. The look comes
+from [erik.cat](https://erik.cat) ([ConsoleTVs/erik.cat](https://github.com/ConsoleTVs/erik.cat),
+private). The code style comes from [StudioLambda/Query](https://github.com/StudioLambda/Query) and
+[StudioLambda/router](https://github.com/StudioLambda/router).
+
+An npm workspace with two packages:
+
+- **`packages/design`** is the library, published as `@studiolambda/design`.
+- **`packages/docs`** is the documentation site. It is private, and it is also where components are
+  checked by hand.
+
+**Status:** every planned component exists, from the foundation to the pickers. The CI workflow,
+`cliff.toml` and releases are not set up. [PRODUCT.md](PRODUCT.md) says who this is for and why.
+
+## Principles
+
+1. **The platform first.** Native elements and CSS, then our own small hooks for the gaps.
+2. **Server by default.** A component becomes a client component only when it needs to be one.
+3. **Never block, never jump.** Async work runs in transitions, and fallbacks keep their size.
+4. **Simple, elegant, documented.** Fewer props, less code, a comment for every public symbol.
+
+## Skills
+
+Load the matching skill before you write. They hold the rules, and this file does not repeat them.
+
+| Work                                | Skill              |
+| ----------------------------------- | ------------------ |
+| Any `.ts` or `.tsx`                 | `code-style`       |
+| A component or hook, `'use client'` | `react-components` |
+| Any `.css`, or a visual decision    | `css-styling`      |
+| A test, or whether to write one     | `testing`          |
+
+When a decision changes a rule, update the skill in the same change.
+
+## Layout
+
+```
+packages/
+  design/src/
+    components/     Button.tsx, Button.module.css, Button.test.tsx, side by side
+    hooks/          useControlled.ts, useFormReset.ts, useListbox.ts
+    springs.ts      the spring for `motion`, and other plain helpers beside it
+    styles/         tokens.css, base.css
+    index.ts        the only barrel
+    test-helpers.ts
+  docs/src/
+    entries/        server.tsx, html.tsx, browser.tsx, one per Vite environment
+    components/     Document, Dock, Specimen, Stage, Example, PropList, Code
+    examples/       ButtonPreview.tsx, one file for each live example
+    pages/          ButtonPage.tsx, its examples and props
+    groups/         forms.ts, one file for each family of components
+    catalogue.ts    the families, in order
+    tokens.ts       reads the tokens from the stylesheet of the library
+```
+
+`design:*` maps to `packages/design/src/*`, and `docs:*` to `packages/docs/src/*`, in both Vite and
+TypeScript. Paths in the skills are inside `packages/design` unless they say otherwise.
+
+**A new component goes on display** in three steps:
+
+1. Write `examples/ButtonPreview.tsx`, plus one file for each other thing worth showing. The site runs
+   the file and prints its source, so it needs no JSDoc.
+2. Write `pages/ButtonPage.tsx` with `Example` and `PropList`. A prop missing from the list is a type
+   error.
+3. Add it to its family in `groups/`. The gallery, the dock and the page come from there.
+
+The site imports only from `@studiolambda/design`, as an app would. `tokens.ts` is the one exception.
+
+## Commands
+
+Run them from the root: `dev` (the site), `test`, `typecheck`, `lint`, `format`, `format:check` and
+`build` (the library, then the site). For one test file, from `packages/design`:
+`npx vitest run src/components/ActionButton.test.tsx`.
+
+Before calling work done, run `format:check`, `lint`, `typecheck`, `test` and `build`, then look at
+the component in the site.
+
+## Toolchain
+
+Vite 8, Vitest 5 with happy-dom, oxfmt, oxlint, npm workspaces, Node 26. The oxfmt and oxlint rules come
+from Query. Take `cliff.toml` and the CI workflow from there too, adapted to the workspace.
+
+These choices have reasons that the config files do not show:
+
+- **React `^19.3.0` is the peer range.** `browser` and `<ViewTransition>` arrived in 19.3.
+- **The build keeps one file per module** (`preserveModules`), ESM only. `'use client'` applies to a
+  file, so bundling would merge server and client components.
+- **CSS ships as one file**, `@studiolambda/design/styles.css`, which apps import once
+  (`cssCodeSplit: false`, `cssFileName: 'styles'`). Vite's library mode emits CSS without importing it
+  from the JavaScript.
+- **`cssTarget` is `esnext`.** The default rewrites `light-dark()` into helper variables, which breaks
+  themes set through `color-scheme`.
+- **`sideEffects` is `["**/*.css"]`**, so bundlers drop unused components and keep the styles.
+- **React Compiler runs through Oxc, with no Babel in the project**, using `oxc-transform-react`. This
+  differs from Query and router, so copy no Babel plugin from them. `@vitejs/plugin-react` still marks
+  it experimental and accepts a narrow range of `oxc-transform-react`, so upgrade the two together.
+- **The library compiles only files that start with `'use client'`.** Compiled code calls a runtime
+  that throws in a server component.
+- **TypeScript stays on 6.** Query and router found that the declaration tooling does not support 7.
+- **The site uses the library's source in `dev` and its built files in `build`.** So `dev` updates
+  live, and `build` proves that the published package renders on the server. A missing `'use client'`
+  passes the library build and fails only there.
+- **The site is static.** The build writes the HTML and the React Server Components payload of each
+  page, so any host can serve it. It has no server, so examples use client functions as actions.
+
+## Decisions
+
+| Question  | Choice           | Why                                                                                         |
+| --------- | ---------------- | ------------------------------------------------------------------------------------------- |
+| Styling   | CSS Modules      | `@scope` limits where a selector matches, but class names stay global and can still collide |
+| Behaviour | Native platform  | We own the keyboard and focus work                                                          |
+| Motion    | CSS, then motion | `motion` is for what CSS cannot do, such as a sliding highlight. erik.cat uses it too       |
+| Tests     | happy-dom only   | Speed. Real focus, dialogs and animation are checked by hand in the site                    |
+| Fonts     | None shipped     | Apps set `--eds-font-sans`                                                                  |
+
+## Git
+
+[Conventional Commits](https://www.conventionalcommits.org), with git-cliff for the changelog and
+versions. `feat` and `fix` trigger a release, so use `chore` for tooling and CI.

@@ -1,0 +1,39 @@
+@layer eds.base {
+  *,
+  ::before,
+  ::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    background: var(--eds-color-bg);
+    scrollbar-color: var(--eds-color-soft) var(--eds-color-bg);
+    text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--eds-color-bg);
+    color: var(--eds-color-ink);
+    font-family: var(--eds-font-sans);
+    font-size: var(--eds-text-body);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  code,
+  pre {
+    font-family: var(--eds-font-mono);
+    font-size: 0.88em;
+  }
+
+  ::selection {
+    background: var(--eds-color-ink);
+    color: var(--eds-color-bg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--eds-color-ink);
+    outline-offset: 2px;
+  }
+}

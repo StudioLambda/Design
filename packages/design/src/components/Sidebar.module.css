@@ -1,0 +1,189 @@
+/*
+ * Everything here asks for the width of `.layout`, the nearest container.
+ * 32rem is where the sidebar and a readable page fit side by side.
+ */
+@layer eds.components {
+  .layout {
+    container-type: inline-size;
+    /* A size container has no width of its own, so it would collapse in a flex row. */
+    width: 100%;
+  }
+
+  .columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--eds-space-medium) var(--eds-space-large);
+
+    @container (width >= 32rem) {
+      grid-template-columns: 12rem minmax(0, 1fr);
+    }
+  }
+
+  /* One class more than Button has, so the order of the stylesheets does not matter. */
+  .columns > .opener {
+    justify-self: start;
+
+    @container (width >= 32rem) {
+      display: none;
+    }
+  }
+
+  .root {
+    /* Past the edge, with the gap beside it. */
+    --_away: calc(-100% - var(--eds-space-small));
+
+    position: fixed;
+    inset-block: var(--eds-space-small);
+    inset-inline: var(--eds-space-small) auto;
+    width: min(20rem, 100% - 4rem);
+    height: auto;
+    margin: 0;
+    padding: 6px;
+    /* Shows only in forced colors, where the shadow disappears. */
+    border: 1px solid transparent;
+    border-radius: var(--eds-radius-surface);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--eds-color-panel);
+    box-shadow: var(--eds-shadow-raise);
+    color: var(--eds-color-ink);
+    font-size: var(--eds-text-small);
+    line-height: 1.5;
+    translate: var(--_away);
+    transition:
+      translate var(--eds-motion-leave),
+      opacity var(--eds-motion-leave),
+      overlay var(--eds-motion-leave) allow-discrete,
+      display var(--eds-motion-leave) allow-discrete;
+
+    &:dir(rtl) {
+      --_away: calc(100% + var(--eds-space-small));
+    }
+
+    &::backdrop {
+      background: var(--eds-color-current);
+      opacity: 0;
+      transition:
+        opacity var(--eds-motion-state),
+        overlay var(--eds-motion-leave) allow-discrete,
+        display var(--eds-motion-leave) allow-discrete;
+    }
+
+    /* Fades where it would slide. */
+    @media (prefers-reduced-motion: reduce) {
+      &,
+      &:dir(rtl) {
+        --_away: 0;
+      }
+
+      opacity: 0;
+    }
+
+    &:popover-open {
+      opacity: 1;
+      translate: 0;
+      transition:
+        translate var(--eds-motion-enter),
+        opacity var(--eds-motion-enter),
+        overlay var(--eds-motion-enter) allow-discrete,
+        display var(--eds-motion-enter) allow-discrete;
+
+      &::backdrop {
+        opacity: 1;
+      }
+
+      @starting-style {
+        translate: var(--_away);
+
+        &::backdrop {
+          opacity: 0;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          opacity: 0;
+        }
+      }
+    }
+
+    /*
+     * Stands in place. A sheet that is open while the window grows keeps its
+     * look until it is closed, because it cannot leave the top layer sooner.
+     */
+    @container (width >= 32rem) {
+      &:not(:popover-open) {
+        display: block;
+        position: sticky;
+        inset: var(--eds-sidebar-top, 0px) auto auto;
+        align-self: start;
+        width: auto;
+        max-height: calc(100dvh - var(--eds-sidebar-top, 0px));
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: none;
+        box-shadow: none;
+        opacity: 1;
+        translate: none;
+        transition: none;
+      }
+    }
+  }
+
+  .group + .group {
+    margin-block-start: var(--eds-space-medium);
+  }
+
+  .title {
+    margin: 0;
+    padding: var(--eds-space-small) 12px var(--eds-space-tiny);
+    color: var(--eds-color-soft);
+    font-size: var(--eds-text-caption);
+  }
+
+  .list {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .link {
+    display: flex;
+    align-items: center;
+    gap: var(--eds-space-small);
+    min-height: var(--eds-size-target);
+    padding: var(--eds-space-small) 12px;
+    border-radius: var(--eds-radius-control);
+    color: inherit;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color var(--eds-motion-hover);
+
+    & > svg {
+      flex: none;
+    }
+
+    /* The sidebar scrolls, so it clips what is outside of it. */
+    &:focus-visible {
+      outline-offset: -2px;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--eds-color-hover);
+      }
+    }
+
+    &[aria-current] {
+      background: var(--eds-color-thumb);
+      font-weight: 600;
+
+      @media (forced-colors: active) {
+        background: SelectedItem;
+        color: SelectedItemText;
+        forced-color-adjust: none;
+      }
+    }
+  }
+}

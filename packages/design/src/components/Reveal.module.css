@@ -1,0 +1,33 @@
+@layer eds.components {
+  ::view-transition-old(.leave) {
+    animation: disappear var(--eds-motion-hover) both;
+  }
+
+  ::view-transition-new(.enter) {
+    animation: appear var(--eds-motion-state) both;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    ::view-transition-new(.enter) {
+      animation-name: appear, rise;
+    }
+  }
+
+  @keyframes disappear {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      translate: 0 4px;
+    }
+  }
+}

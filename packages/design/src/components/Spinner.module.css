@@ -1,0 +1,59 @@
+@layer eds.components {
+  .root {
+    /* Contains the hidden label. */
+    position: relative;
+    display: inline-block;
+    flex: none;
+    width: 1em;
+    height: 1em;
+    /* Centers it near the middle of the capitals when it sits in a line of text. */
+    vertical-align: -0.125em;
+  }
+
+  .ring {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    /* In units of the 18px grid, so it keeps the weight of the icons. */
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    /* The motion tokens are for changes that end, and this one repeats. */
+    animation: turn 800ms linear infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: fade 1600ms ease-in-out infinite alternate;
+    }
+  }
+
+  .track {
+    stroke-opacity: 0.17;
+  }
+
+  .arc {
+    /* A quarter of the circle, whose length is set to 100. */
+    stroke-dasharray: 25 75;
+  }
+
+  .label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  @keyframes turn {
+    to {
+      rotate: 1turn;
+    }
+  }
+
+  @keyframes fade {
+    to {
+      opacity: 0.4;
+    }
+  }
+}

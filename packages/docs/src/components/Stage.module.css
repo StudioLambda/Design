@@ -1,0 +1,29 @@
+.root {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  border-radius: var(--eds-radius-surface);
+  overflow: clip;
+
+  @media (width >= 700px) {
+    grid-auto-flow: column;
+  }
+}
+
+.floor {
+  /* Darker than the page in both themes, so a raised card stands out on it. */
+  --floor: light-dark(#f4f4f4, #0e0e0e);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  justify-items: center;
+  min-height: 240px;
+  padding: 40px 24px;
+  background: var(--floor);
+  color: var(--eds-color-ink);
+
+  /* An overlay floats, so the stage does not limit it. */
+  & > :not([popover], dialog) {
+    max-width: 100%;
+  }
+}

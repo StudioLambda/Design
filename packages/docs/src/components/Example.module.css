@@ -1,0 +1,26 @@
+.root {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+
+  @media (width >= 900px) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 48px;
+  }
+}
+
+/* Stays in view beside long code. */
+.text {
+  align-self: start;
+
+  @media (width >= 900px) {
+    position: sticky;
+    inset-block-start: 48px;
+  }
+}
+
+.panel {
+  /* The stage inside keeps its corners parallel to these. */
+  padding: 5px;
+  border-radius: calc(var(--eds-radius-surface) + 6px);
+}

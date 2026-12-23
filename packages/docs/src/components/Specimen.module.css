@@ -1,0 +1,13 @@
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+
+.code {
+  border-radius: var(--eds-radius-panel);
+  background: var(--eds-color-panel);
+  box-shadow: var(--eds-shadow-raise);
+}

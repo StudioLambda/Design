@@ -1,0 +1,60 @@
+import '@studiolambda/design/styles.css'
+import 'docs:styles/site.css'
+import { Link, Text } from '@studiolambda/design'
+import { Dock } from 'docs:components/Dock'
+import { Specimen } from 'docs:components/Specimen'
+import { type Page } from 'docs:pages'
+import styles from './Document.module.css'
+
+/**
+ * Turns on view transitions between pages. It is written into the HTML
+ * because, from the stylesheet, Chrome aborted the transition into pages
+ * that load a second stylesheet.
+ */
+const pageTransitions =
+  '@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto } }'
+
+/**
+ * Props for the Document component.
+ */
+export interface DocumentProps {
+  /**
+   * The page to show.
+   */
+  readonly page: Page
+}
+
+/**
+ * Renders the whole HTML document around a page. Links are plain, so
+ * every navigation loads a new document.
+ *
+ * @param props - The page to show.
+ */
+export function Document({ page }: DocumentProps) {
+  const { Content, entry } = page
+
+  return (
+    <html lang="en">
+      <head>
+        <meta charSet="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151515" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <style>{pageTransitions}</style>
+        <title>{`${page.title} · @studiolambda/design`}</title>
+      </head>
+      <body>
+        <main className={styles.content}>
+          {entry === undefined ? <Content /> : <Specimen entry={entry} />}
+        </main>
+        <footer className={styles.footer}>
+          <Text size="small" tone="soft">
+            The look comes from <Link href="https://erik.cat">erik.cat</Link>.
+          </Text>
+        </footer>
+        <Dock page={page} />
+      </body>
+    </html>
+  )
+}

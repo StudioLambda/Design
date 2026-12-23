@@ -1,0 +1,35 @@
+@layer eds.components {
+  .root {
+    min-width: 0;
+    font-size: var(--eds-text-small);
+    line-height: 1.5;
+  }
+
+  .text {
+    margin-block-end: var(--eds-space-small);
+  }
+
+  .label {
+    display: block;
+    width: fit-content;
+    font-weight: 500;
+  }
+
+  .hint {
+    color: var(--eds-color-soft);
+  }
+
+  .error {
+    display: flex;
+    gap: var(--eds-space-small);
+    margin-block-start: var(--eds-space-small);
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+
+  .icon {
+    flex: none;
+    /* Centers it on the first line. */
+    margin-block-start: calc((1lh - 18px) / 2);
+  }
+}

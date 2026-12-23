@@ -1,0 +1,11 @@
+@layer eds.components {
+  /* Read by screen readers, and not shown. */
+  .root {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+}

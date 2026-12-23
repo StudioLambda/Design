@@ -1,0 +1,24 @@
+@layer eds.components {
+  .root {
+    margin: 0;
+    color: var(--eds-color-ink);
+    line-height: 1.5;
+    text-wrap: pretty;
+
+    &[data-size='body'] {
+      font-size: var(--eds-text-body);
+    }
+
+    &[data-size='small'] {
+      font-size: var(--eds-text-small);
+    }
+
+    &[data-size='caption'] {
+      font-size: var(--eds-text-caption);
+    }
+
+    &[data-tone='soft'] {
+      color: var(--eds-color-soft);
+    }
+  }
+}

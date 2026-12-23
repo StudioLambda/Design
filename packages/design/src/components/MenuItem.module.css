@@ -1,0 +1,52 @@
+@layer eds.components {
+  .root {
+    display: flex;
+    align-items: center;
+    gap: var(--eds-space-small);
+    min-height: var(--eds-size-target);
+    padding: var(--eds-space-small) 12px;
+    border-radius: var(--eds-radius-control);
+    color: var(--eds-color-ink);
+    font-size: var(--eds-text-small);
+    text-decoration: none;
+    cursor: pointer;
+
+    > svg {
+      flex-shrink: 0;
+    }
+
+    /* The focus follows the pointer, so there is one highlight and no hover. */
+    &:focus {
+      background: var(--eds-color-fill);
+    }
+
+    &:active {
+      background: var(--eds-color-thumb);
+    }
+
+    &:focus-visible {
+      outline-offset: -2px;
+    }
+
+    &[aria-disabled='true'] {
+      background: none;
+      color: var(--eds-color-soft);
+      cursor: default;
+
+      @media (forced-colors: active) {
+        color: GrayText;
+      }
+    }
+
+    &[aria-busy='true'] {
+      cursor: progress;
+    }
+
+    @media (forced-colors: active) {
+      &:focus {
+        outline: 2px solid Highlight;
+        outline-offset: -2px;
+      }
+    }
+  }
+}

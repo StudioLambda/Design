@@ -1,0 +1,125 @@
+@layer eds.components {
+  /* Keeps the page still. The gutter keeps its width when a scrollbar goes away. */
+  :root:has(.root:modal) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
+
+  /* The dialog itself scrolls, and not its body, so that the arrow keys
+     scroll it from any control inside, the close button included. */
+  .root {
+    /* Where it comes from and goes to. */
+    --_away: 0 24px;
+    --_away-opacity: 0;
+
+    width: min(100vw - 40px, 480px);
+    max-width: none;
+    max-height: calc(100dvh - 80px);
+    margin: auto;
+    padding: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    /* Keeps a focused control clear of the header and the actions. */
+    scroll-padding-block: 80px;
+    /* Shows only in forced colors, where the shadow and the fill disappear. */
+    border: 1px solid transparent;
+    border-radius: var(--eds-radius-surface);
+    background: var(--eds-color-panel);
+    color: var(--eds-color-ink);
+    box-shadow: var(--eds-shadow-raise);
+    opacity: var(--_away-opacity);
+    translate: var(--_away);
+    transition:
+      opacity var(--eds-motion-leave),
+      translate var(--eds-motion-leave),
+      overlay var(--eds-motion-leave) allow-discrete,
+      display var(--eds-motion-leave) allow-discrete;
+
+    &[open] {
+      opacity: 1;
+      translate: 0 0;
+      transition:
+        opacity var(--eds-motion-enter),
+        translate var(--eds-motion-enter),
+        overlay var(--eds-motion-enter) allow-discrete,
+        display var(--eds-motion-enter) allow-discrete;
+
+      @starting-style {
+        opacity: var(--_away-opacity);
+        translate: var(--_away);
+      }
+    }
+
+    /* A sheet, which slides in whole. */
+    @media (width < 600px) {
+      --_away: 0 100%;
+      --_away-opacity: 1;
+
+      width: 100%;
+      max-height: calc(100dvh - 48px);
+      margin-block-end: 0;
+      padding-block-end: env(safe-area-inset-bottom, 0px);
+      border-end-start-radius: 0;
+      border-end-end-radius: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      --_away: 0 0;
+      --_away-opacity: 0;
+    }
+  }
+
+  /* A veil in the color of the page, since there is no other color to dim with. */
+  .root::backdrop {
+    background: color-mix(in srgb, var(--eds-color-bg) 70%, transparent);
+    opacity: 0;
+    transition:
+      opacity var(--eds-motion-leave),
+      overlay var(--eds-motion-leave) allow-discrete,
+      display var(--eds-motion-leave) allow-discrete;
+  }
+
+  .root[open]::backdrop {
+    opacity: 1;
+    transition: opacity var(--eds-motion-enter);
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+
+  .header,
+  .actions {
+    position: sticky;
+    z-index: 1;
+    display: flex;
+    gap: var(--eds-space-small);
+    background: var(--eds-color-panel);
+  }
+
+  /* 6px around the close button keeps its corners parallel to those of the dialog. */
+  .header {
+    inset-block-start: 0;
+    align-items: center;
+    padding: 6px;
+    padding-inline-start: var(--eds-space-large);
+  }
+
+  .title {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .body {
+    padding: var(--eds-space-small) var(--eds-space-large) var(--eds-space-large);
+    overflow-wrap: break-word;
+  }
+
+  .actions {
+    inset-block-end: 0;
+    flex-wrap: wrap;
+    justify-content: end;
+    padding: var(--eds-space-small) var(--eds-space-large) var(--eds-space-large);
+  }
+}

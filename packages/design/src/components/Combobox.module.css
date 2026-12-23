@@ -1,0 +1,36 @@
+@layer eds.components {
+  .root {
+    display: grid;
+    align-items: center;
+    /* Contains the hidden status. */
+    position: relative;
+
+    > * {
+      grid-area: 1 / 1;
+    }
+  }
+
+  .input {
+    --_padding-end: 40px;
+
+    text-overflow: ellipsis;
+  }
+
+  .arrow {
+    justify-self: end;
+    margin-inline-end: 14px;
+    color: var(--eds-color-soft);
+    /* A press on the arrow opens the list of the input below it. */
+    pointer-events: none;
+  }
+
+  /* The input opens the list, so it is the anchor that gives the width. An
+     attribute as well, to win over Popover in any order of the stylesheets. */
+  .popover[popover] {
+    --_padding: 6px;
+    --_margin: var(--eds-space-small) 0;
+
+    width: anchor-size(width);
+    max-width: none;
+  }
+}

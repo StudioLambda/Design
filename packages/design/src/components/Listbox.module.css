@@ -1,0 +1,80 @@
+@layer eds.components {
+  .root {
+    max-height: var(--_list-height, min(320px, 50dvh));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block: var(--eds-space-tiny);
+  }
+
+  .group + .group {
+    margin-block-start: var(--eds-space-small);
+  }
+
+  .title {
+    padding: var(--eds-space-small) 12px var(--eds-space-tiny);
+    color: var(--eds-color-soft);
+    font-size: var(--eds-text-caption);
+    font-weight: 500;
+  }
+
+  .item {
+    display: flex;
+    align-items: center;
+    gap: var(--eds-space-small);
+    min-height: var(--eds-size-target);
+    padding: var(--eds-space-small) 12px;
+    border-radius: var(--eds-radius-small);
+    color: var(--eds-color-soft);
+    font-size: var(--eds-text-small);
+    line-height: 1.4;
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color var(--eds-motion-hover);
+
+    > svg {
+      flex-shrink: 0;
+    }
+
+    &[aria-selected='true'] {
+      color: var(--eds-color-ink);
+      font-weight: 500;
+    }
+
+    /* The ink says it as well, because the fill is faint. */
+    &[data-active] {
+      background: var(--eds-color-thumb);
+      color: var(--eds-color-ink);
+      /* Shows only in forced colors, where the fill disappears. */
+      outline: 2px solid transparent;
+      outline-offset: -2px;
+    }
+  }
+
+  /* Waits a moment, so that a fast answer does not flicker. */
+  .root[aria-busy='true'] {
+    opacity: 0.5;
+    transition: opacity var(--eds-motion-state) 300ms;
+  }
+
+  .label {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .hint {
+    flex-shrink: 0;
+    color: var(--eds-color-soft);
+    font-size: var(--eds-text-caption);
+  }
+
+  .empty {
+    display: grid;
+    place-items: center;
+    min-height: var(--eds-size-target);
+    padding: var(--eds-space-small) 12px;
+    color: var(--eds-color-soft);
+    font-size: var(--eds-text-small);
+  }
+}

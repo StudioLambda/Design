@@ -1,0 +1,23 @@
+@layer eds.components {
+  /* An attribute as well, to win over Dialog in any order of the stylesheets. */
+  .root[class] {
+    @media (width >= 600px) {
+      width: min(100vw - 40px, 560px);
+    }
+  }
+
+  .content {
+    --_list-height: 100%;
+
+    /* Contains the hidden status. */
+    position: relative;
+  }
+
+  /* Always the same height, so the dialog stays still while the list changes. */
+  .list {
+    height: min(360px, 50dvh);
+    margin-block-start: var(--eds-space-small);
+    /* Lines the labels up with the text of the field, whose padding is larger. */
+    margin-inline: 2px;
+  }
+}

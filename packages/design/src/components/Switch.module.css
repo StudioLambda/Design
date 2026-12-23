@@ -1,0 +1,45 @@
+@layer eds.components {
+  .control {
+    --_width: 40px;
+    --_height: 24px;
+    --_radius: var(--eds-radius-control);
+    --_justify: start;
+
+    &::before {
+      content: '';
+      width: 15px;
+      height: 15px;
+      /* A margin and not a translation, so that it follows the direction of the text. */
+      margin-inline-start: 3px;
+      border-radius: 50%;
+      background: var(--eds-color-soft);
+      transition:
+        margin-inline-start var(--eds-motion-glide),
+        background-color var(--eds-motion-hover);
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: background-color var(--eds-motion-hover);
+      }
+
+      @media (forced-colors: active) {
+        background: ButtonText;
+      }
+    }
+
+    &:checked::before {
+      margin-inline-start: 19px;
+      background: var(--_mark);
+    }
+  }
+
+  /* Below the label, past the control and the gap. */
+  .hint {
+    display: block;
+    margin-block-start: calc(var(--eds-space-small) * -1);
+    padding-block-end: var(--eds-space-small);
+    padding-inline-start: 50px;
+    color: var(--eds-color-soft);
+    font-size: var(--eds-text-small);
+    line-height: 1.5;
+  }
+}

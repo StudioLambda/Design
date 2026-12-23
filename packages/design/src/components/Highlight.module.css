@@ -1,0 +1,11 @@
+@layer eds.components {
+  .root {
+    position: absolute;
+    z-index: -1;
+    /* The item stays a full target, with the highlight drawn inside it. */
+    inset: 4px;
+    /* Shows only in forced colors, where the fill disappears. */
+    border: 1px solid transparent;
+    background: var(--eds-color-thumb);
+  }
+}

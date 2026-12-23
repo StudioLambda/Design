@@ -1,0 +1,8 @@
+@layer eds.components {
+  .root {
+    display: grid;
+    /* Lets the bar scroll in place of widening the page. */
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--eds-space-large);
+  }
+}

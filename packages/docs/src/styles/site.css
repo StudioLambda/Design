@@ -1,0 +1,67 @@
+/*
+ * Moving between pages. The dock stays, its highlight slides, and the
+ * stage of a component grows from the gallery into its page. The rule
+ * that turns this on is in `Document.tsx`.
+ */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+}
+
+::view-transition-group(.stage) {
+  overflow: clip;
+  border-radius: var(--eds-radius-surface);
+  animation-duration: 450ms;
+  animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+::view-transition-old(.stage),
+::view-transition-new(.stage) {
+  height: 100%;
+  object-fit: cover;
+}
+
+::view-transition-group(dock) {
+  z-index: 1;
+  border-radius: var(--eds-radius-surface);
+  backdrop-filter: var(--eds-filter-glass);
+}
+
+::view-transition-old(dock) {
+  display: none;
+}
+
+::view-transition-new(dock) {
+  animation: none;
+}
+
+::view-transition-group(dock-highlight) {
+  z-index: 2;
+  animation-duration: 500ms;
+  animation-timing-function: linear(
+    0,
+    0.093,
+    0.276,
+    0.464,
+    0.625,
+    0.748,
+    0.837,
+    0.898,
+    0.938,
+    0.964,
+    0.98,
+    0.989,
+    0.995,
+    0.998,
+    0.999,
+    1
+  );
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+}

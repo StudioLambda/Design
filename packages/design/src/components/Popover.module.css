@@ -1,0 +1,49 @@
+@layer eds.components {
+  .root {
+    max-width: min(100vw - 2 * var(--eds-space-small), 360px);
+    max-height: calc(100dvh - 2 * var(--eds-space-small));
+    /* A component that renders a Popover sets --_padding. Menu does. */
+    padding: var(--_padding, var(--eds-space-medium));
+    overflow: auto;
+    overscroll-behavior: contain;
+    /* Shows only in forced colors, where the shadow and the fill disappear. */
+    border: 1px solid transparent;
+    border-radius: var(--eds-radius-surface);
+    background: var(--eds-color-panel);
+    color: var(--eds-color-ink);
+    box-shadow: var(--eds-shadow-raise);
+    opacity: 0;
+    scale: 0.96;
+    transition:
+      opacity var(--eds-motion-state),
+      scale var(--eds-motion-state),
+      overlay var(--eds-motion-state) allow-discrete,
+      display var(--eds-motion-state) allow-discrete;
+
+    &:popover-open {
+      opacity: 1;
+      scale: 1;
+
+      @starting-style {
+        opacity: 0;
+        scale: 0.96;
+      }
+    }
+
+    /* The opener is the implicit anchor. Without support, the browser's own
+       styles leave the panel in the middle of the screen. A component that
+       renders a Popover sets --_area to line it up in another way. */
+    @supports (position-area: block-end) {
+      margin: var(--_margin, var(--eds-space-small));
+      position-area: var(--_area, block-end);
+      position-try-fallbacks:
+        flip-block,
+        flip-inline,
+        flip-block flip-inline;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition-property: opacity, overlay, display;
+    }
+  }
+}

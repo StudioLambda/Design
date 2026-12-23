@@ -1,0 +1,64 @@
+.gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (width >= 700px) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+.item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  @media (width >= 700px) {
+    &[data-span='2'] {
+      grid-column: span 2;
+    }
+
+    &[data-span='4'] {
+      grid-column: span 4;
+    }
+  }
+}
+
+.stage {
+  display: grid;
+  flex: 1;
+}
+
+.link {
+  color: inherit;
+  text-decoration: none;
+
+  /* The whole piece is the link. */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--eds-radius-surface);
+    transition: background-color var(--eds-motion-hover);
+  }
+
+  &:focus-visible {
+    outline: none;
+
+    &::after {
+      outline: 2px solid var(--eds-color-ink);
+      outline-offset: 4px;
+    }
+  }
+
+  @media (hover: hover) {
+    .item:hover & {
+      text-decoration: underline 1px;
+      text-underline-offset: 5px;
+    }
+  }
+}

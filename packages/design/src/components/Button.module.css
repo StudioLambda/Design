@@ -1,0 +1,81 @@
+@layer eds.components {
+  .root {
+    /* The fill in each state. A variant changes these and leaves the state rules alone. */
+    --_rest: var(--eds-color-fill);
+    --_hover: var(--eds-color-thumb);
+    --_press: var(--eds-color-current);
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--eds-space-small);
+    min-height: var(--eds-size-target);
+    padding-block: var(--eds-space-small);
+    /* A component that renders a Button sets --_padding-inline. IconButton does, to be square. */
+    padding-inline: var(--_padding-inline, 18px);
+    /* Shows only in forced colors, where the fill disappears. */
+    border: 1px solid transparent;
+    border-radius: var(--eds-radius-control);
+    background: var(--_rest);
+    color: var(--eds-color-ink);
+    font-family: inherit;
+    font-size: var(--eds-text-small);
+    font-weight: 500;
+    line-height: 1.5;
+    cursor: pointer;
+    transition:
+      background-color var(--eds-motion-hover),
+      color var(--eds-motion-hover);
+
+    > svg {
+      flex-shrink: 0;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--_hover);
+      }
+    }
+
+    /* The press shows at once, and fades when it is let go. */
+    &:active {
+      background: var(--_press);
+      transition: none;
+    }
+
+    /* Busy is work under way, so the label keeps its strength. */
+    &[aria-busy='true'] {
+      background: var(--_rest);
+      cursor: progress;
+    }
+
+    &:is(:disabled, [aria-disabled='true']:not([aria-busy='true'])) {
+      background: var(--_rest);
+      color: var(--_label-disabled, var(--eds-color-soft));
+      cursor: default;
+
+      @media (forced-colors: active) {
+        color: GrayText;
+      }
+    }
+  }
+
+  .root[data-variant='solid'] {
+    --_rest: var(--eds-color-ink);
+    --_hover: color-mix(in srgb, var(--eds-color-ink) 85%, var(--eds-color-bg));
+    --_press: color-mix(in srgb, var(--eds-color-ink) 70%, var(--eds-color-bg));
+    --_label-disabled: var(--eds-color-bg);
+
+    color: var(--eds-color-bg);
+
+    &:is(:disabled, [aria-disabled='true']:not([aria-busy='true'])) {
+      --_rest: var(--eds-color-soft);
+    }
+  }
+
+  .root[data-variant='bare'] {
+    --_rest: transparent;
+    --_hover: var(--eds-color-fill);
+    --_press: var(--eds-color-thumb);
+  }
+}

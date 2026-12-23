@@ -1,0 +1,52 @@
+'use client'
+
+import { use, useState } from 'react'
+import {
+  Button,
+  ErrorBoundary,
+  RetryButton,
+  Reveal,
+  Skeleton,
+  Stack,
+  Text,
+} from '@studiolambda/design'
+
+function load(isOnline: boolean) {
+  return new Promise<string>(function (resolve, reject) {
+    setTimeout(() => (isOnline ? resolve('Dry all day.') : reject(new Error('Offline'))), 1000)
+  })
+}
+
+function Forecast({ request }: { readonly request: Promise<string> }) {
+  return <Text>{use(request)}</Text>
+}
+
+export function ErrorBoundaryRequest() {
+  const [request, setRequest] = useState<Promise<string>>()
+
+  return (
+    <Stack style={{ width: 260 }}>
+      <Button onClick={() => setRequest(request ? undefined : load(false))}>
+        {request ? 'Hide the forecast' : 'Show the forecast'}
+      </Button>
+      {request && (
+        <ErrorBoundary
+          fallback={
+            <Stack align="start" gap="small">
+              <Text>The forecast did not load.</Text>
+              <RetryButton action={() => setRequest(load(true))}>Try again</RetryButton>
+            </Stack>
+          }>
+          <Reveal
+            fallback={
+              <Text>
+                <Skeleton />
+              </Text>
+            }>
+            <Forecast request={request} />
+          </Reveal>
+        </ErrorBoundary>
+      )}
+    </Stack>
+  )
+}

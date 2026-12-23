@@ -1,0 +1,101 @@
+@layer eds.components {
+  .root {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--eds-space-small);
+    max-width: min(100%, 420px);
+    min-height: var(--eds-size-target);
+    padding: 5px;
+    padding-inline-start: 14px;
+    overflow: clip;
+    /* Shows only in forced colors, where the shadow and the fill disappear. */
+    border: 1px solid transparent;
+    background: var(--eds-color-panel);
+    color: var(--eds-color-ink);
+    box-shadow: var(--eds-shadow-raise);
+    font-size: var(--eds-text-small);
+    cursor: grab;
+    pointer-events: auto;
+    touch-action: none;
+    user-select: none;
+
+    &:active {
+      cursor: grabbing;
+    }
+  }
+
+  .icon {
+    position: relative;
+    display: grid;
+    flex: none;
+    width: 18px;
+    height: 18px;
+  }
+
+  .face {
+    display: grid;
+    place-content: center;
+    width: 18px;
+    height: 18px;
+    /* Spinner is as large as the text around it. */
+    font-size: 18px;
+  }
+
+  .track {
+    stroke: var(--eds-color-thumb);
+  }
+
+  .ring {
+    transform: rotate(-90deg);
+    transform-origin: center;
+    transition: stroke-dashoffset var(--eds-motion-state);
+  }
+
+  .words {
+    position: relative;
+    min-width: 0;
+    padding-block: 5px;
+    overflow-wrap: anywhere;
+  }
+
+  .words:last-child,
+  .count:last-child {
+    padding-inline-end: 11px;
+  }
+
+  .title,
+  .description {
+    margin: 0;
+    line-height: 1.4;
+  }
+
+  .title {
+    font-weight: 500;
+  }
+
+  .description {
+    color: var(--eds-color-soft);
+  }
+
+  .count {
+    flex: none;
+    color: var(--eds-color-soft);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .control {
+    display: flex;
+    flex: none;
+    margin-inline-start: auto;
+
+    + .control {
+      margin-inline-start: 0;
+    }
+
+    /* 5px of padding keeps these corners parallel to those of the pill. */
+    > button {
+      border-radius: 16px;
+    }
+  }
+}

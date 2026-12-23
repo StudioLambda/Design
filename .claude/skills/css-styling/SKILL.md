@@ -1,0 +1,85 @@
+---
+name: css-styling
+description: Visual language and CSS rules, taken from erik.cat. Use when writing or reviewing any .css file, choosing a color, size, radius, shadow or motion, adding a design token, or judging whether a component looks right.
+---
+
+# CSS and visual language
+
+Values and token names are in [references/tokens.md](references/tokens.md). Read it before writing a
+value.
+
+## The look
+
+**Black, white and opacity.** Hierarchy comes from the strength of one ink, from weight and from
+space. There is no accent color. Color belongs to the content, such as photographs.
+
+- **Fills over borders.** A control is a soft fill. Edges come from a half-pixel ring inside a shadow.
+- **Two raised surfaces.** _Glass_ floats above content that moves behind it, such as a bar. _Panel_
+  is opaque and holds content, such as code or a dialog. Everything else is flat.
+- **Nested corners.** Inner radius is the outer radius minus the padding: 18px with 6px padding holds
+  12px controls.
+- **One highlight that moves.** A group of choices has a single thumb that slides to the current one.
+- **Selected** is ink on background, inverted. Hover is one step stronger fill.
+- **Quiet type.** Weights 400, 500 and 600. Large text is tight, body is 17px at 1.5.
+- **Motion explains.** It shows where something came from or went, then stops.
+
+## Writing the CSS
+
+Each component has a CSS Module: `Button.module.css` beside `Button.tsx`.
+
+- **Wrap everything in `@layer eds.components`.** The order is `eds.tokens, eds.base,
+  eds.components`. An app's own unlayered CSS then always wins, so `!important` is never needed.
+- **Name classes by role**: `.root` for the outer element, then `.label`, `.icon`, `.panel`.
+- **Style state through attributes**: `[data-variant='solid']`, `[aria-current]`, `[aria-busy='true']`,
+  `:disabled`. The accessible state and the visible state are then the same thing.
+- **Nest one level**, for states and media queries of the same element.
+- **Use tokens for every color, radius, shadow, duration and easing.** A one-off size may be literal.
+- **Component variables start with `--_`** when private. Public ones are `--eds-button-*`, and are
+  documented on the props interface.
+- **Use logical properties**: `margin-inline`, `padding-block`, `inset`.
+- **Leave outer margin and width to the parent.** `Stack` is the only component that puts space
+  between others.
+- **Give a surface a transparent 1px border.** Forced colors removes fills and shadows, and the border
+  then shows.
+- Put hover styles in `@media (hover: hover)`.
+- Pass dynamic numbers as custom properties in `style`, and compute in CSS.
+- CSS Modules scopes class and `@keyframes` names, and classes inside `::view-transition-*()`. It
+  leaves `anchor-name` and `view-transition-name` global, so derive those from `useId` or props.
+
+```css
+@layer eds.components {
+  .root {
+    min-height: var(--eds-size-target);
+    border-radius: var(--eds-radius-control);
+    background: var(--eds-color-fill);
+
+    &[aria-busy='true'] {
+      color: var(--eds-color-soft);
+    }
+  }
+}
+```
+
+## Browser support
+
+Use what is Baseline, including newly available: nesting, `light-dark()`, `@starting-style`, popover,
+anchor positioning, `<details name>`, invoker commands, same-document view transitions. A feature
+outside Baseline, such as `interpolate-size` or customizable `<select>`, is allowed as an enhancement
+when the component still works without it. Check status at [webstatus.dev](https://webstatus.dev).
+
+## Accessibility
+
+- Targets are at least 44px high.
+- Focus is a 2px ink outline, offset by 2px, on `:focus-visible`.
+- **Fills are too faint to carry meaning alone.** The thumb has a contrast of 1.25:1 in light and
+  1.7:1 in dark. Pair a selected state with weight, ink strength, an icon or inversion.
+- Under `prefers-reduced-motion: reduce`, remove movement and keep instant or opacity changes. This
+  includes `::view-transition-*`.
+- Under `prefers-reduced-transparency: reduce`, glass becomes the plain background.
+- Check `forced-colors: active`: fills and shadows disappear there, so a control needs a border.
+
+## Done when
+
+- [ ] Checked in light, dark, reduced motion and forced colors.
+- [ ] Checked at 320px wide and with 200% text.
+- [ ] No raw color, duration or easing outside the tokens file.

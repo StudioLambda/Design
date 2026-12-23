@@ -1,0 +1,20 @@
+@layer eds.components {
+  .root {
+    display: flex;
+    width: fit-content;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: none;
+    /* Shows only in forced colors, where the fill disappears. */
+    border: 1px solid transparent;
+    border-radius: var(--eds-radius-control);
+    background: var(--eds-color-fill);
+    /* Keeps the highlight above this fill and behind every label. */
+    isolation: isolate;
+
+    @media (prefers-reduced-motion: no-preference) {
+      scroll-behavior: smooth;
+    }
+  }
+}

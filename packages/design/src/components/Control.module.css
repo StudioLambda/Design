@@ -1,0 +1,54 @@
+/* Shared by Input, Textarea and Select. */
+@layer eds.components {
+  .root {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    /* Textarea sets --_min-height, for its rows. */
+    min-height: var(--_min-height, var(--eds-size-target));
+    margin: 0;
+    padding-block: var(--eds-space-small);
+    /* Select sets --_padding-end, to leave room for its arrow. */
+    padding-inline: 14px var(--_padding-end, 14px);
+    /* Marks an invalid control. In forced colors, where the fill disappears, it always shows. */
+    border: 1px solid transparent;
+    border-radius: var(--eds-radius-control);
+    background: var(--eds-color-fill);
+    color: var(--eds-color-ink);
+    font-family: inherit;
+    font-size: var(--eds-text-small);
+    line-height: 1.5;
+    transition:
+      background-color var(--eds-motion-hover),
+      border-color var(--eds-motion-hover);
+
+    /* iOS zooms in on a focused control whose text is smaller than this. */
+    @media (any-pointer: coarse) {
+      font-size: max(16px, var(--eds-text-small));
+    }
+
+    @media (hover: hover) {
+      &:hover:not(:disabled) {
+        background: var(--eds-color-thumb);
+      }
+    }
+
+    &::placeholder {
+      color: var(--eds-color-soft);
+      opacity: 1;
+    }
+
+    &:is(:user-invalid, [aria-invalid='true']) {
+      border-color: var(--eds-color-ink);
+    }
+
+    &:disabled {
+      color: var(--eds-color-soft);
+      opacity: 1;
+
+      @media (forced-colors: active) {
+        color: GrayText;
+      }
+    }
+  }
+}

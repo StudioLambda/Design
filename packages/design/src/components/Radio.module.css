@@ -1,0 +1,18 @@
+@layer eds.components {
+  .control {
+    --_radius: 50%;
+
+    &::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--_mark);
+      opacity: 0;
+    }
+
+    &:checked::before {
+      opacity: 1;
+    }
+  }
+}

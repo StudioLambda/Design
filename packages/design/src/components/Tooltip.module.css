@@ -1,0 +1,37 @@
+@layer eds.components {
+  .root {
+    /* Without anchor positioning, it is at the bottom of the screen. */
+    inset: auto 0 var(--eds-space-large);
+    max-width: min(100vw - 2 * var(--eds-space-small), 260px);
+    padding: 6px 10px;
+    /* Shows only in forced colors, where the fill disappears. */
+    border: 1px solid transparent;
+    border-radius: var(--eds-radius-small);
+    background: var(--eds-color-ink);
+    color: var(--eds-color-bg);
+    font-size: var(--eds-text-caption);
+    line-height: 1.4;
+    text-wrap: pretty;
+    opacity: 0;
+    transition:
+      opacity var(--eds-motion-hover),
+      overlay var(--eds-motion-hover) allow-discrete,
+      display var(--eds-motion-hover) allow-discrete;
+
+    &:popover-open {
+      opacity: 1;
+
+      @starting-style {
+        opacity: 0;
+      }
+    }
+
+    /* The control is the implicit anchor, from `showPopover({ source })`. */
+    @supports (position-area: block-start) {
+      inset: 0;
+      margin: var(--eds-space-small);
+      position-area: block-start;
+      position-try-fallbacks: flip-block;
+    }
+  }
+}

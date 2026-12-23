@@ -1,0 +1,15 @@
+.content,
+.footer {
+  --gutter: max(20px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+
+  width: min(100% - 2 * var(--gutter), var(--eds-size-wide));
+  margin-inline: auto;
+}
+
+.content {
+  padding-block-start: clamp(56px, 8vw, 104px);
+}
+
+.footer {
+  padding-block: var(--eds-space-section) calc(128px + env(safe-area-inset-bottom, 0px));
+}

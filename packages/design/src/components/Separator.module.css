@@ -1,0 +1,17 @@
+@layer eds.components {
+  .root {
+    flex: none;
+    margin: 0;
+    /* A border and not a background, so it stays in forced colors. */
+    border: 0 solid var(--eds-color-thumb);
+
+    &[aria-orientation='horizontal'] {
+      border-block-start-width: 1px;
+    }
+
+    &[aria-orientation='vertical'] {
+      align-self: stretch;
+      border-inline-start-width: 1px;
+    }
+  }
+}

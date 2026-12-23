@@ -1,0 +1,39 @@
+@layer eds.components {
+  .root {
+    display: inline-grid;
+    width: 100%;
+    /* Keeps a line of text that holds only a skeleton at its own height. */
+    vertical-align: top;
+
+    &[data-shape='line'] {
+      height: 1lh;
+      border-radius: var(--eds-radius-small);
+    }
+
+    &[data-shape='block'] {
+      border-radius: var(--eds-radius-panel);
+    }
+
+    /* What is seen. In a line it is smaller than the box, so that lines stay apart. */
+    &::before {
+      content: '';
+      /* Shows only in forced colors, where the fill disappears. */
+      border: 1px solid transparent;
+      border-radius: inherit;
+      background: var(--eds-color-thumb);
+      /* Only opacity changes, so it stays with reduced motion. */
+      animation: wait 1200ms ease-in-out infinite alternate;
+    }
+
+    &[data-shape='line']::before {
+      align-self: center;
+      height: 0.8em;
+    }
+  }
+
+  @keyframes wait {
+    to {
+      opacity: 0.45;
+    }
+  }
+}

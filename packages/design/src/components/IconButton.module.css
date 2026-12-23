@@ -1,0 +1,14 @@
+@layer eds.components {
+  /* Button sets neither width nor flex-shrink, so the order of the two
+     stylesheets does not matter. */
+  .root {
+    --_padding-inline: 0;
+
+    width: var(--eds-size-target);
+    flex-shrink: 0;
+  }
+
+  .root > * {
+    flex-shrink: 0;
+  }
+}

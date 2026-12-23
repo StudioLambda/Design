@@ -1,0 +1,50 @@
+@layer eds.components {
+  .root {
+    position: relative;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--eds-space-small);
+    min-height: var(--eds-size-target);
+    padding: var(--eds-space-small) var(--eds-space-medium);
+    border: 0;
+    border-radius: var(--eds-radius-control);
+    background: none;
+    color: var(--eds-color-soft);
+    font-family: inherit;
+    font-size: var(--eds-text-small);
+    font-weight: 500;
+    line-height: 1.5;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color var(--eds-motion-state);
+
+    > svg {
+      flex-shrink: 0;
+    }
+
+    &[aria-selected='true'] {
+      color: var(--eds-color-ink);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--eds-color-ink);
+      }
+    }
+
+    &:focus-visible {
+      /* Inside the tab, because the bar cuts off what is outside of it. */
+      outline-offset: -2px;
+    }
+
+    &:disabled {
+      color: color-mix(in srgb, var(--eds-color-soft) 50%, transparent);
+      cursor: default;
+
+      @media (forced-colors: active) {
+        color: GrayText;
+      }
+    }
+  }
+}

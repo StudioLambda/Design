@@ -1,0 +1,129 @@
+/*
+ * Every token has a comment that says what it is for. The showroom reads
+ * this file, so the comment and the value below are what it shows.
+ */
+@layer eds.tokens {
+  :root {
+    color-scheme: light dark;
+
+    /** The page. */
+    --eds-color-bg: light-dark(#fff, #151515);
+    /** A raised surface, such as a card or a dialog. */
+    --eds-color-panel: light-dark(#fff, #1f1f1f);
+    /** Text, icons, focus and anything selected. */
+    --eds-color-ink: light-dark(#111, #f5f5f5);
+    /** Secondary text. */
+    --eds-color-soft: light-dark(rgb(0 0 0 / 0.6), rgb(255 255 255 / 0.64));
+    /** Hover on something with no fill of its own. */
+    --eds-color-hover: light-dark(rgb(0 0 0 / 0.04), rgb(255 255 255 / 0.06));
+    /** A control at rest. */
+    --eds-color-fill: light-dark(rgb(0 0 0 / 0.05), rgb(255 255 255 / 0.08));
+    /** A control on hover, a moving highlight, a hairline. */
+    --eds-color-thumb: light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.17));
+    /** The current page in a bar. */
+    --eds-color-current: light-dark(rgb(0 0 0 / 0.17), rgb(255 255 255 / 0.26));
+    /** The tint of glass. */
+    --eds-color-glass: light-dark(rgb(255 255 255 / 0.5), rgb(24 24 24 / 0.42));
+    /** The bright edge of glass. */
+    --eds-color-lip: light-dark(rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.2));
+
+    /** The title of a page. */
+    --eds-text-title: clamp(2.375rem, 4.6vw, 3.75rem);
+    /** The heading of a section. */
+    --eds-text-heading: clamp(1.75rem, 2.4vw, 2.125rem);
+    /** The heading of an item or a card. */
+    --eds-text-subhead: 1.125rem;
+    /** Reading text. */
+    --eds-text-body: 1.0625rem;
+    /** Controls, dates and supporting text. */
+    --eds-text-small: 0.9375rem;
+    /** Badges and notes. */
+    --eds-text-caption: 0.8125rem;
+
+    /** The typeface. An app sets its own. */
+    --eds-font-sans: system-ui, sans-serif;
+    /** Code. */
+    --eds-font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+
+    /** Lines that belong together, such as a heading and its text. */
+    --eds-space-tiny: 4px;
+    /** Neighbouring controls, or an icon and its label. */
+    --eds-space-small: 8px;
+    /** Items of a group. */
+    --eds-space-medium: 16px;
+    /** Groups, and the padding of a card. */
+    --eds-space-large: 24px;
+    /** Blocks of a section. */
+    --eds-space-huge: 48px;
+    /** Sections of a page. */
+    --eds-space-section: clamp(6rem, 11vw, 10rem);
+
+    /** The least height of anything that can be pressed. */
+    --eds-size-target: 44px;
+    /** A column of reading text. */
+    --eds-size-column: 720px;
+    /** A wide layout. */
+    --eds-size-wide: 1120px;
+
+    /** Floating bars and sheets. */
+    --eds-radius-surface: 18px;
+    /** Cards and code. */
+    --eds-radius-panel: 14px;
+    /** Buttons, tabs and inputs. */
+    --eds-radius-control: 12px;
+    /** Badges. */
+    --eds-radius-small: 8px;
+    /** Photographs. */
+    --eds-radius-photo: 4px;
+
+    /** An opaque surface that holds content. */
+    --eds-shadow-raise:
+      0 0 0 0.5px light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.12)),
+      0 2px 4px light-dark(rgb(0 0 0 / 0.06), rgb(0 0 0 / 0.4)),
+      0 22px 48px -14px light-dark(rgb(0 0 0 / 0.24), rgb(0 0 0 / 0.8));
+    /** Glass, above content that moves behind it. */
+    --eds-shadow-glass:
+      inset 0 0 0 0.5px var(--eds-color-lip), inset 0 1px 0 var(--eds-color-lip),
+      0 1px 2px rgb(0 0 0 / 0.14), 0 16px 40px -8px rgb(0 0 0 / 0.32);
+    /** What glass does to the content behind it. */
+    --eds-filter-glass: blur(22px) saturate(1.4);
+
+    /** Hover and color. */
+    --eds-motion-hover: 200ms ease;
+    /** A change of state. */
+    --eds-motion-state: 250ms ease;
+    /** A sheet or a view that enters. */
+    --eds-motion-enter: 550ms cubic-bezier(0.32, 0.72, 0, 1);
+    /** A sheet or a view that leaves. */
+    --eds-motion-leave: 420ms cubic-bezier(0.32, 0, 0.67, 0.3);
+    /** A highlight that slides, as a spring. */
+    --eds-motion-glide: 500ms
+      linear(
+        0,
+        0.093,
+        0.276,
+        0.464,
+        0.625,
+        0.748,
+        0.837,
+        0.898,
+        0.938,
+        0.964,
+        0.98,
+        0.989,
+        0.995,
+        0.998,
+        0.999,
+        1
+      );
+
+    /*
+     * Dims what shows through, so labels stay readable over bright content.
+     * A filter cannot follow `color-scheme`, so an app that forces the dark
+     * theme sets this value itself.
+     */
+    @media (prefers-color-scheme: dark) {
+      --eds-filter-glass: blur(22px) saturate(1.4) brightness(0.7);
+    }
+  }
+}

@@ -1,0 +1,109 @@
+@layer eds.components {
+  .root {
+    --_row: var(--eds-size-target);
+    --_weekdays: 32px;
+
+    font-size: var(--eds-text-small);
+  }
+
+  .header {
+    display: flex;
+    align-items: center;
+  }
+
+  .title {
+    flex: 1;
+    min-width: 0;
+    font-weight: 600;
+    text-align: center;
+
+    /* Many languages write months in lower case, and this one is a title. */
+    &::first-letter {
+      text-transform: uppercase;
+    }
+  }
+
+  /* Points the other way from right to left. */
+  .arrow:dir(rtl) > svg {
+    scale: -1 1;
+  }
+
+  /* Room for six weeks, so the panel keeps its size from month to month. */
+  .month {
+    min-height: calc(var(--_weekdays) + 6 * var(--_row));
+  }
+
+  .grid {
+    width: 100%;
+    border-spacing: 0;
+    table-layout: fixed;
+  }
+
+  .weekday {
+    height: var(--_weekdays);
+    padding: 0;
+    color: var(--eds-color-soft);
+    font-size: var(--eds-text-caption);
+    font-weight: 400;
+    text-align: center;
+  }
+
+  .grid td {
+    height: var(--_row);
+    padding: 0;
+  }
+
+  .day {
+    border-radius: var(--eds-radius-control);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color var(--eds-motion-hover);
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--eds-color-fill);
+      }
+    }
+
+    /* Inside, because the days touch. */
+    &:focus-visible {
+      outline-offset: -2px;
+    }
+
+    &[aria-current='date'] {
+      font-weight: 600;
+      text-decoration: underline 2px;
+      text-underline-offset: 5px;
+    }
+
+    &[aria-disabled='true'] {
+      background: none;
+      color: var(--eds-color-soft);
+      text-decoration: line-through 1px;
+      cursor: default;
+    }
+
+    &[aria-selected='true'] {
+      background: var(--eds-color-ink);
+      color: var(--eds-color-bg);
+      font-weight: 600;
+
+      /* Against the ink of the day itself. */
+      &:focus-visible {
+        outline-color: var(--eds-color-bg);
+        outline-offset: -5px;
+      }
+
+      @media (forced-colors: active) {
+        forced-color-adjust: none;
+        background: Highlight;
+        color: HighlightText;
+
+        &:focus-visible {
+          outline-color: HighlightText;
+        }
+      }
+    }
+  }
+}

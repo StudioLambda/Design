@@ -1,0 +1,87 @@
+/* Shared by Checkbox, Radio and Switch: the row, and the box that the native input becomes. */
+@layer eds.components {
+  .root {
+    display: flex;
+    gap: 10px;
+    min-width: 0;
+    min-height: var(--eds-size-target);
+    /* Centers one line, and keeps the box on the first when there are more. */
+    padding-block: calc((var(--eds-size-target) - 1lh) / 2);
+    font-size: var(--eds-text-small);
+    line-height: 1.5;
+    cursor: pointer;
+
+    @media (hover: hover) {
+      &:hover:not(:has(:disabled)) {
+        --_rest: var(--eds-color-fill);
+      }
+    }
+
+    &:has(:disabled) {
+      color: var(--eds-color-soft);
+      cursor: default;
+
+      @media (forced-colors: active) {
+        color: GrayText;
+      }
+    }
+  }
+
+  .label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .control {
+    /* What each control sets: its size, its corners and where the mark goes. */
+    --_block-size: var(--_height, 20px);
+    /* The color of the mark: a check, a dot or a thumb. */
+    --_mark: var(--eds-color-bg);
+
+    appearance: none;
+    display: grid;
+    flex: none;
+    align-content: center;
+    justify-content: var(--_justify, center);
+    width: var(--_width, 20px);
+    height: var(--_block-size);
+    margin: 0;
+    margin-block-start: calc((1lh - var(--_block-size)) / 2);
+    border: 1.5px solid var(--eds-color-soft);
+    border-radius: var(--_radius);
+    background: var(--_rest, transparent);
+    font: inherit;
+    cursor: inherit;
+    transition:
+      background-color var(--eds-motion-hover),
+      border-color var(--eds-motion-hover);
+
+    &:checked {
+      border-color: var(--eds-color-ink);
+      background: var(--eds-color-ink);
+    }
+
+    &:is(:user-invalid, [aria-invalid='true']) {
+      border-color: var(--eds-color-ink);
+      border-width: 2px;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+    }
+
+    @media (forced-colors: active) {
+      --_mark: HighlightText;
+
+      &:checked {
+        border-color: Highlight;
+        background: Highlight;
+      }
+
+      &:disabled {
+        border-color: GrayText;
+        opacity: 1;
+      }
+    }
+  }
+}

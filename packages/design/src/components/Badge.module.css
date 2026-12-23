@@ -1,0 +1,19 @@
+@layer eds.components {
+  .root {
+    display: inline-block;
+    padding: 3px 8px;
+    /* Shows only in forced colors, where the fill disappears. */
+    border: 1px solid transparent;
+    border-radius: var(--eds-radius-small);
+    background: var(--eds-color-fill);
+    color: var(--eds-color-soft);
+    font-size: var(--eds-text-caption);
+    line-height: 1.5;
+    white-space: nowrap;
+
+    &[data-variant='solid'] {
+      background: var(--eds-color-ink);
+      color: var(--eds-color-bg);
+    }
+  }
+}

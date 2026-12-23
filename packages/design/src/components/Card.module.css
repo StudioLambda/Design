@@ -1,0 +1,19 @@
+@layer eds.components {
+  .root {
+    list-style: none;
+    padding: var(--eds-space-large);
+    /* Shows only in forced colors, where the shadow and the fill disappear. */
+    border: 1px solid transparent;
+    border-radius: var(--eds-radius-panel);
+    color: var(--eds-color-ink);
+
+    &[data-variant='raised'] {
+      background: var(--eds-color-panel);
+      box-shadow: var(--eds-shadow-raise);
+    }
+
+    &[data-variant='flat'] {
+      background: var(--eds-color-fill);
+    }
+  }
+}

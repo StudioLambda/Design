@@ -1,0 +1,74 @@
+@layer eds.components {
+  .root {
+    interpolate-size: allow-keywords;
+
+    &::details-content {
+      block-size: 0;
+      /* Only this axis, so focus outlines at the sides are not cut off. */
+      overflow-y: clip;
+      /* Keeps the content visible until the height has closed over it. */
+      transition:
+        block-size var(--eds-motion-leave),
+        content-visibility var(--eds-motion-leave) allow-discrete;
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
+    }
+
+    &[open]::details-content {
+      block-size: auto;
+      transition:
+        block-size var(--eds-motion-enter),
+        content-visibility var(--eds-motion-enter) allow-discrete;
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
+    }
+  }
+
+  .summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--eds-space-medium);
+    min-height: var(--eds-size-target);
+    padding-block: 10px;
+    font-weight: 500;
+    list-style: none;
+    cursor: pointer;
+
+    /* Safari draws its own marker. */
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  .icon {
+    flex-shrink: 0;
+    color: var(--eds-color-soft);
+    transition:
+      color var(--eds-motion-hover),
+      rotate var(--eds-motion-state);
+
+    .root[open] > .summary > & {
+      rotate: 180deg;
+    }
+
+    @media (hover: hover) {
+      .summary:hover > & {
+        color: var(--eds-color-ink);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: color var(--eds-motion-hover);
+    }
+  }
+
+  .content {
+    /* The top leaves room for the focus outline of a first link. */
+    padding-block: var(--eds-space-tiny) var(--eds-space-large);
+  }
+}

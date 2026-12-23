@@ -1,0 +1,23 @@
+.list {
+  display: grid;
+  gap: 32px;
+  margin: 0;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+
+  @media (width >= 700px) {
+    grid-template-columns: 160px minmax(0, var(--eds-size-column));
+  }
+}
+
+.name {
+  font-weight: 600;
+}
+
+.description {
+  margin: 0;
+}

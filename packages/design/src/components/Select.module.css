@@ -1,0 +1,30 @@
+@layer eds.components {
+  .root {
+    display: grid;
+    align-items: center;
+
+    > * {
+      grid-area: 1 / 1;
+    }
+  }
+
+  .select {
+    --_padding-end: 40px;
+
+    appearance: none;
+    text-overflow: ellipsis;
+    cursor: pointer;
+
+    &:disabled {
+      cursor: default;
+    }
+  }
+
+  .arrow {
+    justify-self: end;
+    margin-inline-end: 14px;
+    color: var(--eds-color-soft);
+    /* A press on the arrow opens the select below it. */
+    pointer-events: none;
+  }
+}

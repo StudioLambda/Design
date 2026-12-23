@@ -1,0 +1,9 @@
+@layer eds.components {
+  .root {
+    color: var(--eds-color-ink);
+
+    > :not(:last-child) {
+      border-block-end: 1px solid var(--eds-color-thumb);
+    }
+  }
+}
