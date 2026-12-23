@@ -19,14 +19,6 @@ export {
   type CommandGroup,
   type CommandPaletteProps,
 } from 'design:components/CommandPalette'
-export {
-  DataTable,
-  type DataTableBulkAction,
-  type DataTableColumn,
-  type DataTableProps,
-  type DataTableRow,
-  type DataTableSort,
-} from 'design:components/DataTable'
 export { DatePicker, type DatePickerProps } from 'design:components/DatePicker'
 export { DateRangePicker, type DateRangePickerProps } from 'design:components/DateRangePicker'
 export { Dialog, type DialogProps } from 'design:components/Dialog'
@@ -72,7 +64,12 @@ export { Spinner, type SpinnerProps } from 'design:components/Spinner'
 export { Stack, type StackProps } from 'design:components/Stack'
 export { Switch, type SwitchProps } from 'design:components/Switch'
 export { Tab, type TabProps } from 'design:components/Tab'
-export { Table, type TableProps } from 'design:components/Table'
+export { Table, type TableOrder, type TableProps, type TableRow } from 'design:components/Table'
+export { TableAction, type TableActionProps } from 'design:components/TableAction'
+export { TableBar, type TableBarProps } from 'design:components/TableBar'
+export { TableRows, type TableRowsProps } from 'design:components/TableRows'
+export { TableSelect, type TableSelectProps } from 'design:components/TableSelect'
+export { TableSort, type TableSortProps } from 'design:components/TableSort'
 export { Tabs, type TabsProps } from 'design:components/Tabs'
 export { TabsList, type TabsListProps } from 'design:components/TabsList'
 export { TabsPanel, type TabsPanelProps } from 'design:components/TabsPanel'

@@ -1,5 +1,18 @@
 @layer λ.components {
+  /* Holds the surface, and the bar over its caption. */
   .root {
+    /* As high as the caption, which the bar covers. */
+    --_bar: 50px;
+
+    position: relative;
+    display: grid;
+    /* The surface takes the size of this, also when a caller limits it. */
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    min-width: 0;
+    max-height: 80dvh;
+  }
+
+  .surface {
     /* Around the rows, so that their corners follow those of the surface. */
     --_inset: 6px;
     --_radius: calc(var(--λ-radius-panel) - var(--_inset));
@@ -9,7 +22,6 @@
     isolation: isolate;
     /* The row under the pointer, for the highlight of this table alone. */
     anchor-scope: --λ-table-row;
-    max-height: 80dvh;
     /* Shows only in forced colors, where the shadow disappears. */
     border: 1px solid transparent;
     border-radius: var(--λ-radius-panel);
@@ -62,7 +74,7 @@
     & thead th {
       position: sticky;
       z-index: 1;
-      /* DataTable sets it, because its caption stays in view too. */
+      /* With a bar, the caption stays in view too. */
       inset-block-start: var(--_header-top, 0px);
       height: calc(var(--λ-size-target) + var(--_inset) + var(--λ-space-tiny));
       padding-block: var(--_inset) var(--λ-space-tiny);
@@ -246,7 +258,7 @@
       height 0s var(--_fade);
 
     /* Only the hovered row of a device with a pointer has the anchor. */
-    .root:has(tbody > tr:hover) > & {
+    .surface:has(tbody > tr:hover) > & {
       display: block;
       opacity: 1;
       scale: 1;
@@ -267,7 +279,7 @@
     @media (prefers-reduced-motion: reduce) {
       scale: 1;
 
-      .root:has(tbody > tr:hover) > & {
+      .surface:has(tbody > tr:hover) > & {
         transition: opacity var(--_fade) ease;
 
         @starting-style {
@@ -289,5 +301,48 @@
       position: sticky;
       inset-inline-start: 18px;
     }
+  }
+
+  /* Stays with the header, so that the bar never covers a row. */
+  .surface[data-bar] {
+    --_header-top: var(--_bar);
+
+    & .caption {
+      position: sticky;
+      z-index: 2;
+      inset-block-start: 0;
+      height: var(--_bar);
+      background: var(--λ-color-panel);
+    }
+  }
+
+  /* An element and a class more than the other cells have. */
+  .table tr > .select {
+    width: calc(20px + 24px);
+    padding-block: 0;
+    vertical-align: middle;
+  }
+
+  .rows {
+    transition: opacity var(--λ-motion-hover);
+
+    /* The old rows stay while the new ones load. */
+    &[aria-busy='true'] {
+      opacity: 0.5;
+    }
+
+    & > tr[data-selected] > * {
+      background: var(--λ-color-hover);
+
+      @media (forced-colors: active) {
+        border-block-end-color: Highlight;
+      }
+    }
+  }
+
+  .table .empty {
+    padding-block: var(--λ-space-huge);
+    color: var(--λ-color-soft);
+    text-align: center;
   }
 }

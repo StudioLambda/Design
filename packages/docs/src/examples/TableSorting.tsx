@@ -1,59 +1,37 @@
-'use client'
+import { Table, TableRows, TableSort } from '@studiolambda/design'
 
-import { useState } from 'react'
-import { Table } from '@studiolambda/design'
-
-const planets = [
-  { name: 'Mercury', diameter: 4879 },
-  { name: 'Venus', diameter: 12104 },
-  { name: 'Earth', diameter: 12756 },
-  { name: 'Mars', diameter: 6792 },
+const invoices = [
+  { id: '104', client: 'Forn Baluard', due: '12 January', date: '2027-01-12', total: 1240 },
+  { id: '103', client: 'Llibreria Ona', due: '28 December', date: '2026-12-28', total: 380 },
+  { id: '102', client: 'Cinema Truffaut', due: '3 February', date: '2027-02-03', total: 2900 },
 ]
 
 export function TableSorting() {
-  const [{ column, direction }, setSort] = useState({ column: 'diameter', direction: 'descending' })
-
-  const ascending = planets.toSorted((a, b) =>
-    column === 'name' ? a.name.localeCompare(b.name) : a.diameter - b.diameter
-  )
-
-  const rows = direction === 'ascending' ? ascending : ascending.toReversed()
-
-  function getSort(name: string) {
-    return name === column ? (direction as 'ascending' | 'descending') : 'none'
-  }
-
-  function sortBy(name: string) {
-    setSort({
-      column: name,
-      direction: getSort(name) === 'ascending' ? 'descending' : 'ascending',
-    })
-  }
-
   return (
-    <Table caption="Inner planets">
+    <Table
+      caption="Invoices"
+      style={{ width: '100%' }}
+      rows={invoices.map(({ id, client, due, date, total }) => ({
+        id,
+        cells: (
+          <>
+            <th scope="row">{client}</th>
+            <td>{due}</td>
+            <td data-numeric>€{total.toLocaleString('en')}</td>
+          </>
+        ),
+        sortValues: { client, date, total },
+      }))}>
       <thead>
         <tr>
-          <th scope="col" aria-sort={getSort('name')}>
-            <button type="button" onClick={() => sortBy('name')}>
-              Name
-            </button>
-          </th>
-          <th scope="col" data-numeric aria-sort={getSort('diameter')}>
-            <button type="button" onClick={() => sortBy('diameter')}>
-              Diameter, km
-            </button>
-          </th>
+          <TableSort by="client">Client</TableSort>
+          <TableSort by="date">Due</TableSort>
+          <TableSort by="total" data-numeric>
+            Total
+          </TableSort>
         </tr>
       </thead>
-      <tbody>
-        {rows.map(({ name, diameter }) => (
-          <tr key={name}>
-            <th scope="row">{name}</th>
-            <td data-numeric>{diameter.toLocaleString('en')}</td>
-          </tr>
-        ))}
-      </tbody>
+      <TableRows />
     </Table>
   )
 }

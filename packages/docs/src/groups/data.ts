@@ -1,5 +1,4 @@
 import { BadgePage } from 'docs:pages/BadgePage'
-import { DataTablePage } from 'docs:pages/DataTablePage'
 import { LocalTimePage } from 'docs:pages/LocalTimePage'
 import { TablePage } from 'docs:pages/TablePage'
 import { type Group } from 'docs:catalogue'
@@ -11,7 +10,7 @@ export const data: Group = {
     {
       title: 'Table',
       path: '/components/table/',
-      summary: 'Rows to look up and compare.',
+      summary: 'Rows to compare, sort, select and act on.',
       environment: 'server',
       preview: 'TablePreview',
       span: 2,
@@ -34,15 +33,6 @@ export const data: Group = {
       preview: 'LocalTimePreview',
       span: 2,
       Content: LocalTimePage,
-    },
-    {
-      title: 'DataTable',
-      path: '/components/data-table/',
-      summary: 'Rows to sort, select and act on together.',
-      environment: 'client',
-      preview: 'DataTablePreview',
-      span: 6,
-      Content: DataTablePage,
     },
   ],
 }

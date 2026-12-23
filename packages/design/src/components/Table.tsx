@@ -1,16 +1,152 @@
 import { useId, type ComponentProps, type ReactNode } from 'react'
+import { TableState } from 'design:components/TableState'
 import { joinClassNames } from 'design:joinClassNames'
 import styles from './Table.module.css'
 
 /**
- * Props for the Table component, extending the native attributes of the
- * `div` that scrolls, including `ref`.
+ * A row of a Table, as data.
+ *
+ * @example
+ * const row: TableRow = { id: 'a1', cells: <th scope="row">Invoice</th> }
+ */
+export interface TableRow {
+  /**
+   * Identifies the row in the selection. Unique in the table.
+   *
+   * @example
+   * const row: TableRow = { id: 'a1', cells: <th scope="row">Invoice</th> }
+   */
+  readonly id: string
+
+  /**
+   * The native cells, one for each header. The one that names the row is
+   * a `<th scope="row">`.
+   *
+   * @example
+   * const cells = (
+   *   <>
+   *     <th scope="row">Invoice</th>
+   *     <td data-numeric>€1,240</td>
+   *   </>
+   * )
+   */
+  readonly cells: ReactNode
+
+  /**
+   * What each TableSort sorts the row by, under the key that it names. A
+   * row without one goes last. With `sortAction` they are not needed.
+   *
+   * @example
+   * const row: TableRow = { id: 'a1', cells, sortValues: { name: 'Invoice', total: 1240 } }
+   */
+  readonly sortValues?: Readonly<Record<string, string | number | undefined>>
+}
+
+/**
+ * How the rows of a Table are sorted.
+ *
+ * @example
+ * const order: TableOrder = { by: 'size', direction: 'descending' }
+ */
+export interface TableOrder {
+  /**
+   * What they are sorted by, as in the TableSort of the column.
+   *
+   * @example
+   * const order: TableOrder = { by: 'size', direction: 'descending' }
+   */
+  readonly by: string
+
+  /**
+   * Which end goes first, in the words of `aria-sort`.
+   *
+   * @example
+   * const order: TableOrder = { by: 'size', direction: 'descending' }
+   */
+  readonly direction: 'ascending' | 'descending'
+}
+
+/**
+ * Props that a Table needs for its parts: TableSort, TableSelect,
+ * TableRows and TableBar.
+ */
+export interface TableDataProps {
+  /**
+   * The rows as data, for a TableRows in `children` to render. The parts
+   * share an order and a selection through it. Leave it out for a table
+   * that is only read, whose rows go in a native `<tbody>`.
+   *
+   * @example
+   * const view = <Table caption="Files" rows={files}><TableRows /></Table>
+   */
+  readonly rows?: readonly TableRow[]
+
+  /**
+   * How `rows` are sorted. With `sortAction` it is the order that the
+   * caller loaded, and without it the first one. Defaults to none.
+   *
+   * @example
+   * const sort: TableOrder = { by: 'name', direction: 'ascending' }
+   * const view = <Table caption="Files" rows={files} sort={sort}><TableRows /></Table>
+   */
+  readonly sort?: TableOrder
+
+  /**
+   * Loads the rows in another order, in place of sorting those that are
+   * here, and accepts a Server Function. The rows stay until the new ones
+   * arrive. Pass the new order in `sort` with them.
+   *
+   * @example
+   * const view = <Table caption="Files" rows={files} sort={sort} sortAction={load}>{parts}</Table>
+   */
+  readonly sortAction?: (sort: TableOrder) => Promise<void>
+
+  /**
+   * Ids of the selected rows, when the caller keeps them. Those of rows
+   * on another page stay in it.
+   *
+   * @example
+   * const view = (
+   *   <Table caption="Files" rows={files} selection={ids} onSelectionChange={setIds}>{parts}</Table>
+   * )
+   */
+  readonly selection?: readonly string[]
+
+  /**
+   * Ids selected at first, when the component keeps them. Defaults to none.
+   *
+   * @example
+   * const view = <Table caption="Files" rows={files} defaultSelection={['a1']}>{parts}</Table>
+   */
+  readonly defaultSelection?: readonly string[]
+
+  /**
+   * Called with the ids of all the selected rows when they change.
+   *
+   * @example
+   * const view = <Table caption="Files" rows={files} onSelectionChange={setIds}>{parts}</Table>
+   */
+  readonly onSelectionChange?: (selection: readonly string[]) => void
+
+  /**
+   * Language that sorts the texts. The server cannot know the one of the
+   * visitor, so it defaults to `en`.
+   *
+   * @example
+   * const view = <Table caption="Fitxers" rows={files} locale="ca">{parts}</Table>
+   */
+  readonly locale?: string
+}
+
+/**
+ * Props for the Table component, extending the native `div` attributes,
+ * including `ref`.
  *
  * @example
  * const props: TableProps = { caption: 'Planets', children: <tbody /> }
  * const view = <Table {...props} />
  */
-export interface TableProps extends ComponentProps<'div'> {
+export interface TableProps extends ComponentProps<'div'>, TableDataProps {
   /**
    * What the table shows. It is the visible caption, and it also names
    * the area that scrolls.
@@ -21,14 +157,25 @@ export interface TableProps extends ComponentProps<'div'> {
   readonly caption: ReactNode
 
   /**
-   * The native `<thead>`, `<tbody>` and `<tfoot>`. Give each header a
-   * `scope`. Three attributes change how a cell looks:
+   * A TableBar, which takes the place of the caption while rows are
+   * selected. The caption then stays in view with the header.
+   *
+   * @example
+   * const bar = <TableBar><TableAction action={archive}>Archive</TableAction></TableBar>
+   * const view = <Table caption="Files" rows={files} bar={bar}>{parts}</Table>
+   */
+  readonly bar?: ReactNode
+
+  /**
+   * The native `<thead>`, `<tbody>` and `<tfoot>`, or a TableRows in place
+   * of the second. Give each header a `scope`. Three attributes change how
+   * a cell looks:
    *
    * - `data-numeric` on a `<th>` or `<td>` aligns numbers to the end.
-   * - `aria-sort` on a `<th>` shows the direction. Set it to `none` on a
-   *   column that can be sorted and is not.
-   * - A link or a button directly inside a `<th>` with `aria-sort` fills
-   *   the header. The caller does the sorting.
+   * - `aria-sort` on a `<th>` shows the direction, as TableSort does. Set
+   *   it to `none` on a column that can be sorted and is not.
+   * - A link directly inside a `<th>` with `aria-sort` fills the header, for
+   *   a page that sorts by its address.
    *
    * @example
    * const view = (
@@ -63,6 +210,15 @@ export interface TableProps extends ComponentProps<'div'> {
  * view while the rows move. Set another `max-height` with `className` or
  * `style`. One highlight follows the pointer from row to row, in CSS alone.
  *
+ * A plain table renders on the server and ships no JavaScript. With `rows`
+ * it can also be composed of parts, and each app takes those it needs:
+ *
+ * - TableRows renders the rows, and says when there are none.
+ * - TableSort is a header that sorts them, here or with `sortAction`.
+ * - TableSelect is a cell that selects a row, or all of them.
+ * - TableBar goes in `bar`, with a TableAction for each thing to do with
+ *   the selection.
+ *
  * @param props - Native `div` attributes, the caption and the rows.
  *
  * @example
@@ -76,24 +232,71 @@ export interface TableProps extends ComponentProps<'div'> {
  *     </tbody>
  *   </Table>
  * )
+ *
+ * @example
+ * const view = (
+ *   <Table caption="Planets" rows={planets}>
+ *     <thead>
+ *       <tr>
+ *         <TableSort by="name">Name</TableSort>
+ *         <TableSort by="diameter" data-numeric>Diameter</TableSort>
+ *       </tr>
+ *     </thead>
+ *     <TableRows />
+ *   </Table>
+ * )
  */
-export function Table({ caption, className, children, ...props }: TableProps) {
+export function Table({
+  caption,
+  bar,
+  rows,
+  sort,
+  sortAction,
+  selection,
+  defaultSelection,
+  onSelectionChange,
+  locale,
+  className,
+  children,
+  ...props
+}: TableProps) {
   const captionId = useId()
 
-  return (
-    <div
-      role="region"
-      aria-labelledby={captionId}
-      tabIndex={0}
-      className={joinClassNames(styles.root, className)}
-      {...props}>
-      <table className={styles.table}>
-        <caption className={styles.caption}>
-          <span id={captionId}>{caption}</span>
-        </caption>
-        {children}
-      </table>
-      <div className={styles.highlight} aria-hidden="true" />
+  const table = (
+    <div className={joinClassNames(styles.root, className)} {...props}>
+      <div
+        role="region"
+        aria-labelledby={captionId}
+        tabIndex={0}
+        className={styles.surface}
+        data-bar={bar === undefined ? undefined : true}>
+        <table className={styles.table}>
+          <caption className={styles.caption}>
+            <span id={captionId}>{caption}</span>
+          </caption>
+          {children}
+        </table>
+        <div className={styles.highlight} aria-hidden="true" />
+      </div>
+      {bar}
     </div>
+  )
+
+  if (rows === undefined) {
+    return table
+  }
+
+  return (
+    <TableState
+      captionId={captionId}
+      rows={rows}
+      sort={sort}
+      sortAction={sortAction}
+      selection={selection}
+      defaultSelection={defaultSelection}
+      onSelectionChange={onSelectionChange}
+      locale={locale}>
+      {table}
+    </TableState>
   )
 }

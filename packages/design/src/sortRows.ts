@@ -1,34 +1,25 @@
-import { type DataTableRow, type DataTableSort } from 'design:components/DataTable'
+import { type TableOrder, type TableRow } from 'design:components/Table'
 
 /**
- * Puts the rows of a DataTable in order. Numbers go by size, and texts
+ * Puts the rows of a Table in order. Numbers go by size, and texts
  * as the language does it, with the numbers inside them by size too.
  * Rows with nothing to compare go last in both directions.
  *
  * @param rows - The rows, which stay as they are.
- * @param sort - The column and the direction, or `undefined` for none.
+ * @param order - What to sort by, and the direction.
  * @param locale - Language of the texts.
  * @returns The rows in the new order.
  *
  * @example
- * sortRows(rows, { key: 'size', direction: 'descending' }, 'en')
+ * sortRows(rows, { by: 'size', direction: 'descending' }, 'en')
  */
-export function sortRows(
-  rows: readonly DataTableRow[],
-  sort: DataTableSort | undefined,
-  locale: string
-) {
-  if (sort === undefined) {
-    return rows
-  }
-
-  const { key, direction } = sort
+export function sortRows(rows: readonly TableRow[], { by, direction }: TableOrder, locale: string) {
   const sign = direction === 'ascending' ? 1 : -1
   const collator = new Intl.Collator(locale, { numeric: true })
 
   return rows.toSorted(function (first, second) {
-    const a = getSortValue(first, key)
-    const b = getSortValue(second, key)
+    const a = getSortValue(first, by)
+    const b = getSortValue(second, by)
 
     if (a === undefined || b === undefined) {
       return Number(a === undefined) - Number(b === undefined)
@@ -44,12 +35,8 @@ export function sortRows(
 }
 
 /**
- * Finds what a row is sorted by: its own value, or else its cell.
+ * Finds what a row is sorted by. An empty text is nothing to compare.
  */
-function getSortValue({ cells, sortValues }: DataTableRow, key: string) {
-  const value = sortValues?.[key] ?? cells[key]
-
-  return (typeof value === 'string' && value !== '') || typeof value === 'number'
-    ? value
-    : undefined
+function getSortValue({ sortValues }: TableRow, by: string) {
+  return sortValues?.[by] === '' ? undefined : sortValues?.[by]
 }
