@@ -1,13 +1,12 @@
 import { type ComponentType } from 'react'
 import { actions } from 'docs:groups/actions'
-import { waiting } from 'docs:groups/waiting'
+import { choices } from 'docs:groups/choices'
 import { content } from 'docs:groups/content'
-import { disclosure } from 'docs:groups/disclosure'
+import { data } from 'docs:groups/data'
+import { feedback } from 'docs:groups/feedback'
 import { forms } from 'docs:groups/forms'
-import { layout } from 'docs:groups/layout'
 import { navigation } from 'docs:groups/navigation'
 import { overlays } from 'docs:groups/overlays'
-import { pickers } from 'docs:groups/pickers'
 
 /**
  * A component on display.
@@ -42,7 +41,7 @@ export interface Entry {
   /**
    * How much of a row it takes in the gallery. Each row adds up to six.
    */
-  readonly span: 2 | 4
+  readonly span: 2 | 4 | 6
 
   /**
    * Server component with the examples and the props.
@@ -51,7 +50,7 @@ export interface Entry {
 }
 
 /**
- * A family of components.
+ * Components with the same purpose.
  */
 export interface Group {
   /**
@@ -60,23 +59,27 @@ export interface Group {
   readonly title: string
 
   /**
+   * What its components are for, in one sentence.
+   */
+  readonly summary: string
+
+  /**
    * Its components, in display order.
    */
   readonly entries: readonly Entry[]
 }
 
 /**
- * Every component on display, by family. The entries are in `groups/`. One
+ * Every component on display, by purpose. The entries are in `groups/`. One
  * that is not listed there has no page.
  */
 export const catalogue: readonly Group[] = [
   content,
-  layout,
+  data,
   actions,
-  waiting,
   forms,
-  disclosure,
-  overlays,
+  choices,
   navigation,
-  pickers,
+  overlays,
+  feedback,
 ]

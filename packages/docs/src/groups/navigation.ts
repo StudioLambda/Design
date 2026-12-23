@@ -2,11 +2,12 @@ import { BreadcrumbsPage } from 'docs:pages/BreadcrumbsPage'
 import { HeaderPage } from 'docs:pages/HeaderPage'
 import { PaginationPage } from 'docs:pages/PaginationPage'
 import { SidebarPage } from 'docs:pages/SidebarPage'
-import { TablePage } from 'docs:pages/TablePage'
+import { TabsPage } from 'docs:pages/TabsPage'
 import { type Group } from 'docs:catalogue'
 
 export const navigation: Group = {
   title: 'Navigation',
+  summary: 'Where to go, and where this is.',
   entries: [
     {
       title: 'Header',
@@ -14,7 +15,7 @@ export const navigation: Group = {
       summary: 'The bar of an app, always in view.',
       environment: 'server',
       preview: 'HeaderPreview',
-      span: 4,
+      span: 6,
       Content: HeaderPage,
     },
     {
@@ -25,15 +26,6 @@ export const navigation: Group = {
       preview: 'BreadcrumbsPreview',
       span: 2,
       Content: BreadcrumbsPage,
-    },
-    {
-      title: 'Table',
-      path: '/components/table/',
-      summary: 'Rows to look up and compare.',
-      environment: 'server',
-      preview: 'TablePreview',
-      span: 2,
-      Content: TablePage,
     },
     {
       title: 'Sidebar',
@@ -52,6 +44,15 @@ export const navigation: Group = {
       preview: 'PaginationPreview',
       span: 4,
       Content: PaginationPage,
+    },
+    {
+      title: 'Tabs',
+      path: '/components/tabs/',
+      summary: 'Shows one of several panels at a time.',
+      environment: 'client',
+      preview: 'TabsPreview',
+      span: 2,
+      Content: TabsPage,
     },
   ],
 }

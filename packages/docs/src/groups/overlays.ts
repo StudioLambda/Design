@@ -1,12 +1,11 @@
 import { DialogPage } from 'docs:pages/DialogPage'
-import { MenuPage } from 'docs:pages/MenuPage'
 import { PopoverPage } from 'docs:pages/PopoverPage'
-import { ToasterPage } from 'docs:pages/ToasterPage'
 import { TooltipPage } from 'docs:pages/TooltipPage'
 import { type Group } from 'docs:catalogue'
 
 export const overlays: Group = {
   title: 'Overlays',
+  summary: 'More, on top of the page and only when asked for.',
   entries: [
     {
       title: 'Dialog',
@@ -34,24 +33,6 @@ export const overlays: Group = {
       preview: 'TooltipPreview',
       span: 2,
       Content: TooltipPage,
-    },
-    {
-      title: 'Menu',
-      path: '/components/menu/',
-      summary: 'A list of actions behind a button.',
-      environment: 'client',
-      preview: 'MenuPreview',
-      span: 2,
-      Content: MenuPage,
-    },
-    {
-      title: 'Toaster',
-      path: '/components/toaster/',
-      summary: 'Says what just happened, without interrupting.',
-      environment: 'client',
-      preview: 'ToasterPreview',
-      span: 4,
-      Content: ToasterPage,
     },
   ],
 }

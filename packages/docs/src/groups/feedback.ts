@@ -1,12 +1,23 @@
 import { ErrorBoundaryPage } from 'docs:pages/ErrorBoundaryPage'
-import { LocalTimePage } from 'docs:pages/LocalTimePage'
 import { RevealPage } from 'docs:pages/RevealPage'
 import { SkeletonPage } from 'docs:pages/SkeletonPage'
+import { SpinnerPage } from 'docs:pages/SpinnerPage'
+import { ToasterPage } from 'docs:pages/ToasterPage'
 import { type Group } from 'docs:catalogue'
 
-export const waiting: Group = {
-  title: 'Waiting',
+export const feedback: Group = {
+  title: 'Feedback',
+  summary: 'What is loading, what is done and what went wrong.',
   entries: [
+    {
+      title: 'Spinner',
+      path: '/components/spinner/',
+      summary: 'Shows that work is under way.',
+      environment: 'server',
+      preview: 'SpinnerPreview',
+      span: 2,
+      Content: SpinnerPage,
+    },
     {
       title: 'Skeleton',
       path: '/components/skeleton/',
@@ -22,7 +33,7 @@ export const waiting: Group = {
       summary: 'Brings content in when it is ready.',
       environment: 'server',
       preview: 'RevealPreview',
-      span: 4,
+      span: 2,
       Content: RevealPage,
     },
     {
@@ -31,17 +42,17 @@ export const waiting: Group = {
       summary: 'Contains a failure, and offers another try.',
       environment: 'client',
       preview: 'ErrorBoundaryPreview',
-      span: 4,
+      span: 2,
       Content: ErrorBoundaryPage,
     },
     {
-      title: 'LocalTime',
-      path: '/components/local-time/',
-      summary: 'A date in the time zone of the visitor.',
+      title: 'Toaster',
+      path: '/components/toaster/',
+      summary: 'Says what just happened, without interrupting.',
       environment: 'client',
-      preview: 'LocalTimePreview',
-      span: 2,
-      Content: LocalTimePage,
+      preview: 'ToasterPreview',
+      span: 4,
+      Content: ToasterPage,
     },
   ],
 }

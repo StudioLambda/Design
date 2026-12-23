@@ -50,8 +50,8 @@ packages/
     components/     Document, Dock, Specimen, Stage, Example, PropList, Code
     examples/       ButtonPreview.tsx, one file for each live example
     pages/          ButtonPage.tsx, its examples and props
-    groups/         forms.ts, one file for each family of components
-    catalogue.ts    the families, in order
+    groups/         forms.ts, one file for each purpose
+    catalogue.ts    the groups, in order
     tokens.ts       reads the tokens from the stylesheet of the library
 ```
 
@@ -64,7 +64,7 @@ TypeScript. Paths in the skills are inside `packages/design` unless they say oth
    the file and prints its source, so it needs no JSDoc.
 2. Write `pages/ButtonPage.tsx` with `Example` and `PropList`. A prop missing from the list is a type
    error.
-3. Add it to its family in `groups/`. The gallery, the dock and the page come from there.
+3. Add it to the group of its purpose in `groups/`, where the spans of a row add up to six. The gallery, the dock and the page come from there.
 
 The site imports only from `@studiolambda/design`, as an app would. `tokens.ts` is the one exception.
 
