@@ -3,13 +3,15 @@ import { catalogue, type Entry } from 'docs:catalogue'
 import { LazyPreview } from 'docs:components/LazyPreview'
 import { toStageName } from 'docs:components/Specimen'
 import { toStageStyle } from 'docs:components/Stage'
+import { getExample } from 'docs:examples'
 import { recipes } from 'docs:recipes'
 import styles from './OverviewPage.module.css'
 
 /**
  * Renders the gallery: every component, running, as a way into its
- * page, in one section for each purpose, and then the recipes. Each one
- * loads when it is scrolled into view.
+ * page, in one section for each purpose, and then the recipes. The first
+ * section is in the HTML, so it shows at once. The others load when they are
+ * scrolled into view.
  */
 export function OverviewPage() {
   return (
@@ -18,11 +20,11 @@ export function OverviewPage() {
       title="Design system"
       description="React components in black, white and opacity. Every one here is running."
       gap="section">
-      {catalogue.map((group) => (
+      {catalogue.map((group, index) => (
         <Section key={group.title} title={group.title} description={group.summary}>
           <ul className={styles.gallery}>
             {group.entries.map((entry) => (
-              <Piece key={entry.path} entry={entry} />
+              <Piece key={entry.path} entry={entry} isLazy={index > 0} />
             ))}
           </ul>
         </Section>
@@ -39,9 +41,26 @@ export function OverviewPage() {
 }
 
 /**
+ * Props for the Piece component.
+ */
+interface PieceProps {
+  /**
+   * The component to show.
+   */
+  readonly entry: Entry
+
+  /**
+   * Whether it loads on scroll, and not with the page.
+   */
+  readonly isLazy: boolean
+}
+
+/**
  * Renders a component of the gallery, as a link to its page.
  */
-function Piece({ entry }: { readonly entry: Entry }) {
+function Piece({ entry, isLazy }: PieceProps) {
+  const { Preview } = getExample(entry.preview)
+
   return (
     <Tile
       as="li"
@@ -51,13 +70,17 @@ function Piece({ entry }: { readonly entry: Entry }) {
       description={entry.summary}
       href={entry.path}
       stageStyle={toStageStyle(toStageName(entry))}>
-      <Reveal
-        lazy
-        fallback={
-          <Skeleton shape="block" className={styles.skeleton} style={{ height: entry.height }} />
-        }>
-        <LazyPreview name={entry.preview} />
-      </Reveal>
+      {isLazy ? (
+        <Reveal
+          lazy
+          fallback={
+            <Skeleton shape="block" className={styles.skeleton} style={{ height: entry.height }} />
+          }>
+          <LazyPreview name={entry.preview} />
+        </Reveal>
+      ) : (
+        <Preview />
+      )}
     </Tile>
   )
 }

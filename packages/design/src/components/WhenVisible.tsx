@@ -2,8 +2,8 @@
 
 import {
   Fragment,
-  startTransition,
   Suspense,
+  useDeferredValue,
   useState,
   type FragmentInstance,
   type ReactNode,
@@ -39,13 +39,14 @@ export interface WhenVisibleProps {
  */
 export function WhenVisible({ fallback, children }: WhenVisibleProps) {
   const [isVisible, setIsVisible] = useState(false)
+  // Later, once the content is ready. A transition would wait for the actions of the app as well.
+  const isShown = useDeferredValue(isVisible)
 
   function observe(fragment: FragmentInstance | null) {
     const observer = new IntersectionObserver(function (entries) {
       if (entries.some((entry) => entry.isIntersecting)) {
         observer.disconnect()
-        // A transition keeps the fallback until the content is ready.
-        startTransition(() => setIsVisible(true))
+        setIsVisible(true)
       }
     })
 
@@ -56,7 +57,7 @@ export function WhenVisible({ fallback, children }: WhenVisibleProps) {
 
   return (
     <Suspense fallback={fallback}>
-      {isVisible ? (
+      {isShown ? (
         <div className={styles.lazy} data-lazy>
           {children}
         </div>
