@@ -1,0 +1,62 @@
+@layer λ.components {
+  .root {
+    /* Fainter text would be lost on some pictures. */
+    --λ-color-soft: var(--λ-color-ink);
+
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    aspect-ratio: var(--_ratio);
+    width: 100%;
+    border-radius: var(--λ-radius-photo);
+    overflow: clip;
+    color: var(--λ-color-ink);
+    color-scheme: dark;
+  }
+
+  .image {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    /* The Image and its frame, which would otherwise keep their own size. */
+    & > *,
+    & > * > div {
+      height: 100%;
+    }
+
+    & > * > div[style] {
+      aspect-ratio: auto;
+      border-radius: 0;
+    }
+  }
+
+  .content {
+    align-self: end;
+    min-width: 0;
+    padding: clamp(24px, 5cqi, 48px);
+
+    [data-placement='bottom'] > & {
+      /* The shade comes in over this space, and is whole where the text starts. */
+      --_fade: calc(3 * 48px);
+
+      padding-block-start: var(--_fade);
+      /* Slow at both ends, since the eye sees a line where a plain gradient starts or stops. */
+      background: linear-gradient(
+        transparent,
+        color-mix(in srgb, var(--λ-color-shade) 15%, transparent) calc(var(--_fade) * 0.25),
+        color-mix(in srgb, var(--λ-color-shade) 50%, transparent) calc(var(--_fade) * 0.5),
+        color-mix(in srgb, var(--λ-color-shade) 85%, transparent) calc(var(--_fade) * 0.75),
+        var(--λ-color-shade) var(--_fade)
+      );
+    }
+
+    [data-placement='center'] > & {
+      display: grid;
+      align-content: center;
+      align-self: stretch;
+      background: var(--λ-color-shade);
+    }
+  }
+}

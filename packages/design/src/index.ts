@@ -17,7 +17,9 @@ export {
 } from 'design:components/Breadcrumbs'
 export { Button, type ButtonProps } from 'design:components/Button'
 export { Carousel, type CarouselProps } from 'design:components/Carousel'
+export { Chart, type ChartProps, type ChartSeries } from 'design:components/Chart'
 export { Checkbox, type CheckboxProps } from 'design:components/Checkbox'
+export { CheckList, type CheckListProps } from 'design:components/CheckList'
 export { CodeBlock, type CodeBlockProps } from 'design:components/CodeBlock'
 export { ColorPicker, type ColorPickerProps } from 'design:components/ColorPicker'
 export { Combobox, type ComboboxOption, type ComboboxProps } from 'design:components/Combobox'
@@ -28,6 +30,7 @@ export {
   type CommandPaletteProps,
 } from 'design:components/CommandPalette'
 export { Container, type ContainerProps } from 'design:components/Container'
+export { Cover, type CoverProps } from 'design:components/Cover'
 export {
   DatePicker,
   type DatePickerProps,

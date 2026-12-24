@@ -1,0 +1,36 @@
+@layer λ.components {
+  .root {
+    display: grid;
+    gap: var(--λ-space-small);
+    margin: 0;
+    padding: 0;
+    color: var(--λ-color-ink);
+    font-size: var(--λ-text-small);
+    line-height: 1.5;
+    list-style: none;
+
+    & > li {
+      position: relative;
+      padding-inline-start: calc(18px + var(--λ-space-small));
+      overflow-wrap: anywhere;
+    }
+
+    /* As tall as a line, so that it stays beside the first one. The shape is that of Icon. */
+    & > li::before {
+      content: '';
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline-start: 0;
+      width: 18px;
+      height: 1lh;
+      background: currentColor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 9.5 3.5 3.5L14 5.5'/%3E%3C/svg%3E")
+        center / 18px no-repeat;
+
+      @media (forced-colors: active) {
+        background: CanvasText;
+        forced-color-adjust: none;
+      }
+    }
+  }
+}
