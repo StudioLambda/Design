@@ -33,6 +33,31 @@ describe('Carousel', function () {
     expect(container.querySelector('[aria-label="Play"]')).not.toBe(null)
   })
 
+  it('stays where the visitor moved it', function ({ expect, onTestFinished }) {
+    vi.useFakeTimers()
+    onTestFinished(() => void vi.useRealTimers())
+
+    const container = mount(
+      <Carousel label="Towns" interval={1000}>
+        <li>Lisbon</li>
+        <li>Porto</li>
+      </Carousel>,
+      { onTestFinished }
+    )
+    const scrollBy = vi.fn<() => void>()
+
+    container.firstElementChild!.getBoundingClientRect = () => new DOMRect(0, 0, 100, 100)
+    container.querySelector('[role="region"]')!.scrollBy = scrollBy
+
+    act(function () {
+      container.querySelector<HTMLButtonElement>('[aria-label="Previous"]')?.click()
+    })
+
+    scrollBy.mockClear()
+    vi.advanceTimersByTime(5000)
+    expect(scrollBy).not.toHaveBeenCalled()
+  })
+
   it('answers a press on a side slide by bringing it to the middle', function ({
     expect,
     onTestFinished,

@@ -15,7 +15,7 @@ export function CarouselPage() {
       <Example name="CarouselOverlap" title="One in front of the others">
         With overlap the one in the middle is the largest, and a press on another one brings it
         there. With loop it never ends, and with an interval it goes on by itself, until someone
-        holds it or presses pause. Each works without the others. Around it, a Lightbox opens the
+        moves it or presses pause. Each works without the others. Around it, a Lightbox opens the
         picture in the middle.
       </Example>
       <PropList<CarouselProps, 'div'>
@@ -40,7 +40,7 @@ export function CarouselPage() {
           interval: {
             type: 'number',
             initial: 'none, which only moves when asked to',
-            text: 'How long each slide stays before the next one comes, in milliseconds. It never moves with reduced motion.',
+            text: 'How long each slide stays before the next one comes, in milliseconds. It stays paused once the visitor moves it, and never moves with reduced motion.',
           },
           previousLabel: {
             type: 'string',

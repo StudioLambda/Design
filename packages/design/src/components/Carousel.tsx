@@ -22,6 +22,11 @@ import responsive from './Responsive.module.css'
 import styles from './Carousel.module.css'
 
 /**
+ * The keys that scroll a row in the browser.
+ */
+const scrollKeys = new Set(['ArrowLeft', 'ArrowRight', 'Home', 'End'])
+
+/**
  * Props for the Carousel component, extending the native `div` attributes,
  * including `ref`. Each child is an `<li>`, such as a Box with `as="li"`.
  *
@@ -73,7 +78,8 @@ export interface CarouselProps extends ComponentProps<'div'> {
 
   /**
    * How long each slide stays before the next one comes, in milliseconds.
-   * It adds a button to pause. After the last slide it starts again.
+   * It adds a button to pause. After the last slide it starts again. Once
+   * the visitor moves it, it stays paused.
    *
    * It waits while the pointer or the focus of the keyboard is on it, while it is touched,
    * and while nobody can see it. It never moves for someone who prefers
@@ -300,19 +306,53 @@ export function Carousel({
       const listeners = new AbortController()
       const options = { signal: listeners.signal, capture: true, passive: true }
       let timer: ReturnType<typeof setInterval> | undefined
+      // Where it was when a finger came down.
+      let touchedAt: number | undefined
 
       function stop() {
         clearInterval(timer)
       }
 
-      // Every slide gets its whole time, also after the visitor moved it or let it go.
+      // Every slide gets its whole time, also after the visitor let it go.
       function restart() {
         stop()
-        timer = setInterval(() => goOn(), interval)
+        timer = setInterval(function () {
+          touchedAt = undefined
+          goOn()
+        }, interval)
+      }
+
+      function onTouchStart() {
+        stop()
+        touchedAt = scroller.current?.scrollLeft
+      }
+
+      function onScroll() {
+        const place = scroller.current?.scrollLeft ?? 0
+
+        // More than a press moves it, and also after the finger is gone.
+        if (touchedAt !== undefined && Math.abs(place - touchedAt) > 10) {
+          setIsPaused(true)
+        }
+      }
+
+      function onWheel(event: WheelEvent) {
+        if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) {
+          setIsPaused(true)
+        }
+      }
+
+      function onKeyDown(event: KeyboardEvent) {
+        if (event.target === scroller.current && scrollKeys.has(event.key)) {
+          setIsPaused(true)
+        }
       }
 
       restart()
-      element.addEventListener('touchstart', stop, options)
+      element.addEventListener('touchstart', onTouchStart, options)
+      element.addEventListener('scroll', onScroll, options)
+      element.addEventListener('wheel', onWheel, options)
+      element.addEventListener('keydown', onKeyDown, options)
 
       for (const type of ['touchend', 'touchcancel', 'pointerleave', 'focusout', 'scroll']) {
         element.addEventListener(type, restart, options)
@@ -345,6 +385,15 @@ export function Carousel({
   }
 
   /**
+   * Goes to a slide because the visitor asked to, so from then on it only
+   * moves when they do.
+   */
+  function turnTo(number: number) {
+    setIsPaused(true)
+    goTo(number)
+  }
+
+  /**
    * Finds the number of the slide at one side that something happened in.
    * The browser skips a copy, so a press on one is found by its place.
    */
@@ -372,7 +421,7 @@ export function Carousel({
     if (number !== undefined) {
       event.preventDefault()
       event.stopPropagation()
-      goTo(number)
+      turnTo(number)
     }
   }
 
@@ -381,7 +430,7 @@ export function Carousel({
 
     // Only from the keyboard. With a pointer the press does it.
     if (number !== undefined && event.target.matches(':focus-visible')) {
-      goTo(number)
+      turnTo(number)
     }
   }
 
@@ -429,13 +478,13 @@ export function Carousel({
           label={previousLabel}
           icon={<Icon path="M11 4 6 9l5 5" />}
           aria-disabled={isStart || undefined}
-          onClick={() => goTo(view.first - (view.last - view.first + 1))}
+          onClick={() => turnTo(view.first - (view.last - view.first + 1))}
         />
         <Button
           label={nextLabel}
           icon={<Icon path="m7 4 5 5-5 5" />}
           aria-disabled={isEnd || undefined}
-          onClick={() => goTo(view.last + 1)}
+          onClick={() => turnTo(view.last + 1)}
         />
       </div>
     </div>
