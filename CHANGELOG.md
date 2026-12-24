@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.1.0] - 2026-12-24
+
+### 🚀 Features
+
+- Ship the styles of each component on their own
+- Let a Carousel loop
+- Name the bar of a Header for view transitions
+- Add a large size to Prose, and reset more native elements
+
+### ⚡ Performance
+
+- Load motion only for toasts, tags and uploads
 ## [1.0.0] - 2026-12-23
 
 ### 💥 Breaking changes
