@@ -46,10 +46,12 @@ export interface NavigationLinkProps extends ComponentProps<'a'> {
  * )
  */
 export function NavigationLink({ icon, className, children, ...props }: NavigationLinkProps) {
+  const current = props['aria-current']
+
   return (
     <li>
       <a className={joinClassNames(styles.root, className)} {...props}>
-        {props['aria-current'] === 'page' && <NavigationMark />}
+        {(current === 'page' || current === 'location') && <NavigationMark />}
         {icon}
         <span className={styles.label}>{children}</span>
       </a>

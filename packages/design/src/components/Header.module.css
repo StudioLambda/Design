@@ -119,9 +119,17 @@
     & > li > a {
       justify-content: center;
       padding-inline: 14px;
+      color: var(--λ-color-soft);
+      transition:
+        background-color var(--λ-motion-hover),
+        color var(--λ-motion-hover);
+
+      &:is(:hover, [aria-current]) {
+        color: inherit;
+      }
 
       /* The highlight is its fill. */
-      &[aria-current='page'] {
+      &:is([aria-current='page'], [aria-current='location']) {
         --_current: transparent;
       }
     }

@@ -56,6 +56,17 @@ export interface HeaderProps extends ComponentProps<'header'> {
   readonly placement?: 'top' | 'bottom'
 
   /**
+   * Name of the bar in a view transition, such as one between two pages.
+   * The bar then keeps its place while the pages change. Set it here and
+   * not in `style`: on the element around the bar, it takes the blur away.
+   * Defaults to none.
+   *
+   * @example
+   * const view = <Header viewTransitionName="bar" />
+   */
+  readonly viewTransitionName?: string
+
+  /**
    * The main navigation, made of NavigationLink elements.
    *
    * @example
@@ -76,7 +87,8 @@ export interface HeaderProps extends ComponentProps<'header'> {
  * keeps the bar at the edge on a short page.
  *
  * The highlight slides to the link with `aria-current="page"` when that
- * changes, as long as the Header stays on the page. The bar renders on the
+ * changes, as long as the Header stays on the page. On a page with
+ * sections, use `aria-current="location"` on the link of the one in view. The bar renders on the
  * server, and only the navigation ships JavaScript.
  *
  * In a narrow container the navigation takes its own row. Links that do
@@ -99,6 +111,7 @@ export function Header({
   actions,
   label = 'Main',
   placement = 'top',
+  viewTransitionName,
   className,
   children,
   ...props
@@ -108,7 +121,7 @@ export function Header({
       className={joinClassNames(styles.root, className)}
       data-placement={placement}
       {...props}>
-      <div className={styles.bar}>
+      <div className={styles.bar} style={{ viewTransitionName }}>
         {brand !== undefined && <div className={styles.brand}>{brand}</div>}
         {children !== undefined && <HeaderNavigation label={label}>{children}</HeaderNavigation>}
         {actions !== undefined && <div className={styles.actions}>{actions}</div>}

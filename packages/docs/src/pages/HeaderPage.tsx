@@ -44,6 +44,11 @@ export function HeaderPage() {
             initial: "'top'",
             text: 'The edge of the screen it stays at.',
           },
+          viewTransitionName: {
+            type: 'string',
+            initial: 'none',
+            text: 'Name of the bar in a view transition, which keeps it in place between two pages.',
+          },
         }}
       />
       <PropList<NavigationLinkProps, 'a'>
