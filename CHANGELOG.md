@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.2.0] - 2026-12-24
+
+### 🚀 Features
+
+- Follow the sections and morph between views in Header
+
+### 🐛 Bug fixes
+
+- Keep the page still when a link of the header gets the focus
 ## [1.1.2] - 2026-12-24
 
 ### 🐛 Bug fixes
