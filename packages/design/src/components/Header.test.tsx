@@ -44,11 +44,7 @@ describe('Header', function () {
     expect(container.querySelectorAll('[data-view] [data-highlight]')).toHaveLength(1)
     expect(container.querySelector('button [data-highlight]')).not.toBe(null)
 
-    act(function () {
-      const event = new Event('transitionend', { bubbles: true })
-
-      links?.dispatchEvent(Object.assign(event, { propertyName: 'opacity' }))
-    })
+    act(() => links?.getAnimations().forEach((animation) => animation.finish()))
 
     expect(container.querySelector('[data-view="links"]')).toBe(null)
   })

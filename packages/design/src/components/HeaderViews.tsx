@@ -1,14 +1,6 @@
 'use client'
 
-import {
-  useId,
-  useLayoutEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-  type ReactNode,
-  type TransitionEvent,
-} from 'react'
+import { useId, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { HeaderViewContext } from 'design:components/HeaderViewContext'
 import { glideDuration, glideTiming } from 'design:springs'
 import styles from './Header.module.css'
@@ -68,9 +60,16 @@ export function HeaderViews({ view, style, children }: HeaderViewsProps) {
         animations.push(...liftHighlight(element, current))
       }
 
-      // It keeps its size, which can depend on the bar that is no longer there.
-      if (leaving !== undefined && from.view !== 0) {
-        animations.push(hold(leaving, { width: `${from.view}px` }))
+      if (leaving !== undefined) {
+        const fade = fadeOut(leaving)
+
+        fade.onfinish = () => setLast(undefined)
+        animations.push(fade)
+
+        // It keeps its size, which can depend on the bar that is no longer there.
+        if (from.view !== 0) {
+          animations.push(hold(leaving, { width: `${from.view}px` }))
+        }
       }
 
       const observer = new ResizeObserver(function () {
@@ -91,13 +90,6 @@ export function HeaderViews({ view, style, children }: HeaderViewsProps) {
     [view]
   )
 
-  function onTransitionEnd(event: TransitionEvent) {
-    // Not the end of something inside it.
-    if (event.target === event.currentTarget && event.propertyName === 'opacity') {
-      setLast(undefined)
-    }
-  }
-
   const views = last === undefined || last.view === latest.view ? [latest] : [last, latest]
 
   return (
@@ -109,8 +101,7 @@ export function HeaderViews({ view, style, children }: HeaderViewsProps) {
           className={styles.view}
           data-view={name}
           data-phase={phase}
-          inert={phase === 'leaving'}
-          onTransitionEnd={phase === 'leaving' ? onTransitionEnd : undefined}>
+          inert={phase === 'leaving'}>
           <HeaderViewContext value={phase === 'leaving' ? null : layoutId}>
             {contents}
           </HeaderViewContext>
@@ -125,6 +116,21 @@ export function HeaderViews({ view, style, children }: HeaderViewsProps) {
  */
 function hold(element: Element, frame: Record<string, string>) {
   return element.animate([frame, frame], glideDuration)
+}
+
+/**
+ * Takes the last contents away, from however visible they are. Not a CSS
+ * transition: a router that keeps the Header can move it to the new page
+ * meanwhile, which cancels those.
+ */
+function fadeOut(view: Element) {
+  const { opacity, filter } = getComputedStyle(view)
+  const isCalm = matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  return view.animate(
+    { opacity: [opacity, '0'], filter: isCalm ? 'none' : [filter, 'blur(6px)'] },
+    { duration: 140, easing: 'ease', fill: 'forwards' }
+  )
 }
 
 /**
