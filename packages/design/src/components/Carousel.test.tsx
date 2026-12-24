@@ -3,6 +3,28 @@ import { act } from 'react'
 import { Carousel } from 'design:components/Carousel'
 import { mount } from 'design:test-helpers'
 
+/**
+ * Puts the slides side by side on screen, which happy-dom does not do, and
+ * watches where the row is sent.
+ */
+function layOut(container: HTMLElement) {
+  const region = container.querySelector('[role="region"]')!
+  const scrollBy = vi.fn<() => void>()
+
+  container.firstElementChild!.getBoundingClientRect = () => new DOMRect(0, 0, 100, 100)
+  region.getBoundingClientRect = () => new DOMRect(0, 0, 100, 100)
+  region.scrollBy = scrollBy
+
+  for (const [index, slide] of container.querySelectorAll('li').entries()) {
+    slide.getBoundingClientRect = () => new DOMRect(index * 100, 0, 100, 100)
+  }
+
+  // It reads the places as it scrolls.
+  act(() => void region.dispatchEvent(new Event('scroll')))
+
+  return scrollBy
+}
+
 describe('Carousel', function () {
   it('moves on by itself until it is paused', function ({ expect, onTestFinished }) {
     vi.useFakeTimers()
@@ -15,11 +37,7 @@ describe('Carousel', function () {
       </Carousel>,
       { onTestFinished }
     )
-    const scrollBy = vi.fn<() => void>()
-
-    // On screen, which only a layout can tell.
-    container.firstElementChild!.getBoundingClientRect = () => new DOMRect(0, 0, 100, 100)
-    container.querySelector('[role="region"]')!.scrollBy = scrollBy
+    const scrollBy = layOut(container)
 
     vi.advanceTimersByTime(1000)
     expect(scrollBy).toHaveBeenCalledTimes(1)
@@ -44,18 +62,16 @@ describe('Carousel', function () {
       </Carousel>,
       { onTestFinished }
     )
-    const scrollBy = vi.fn<() => void>()
-
-    container.firstElementChild!.getBoundingClientRect = () => new DOMRect(0, 0, 100, 100)
-    container.querySelector('[role="region"]')!.scrollBy = scrollBy
+    const scrollBy = layOut(container)
 
     act(function () {
-      container.querySelector<HTMLButtonElement>('[aria-label="Previous"]')?.click()
+      container.querySelector<HTMLButtonElement>('[aria-label="Next"]')?.click()
     })
 
-    scrollBy.mockClear()
+    expect(scrollBy).toHaveBeenCalledTimes(1)
+
     vi.advanceTimersByTime(5000)
-    expect(scrollBy).not.toHaveBeenCalled()
+    expect(scrollBy).toHaveBeenCalledTimes(1)
   })
 
   it('answers a press on a side slide by bringing it to the middle', function ({
@@ -74,10 +90,8 @@ describe('Carousel', function () {
       </Carousel>,
       { onTestFinished }
     )
-    const scrollBy = vi.fn<() => void>()
+    const scrollBy = layOut(container)
     const [middle, side] = container.querySelectorAll<HTMLButtonElement>('li button')
-
-    container.querySelector('[role="region"]')!.scrollBy = scrollBy
 
     act(function () {
       side?.click()

@@ -381,7 +381,12 @@ export function Carousel({
     const start = isReversed ? target.right - area.right : target.left - area.left
     const middle = target.left + target.width / 2 - area.left - area.width / 2
 
-    scroller.current.scrollBy({ left: overlap ? middle : start })
+    const distance = overlap ? middle : start
+
+    // It is there already, give or take a fraction. Chrome would go to the next slide instead.
+    if (Math.abs(distance) >= 1) {
+      scroller.current.scrollBy({ left: distance })
+    }
   }
 
   /**
