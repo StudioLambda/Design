@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.1.1] - 2026-12-24
+
+### 🐛 Bug fixes
+
+- Keep a Carousel in place when its Lightbox closes
+- Leave a Carousel where the visitor moved it
 ## [1.1.0] - 2026-12-24
 
 ### 🚀 Features
