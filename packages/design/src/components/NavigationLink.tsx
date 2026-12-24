@@ -27,6 +27,21 @@ export interface NavigationLinkProps extends ComponentProps<'a'> {
    * )
    */
   readonly icon?: ReactNode
+
+  /**
+   * The `id` of the part of this page that the link stands for. While the
+   * visitor scrolls, a faint fill in the Header moves from link to link
+   * along with those parts. Give them to the links in the order of the
+   * page. Outside a Header it does nothing. Defaults to none.
+   *
+   * @example
+   * const view = (
+   *   <NavigationLink href="/work/" section="work">
+   *     Work
+   *   </NavigationLink>
+   * )
+   */
+  readonly section?: string | undefined
 }
 
 /**
@@ -34,7 +49,7 @@ export interface NavigationLinkProps extends ComponentProps<'a'> {
  * it: that of a Header or of a SidebarGroup, which decide how it looks. In a
  * Header, the highlight behind the current page slides from the last one.
  *
- * @param props - Native anchor attributes and the icon.
+ * @param props - Native anchor attributes, the icon and the section.
  *
  * @example
  * const view = (
@@ -45,12 +60,18 @@ export interface NavigationLinkProps extends ComponentProps<'a'> {
  *   </Header>
  * )
  */
-export function NavigationLink({ icon, className, children, ...props }: NavigationLinkProps) {
+export function NavigationLink({
+  icon,
+  section,
+  className,
+  children,
+  ...props
+}: NavigationLinkProps) {
   const current = props['aria-current']
 
   return (
     <li>
-      <a className={joinClassNames(styles.root, className)} {...props}>
+      <a className={joinClassNames(styles.root, className)} data-section={section} {...props}>
         {(current === 'page' || current === 'location') && <NavigationMark />}
         {icon}
         <span className={styles.label}>{children}</span>

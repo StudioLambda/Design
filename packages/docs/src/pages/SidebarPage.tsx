@@ -44,6 +44,7 @@ export function SidebarPage() {
         element="a"
         items={{
           icon: { type: 'ReactNode', initial: 'none', text: 'Icon in front of the text.' },
+          section: { type: 'string', initial: 'none', text: 'Only used in a Header.' },
         }}
       />
       <PropList<SidebarToggleProps, 'button'>

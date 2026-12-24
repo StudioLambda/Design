@@ -1,5 +1,6 @@
 import { type ComponentProps, type ReactNode } from 'react'
 import { HeaderNavigation } from 'design:components/HeaderNavigation'
+import { HeaderViews } from 'design:components/HeaderViews'
 import { joinClassNames } from 'design:joinClassNames'
 import styles from './Header.module.css'
 
@@ -67,6 +68,26 @@ export interface HeaderProps extends ComponentProps<'header'> {
   readonly viewTransitionName?: string
 
   /**
+   * Name of what the bar shows, for one that changes with the page, such
+   * as links on most pages and the contents of an article on others. When
+   * it changes, the bar glides to its new size, one content blurs into the
+   * other, and the highlight goes from the current link to the HeaderMark
+   * of the other view, or back. The name is also in `data-view`, on the
+   * element around the contents. Defaults to none, and then new contents
+   * replace the last ones at once.
+   *
+   * @example
+   * const view = (
+   *   <Header
+   *     view={isArticle ? 'article' : 'links'}
+   *     actions={isArticle && <Button popoverTarget="contents">Contents</Button>}>
+   *     {!isArticle && <NavigationLink href="/work/">Work</NavigationLink>}
+   *   </Header>
+   * )
+   */
+  readonly view?: string | undefined
+
+  /**
    * The main navigation, made of NavigationLink elements.
    *
    * @example
@@ -80,6 +101,14 @@ export interface HeaderProps extends ComponentProps<'header'> {
 }
 
 /**
+ * Tells whether there is something to render, so that a condition that does
+ * not hold leaves no empty element.
+ */
+function hasContent(node: ReactNode) {
+  return node !== undefined && node !== null && node !== false
+}
+
+/**
  * Renders the bar of an app, on glass, which stays in view while its
  * parent scrolls. Put it directly in the element that holds the page: it
  * cannot stay in view beyond the end of its parent. At the bottom, that
@@ -88,8 +117,8 @@ export interface HeaderProps extends ComponentProps<'header'> {
  *
  * The highlight slides to the link with `aria-current="page"` when that
  * changes, as long as the Header stays on the page. On a page with
- * sections, use `aria-current="location"` on the link of the one in view. The bar renders on the
- * server, and only the navigation ships JavaScript.
+ * sections, give each link its `section`, and a fainter fill follows the scroll. The bar renders on
+ * the server, and only the navigation and a `view` ship JavaScript.
  *
  * In a narrow container the navigation takes its own row. Links that do
  * not fit scroll sideways, so all of them stay reachable.
@@ -112,20 +141,34 @@ export function Header({
   label = 'Main',
   placement = 'top',
   viewTransitionName,
+  view,
   className,
   children,
   ...props
 }: HeaderProps) {
+  const contents = (
+    <>
+      {hasContent(brand) && <div className={styles.brand}>{brand}</div>}
+      {hasContent(children) && <HeaderNavigation label={label}>{children}</HeaderNavigation>}
+      {hasContent(actions) && <div className={styles.actions}>{actions}</div>}
+    </>
+  )
+  const style = { viewTransitionName, viewTransitionClass: styles.steady }
+
   return (
     <header
       className={joinClassNames(styles.root, className)}
       data-placement={placement}
       {...props}>
-      <div className={styles.bar} style={{ viewTransitionName }}>
-        {brand !== undefined && <div className={styles.brand}>{brand}</div>}
-        {children !== undefined && <HeaderNavigation label={label}>{children}</HeaderNavigation>}
-        {actions !== undefined && <div className={styles.actions}>{actions}</div>}
-      </div>
+      {view === undefined ? (
+        <div className={styles.bar} style={style}>
+          <div className={styles.view}>{contents}</div>
+        </div>
+      ) : (
+        <HeaderViews view={view} style={style}>
+          {contents}
+        </HeaderViews>
+      )}
     </header>
   )
 }

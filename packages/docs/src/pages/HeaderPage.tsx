@@ -1,4 +1,8 @@
-import { type HeaderProps, type NavigationLinkProps } from '@studiolambda/design'
+import {
+  type HeaderMarkProps,
+  type HeaderProps,
+  type NavigationLinkProps,
+} from '@studiolambda/design'
 import { Example } from 'docs:components/Example'
 import { PropList } from 'docs:components/PropList'
 
@@ -17,6 +21,14 @@ export function HeaderPage() {
         With placement it floats above the bottom edge, as wide as its links. Put it last in the
         element that holds the page. The highlight slides when aria-current moves to another link,
         as long as the router of the app keeps the Header on the page.
+      </Example>
+      <Example name="HeaderSections" title="Following the sections">
+        Give a link the id of its part of the page as its section. A fainter fill then goes from
+        link to link with the scroll, next to the highlight of the current page.
+      </Example>
+      <Example name="HeaderViews" title="Changing with the page">
+        Name what the bar shows with view. When the name changes, the bar glides to its new size and
+        the contents blur into each other. The highlight goes to the HeaderMark of the other view.
       </Example>
       <Example name="HeaderNarrow" title="In a narrow space">
         The navigation moves to its own row. Links that do not fit scroll sideways.
@@ -49,6 +61,11 @@ export function HeaderPage() {
             initial: 'none',
             text: 'Name of the bar in a view transition, which keeps it in place between two pages.',
           },
+          view: {
+            type: 'string',
+            initial: 'none',
+            text: 'Name of what the bar shows. When it changes, the bar glides from one to the other.',
+          },
         }}
       />
       <PropList<NavigationLinkProps, 'a'>
@@ -56,6 +73,21 @@ export function HeaderPage() {
         element="a"
         items={{
           icon: { type: 'ReactNode', initial: 'none', text: 'Icon in front of the text.' },
+          section: {
+            type: 'string',
+            initial: 'none',
+            text: 'The id of its part of this page, which a fill in the Header follows.',
+          },
+        }}
+      />
+      <PropList<HeaderMarkProps>
+        title="HeaderMark"
+        items={{
+          children: {
+            type: 'ReactNode',
+            initial: 'nothing',
+            text: 'What is drawn on the fill, such as how much is read.',
+          },
         }}
       />
     </>

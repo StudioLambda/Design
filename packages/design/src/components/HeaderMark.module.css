@@ -1,0 +1,15 @@
+@layer λ.components {
+  .root {
+    --_highlight: var(--λ-color-fill);
+    /* Over the edge of the control too. */
+    --_highlight-inset: -1px;
+
+    overflow: clip;
+  }
+
+  /* Keeps it above the glass and behind the label. */
+  :is(a, button):has(> .root) {
+    position: relative;
+    isolation: isolate;
+  }
+}

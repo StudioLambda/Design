@@ -1,6 +1,7 @@
 'use client'
 
-import { useLayoutEffect, useRef } from 'react'
+import { useLayoutEffect, useRef, type ReactNode } from 'react'
+import { joinClassNames } from 'design:joinClassNames'
 import { glideDuration, toGlide } from 'design:springs'
 import styles from './Highlight.module.css'
 
@@ -10,10 +11,19 @@ import styles from './Highlight.module.css'
 type Edges = readonly number[]
 
 /**
- * Where the highlight of each group was and how fast its edges moved, from
- * when it leaves an item until it is in the next one.
+ * Where a highlight was when it left an item, how fast its edges moved, and
+ * its color.
  */
-const departures = new Map<string, { edges: Edges; speeds: Edges }>()
+interface Departure {
+  readonly edges: Edges
+  readonly speeds: Edges
+  readonly color: string
+}
+
+/**
+ * The departure of each group, until the highlight is in the next item.
+ */
+const departures = new Map<string, Departure>()
 
 /**
  * Props for the Highlight component.
@@ -39,6 +49,16 @@ export interface HighlightProps {
    * const view = <Highlight layoutId={id} radius={12} />
    */
   readonly radius?: number
+
+  /**
+   * Class of its element, such as one that sets `--_highlight`.
+   */
+  readonly className?: string
+
+  /**
+   * What is drawn on it, such as a progress. Defaults to nothing.
+   */
+  readonly children?: ReactNode
 }
 
 /**
@@ -58,7 +78,7 @@ export interface HighlightProps {
  * @example
  * const view = <span>{isSelected && <Highlight layoutId={id} />}Week</span>
  */
-export function Highlight({ layoutId, radius = 8 }: HighlightProps) {
+export function Highlight({ layoutId, radius = 8, className, children }: HighlightProps) {
   const root = useRef<HTMLSpanElement>(null)
 
   useLayoutEffect(
@@ -70,12 +90,13 @@ export function Highlight({ layoutId, radius = 8 }: HighlightProps) {
         return undefined
       }
 
-      const slide = departure && slideFrom(element, departure.edges, departure.speeds)
+      const slide = departure && slideFrom(element, departure)
 
       return function () {
         const next = {
           edges: readEdges(element),
           speeds: slide?.readSpeeds() ?? [0, 0, 0, 0],
+          color: getComputedStyle(element).backgroundColor,
         }
 
         departures.set(layoutId, next)
@@ -91,7 +112,15 @@ export function Highlight({ layoutId, radius = 8 }: HighlightProps) {
     [layoutId]
   )
 
-  return <span ref={root} className={styles.root} style={{ borderRadius: radius }} />
+  return (
+    <span
+      ref={root}
+      className={joinClassNames(styles.root, className)}
+      style={{ borderRadius: radius }}
+      data-highlight>
+      {children}
+    </span>
+  )
 }
 
 /**
@@ -108,19 +137,20 @@ function readEdges(element: Element): Edges {
  * edge has its own spring, so the size changes along and the corners keep
  * their shape.
  */
-function slideFrom(element: HTMLElement, from: Edges, speeds: Edges) {
+function slideFrom(element: HTMLElement, { edges: from, speeds, color }: Departure) {
   if (element.parentElement === null || matchMedia('(prefers-reduced-motion: reduce)').matches) {
     return undefined
   }
 
-  const item = readEdges(element.parentElement)
-  // Not its box on screen, which is smaller while it is held.
-  const inset = getComputedStyle(element)
+  const parent = element.parentElement
+  const item = readEdges(parent)
+  // Not its box on screen, which is smaller while it is held. It starts inside the border of the item.
+  const style = getComputedStyle(element)
   const target = [
-    item[0]! + Number.parseFloat(inset.top),
-    item[1]! - Number.parseFloat(inset.right),
-    item[2]! - Number.parseFloat(inset.bottom),
-    item[3]! + Number.parseFloat(inset.left),
+    item[0]! + parent.clientTop + Number.parseFloat(style.top),
+    item[1]! - parent.clientLeft - Number.parseFloat(style.right),
+    item[2]! - parent.clientTop - Number.parseFloat(style.bottom),
+    item[3]! + parent.clientLeft + Number.parseFloat(style.left),
   ] as const
   const width = target[1] - target[3]
   const height = target[2] - target[0]
@@ -138,6 +168,9 @@ function slideFrom(element: HTMLElement, from: Edges, speeds: Edges) {
     }
   })
   const animation = element.animate(frames, glideDuration)
+
+  element.animate({ backgroundColor: [color, style.backgroundColor] }, glideDuration)
+
   const stepsPerSecond = (1000 * (frames.length - 1)) / glideDuration
 
   return {

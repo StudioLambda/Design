@@ -23,6 +23,7 @@ and someone away.
 - **One highlight that moves.** A group of choices has a single thumb that slides to the current one.
   The rows of a table share one hover fill in the same way, anchored to the row in CSS. See
   `Table.module.css`.
+  A Header has a second, fainter one, which follows the scroll over the links with a `section`.
 - **Selected** is ink on background, inverted. Hover is one step stronger fill.
 - **Quiet type.** Weights 400, 500 and 600. Large text is tight, body is 17px at 1.5.
 - **Motion explains.** It shows where something came from or went, then stops.
@@ -117,6 +118,9 @@ A button answers within 100ms (`--λ-motion-press`) and comes back slower. Never
 
 - Targets are at least 44px high.
 - Focus is a 2px ink outline, offset by 2px, on `:focus-visible`.
+- Something that stays in view, such as Header, sets a `scroll-padding` on the page so that it never
+  covers the focus. What is inside it then needs the opposite `scroll-margin`, or the page scrolls
+  each time one of its own links gets the focus.
 - **Fills are too faint to carry meaning alone.** The thumb has a contrast of 1.25:1 in light and
   1.7:1 in dark. Pair a selected state with weight, ink strength, an icon or inversion.
 - Under `prefers-reduced-motion: reduce`, remove movement and keep instant or opacity changes. This
