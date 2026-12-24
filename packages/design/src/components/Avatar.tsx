@@ -97,6 +97,8 @@ export function Avatar({
       className={joinClassNames(styles.root, className)}
       data-size={size}
       data-status={status}
+      // Tells Indicator to follow a circle, and not the corner of a control.
+      data-round
       {...props}>
       <span className={styles.face}>
         {toInitials(name) || (

@@ -22,16 +22,20 @@
     }
   }
 
-  /* A point that the mark is centred on. A tenth of the shorter side is close to the edge
-     of a circle and of a rounded square. */
+  /* A point that the mark is centred on, where the rounded corner of the element passes. That
+     is 0.293 of its radius from each side: 1 - cos(45deg). */
   .corner {
-    --_inset: 10cqmin;
+    --_inset: calc(min(var(--λ-radius-control), 50cqmin) * 0.293);
 
     position: absolute;
     display: grid;
     place-content: center;
     width: 0;
     height: 0;
+
+    .root:has(> [data-round]) > .frame > & {
+      --_inset: calc(50cqmin * 0.293);
+    }
 
     [data-placement^='top'] > & {
       inset-block-start: var(--_inset);
