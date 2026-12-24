@@ -11,13 +11,48 @@ value.
 ## The look
 
 **Black, white and opacity.** Hierarchy comes from the strength of one ink, from weight and from
-space. There is no accent color. Color belongs to the content, such as photographs, and to two
-meanings: rose for errors, irreversible actions and someone offline, amber for warnings
-and someone away.
+space. There is no accent color. Color belongs to the content, such as photographs, and to three
+meanings: rose for errors, irreversible actions, someone offline and a number that got worse, amber for
+warnings and someone away, and green for a number that got better, which only Trend uses.
 
+- **Space before everything.** A page is made of space and sizes of text, before any surface. Each view
+  has one job and one `solid` action, and says each thing once. Give a page a large title, few sizes
+  below it, `huge` between its blocks and `section` between its sections. Reach for a surface only when
+  space cannot group something. When a page feels full, take things out or give them a view of their
+  own: never make them smaller.
 - **Fills over borders.** A control is a soft fill. Edges come from a half-pixel ring inside a shadow.
 - **Two raised surfaces.** _Glass_ floats above content that moves behind it, such as a bar. _Panel_
   is opaque and holds content, such as code or a dialog. Everything else is flat.
+- **Space says what belongs together.** Each step out has a larger gap than the one inside it: `small`
+  between a label and its value, `medium` between controls, `large` between the items of a list,
+  `huge` between the blocks of a view, cards included, `section` between the sections of a page. When
+  unsure, take the larger one. The room inside a component is its own, and does not follow these.
+- **A card is for what people work with, and the page for what they read.** Start with everything on the
+  page, and ask in this order:
+  1. _Is it the only block of the view, or the title, the main numbers or an introduction?_ No card. The
+     page is its frame.
+  2. _Is it already a surface, or inside one?_ No card. Table, Alert and Dialog bring their own.
+  3. _Do people work with it as one thing?_ A card: a chart with its axes and switch, a form, a map, or
+     equal options to choose from, such as prices. Its edges say what belongs to it.
+  4. _Do people read it from top to bottom?_ No card: notes, people, a feed, a short list, text. A
+     button in a row does not change that. Space and a title hold it together.
+
+  Then look at the balance. A view has at most three surfaces, tables included, and a view that is one list has none. When two blocks share a row, the one that people work with has
+  the card and its companion has none: `Box padding="panel"` with no `surface` keeps both titles on one
+  line. With too many, take the card from what is read most. Never add one only to fill the page.
+
+- **An app rises from the floor.** White panels on a white page need a heavy shadow, which smudges when
+  there are several. An `AppShell` with `surface="floor"` recesses the page, and its panels get a light
+  shadow.
+- **Card titles line up.** A card with a title is a `Box` with `padding="panel"` around a `Section` with
+  `titleSize="body"`, which puts the title where a Table has its caption. Its controls have `size="small"`.
+- **Three sizes.** A component that is used both in a dense place and in an open one takes
+  `size?: 'small' | 'medium' | 'large'`, and `medium` is the default. A control is `--λ-size-small`,
+  `--λ-size-target` or `--λ-size-large` high, with caption, small or body text, so what is in one row
+  lines up. The root has `data-size`, which sets private variables. What grows with the text around it,
+  such as Spinner, Kbd or Link, has no size.
+- **Nothing floats over nothing.** A bar has a surface only while content moves behind it. At the start
+  of the page it is part of the page, and in line with the content. See `Header.module.css`.
 - **Nested corners.** Inner radius is the outer radius minus the padding: 18px with 6px padding holds
   12px controls.
 - **One highlight that moves.** A group of choices has a single thumb that slides to the current one.
@@ -25,6 +60,10 @@ and someone away.
   `Table.module.css`.
   A Header has a second, fainter one, which follows the scroll over the links with a `section`.
 - **Selected** is ink on background, inverted. Hover is one step stronger fill.
+  In a Header, a Sidebar, Tabs and a SegmentedControl one fill, fainter than that of the current one,
+  slides from one to the next and fades over the current one: see `HoverFill.module.css`.
+- **A chart has one ink.** What it is about is ink, and what that is compared with is soft, and dashed in
+  a line. That tells two series apart and no more, so a third one needs a chart of its own.
 - **Quiet type.** Weights 400, 500 and 600. Large text is tight, body is 17px at 1.5.
 - **Motion explains.** It shows where something came from or went, then stops.
 
@@ -116,7 +155,9 @@ A button answers within 100ms (`--λ-motion-press`) and comes back slower. Never
 
 ## Accessibility
 
-- Targets are at least 44px high.
+- Targets are at least 44px high. A control with `size="small"` is 32px high. A Button and a
+  SegmentedControl keep the area to press at 44px with a pseudo-element, and the others grow to 44px
+  under `@media (pointer: coarse)`.
 - Focus is a 2px ink outline, offset by 2px, on `:focus-visible`.
 - Something that stays in view, such as Header, sets a `scroll-padding` on the page so that it never
   covers the focus. What is inside it then needs the opposite `scroll-margin`, or the page scrolls

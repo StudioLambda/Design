@@ -10,30 +10,33 @@ it is for, and the Foundation page of the site shows it. The names hold a non-AS
 Each token is one `light-dark()` value under `color-scheme: light dark`. An app forces a theme by
 setting `color-scheme` on any element.
 
-| Token                    | Light                     | Dark                      | Use                                |
-| ------------------------ | ------------------------- | ------------------------- | ---------------------------------- |
-| `--λ-color-bg`           | `#fff`                    | `#151515`                 | Page                               |
-| `--λ-color-panel`        | `#fff`                    | `#1f1f1f`                 | Raised surface                     |
-| `--λ-color-floor`        | `#f4f4f4`                 | `#0e0e0e`                 | Recessed surface                   |
-| `--λ-color-ink`          | `#111`                    | `#f5f5f5`                 | Text, icons, focus, selected fill  |
-| `--λ-color-soft`         | `rgb(0 0 0 / 0.6)`        | `rgb(255 255 255 / 0.64)` | Secondary text                     |
-| `--λ-color-hover`        | `rgb(0 0 0 / 0.04)`       | `rgb(255 255 255 / 0.06)` | Hover on a bare item               |
-| `--λ-color-fill`         | `rgb(0 0 0 / 0.05)`       | `rgb(255 255 255 / 0.08)` | Control at rest                    |
-| `--λ-color-thumb`        | `rgb(0 0 0 / 0.1)`        | `rgb(255 255 255 / 0.17)` | Control on hover, moving highlight |
-| `--λ-color-danger`       | `#be123c`                 | `#fb7185`                 | Error, irreversible action         |
-| `--λ-color-danger-fill`  | `rgb(190 18 60 / 0.08)`   | `rgb(251 113 133 / 0.14)` | Behind danger text                 |
-| `--λ-color-warning`      | `#a34a05`                 | `#fbbf24`                 | Something to be careful with       |
-| `--λ-color-warning-fill` | `rgb(217 119 6 / 0.12)`   | `rgb(251 191 36 / 0.14)`  | Behind warning text                |
-| `--λ-color-current`      | `rgb(0 0 0 / 0.17)`       | `rgb(255 255 255 / 0.26)` | Current page in a bar              |
-| `--λ-color-glass`        | `rgb(255 255 255 / 0.45)` | `rgb(11 11 11 / 0.6)`     | Glass tint                         |
-| `--λ-color-lip`          | `rgb(255 255 255 / 0.8)`  | `rgb(255 255 255 / 0.2)`  | Bright edge of glass               |
-| `--λ-color-veil`         | `rgb(255 255 255 / 0.4)`  | `rgb(21 21 21 / 0.5)`     | Over the page, behind a dialog     |
+| Token                    | Light                     | Dark                      | Use                                  |
+| ------------------------ | ------------------------- | ------------------------- | ------------------------------------ |
+| `--λ-color-bg`           | `#fff`                    | `#151515`                 | Page                                 |
+| `--λ-color-panel`        | `#fff`                    | `#1f1f1f`                 | Raised surface                       |
+| `--λ-color-floor`        | `#f4f4f4`                 | `#0e0e0e`                 | Recessed surface                     |
+| `--λ-color-ink`          | `#111`                    | `#f5f5f5`                 | Text, icons, focus, selected fill    |
+| `--λ-color-soft`         | `rgb(0 0 0 / 0.6)`        | `rgb(255 255 255 / 0.64)` | Secondary text                       |
+| `--λ-color-hover`        | `rgb(0 0 0 / 0.04)`       | `rgb(255 255 255 / 0.06)` | Hover on a bare item                 |
+| `--λ-color-fill`         | `rgb(0 0 0 / 0.05)`       | `rgb(255 255 255 / 0.08)` | Control at rest                      |
+| `--λ-color-thumb`        | `rgb(0 0 0 / 0.1)`        | `rgb(255 255 255 / 0.17)` | Control on hover, moving highlight   |
+| `--λ-color-danger`       | `#be123c`                 | `#fb7185`                 | Error, irreversible action           |
+| `--λ-color-danger-fill`  | `rgb(190 18 60 / 0.08)`   | `rgb(251 113 133 / 0.14)` | Behind danger text                   |
+| `--λ-color-warning`      | `#a34a05`                 | `#fbbf24`                 | Something to be careful with         |
+| `--λ-color-warning-fill` | `rgb(217 119 6 / 0.12)`   | `rgb(251 191 36 / 0.14)`  | Behind warning text                  |
+| `--λ-color-success`      | `#157a3c`                 | `#4ade80`                 | A number that changed for the better |
+| `--λ-color-current`      | `rgb(0 0 0 / 0.09)`       | `rgb(255 255 255 / 0.18)` | Current page in a bar                |
+| `--λ-color-glass`        | `rgb(255 255 255 / 0.74)` | `rgb(24 24 24 / 0.76)`    | Glass tint                           |
+| `--λ-color-lip`          | `rgb(255 255 255 / 0.8)`  | `rgb(255 255 255 / 0.2)`  | Bright edge of glass                 |
+| `--λ-color-veil`         | `rgb(255 255 255 / 0.4)`  | `rgb(21 21 21 / 0.5)`     | Over the page, behind a dialog       |
+| `--λ-color-shade`        | `rgb(0 0 0 / 0.6)`        | `rgb(0 0 0 / 0.6)`        | Over a picture, behind text          |
 
 Contrast on the page background: ink 18.9:1 light and 16.8:1 dark, soft 5.7:1 light and 7.9:1 dark.
 Soft stays above 4.5:1 on fills and panels.
 
-These are the only two hues, and each keeps its meaning: rose for errors and for what cannot be undone,
-amber for warnings. Success and information stay in ink. Text or an icon always says it as well.
+These are the only three hues, and each keeps its meaning: rose for errors, for what cannot be undone and
+for a number that got worse, amber for warnings, and green only for a number that got better, in a Trend.
+Any other success, and information, stay in ink. Text or an icon always says it as well.
 
 ## Shape and size
 
@@ -45,10 +48,13 @@ amber for warnings. Success and information stay in ink. Text or an icon always 
 | `--λ-radius-small`   | `8px`    | Tags                        |
 | `--λ-radius-photo`   | `4px`    | Photographs                 |
 | `--λ-size-target`    | `44px`   | Minimum height of a control |
+| `--λ-size-small`     | `32px`   | Height of a small control   |
+| `--λ-size-large`     | `52px`   | Height of a large control   |
 | `--λ-size-column`    | `720px`  | Reading width               |
 | `--λ-size-wide`      | `1120px` | Wide layouts                |
+| `--λ-size-app`       | `1280px` | Apps with a Sidebar         |
 
-Space has six steps: `--λ-space-tiny` (4px), `-small` (8px), `-medium` (16px), `-large` (24px), `-huge`
+Space has six steps: `--λ-space-tiny` (4px), `-small` (8px), `-medium` (16px), `-large` (32px), `-huge`
 (48px) and `-section` (`clamp(6rem, 11vw, 10rem)`).
 
 Page gutters are `max(20px, safe area)`. Sections are `clamp(96px, 11vw, 160px)` apart. The site's one
@@ -68,13 +74,17 @@ main breakpoint is 700px. Components use container queries instead.
   0 28px 48px -12px light-dark(rgb(0 0 0 / 0.42), rgb(0 0 0 / 0.9));
 
 --λ-shadow-glass:
-  inset 0 0 0 0.5px var(--λ-color-lip), inset 0 1px 0 var(--λ-color-lip),
-  0 1px 2px rgb(0 0 0 / 0.14), 0 16px 40px -8px rgb(0 0 0 / 0.32);
+  inset 0 0 0 0.5px var(--λ-color-lip), 0 0 0 0.5px light-dark(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.5)),
+  0 1px 2px light-dark(rgb(0 0 0 / 0.04), rgb(0 0 0 / 0.2)),
+  0 12px 32px -12px light-dark(rgb(0 0 0 / 0.16), rgb(0 0 0 / 0.5));
 ```
+
+`--λ-shadow-raise` is for what is over the page, such as a dialog. A card that is part of the page has
+`--λ-shadow-panel`: the same one, or a lighter one in an `AppShell` on the floor.
 
 `--λ-shadow-lift` is for one picture in front of others, as in a Carousel with `overlap`.
 
-The blur has two tokens: `--λ-blur-glass` (12px) and `--λ-blur-veil` (8px), for the page behind a
+The blur has two tokens: `--λ-blur-glass` (20px) and `--λ-blur-veil` (8px), for the page behind a
 dialog.
 
 Glass also needs `backdrop-filter: var(--λ-filter-glass)`. The dark tint is stronger than the light one,

@@ -20,6 +20,9 @@ releases it on every push to `main` that changes it. [PRODUCT.md](PRODUCT.md) sa
 2. **Server by default.** A component becomes a client component only when it needs to be one.
 3. **Never block, never jump.** Async work runs in transitions, and fallbacks keep their size.
 4. **Simple, elegant, documented.** Fewer props, less code, a comment for every public symbol.
+5. **Space first, cards second.** What people work with, such as a chart, a table or a form, gets a
+   surface. What they only read stays on the page, held together by generous space. `css-styling` has the
+   questions to ask before adding a card.
 
 ## Skills
 
@@ -51,10 +54,12 @@ packages/
     components/     Document, Dock, Specimen, Stage, Example, PropList, Code
     examples/       ButtonPreview.tsx, one file for each live example
     recipes/        Hero.tsx, one file for each part of a landing page, and the whole
+    sites/          landing/, dashboard/, one folder for each example site
     pages/          ButtonPage.tsx, its examples and props
     groups/         forms.ts, one file for each purpose
     catalogue.ts    the groups, in order
     recipes.ts      the recipes, in order
+    sites.ts        the example sites, in order
     tokens.ts       reads the tokens from the stylesheet of the library
 ```
 
@@ -74,7 +79,13 @@ alone, with no CSS, `style` or `className`, and it is never exported from the li
 `recipes/`, and add it to `recipes.ts`. When it needs something that a component cannot do, give the
 component a plain prop.
 
-The site imports only from `@studiolambda/design`, as an app would. `tokens.ts` is the one exception.
+**An example site** is a whole page, under the same rules as a recipe. It has a folder in `sites/`, whose
+files are all printed below it, and an entry in `sites.ts`. It is there to find what the library lacks,
+and to show how little a page needs: see "Space before everything" in `css-styling`.
+
+The site imports only from `@studiolambda/design`, as an app would. Its icons come from
+`lucide-react`, as `<Bell size={18} />`. The library never depends on an icon package: it draws its own few
+with the internal `Icon`, and takes any other through a prop. `tokens.ts` is the one exception.
 
 ## Commands
 
@@ -82,7 +93,8 @@ Run them from the root: `dev` (the site), `test`, `typecheck`, `lint`, `format`,
 `build` (the library, then the site). For one test file, from `packages/design`:
 `npx vitest run src/components/Button.test.tsx`.
 
-If `dev` answers with a 500 that says `invalid client reference`, restart it.
+If `dev` answers with a 500 that says `invalid client reference`, restart it. A new `.module.css` in the library has no styles in `dev`
+until another one of them is saved.
 
 Before calling work done, run `format:check`, `lint`, `typecheck`, `test` and `build`, then look at
 the component in the site.
