@@ -30,10 +30,10 @@ const quotes = [
 
 export function Testimonials() {
   return (
-    <Section title="From other benches" description="What shop owners tell us.">
+    <Section title="From other benches" description="What shop owners tell us." gap="huge">
       <Carousel label="Testimonials" columns={{ base: 1, medium: 2, wide: 3 }}>
         {quotes.map(({ name, shop, text }) => (
-          <Box key={name} as="li" surface="fill">
+          <Box key={name} as="li">
             <Stack gap="medium">
               <Stack direction="row" gap="small" wrap={false}>
                 <Avatar name={name} aria-hidden />

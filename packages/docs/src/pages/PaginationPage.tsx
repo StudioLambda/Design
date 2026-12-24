@@ -15,9 +15,17 @@ export function PaginationPage() {
       <Example name="PaginationNarrow" title="In a narrow space">
         The numbers give way to the position, between previous and next.
       </Example>
+      <Example name="PaginationSize" title="Sizes">
+        Use <code>small</code> below a table in a card.
+      </Example>
       <PropList<PaginationProps, 'nav'>
         element="nav"
         items={{
+          size: {
+            type: "'small' | 'medium' | 'large'",
+            initial: "'medium'",
+            text: 'Small is 32px high, for a filter or a card, medium 44px and large 52px. On a touch screen a small one stays at 44px.',
+          },
           page: { type: 'number', text: 'The current page. The first one is 1.' },
           total: { type: 'number', text: 'How many pages there are.' },
           href: {

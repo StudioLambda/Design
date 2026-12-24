@@ -1,3 +1,4 @@
+import { Check } from 'lucide-react'
 import { Avatar, Item, Timeline } from '@studiolambda/design'
 
 export function TimelineMarkers() {
@@ -18,11 +19,7 @@ export function TimelineMarkers() {
       />
       <Item
         as="li"
-        media={
-          <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor">
-            <path strokeWidth="1.75" d="m4 9.5 3.5 3.5L14 5.5" />
-          </svg>
-        }
+        media={<Check size={16} />}
         title="Approved"
         actions={<time dateTime="2026-12-23T11:05">11:05</time>}
       />

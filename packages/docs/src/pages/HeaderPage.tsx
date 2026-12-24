@@ -13,9 +13,11 @@ export function HeaderPage() {
   return (
     <>
       <Example name="HeaderSticky" title="Staying in view">
-        The bar stays while its parent scrolls, so put it directly in the element that holds the
-        page. Mark the current page with aria-current on its NavigationLink, which takes every
-        attribute of a link.
+        At the start of the page the bar has no surface and is in line with the content. It turns to
+        glass once the page moves behind it. The glass reaches past the content, so what is in the
+        bar stays where it is. It needs 8px of room above and at its sides, which AppShell gives.
+        Put it directly in the element that holds the page. Mark the current page with aria-current
+        on its NavigationLink, which takes every attribute of a link.
       </Example>
       <Example name="HeaderBottom" title="At the bottom">
         With placement it floats above the bottom edge, as wide as its links. Put it last in the
@@ -32,6 +34,10 @@ export function HeaderPage() {
       </Example>
       <Example name="HeaderNarrow" title="In a narrow space">
         The navigation moves to its own row. Links that do not fit scroll sideways.
+      </Example>
+      <Example name="HeaderMenu" title="With a menu">
+        Name the menu when there are more links than a phone fits. They go behind a button while the
+        bar is narrower than 56rem, and are in the bar when there is room.
       </Example>
       <PropList<HeaderProps, 'header'>
         element="header"
@@ -51,10 +57,25 @@ export function HeaderPage() {
             initial: "'Main'",
             text: 'Name of the navigation for screen readers.',
           },
+          menu: {
+            type: 'string',
+            initial: 'none, and the links stay in view',
+            text: 'Name of the button that opens the links while the bar is narrower than 56rem.',
+          },
           placement: {
             type: "'top' | 'bottom'",
             initial: "'top'",
             text: 'The edge of the screen it stays at.',
+          },
+          size: {
+            type: "'small' | 'medium' | 'large'",
+            initial: "'medium'",
+            text: 'How roomy it is. A small one is for a tool that needs its room. A large one is as the medium one while the bar is narrower than 56rem.',
+          },
+          width: {
+            type: "'reading' | 'wide' | 'app' | 'full'",
+            initial: "'wide'",
+            text: 'The most room it takes at the top. Give it the size of the Container below, or the width of the AppShell around.',
           },
           viewTransitionName: {
             type: 'string',

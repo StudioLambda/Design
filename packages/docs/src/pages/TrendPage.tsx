@@ -9,7 +9,12 @@ export function TrendPage() {
   return (
     <>
       <Example name="TrendInTable" title="In a table">
-        The arrow and the text say the direction. There is no color, because up is not always good.
+        Up is green and down is red. The arrow says the direction as well, for whoever does not tell
+        the two colors apart.
+      </Example>
+      <Example name="TrendTone" title="Another color">
+        Up is not always good. Set the tone when costs go down or refunds go up, and use ink for no
+        color.
       </Example>
       <Example name="TrendIconPosition" title="The arrow first">
         The arrow comes after the text unless you say otherwise.
@@ -18,6 +23,11 @@ export function TrendPage() {
         element="span"
         items={{
           direction: { type: "'up' | 'down'", text: 'Which way the number went.' },
+          tone: {
+            type: "'success' | 'warning' | 'danger' | 'ink' | 'soft'",
+            initial: 'success when up, danger when down',
+            text: 'Its color. With ink it has none, and is as the text around it.',
+          },
           directionLabel: {
             type: 'string',
             initial: 'Up or Down',

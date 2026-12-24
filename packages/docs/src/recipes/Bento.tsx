@@ -17,8 +17,9 @@ export function Bento() {
     <Section
       id="board"
       title="See the shop at a glance"
-      description="The board, the shelf and the phone, all from the same tickets.">
-      <Grid columns={{ base: 1, medium: 2, wide: 3 }} gap="large">
+      description="The board, the shelf and the phone, all from the same tickets."
+      gap="huge">
+      <Grid columns={{ base: 1, medium: 2, wide: 3 }} gap="huge">
         <GridItem span={{ base: 1, medium: 2 }}>
           <Tile title="The whole story of a job" description="Who did what, and when.">
             <Box size="medium">

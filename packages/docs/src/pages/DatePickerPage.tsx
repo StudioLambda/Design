@@ -21,9 +21,18 @@ export function DatePickerPage() {
         The locale sets the names in the calendar and the first day of the week. The input is
         native, so its order of day, month and year follows the browser.
       </Example>
+      <Example name="DatePickerSize" title="Sizes">
+        Use <code>small</code> for a filter or in a card, and <code>large</code> for a page with one
+        thing to fill in. Give what is in one row the same size.
+      </Example>
       <PropList<DatePickerProps, 'input'>
         element="input"
         items={{
+          size: {
+            type: "'small' | 'medium' | 'large'",
+            initial: "'medium'",
+            text: 'Small is 32px high, for a filter or a card, medium 44px and large 52px. On a touch screen a small one stays at 44px.',
+          },
           value: {
             type: 'string | readonly [string, string]',
             initial: 'none',

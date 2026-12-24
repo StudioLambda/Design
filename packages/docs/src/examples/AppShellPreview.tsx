@@ -14,7 +14,7 @@ export function AppShellPreview() {
     <AppShell
       nested
       navbar={
-        <Header brand={<a href="#home">Studio</a>} actions={<Button>Sign out</Button>}>
+        <Header width="full" brand={<a href="#home">Studio</a>} actions={<Button>Sign out</Button>}>
           <NavigationLink href="#work" aria-current="page">
             Work
           </NavigationLink>

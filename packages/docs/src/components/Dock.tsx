@@ -1,13 +1,16 @@
+import { ChevronUp } from 'lucide-react'
 import { catalogue, type Entry } from 'docs:catalogue'
-import { Icon } from 'docs:components/Icon'
 import { type Page } from 'docs:pages'
 import { recipes, type Recipe } from 'docs:recipes'
+import { sites, type Site } from 'docs:sites'
 import styles from './Dock.module.css'
 
 /**
- * What the list holds: the recipes, and then the components by purpose.
+ * What the list holds: the example sites, the recipes, and then the
+ * components by purpose.
  */
-const groups: readonly { title: string; entries: readonly (Entry | Recipe)[] }[] = [
+const groups: readonly { title: string; entries: readonly (Entry | Recipe | Site)[] }[] = [
+  { title: 'Example sites', entries: sites },
   { title: 'Recipes', entries: recipes },
   ...catalogue,
 ]
@@ -23,7 +26,7 @@ export interface DockProps {
 }
 
 /**
- * Renders the floating bar and the list it opens, of recipes and components. The
+ * Renders the floating bar and the list it opens, of every other page. The
  * list is a native popover, so it works before JavaScript loads.
  *
  * @param props - The page being shown.
@@ -34,6 +37,7 @@ export function Dock({ page }: DockProps) {
   return (
     <nav className={styles.root} aria-label="Site">
       <div className={styles.bar}>
+        <span className={styles.hover} aria-hidden="true" />
         <a className={styles.tab} href="/" aria-current={toCurrent(page.path === '/')}>
           <span>Overview</span>
         </a>
@@ -50,7 +54,7 @@ export function Dock({ page }: DockProps) {
           aria-label={current && `${current.title}, show all components`}
           data-current={current !== undefined}>
           <span>{current?.title ?? 'Components'}</span>
-          <Icon name="up" />
+          <ChevronUp size={18} />
         </button>
       </div>
       <div id="components" popover="auto" className={styles.menu}>

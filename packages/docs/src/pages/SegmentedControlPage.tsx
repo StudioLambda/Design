@@ -17,12 +17,21 @@ export function SegmentedControlPage() {
         The choice shows at once, while the action runs. State set in onChange changes when the
         action is done.
       </Example>
+      <Example name="SegmentedControlSize" title="Sizes">
+        Use <code>small</code> beside the title of a card or in a row, where the area to press stays
+        at 44px, and <code>large</code> for the one choice of a page.
+      </Example>
       <PropList<SegmentedControlProps, 'fieldset'>
         element="fieldset"
         items={{
           options: {
             type: 'readonly { value: string, label: ReactNode, disabled?: boolean }[]',
             text: 'The choices, in order. Best between two and five.',
+          },
+          size: {
+            type: "'small' | 'medium' | 'large'",
+            initial: "'medium'",
+            text: 'Small is 32px high, for the title of a card, and can still be pressed over 44px. Medium is 44px and large 52px.',
           },
           value: {
             type: 'string',

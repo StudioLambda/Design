@@ -12,9 +12,18 @@ export function ColorPickerPage() {
         Offer the colors that fit, and leave the area for the rest. The code can also be typed or
         pasted, with three digits or six.
       </Example>
+      <Example name="ColorPickerSize" title="Sizes">
+        Use <code>small</code> for a filter or in a card, and <code>large</code> for a page with one
+        thing to fill in. Give what is in one row the same size.
+      </Example>
       <PropList<ColorPickerProps, 'input'>
         element="input"
         items={{
+          size: {
+            type: "'small' | 'medium' | 'large'",
+            initial: "'medium'",
+            text: 'Small is 32px high, for a filter or a card, medium 44px and large 52px. On a touch screen a small one stays at 44px.',
+          },
           value: {
             type: 'string',
             initial: 'none',

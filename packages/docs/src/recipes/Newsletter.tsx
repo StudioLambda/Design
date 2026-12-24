@@ -25,7 +25,7 @@ export function Newsletter() {
   const [{ errors, message }, action] = useActionState(subscribe, {})
 
   return (
-    <Grid columns={{ base: 1, wide: 2 }} gap={{ base: 'large', wide: 'huge' }}>
+    <Grid columns={{ base: 1, wide: 2 }} gap="huge">
       <Section
         title="Letters from the bench"
         description="Once a month: one repair, step by step, and what we changed in Mendry."

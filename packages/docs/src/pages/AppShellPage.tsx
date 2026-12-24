@@ -40,6 +40,16 @@ export function AppShellPage() {
             initial: "'large'",
             text: 'Space between the bar, the page and the footer.',
           },
+          width: {
+            type: "'reading' | 'wide' | 'app' | 'full'",
+            initial: "'full'",
+            text: 'The most room the page takes. Use app with a Sidebar, and give the Header the same width.',
+          },
+          surface: {
+            type: "'floor'",
+            initial: 'none, the plain page',
+            text: 'On the floor the page is recessed, so panels and tables rise from it.',
+          },
           nested: {
             type: 'boolean',
             initial: 'false',

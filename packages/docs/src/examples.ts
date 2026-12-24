@@ -33,3 +33,39 @@ export function getExample(name: string, folder: 'examples' | 'recipes' = 'examp
 
   return { Preview, code: code.trim(), file: `${name}.tsx` }
 }
+
+const siteModules = import.meta.glob<Record<string, ComponentType>>('./sites/*/*.tsx', {
+  eager: true,
+})
+
+const siteSources = import.meta.glob<string>('./sites/*/*.{ts,tsx}', {
+  eager: true,
+  query: '?raw',
+  import: 'default',
+})
+
+/**
+ * Finds an example site, and the source of every file in its folder.
+ *
+ * @param folder - Its folder in `sites/`.
+ * @param name - Name of the file with the whole page, and of its export.
+ * @returns The page, and its files with that one first.
+ *
+ * @example
+ * const { Preview, files } = getSite('landing', 'Landing')
+ */
+export function getSite(folder: string, name: string) {
+  const path = `./sites/${folder}/`
+  const Preview = siteModules[`${path}${name}.tsx`]?.[name]
+
+  if (Preview === undefined) {
+    throw new Error(`getSite requires sites/${folder}/${name}.tsx to export ${name}`)
+  }
+
+  const files = Object.entries(siteSources)
+    .filter(([file]) => file.startsWith(path))
+    .map(([file, code]) => ({ file: file.slice(path.length), code: code.trim() }))
+    .toSorted((a, b) => Number(b.file === `${name}.tsx`) - Number(a.file === `${name}.tsx`))
+
+  return { Preview, files }
+}

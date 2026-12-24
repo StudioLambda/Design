@@ -2,7 +2,9 @@ import { AccordionPage } from 'docs:pages/AccordionPage'
 import { AnimatePage } from 'docs:pages/AnimatePage'
 import { AnimatedNumberPage } from 'docs:pages/AnimatedNumberPage'
 import { CarouselPage } from 'docs:pages/CarouselPage'
+import { CheckListPage } from 'docs:pages/CheckListPage'
 import { CodeBlockPage } from 'docs:pages/CodeBlockPage'
+import { CoverPage } from 'docs:pages/CoverPage'
 import { HeadingPage } from 'docs:pages/HeadingPage'
 import { ImagePage } from 'docs:pages/ImagePage'
 import { KbdPage } from 'docs:pages/KbdPage'
@@ -82,6 +84,24 @@ export const content: Group = {
       preview: 'KbdPreview',
       span: 2,
       Content: KbdPage,
+    },
+    {
+      title: 'CheckList',
+      path: '/components/check-list/',
+      summary: 'What is included, with a tick for each.',
+      environment: 'server',
+      preview: 'CheckListPreview',
+      span: 2,
+      Content: CheckListPage,
+    },
+    {
+      title: 'Cover',
+      path: '/components/cover/',
+      summary: 'Text and buttons over a picture.',
+      environment: 'server',
+      preview: 'CoverPreview',
+      span: 4,
+      Content: CoverPage,
     },
     {
       title: 'CodeBlock',

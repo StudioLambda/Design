@@ -1,28 +1,12 @@
+import { Plus } from 'lucide-react'
 import { Button, Stack } from '@studiolambda/design'
-
-function PlusIcon() {
-  return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 18 18"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true">
-      <path d="M9 3.5v11M3.5 9h11" />
-    </svg>
-  )
-}
 
 export function ButtonIcon() {
   return (
     <Stack direction="row" gap="small">
-      <Button label="Add photo" icon={<PlusIcon />} />
-      <Button variant="soft" label="Add photo" icon={<PlusIcon />} />
-      <Button variant="solid" label="Add photo" icon={<PlusIcon />} />
+      <Button label="Add photo" icon={<Plus size={18} />} />
+      <Button variant="soft" label="Add photo" icon={<Plus size={18} />} />
+      <Button variant="solid" label="Add photo" icon={<Plus size={18} />} />
     </Stack>
   )
 }

@@ -16,9 +16,18 @@ export function ComboboxPage() {
         Pass value and onChange to keep the value yourself. Both use the value of the option, and an
         empty text when nothing is chosen. To keep it in the form, pass defaultValue or nothing.
       </Example>
+      <Example name="ComboboxSize" title="Sizes">
+        Use <code>small</code> for a filter or in a card, and <code>large</code> for a page with one
+        thing to fill in. Give what is in one row the same size.
+      </Example>
       <PropList<ComboboxProps, 'input'>
         element="input"
         items={{
+          size: {
+            type: "'small' | 'medium' | 'large'",
+            initial: "'medium'",
+            text: 'Small is 32px high, for a filter or a card, medium 44px and large 52px. On a touch screen a small one stays at 44px.',
+          },
           options: {
             type: 'readonly { value: string; label: string }[]',
             initial: 'none',

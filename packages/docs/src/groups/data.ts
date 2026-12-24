@@ -1,4 +1,5 @@
 import { BadgePage } from 'docs:pages/BadgePage'
+import { ChartPage } from 'docs:pages/ChartPage'
 import { DescriptionListPage } from 'docs:pages/DescriptionListPage'
 import { LocalTimePage } from 'docs:pages/LocalTimePage'
 import { TablePage } from 'docs:pages/TablePage'
@@ -10,6 +11,16 @@ export const data: Group = {
   title: 'Data',
   summary: 'Values to look up, compare and scan.',
   entries: [
+    {
+      title: 'Chart',
+      path: '/components/chart/',
+      summary: 'Numbers as a line or as bars, with others to compare.',
+      environment: 'server',
+      preview: 'ChartPreview',
+      span: 6,
+      height: 262,
+      Content: ChartPage,
+    },
     {
       title: 'Table',
       path: '/components/table/',

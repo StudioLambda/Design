@@ -5,6 +5,7 @@ import {
   AnimatedNumber,
   Box,
   Button,
+  CheckList,
   DescriptionItem,
   DescriptionList,
   Grid,
@@ -66,7 +67,7 @@ export function Pricing() {
         />
       }
       gap="huge">
-      <Grid as="ul" columns={{ base: 1, wide: 3 }} gap="large">
+      <Grid as="ul" columns={{ base: 1, wide: 3 }} gap="huge">
         {plans.map(({ name, text, month, year, isUsual = false, features }) => (
           <Box key={name} as="li" surface="panel">
             <Stack gap="large">
@@ -91,25 +92,11 @@ export function Pricing() {
               <Button variant={isUsual ? 'solid' : 'soft'} href="#start">
                 Choose {name}
               </Button>
-              <Stack as="ul" gap="small">
+              <CheckList>
                 {features.map((feature) => (
-                  <li key={feature}>
-                    <Stack direction="row" gap="small" wrap={false}>
-                      <svg
-                        width="18"
-                        height="18"
-                        viewBox="0 0 18 18"
-                        fill="none"
-                        aria-hidden="true">
-                        <path stroke="currentColor" strokeWidth="1.75" d="m4 9.5 3.5 3.5L14 5.5" />
-                      </svg>
-                      <Text as="span" size="small">
-                        {feature}
-                      </Text>
-                    </Stack>
-                  </li>
+                  <li key={feature}>{feature}</li>
                 ))}
-              </Stack>
+              </CheckList>
             </Stack>
           </Box>
         ))}

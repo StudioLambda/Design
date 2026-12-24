@@ -16,9 +16,9 @@ export function ProsePage() {
         element="div"
         items={{
           size: {
-            type: "'medium' | 'large'",
+            type: "'small' | 'medium' | 'large'",
             initial: "'medium'",
-            text: 'Large is for an article, with larger text and more room.',
+            text: 'Large is for an article, with larger text and more room. Small is for notes.',
           },
         }}
       />

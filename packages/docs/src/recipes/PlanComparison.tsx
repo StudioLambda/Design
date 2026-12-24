@@ -1,3 +1,4 @@
+import { Check } from 'lucide-react'
 import { Section, Table, Text } from '@studiolambda/design'
 
 const rows = [
@@ -11,17 +12,9 @@ const rows = [
   { name: 'Reports by shop', values: [false, false, true] },
 ]
 
-function Included() {
-  return (
-    <svg width="18" height="18" viewBox="0 -4 18 18" fill="none" role="img" aria-label="Included">
-      <path stroke="currentColor" strokeWidth="1.75" d="m4 9.5 3.5 3.5L14 5.5" />
-    </svg>
-  )
-}
-
 export function PlanComparison() {
   return (
-    <Section title="Compare the plans" description="Everything, side by side.">
+    <Section title="Compare the plans" description="Everything, side by side." gap="huge">
       <Table caption="What each plan includes">
         <thead>
           <tr>
@@ -37,7 +30,7 @@ export function PlanComparison() {
               <th scope="row">{name}</th>
               {[bench, shop, branches].map((value, index) => (
                 <td key={index}>
-                  {value === true && <Included />}
+                  {value === true && <Check size={18} role="img" aria-label="Included" />}
                   {value === false && (
                     <Text as="span" size="small" tone="soft">
                       No

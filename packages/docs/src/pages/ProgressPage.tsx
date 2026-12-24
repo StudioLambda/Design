@@ -14,9 +14,18 @@ export function ProgressPage() {
       <Example name="ProgressRing" title="Ring">
         As large as the text around it. The toasts use it for what loads.
       </Example>
+      <Example name="ProgressSize" title="Sizes">
+        Use <code>small</code> in a list, and <code>large</code> when it is the main thing on the
+        page. A ring follows the text around it.
+      </Example>
       <PropList<ProgressProps, 'span'>
         element="span"
         items={{
+          size: {
+            type: "'small' | 'medium' | 'large'",
+            initial: "'medium'",
+            text: 'How thick the bar is. It changes nothing in a ring.',
+          },
           label: {
             type: 'string',
             text: 'What is under way, for screen readers. It is not shown.',

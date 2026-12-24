@@ -12,6 +12,10 @@ export function ButtonPage() {
         Use one solid button in each view, for the main action. Bare has no fill until it is
         hovered, so it suits the action that matters least.
       </Example>
+      <Example name="ButtonSize" title="Sizes">
+        Use <code>small</code> beside the title of a card or in a row, where the area to press stays
+        at 44px, and <code>large</code> for the main step of a landing page.
+      </Example>
       <Example name="ButtonAction" title="With an action">
         The spinner shows at once, with no change of size. Until the promise settles, the button
         keeps focus and ignores further presses.
@@ -49,6 +53,11 @@ export function ButtonPage() {
             type: "'solid' | 'soft' | 'bare' | 'danger'",
             initial: "'soft', and 'bare' with an icon",
             text: 'Visual weight, from the strongest to the quietest. Use danger for what cannot be undone.',
+          },
+          size: {
+            type: "'small' | 'medium' | 'large'",
+            initial: "'medium'",
+            text: 'Small is 32px high, for the title of a card or a row, and can still be pressed over 44px. Medium is 44px and large 52px.',
           },
           href: {
             type: 'string',

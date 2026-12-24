@@ -32,6 +32,47 @@
   }
 }
 
+/* The fill under the pointer, as in a Header of the library. */
+.hover {
+  position: absolute;
+  position-anchor: --dock-tab;
+  position-visibility: always;
+  top: anchor(top, 0px);
+  left: anchor(left, 0px);
+  display: none;
+  width: anchor-size(width, 0px);
+  height: anchor-size(height, 0px);
+  border-radius: var(--λ-radius-control);
+  background: var(--λ-color-hover);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 150ms ease,
+    display 150ms allow-discrete,
+    left 0s 150ms,
+    width 0s 150ms;
+
+  @media (hover: hover) {
+    .bar:has(.tab:hover:not([aria-current], [data-current='true'])) > & {
+      display: block;
+      opacity: 1;
+      transition:
+        opacity 150ms ease,
+        left var(--λ-motion-glide),
+        width var(--λ-motion-glide);
+      transition-duration: 150ms, 300ms, 300ms;
+
+      @starting-style {
+        opacity: 0;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: opacity 150ms ease;
+      }
+    }
+  }
+}
+
 .tab {
   position: relative;
   display: flex;
@@ -42,14 +83,14 @@
   border: 0;
   border-radius: var(--λ-radius-control);
   background: none;
-  color: var(--λ-color-ink);
+  color: var(--λ-color-soft);
   font: inherit;
   font-size: var(--λ-text-small);
   font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color var(--λ-motion-hover);
+  transition: color var(--λ-motion-state);
 
   @media (width < 420px) {
     gap: 2px;
@@ -68,7 +109,11 @@
 
   @media (hover: hover) {
     &:hover {
-      background: var(--λ-color-hover);
+      color: var(--λ-color-ink);
+    }
+
+    &:hover:not([aria-current], [data-current='true']) {
+      anchor-name: --dock-tab;
     }
   }
 
@@ -96,6 +141,7 @@
   }
 
   &:is([aria-current], [data-current='true']) {
+    color: var(--λ-color-ink);
     font-weight: 600;
 
     @media (forced-colors: active) {

@@ -16,9 +16,9 @@ const groups = [
 
 export function Footer() {
   return (
-    <Stack gap="large">
+    <Stack gap="huge">
       <Separator />
-      <Grid columns={{ base: 1, wide: '1:2' }} gap="large">
+      <Grid columns={{ base: 1, wide: '1:2' }} gap="huge">
         <Section title="Mendry" titleSize="subhead" description="Software for repair shops." />
         <Text as="div" size="small">
           <Grid columns={{ base: 2, medium: 3 }} gap="medium">

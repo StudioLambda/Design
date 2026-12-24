@@ -33,10 +33,18 @@ export function TablePage() {
         caption while rows are selected, so nothing moves. One action runs at a time, and the
         selection is cleared once it is done.
       </Example>
+      <Example name="TableSize" title="Small">
+        For many rows to compare. Use <code>large</code> for a few that people read one by one.
+      </Example>
       <PropList<TableProps, 'div'>
         title="Table"
         element="div"
         items={{
+          size: {
+            type: "'small' | 'medium' | 'large'",
+            initial: "'medium'",
+            text: 'How much room its rows have, and how large their text is.',
+          },
           caption: {
             type: 'ReactNode',
             text: 'What the table shows. It also names the area that scrolls.',
@@ -142,6 +150,11 @@ export function TablePage() {
             type: "'solid' | 'soft' | 'bare' | 'danger'",
             initial: "'bare'",
             text: 'Visual weight, as in Button. Use danger for what cannot be undone.',
+          },
+          size: {
+            type: "'small' | 'medium' | 'large'",
+            initial: "'medium'",
+            text: 'How large it looks, as in Button.',
           },
           command: {
             type: "'show-modal' | 'close' | 'request-close'",

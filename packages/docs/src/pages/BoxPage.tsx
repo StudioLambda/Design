@@ -9,8 +9,9 @@ export function BoxPage() {
   return (
     <>
       <Example name="BoxSurfaces" title="Surfaces">
-        Raise the one thing that matters on the page, and use a fill for the rest. A floor is
-        recessed, for something on display.
+        Use a panel for what people work with as one thing, such as a chart, a form or a price to
+        choose. Leave what they only read, such as notes or a list of people, on the page. A fill
+        groups quietly, and a floor is recessed, for something on display.
       </Example>
       <Example name="BoxSize" title="A named width">
         It fills its parent up to that width, so it needs no breakpoint.
@@ -32,9 +33,9 @@ export function BoxPage() {
             text: 'What it is made of: raised, a soft fill, or recessed.',
           },
           padding: {
-            type: "Responsive<Space | 'none'>",
+            type: "Responsive<Space | 'none' | 'panel'>",
             initial: 'large with a surface, none without one',
-            text: 'Space around the content.',
+            text: 'Space around the content. Use panel for a card beside a Table, to line up the titles, or with no surface for a title beside a card.',
           },
           corners: {
             type: "'photo' | 'small' | 'control' | 'panel' | 'surface'",

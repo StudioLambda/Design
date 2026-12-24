@@ -1,4 +1,9 @@
-import { type TabProps, type TabsPanelProps, type TabsProps } from '@studiolambda/design'
+import {
+  type TabProps,
+  type TabsPanelProps,
+  type TabsListProps,
+  type TabsProps,
+} from '@studiolambda/design'
 import { Example } from 'docs:components/Example'
 import { PropList } from 'docs:components/PropList'
 
@@ -17,6 +22,9 @@ export function TabsPage() {
         The bar scrolls sideways and keeps the selected tab in view. A side with more tabs fades,
         with an arrow that goes there. The arrow keys skip a disabled tab.
       </Example>
+      <Example name="TabsSize" title="Sizes">
+        Use <code>small</code> inside a card, and <code>large</code> for the main parts of a page.
+      </Example>
       <PropList<TabsProps, 'div'>
         element="div"
         items={{
@@ -34,6 +42,17 @@ export function TabsPage() {
             type: '(value: string) => void',
             initial: 'none',
             text: 'Called with the value of each tab that gets selected, and not with an event.',
+          },
+        }}
+      />
+      <PropList<TabsListProps, 'div'>
+        title="TabsList"
+        element="div"
+        items={{
+          size: {
+            type: "'small' | 'medium' | 'large'",
+            initial: "'medium'",
+            text: 'Small is 32px high, for a filter or a card, medium 44px and large 52px. On a touch screen a small one stays at 44px.',
           },
         }}
       />

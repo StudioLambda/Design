@@ -16,9 +16,9 @@ export function ContainerPage() {
             text: 'Element to render.',
           },
           size: {
-            type: "'reading' | 'wide' | 'full'",
+            type: "'reading' | 'wide' | 'app' | 'full'",
             initial: "'wide'",
-            text: 'The most room the content takes: 720px, 1120px or no limit.',
+            text: 'The most room the content takes: 720px, 1120px, 1280px or no limit.',
           },
         }}
       />

@@ -1,4 +1,5 @@
 import { useId } from 'react'
+import { ChevronDown } from 'lucide-react'
 import { Button, Header, Item, NavigationLink, Popover, Stack } from '@studiolambda/design'
 
 const parts = [
@@ -22,15 +23,7 @@ export function NavigationMenu() {
       <li>
         <Button variant="bare" popoverTarget={id}>
           Product
-          <svg
-            width="14"
-            height="14"
-            viewBox="0 0 18 18"
-            fill="none"
-            stroke="currentColor"
-            aria-hidden="true">
-            <path strokeWidth="1.75" d="m5 7 4 4 4-4" />
-          </svg>
+          <ChevronDown size={14} />
         </Button>
         <Popover id={id}>
           <Stack as="ul" gap="tiny">

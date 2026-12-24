@@ -4,12 +4,13 @@ import { LazyPreview } from 'docs:components/LazyPreview'
 import { toStageStyle } from 'docs:components/Stage'
 import { getExample } from 'docs:examples'
 import { recipes } from 'docs:recipes'
+import { sites } from 'docs:sites'
 import styles from './OverviewPage.module.css'
 
 /**
  * Renders the gallery: every component, running, as a way into its
- * page, in one section for each purpose, and then the recipes. The first
- * section is in the HTML, so it shows at once. The others load when they are
+ * page, in one section for each purpose, and then the example sites and the
+ * recipes. The first section is in the HTML, so it shows at once. The others load when they are
  * scrolled into view.
  */
 export function OverviewPage() {
@@ -28,6 +29,15 @@ export function OverviewPage() {
           </ul>
         </Section>
       ))}
+      <Section
+        title="Example sites"
+        description="Whole pages of one invented company, made of these components and no CSS.">
+        <Grid as="ul" columns="large" gap="small">
+          {sites.map(({ path, title, summary }) => (
+            <Item key={path} as="li" title={title} description={summary} href={path} />
+          ))}
+        </Grid>
+      </Section>
       <Section title="Recipes" description="Parts of a page, made of these components and no CSS.">
         <Grid as="ul" columns="large" gap="small">
           {recipes.map(({ path, title, summary }) => (

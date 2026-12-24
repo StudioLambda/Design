@@ -193,7 +193,7 @@ export default defineConfig(function ({ command }) {
       client: {
         optimizeDeps: {
           // Found on a later page, these would reload it.
-          include: ['motion/react', 'react-dom', 'react/compiler-runtime'],
+          include: ['lucide-react', 'motion/react', 'react-dom', 'react/compiler-runtime'],
         },
       },
     },

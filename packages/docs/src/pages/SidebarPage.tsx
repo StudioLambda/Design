@@ -15,8 +15,8 @@ export function SidebarPage() {
     <>
       <Example name="SidebarSheet" title="In a narrow space">
         Under 32rem the sidebar is a button that opens it over the page. The width is that of the
-        AppShell, so it always needs one. With a client router, give the Sidebar the path as its
-        key, so that a new page closes it.
+        AppShell, so it always needs one. With a client router, call hidePopover() on its ref when
+        the path changes, so that a new page closes it.
       </Example>
       <Example name="SidebarCollapse" title="Collapsing to icons">
         Add a SidebarToggle after the groups, and an icon to every link. Collapsed, the names are

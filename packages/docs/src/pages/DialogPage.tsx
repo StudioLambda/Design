@@ -28,9 +28,18 @@ export function DialogPage() {
         The content scrolls, and the title and the actions stay. On a narrow screen the dialog is a
         sheet from the bottom edge.
       </Example>
+      <Example name="DialogSize" title="Small">
+        For a short question. Use <code>large</code> for a form with columns, or a picture. A phone
+        gives each of them all of its width.
+      </Example>
       <PropList<DialogProps, 'dialog'>
         element="dialog"
         items={{
+          size: {
+            type: "'small' | 'medium' | 'large'",
+            initial: "'medium'",
+            text: 'How wide it can be: 360px, 480px or 720px. On a side it is 320px, 400px or 560px, and at the bottom 480px, 640px or 860px.',
+          },
           title: {
             type: 'ReactNode',
             text: 'Names the dialog, and stays at the top while the content scrolls.',

@@ -1,19 +1,10 @@
+import { Plus } from 'lucide-react'
 import { Button } from '@studiolambda/design'
 
 export function ButtonWithIcon() {
   return (
     <Button>
-      <svg
-        width="18"
-        height="18"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.75"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true">
-        <path d="M9 3.5v11M3.5 9h11" />
-      </svg>
+      <Plus size={18} />
       New project
     </Button>
   )

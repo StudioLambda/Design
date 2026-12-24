@@ -22,7 +22,7 @@ const questions = [
 
 export function Faq() {
   return (
-    <Grid id="questions" columns={{ base: 1, wide: '2:3' }} gap={{ base: 'medium', wide: 'huge' }}>
+    <Grid id="questions" columns={{ base: 1, wide: '2:3' }} gap="huge">
       <Section
         title="Questions"
         description={

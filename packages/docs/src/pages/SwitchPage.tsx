@@ -23,9 +23,17 @@ export function SwitchPage() {
         A Field gives the switch its name and its error. Leave out the label of the field, because
         the switch has its own.
       </Example>
+      <Example name="SwitchSize" title="Sizes">
+        Use <code>small</code> in a dense list. On a touch screen its row keeps its height.
+      </Example>
       <PropList<SwitchProps, 'input'>
         element="input"
         items={{
+          size: {
+            type: "'small' | 'medium' | 'large'",
+            initial: "'medium'",
+            text: 'How large the control and its label are. On a touch screen the row of a small one stays at 44px.',
+          },
           action: {
             type: '(checked: boolean) => Promise<void>',
             initial: 'none',

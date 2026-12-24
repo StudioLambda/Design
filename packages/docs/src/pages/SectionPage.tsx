@@ -38,9 +38,9 @@ export function SectionPage() {
             text: 'Level of the title in the outline of the page.',
           },
           titleSize: {
-            type: "'display' | 'title' | 'heading' | 'subhead'",
+            type: "'display' | 'title' | 'heading' | 'subhead' | 'body'",
             initial: 'the size of the level',
-            text: 'Visual size of the title.',
+            text: 'Visual size of the title. Use body inside a panel.',
           },
           align: {
             type: "'start' | 'center'",

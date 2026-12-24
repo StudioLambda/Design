@@ -23,9 +23,13 @@ export function IndicatorPage() {
       <Example name="IndicatorPlacement" title="Corners">
         The start and the end follow the direction of the text.
       </Example>
+      <Example name="IndicatorShapes" title="On any shape">
+        The mark follows the corner of the element, however round it is, and sits a little more
+        outside than inside, so that it leaves the element readable.
+      </Example>
       <Example name="IndicatorText" title="On text">
-        Around plain text, such as the label of a tab, the mark sits after the last letter. For a
-        number that takes its own place in the line, use Badge.
+        Around the text of a tab, a button or a link of a Header, the mark goes on the corner of the
+        whole of it, not of the text. For a number that does not ask for attention, use Badge.
       </Example>
       <PropList<IndicatorProps, 'span'>
         element="span"

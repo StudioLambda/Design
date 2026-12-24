@@ -16,9 +16,17 @@ export function SliderPage() {
       <Example name="SliderFormat" title="Units">
         Pass the options of Intl.NumberFormat to write the number as money, a percentage or a unit.
       </Example>
+      <Example name="SliderSize" title="Sizes">
+        Use <code>small</code> in a dense list. On a touch screen its track keeps its height.
+      </Example>
       <PropList<SliderProps, 'input'>
         element="input"
         items={{
+          size: {
+            type: "'small' | 'medium' | 'large'",
+            initial: "'medium'",
+            text: 'How large the thumb, the track and the number are.',
+          },
           value: {
             type: 'number | readonly [number, number]',
             initial: 'none',

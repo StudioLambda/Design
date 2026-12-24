@@ -33,7 +33,7 @@ export const navigation: Group = {
       title: 'Sidebar',
       path: '/components/sidebar/',
       summary: 'The navigation of an app, at the side.',
-      environment: 'server',
+      environment: 'client',
       preview: 'SidebarPreview',
       span: 4,
       height: 182,
