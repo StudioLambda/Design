@@ -5,8 +5,34 @@
 
   /* The text that leaves and the one that enters share one place. */
   .face {
+    --_travel: 70%;
+
     grid-area: 1 / 1;
     text-align: center;
     white-space: pre;
+    transition:
+      opacity var(--λ-motion-glide),
+      translate var(--λ-motion-glide);
+
+    /* Up when the number rises, and down when it falls. */
+    &[data-entering] {
+      @starting-style {
+        opacity: 0;
+        translate: 0 calc(var(--_direction) * var(--_travel));
+      }
+    }
+
+    /* It leaves faster than it comes. */
+    &[data-leaving] {
+      opacity: 0;
+      translate: 0 calc(var(--_direction) * -1 * var(--_travel));
+      transition-duration: 120ms;
+      transition-timing-function: ease-out;
+    }
+
+    /* Only fades. */
+    @media (prefers-reduced-motion: reduce) {
+      --_travel: 0%;
+    }
   }
 }

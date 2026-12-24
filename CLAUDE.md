@@ -40,8 +40,8 @@ When a decision changes a rule, update the skill in the same change.
 packages/
   design/src/
     components/     Button.tsx, Button.module.css, Button.test.tsx, side by side
-    hooks/          useControlled.ts, useFormReset.ts, useListbox.ts
-    springs.ts      the spring for `motion`, and other plain helpers beside it
+    hooks/          useControlled.ts, useFormReset.ts, usePresence.ts
+    springs.ts      the spring for scripts and `motion`, and other plain helpers beside it
     responsive.ts   props with a value for each width, with components/Responsive.module.css
     styles/         tokens.css, base.css
     index.ts        the only barrel
@@ -97,9 +97,10 @@ These choices have reasons that the config files do not show:
 - **React `^19.3.0` is the peer range.** `browser` and `<ViewTransition>` arrived in 19.3.
 - **The build keeps one file per module** (`unbundle`), ESM only. `'use client'` applies to a
   file, so bundling would merge server and client components.
-- **CSS ships as one file**, `@studiolambda/design/styles.css`, which apps import once
-  (`css.splitting: false`). `@tsdown/css` is experimental, so compare the order of the rules in the built file
-  when upgrading it.
+- **CSS ships twice**: `styles.css` has everything, and `styles/Button.css` has what one component needs.
+  `packages/design/stylesheets.ts` writes both after the build. Scripts never import CSS, because Node cannot
+  load it on the server. `@tsdown/css` is experimental, so compare the order of the rules in the built file when
+  upgrading it.
 - **`css.target` is `false`**, and `cssTarget` is `esnext` in the site. The default rewrites `light-dark()`
   into helper variables, which breaks themes set through `color-scheme`.
 - **`sideEffects` is `["**/*.css"]`**, so bundlers drop unused components and keep the styles.
@@ -122,13 +123,13 @@ These choices have reasons that the config files do not show:
 
 ## Decisions
 
-| Question  | Choice           | Why                                                                                         |
-| --------- | ---------------- | ------------------------------------------------------------------------------------------- |
-| Styling   | CSS Modules      | `@scope` limits where a selector matches, but class names stay global and can still collide |
-| Behaviour | Native platform  | We own the keyboard and focus work                                                          |
-| Motion    | CSS, then motion | `motion` is for what CSS cannot do, such as a sliding highlight. erik.cat uses it too       |
-| Tests     | happy-dom only   | Speed. Real focus, dialogs and animation are checked by hand in the site                    |
-| Fonts     | None shipped     | Apps set `--λ-font-sans`                                                                    |
+| Question  | Choice           | Why                                                                                          |
+| --------- | ---------------- | -------------------------------------------------------------------------------------------- |
+| Styling   | CSS Modules      | `@scope` limits where a selector matches, but class names stay global and can still collide  |
+| Behaviour | Native platform  | We own the keyboard and focus work                                                           |
+| Motion    | CSS, then motion | `motion` weighs over 60 KB, so it is only for drags and lists that make room, such as toasts |
+| Tests     | happy-dom only   | Speed. Real focus, dialogs and animation are checked by hand in the site                     |
+| Fonts     | None shipped     | Apps set `--λ-font-sans`                                                                     |
 
 ## Git and releases
 

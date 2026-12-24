@@ -113,4 +113,4 @@ The tokens are in `rem`, so text follows the reader's font size setting. Heading
 | `--λ-motion-glide` | Moving highlight     | `500ms linear(…)`                        |
 
 The site runs the last one as a spring, stiffness 260 and damping 30, with the `motion` package. The
-`linear()` values sample that same spring, for CSS. Code that uses `motion` takes it from `design:springs`.
+`linear()` values sample that same spring, for CSS. Scripts take it from `design:springs`.

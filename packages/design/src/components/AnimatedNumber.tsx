@@ -1,10 +1,6 @@
-'use client'
-
 import { type ComponentProps } from 'react'
-import { MotionConfig } from 'motion/react'
 import { RollingText } from 'design:components/RollingText'
 import { joinClassNames } from 'design:joinClassNames'
-import { glide } from 'design:springs'
 import styles from './AnimatedNumber.module.css'
 
 /**
@@ -67,16 +63,14 @@ export function AnimatedNumber({
   const characters = Array.from(text)
 
   return (
-    <MotionConfig transition={glide} reducedMotion="user">
-      <span className={joinClassNames(styles.root, className)} {...props}>
-        <span className={styles.label}>{text}</span>
-        <span className={styles.digits} aria-hidden="true">
-          {/* Counted from the end, so that the units stay the units when there is one digit more. */}
-          {characters.map((character, index) => (
-            <RollingText key={characters.length - index} value={value} text={character} />
-          ))}
-        </span>
+    <span className={joinClassNames(styles.root, className)} {...props}>
+      <span className={styles.label}>{text}</span>
+      <span className={styles.digits} aria-hidden="true">
+        {/* Counted from the end, so that the units stay the units when there is one digit more. */}
+        {characters.map((character, index) => (
+          <RollingText key={characters.length - index} value={value} text={character} />
+        ))}
       </span>
-    </MotionConfig>
+    </span>
   )
 }

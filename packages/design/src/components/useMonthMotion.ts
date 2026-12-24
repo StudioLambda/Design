@@ -1,8 +1,7 @@
 'use client'
 
 import { useLayoutEffect, useRef, type RefObject } from 'react'
-import { animate } from 'motion/react'
-import { glide } from 'design:springs'
+import { glideTiming } from 'design:springs'
 
 /**
  * How far the days move as a month comes in, in pixels.
@@ -29,7 +28,7 @@ export function useMonthMotion(grid: RefObject<HTMLTableElement | null>, month: 
       const isLater = month > previousMonth.current
 
       if (days === undefined || month === previousMonth.current) {
-        return undefined
+        return
       }
 
       previousMonth.current = month
@@ -38,12 +37,7 @@ export function useMonthMotion(grid: RefObject<HTMLTableElement | null>, month: 
       const isReversed = getComputedStyle(days).direction === 'rtl'
       const offset = isReduced ? 0 : isLater === isReversed ? -distance : distance
 
-      // Motion starts on the next frame, which would show the days in place first.
-      days.style.setProperty('opacity', '0')
-
-      const animation = animate(days, { opacity: [0, 1], x: [offset, 0] }, glide)
-
-      return () => animation.stop()
+      days.animate({ opacity: [0, 1], translate: [`${offset}px`, '0px'] }, glideTiming)
     },
     [grid, month]
   )

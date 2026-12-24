@@ -1,11 +1,10 @@
 'use client'
 
-import { AnimatePresence, motion, MotionConfig } from 'motion/react'
-import { type ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Button } from 'design:components/Button'
 import { Icon } from 'design:components/Icon'
 import { useTable } from 'design:components/TableContext'
-import { glide } from 'design:springs'
+import { usePresence } from 'design:hooks/usePresence'
 import styles from './TableBar.module.css'
 
 /**
@@ -64,35 +63,36 @@ export function TableBar({
 }: TableBarProps) {
   const { selection, isActing, clear } = useTable('TableBar')
 
+  const [lastCount, setLastCount] = useState(selection.length)
+  const { phase, onTransitionEnd } = usePresence(selection.length > 0)
+
+  // On its way out it says what it said last.
+  if (selection.length > 0 && selection.length !== lastCount) {
+    setLastCount(selection.length)
+  }
+
+  if (phase === 'gone') {
+    return null
+  }
+
   return (
-    <MotionConfig reducedMotion="user" transition={glide}>
-      <AnimatePresence initial={false}>
-        {selection.length > 0 && (
-          <motion.div
-            className={styles.root}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.15 }}>
-            <motion.span
-              className={styles.count}
-              role="status"
-              initial={{ y: 6 }}
-              animate={{ y: 0 }}>
-              {`${selectedLabel}: ${selection.length}`}
-            </motion.span>
-            <motion.span className={styles.actions} initial={{ y: 6 }} animate={{ y: 0 }}>
-              {children}
-              <Button
-                label={clearLabel}
-                icon={<Icon path="m4.5 4.5 9 9m0-9-9 9" />}
-                disabled={isActing}
-                onClick={clear}
-              />
-            </motion.span>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </MotionConfig>
+    <div
+      className={styles.root}
+      data-phase={phase}
+      inert={phase === 'leaving'}
+      onTransitionEnd={onTransitionEnd}>
+      <span className={styles.count} role="status">
+        {`${selectedLabel}: ${lastCount}`}
+      </span>
+      <span className={styles.actions}>
+        {children}
+        <Button
+          label={clearLabel}
+          icon={<Icon path="m4.5 4.5 9 9m0-9-9 9" />}
+          disabled={isActing}
+          onClick={clear}
+        />
+      </span>
+    </div>
   )
 }

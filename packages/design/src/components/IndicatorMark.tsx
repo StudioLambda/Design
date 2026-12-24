@@ -1,15 +1,8 @@
 'use client'
 
-import { type ReactNode } from 'react'
-import {
-  AnimatePresence,
-  motion,
-  MotionConfig,
-  PresenceContext,
-  useReducedMotion,
-} from 'motion/react'
+import { useState, type ReactNode } from 'react'
 import { RollingText } from 'design:components/RollingText'
-import { glide } from 'design:springs'
+import { usePresence } from 'design:hooks/usePresence'
 import styles from './IndicatorMark.module.css'
 
 /**
@@ -22,11 +15,6 @@ const sizes = [
   { width: '1.5rem', height: '1.125rem' },
   { width: '1.9375rem', height: '1.125rem' },
 ]
-
-/**
- * How the mark leaves: faster than it comes.
- */
-const leave = { duration: 0.12 }
 
 /**
  * Props for the IndicatorMark component.
@@ -60,39 +48,44 @@ export interface IndicatorMarkProps {
  * const view = <IndicatorMark isShown={count > 0} count={count} />
  */
 export function IndicatorMark({ isShown, count, icon }: IndicatorMarkProps) {
+  const hasIcon = Boolean(icon)
+
   return (
-    <MotionConfig transition={glide} reducedMotion="user">
-      {/* What leaves keeps its last count, since AnimatePresence holds the old element. */}
-      <AnimatePresence initial={false}>
-        {isShown && <Mark key={icon ? 'icon' : 'count'} count={count} icon={icon} />}
-      </AnimatePresence>
-    </MotionConfig>
+    <>
+      <Mark isShown={isShown && hasIcon} count={count} icon={icon} />
+      <Mark isShown={isShown && !hasIcon} count={count} />
+    </>
   )
 }
 
 /**
- * Renders the dot or the pill, which resizes to fit its text.
+ * Renders the dot or the pill, which resizes to fit its text. It stays
+ * until it is gone, with what it showed last.
  */
-function Mark({ count, icon }: Omit<IndicatorMarkProps, 'isShown'>) {
-  const value = Number(count)
-  const text = count === true ? '' : value > 99 ? '+99' : String(value)
-  const isStill = useReducedMotion()
-  // A count is a whole number, so its text has at most three characters.
-  const size = icon ? undefined : sizes[text.length]
-  // Reduced motion makes a scale jump to its end, so a mark that shrinks would not fade.
-  const hidden = isStill ? { opacity: 0 } : { opacity: 0, scale: 0 }
+function Mark({ isShown, count, icon }: IndicatorMarkProps) {
+  const [last, setLast] = useState({ count, icon })
+  const { phase, onTransitionEnd } = usePresence(isShown)
+
+  if (isShown && (count !== last.count || icon !== last.icon)) {
+    setLast({ count, icon })
+  }
+
+  if (phase === 'gone') {
+    return null
+  }
+
+  const value = Number(last.count)
+  const text = last.count === true ? '' : value > 99 ? '+99' : String(value)
 
   return (
-    <motion.span
+    <span
       className={styles.root}
-      data-icon={icon ? true : undefined}
-      initial={{ ...size, ...hidden }}
-      animate={{ ...size, opacity: 1, scale: 1 }}
-      exit={{ ...hidden, transition: leave }}>
-      {/* The AnimatePresence around the mark also stops what mounts later inside it from coming in. */}
-      <PresenceContext value={null}>
-        {icon || <RollingText value={value} text={text} />}
-      </PresenceContext>
-    </motion.span>
+      data-icon={last.icon ? true : undefined}
+      data-phase={phase}
+      // A count is a whole number, so its text has at most three characters.
+      style={last.icon ? undefined : sizes[text.length]}
+      onTransitionEnd={onTransitionEnd}>
+      {last.icon || <RollingText value={value} text={text} />}
+    </span>
   )
 }

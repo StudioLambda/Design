@@ -12,6 +12,30 @@
     border-radius: var(--λ-radius-panel) var(--λ-radius-panel) 0 0;
     background: var(--λ-color-panel);
     font-size: var(--λ-text-small);
+    transition: opacity 150ms ease-out;
+
+    &[data-phase='shown'] {
+      @starting-style {
+        opacity: 0;
+      }
+    }
+
+    &[data-phase='leaving'] {
+      opacity: 0;
+    }
+  }
+
+  .count,
+  .actions {
+    @media (prefers-reduced-motion: no-preference) {
+      transition: translate var(--λ-motion-glide);
+
+      [data-phase='shown'] > & {
+        @starting-style {
+          translate: 0 6px;
+        }
+      }
+    }
   }
 
   .count {

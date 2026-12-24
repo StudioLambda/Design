@@ -125,13 +125,19 @@ React adds, removes or moves elements.
   `::view-transition-new(.rise)`.
 - React does not honour reduced motion. The stylesheet does: see the `css-styling` skill.
 
-Use `motion/react` only for what those two cannot do: a highlight that slides between items
-(`layoutId`), an element that changes size as its content changes, a drag, or a spring that can be
-interrupted. It makes the file a client component, so keep that part small.
+`usePresence` keeps something rendered until its fade out has ended.
+
+When the start or the end has to be measured, use `element.animate` in a layout effect, with
+`glideTiming` or `toGlide` from `design:springs`. `Highlight.tsx` and `usePanelMotion.ts` have the
+pattern. Such an animation starts from where the element is when it is interrupted, and checks for
+reduced motion itself.
+
+`motion/react` adds over 60 KB to a page, so use it only for a drag, or for a list whose items make
+room as others come and go: Toaster, TagInput and FileUpload. Nothing that a page usually has, such as
+the header, may import it.
 
 - Take the spring from `design:springs`.
 - Wrap it in `<MotionConfig reducedMotion="user">`, which keeps fades and stops movement.
-- Build each `layoutId` from `useId()`, so that two copies on a page do not trade highlights.
 
 ## Effects
 

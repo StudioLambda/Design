@@ -1,9 +1,8 @@
 'use client'
 
 import { useLayoutEffect, useRef, useState } from 'react'
-import { animate } from 'motion/react'
 import { toTabsId } from 'design:components/useTabs'
-import { glide } from 'design:springs'
+import { glideTiming } from 'design:springs'
 
 /**
  * How far a panel moves as it comes and goes, in pixels.
@@ -60,25 +59,23 @@ export function usePanelMotion(id: string, shownValue: string) {
       const isReduced = matchMedia('(prefers-reduced-motion: reduce)').matches
       const offset = isReduced ? 0 : distance * getDirection(id, leavingValue, shownValue)
       const animations = [
-        animate(leaving, { opacity: 0, x: -offset }, { ...glide, opacity: { duration: 0.15 } }),
+        leaving.animate({ opacity: 0 }, { duration: 150, easing: 'ease-out', fill: 'forwards' }),
+        leaving.animate({ translate: `${-offset}px` }, { ...glideTiming, fill: 'forwards' }),
       ]
 
       if (entering !== null) {
         // Coming back before it was gone, it turns around from where it is.
         const isReturning = interruptedValue.current === shownValue
+        const { opacity, translate } = getComputedStyle(entering)
+        const start = isReturning
+          ? { opacity, translate }
+          : { opacity: 0, translate: `${offset}px` }
 
-        if (!isReturning) {
-          // Motion starts on the next frame, which would show the panel in place first.
-          entering.style.opacity = '0'
-        }
+        // What an interrupted change left would show again at the end.
+        entering.style.opacity = ''
+        entering.style.translate = ''
 
-        animations.push(
-          animate(
-            entering,
-            isReturning ? { opacity: 1, x: 0 } : { opacity: [0, 1], x: [offset, 0] },
-            glide
-          )
-        )
+        animations.push(entering.animate([start, { opacity: 1, translate: '0px' }], glideTiming))
 
         // A change that was interrupted leaves a height behind, so the old one is read first.
         const from = leaving.offsetHeight
@@ -89,39 +86,40 @@ export function usePanelMotion(id: string, shownValue: string) {
         const to = entering.offsetHeight
 
         if (!isReduced && from !== to) {
-          entering.style.height = `${from}px`
-
-          animations.push(
-            animate(from, to, {
-              ...glide,
-              onUpdate: (height) => (entering.style.height = `${height}px`),
-            })
-          )
+          animations.push(entering.animate({ height: [`${from}px`, `${to}px`] }, glideTiming))
         }
       }
 
       interruptedValue.current = undefined
 
-      let isStopped = false
+      let isDone = false
 
-      void Promise.all(animations).then(function () {
-        if (isStopped) {
-          return
-        }
-
-        // From here on the content sets the height again.
-        entering?.style.removeProperty('height')
-        isStopped = true
-        setLeavingValue(undefined)
+      void Promise.allSettled(animations.map(({ finished }) => finished)).then(function () {
+        isDone = true
+        setLeavingValue((current) => (current === leavingValue ? undefined : current))
       })
 
       return function () {
-        if (!isStopped) {
+        const panels = [entering, leaving].filter((panel) => panel !== null)
+
+        if (!isDone) {
           interruptedValue.current = leavingValue
         }
 
-        isStopped = true
-        animations.forEach((animation) => animation.stop())
+        // An interrupted panel stays where it is, and the next change goes on from there.
+        // Otherwise the content sets the height again.
+        for (const panel of panels) {
+          const { opacity, translate, height } = getComputedStyle(panel)
+
+          Object.assign(
+            panel.style,
+            isDone || panel.hidden
+              ? { opacity: '', translate: '', height: '' }
+              : { opacity, translate, height }
+          )
+        }
+
+        animations.forEach((animation) => animation.cancel())
       }
     },
     [id, shownValue, leavingValue]

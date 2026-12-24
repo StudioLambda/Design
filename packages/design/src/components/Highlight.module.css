@@ -7,7 +7,7 @@
     /* Shows only in forced colors, where the fill disappears. */
     border: 1px solid transparent;
     background: var(--_highlight, var(--λ-color-thumb));
-    /* Not `transform`, which belongs to motion. */
+    /* Not `translate`, which Highlight.tsx animates. */
     transition: scale var(--λ-motion-glide);
 
     /* Held, it gives way a little. */
