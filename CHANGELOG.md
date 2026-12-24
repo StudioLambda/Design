@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.3.0] - 2026-12-24
+
+### 🚀 Features
+
+- Add Chart, CheckList and Cover
+- Add three sizes, a shared hover fill and more space between things
 ## [1.2.2] - 2026-12-24
 
 ### 🐛 Bug fixes
