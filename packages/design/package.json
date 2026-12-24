@@ -1,6 +1,6 @@
 {
   "name": "@studiolambda/design",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "A server-first React design system in plain CSS, with motion as its only dependency",
   "keywords": [
     "components",

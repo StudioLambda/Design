@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.2.1] - 2026-12-24
+
+### 🐛 Bug fixes
+
+- Fade out the last view of a Header that a router moves
 ## [1.2.0] - 2026-12-24
 
 ### 🚀 Features
