@@ -22,9 +22,14 @@
     min-width: 0;
 
     [data-variant='rows'] > & {
+      @container (width >= 22rem) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+        align-items: baseline;
+        column-gap: var(--λ-space-medium);
+      }
+
       @container (width >= 32rem) {
         grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-        align-items: baseline;
         column-gap: var(--λ-space-large);
       }
     }

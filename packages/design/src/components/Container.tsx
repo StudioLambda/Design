@@ -18,7 +18,7 @@ export interface ContainerProps extends ComponentProps<'div'> {
    * @example
    * const view = <Container as="main">Writing</Container>
    */
-  readonly as?: 'div' | 'main' | 'section' | 'header' | 'footer'
+  readonly as?: 'div' | 'main' | 'section' | 'article' | 'aside' | 'header' | 'footer'
 
   /**
    * The most room the content takes: `reading` for a column of text,

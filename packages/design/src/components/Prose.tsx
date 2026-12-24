@@ -3,14 +3,24 @@ import { joinClassNames } from 'design:joinClassNames'
 import styles from './Prose.module.css'
 
 /**
- * Props for the Prose component, the native `div` attributes, including
- * `ref`.
+ * Props for the Prose component, extending the native `div` attributes,
+ * including `ref`.
  *
  * @example
  * const props: ProseProps = { children: <p>Written in Markdown.</p> }
  * const view = <Prose {...props} />
  */
-export interface ProseProps extends ComponentProps<'div'> {}
+export interface ProseProps extends ComponentProps<'div'> {
+  /**
+   * Use `large` for an article that people sit down to read. Its text is
+   * a little larger, with more room between lines and paragraphs. Defaults
+   * to `medium`.
+   *
+   * @example
+   * const view = <Prose size="large" dangerouslySetInnerHTML={{ __html: post.html }} />
+   */
+  readonly size?: 'medium' | 'large'
+}
 
 /**
  * Gives plain HTML the look of the library: what comes from Markdown or
@@ -22,7 +32,8 @@ export interface ProseProps extends ComponentProps<'div'> {}
  * size. It cleans nothing: HTML that others wrote has to be sanitized
  * before it goes in `dangerouslySetInnerHTML`.
  *
- * @param props - Native `div` attributes, with the HTML as children.
+ * @param props - Native `div` attributes, with the HTML as children, and the
+ * size.
  *
  * @example
  * const view = (
@@ -31,6 +42,6 @@ export interface ProseProps extends ComponentProps<'div'> {}
  *   </Container>
  * )
  */
-export function Prose({ className, ...props }: ProseProps) {
-  return <div className={joinClassNames(styles.root, className)} {...props} />
+export function Prose({ size = 'medium', className, ...props }: ProseProps) {
+  return <div className={joinClassNames(styles.root, className)} data-size={size} {...props} />
 }

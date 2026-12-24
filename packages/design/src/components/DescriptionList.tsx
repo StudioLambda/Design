@@ -28,7 +28,7 @@ export interface DescriptionListProps extends ComponentProps<'dl'> {
 
 /**
  * Renders terms and their values. In rows, each value is beside its term
- * when the list is at least 32rem wide, and below it when it is not. The
+ * when the list is at least 22rem wide, and below it when it is not. The
  * list fills its parent.
  *
  * @param props - Native `<dl>` attributes and the variant.

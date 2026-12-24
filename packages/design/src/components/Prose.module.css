@@ -3,11 +3,23 @@
  */
 @layer λ.components {
   .root {
+    /* Around text, and around what interrupts it, such as code. */
+    --_space: var(--λ-space-medium);
+    --_break: var(--λ-space-medium);
+
     min-width: 0;
     color: var(--λ-color-ink);
     font-size: var(--λ-text-body);
     line-height: 1.5;
     overflow-wrap: break-word;
+
+    &[data-size='large'] {
+      --_space: 1.3em;
+      --_break: 2em;
+
+      font-size: 1.125rem;
+      line-height: 1.68;
+    }
   }
 
   :where(.root) {
@@ -17,7 +29,13 @@
     }
 
     > * + * {
-      margin-block-start: var(--λ-space-medium);
+      margin-block-start: var(--_space);
+    }
+
+    /* A highlighter can put its code in another element. */
+    > * + :is(pre, table, figure, :has(> pre)),
+    > :is(pre, table, figure, :has(> pre)) + * {
+      margin-block-start: var(--_break);
     }
 
     h1,
@@ -112,9 +130,11 @@
 
     blockquote {
       margin-inline: 0;
-      padding-inline-start: 20px;
-      border-inline-start: 2px solid var(--λ-color-thumb);
-      color: var(--λ-color-soft);
+      padding: 20px var(--λ-space-large);
+      /* Shows only in forced colors, where the fill disappears. */
+      border: 1px solid transparent;
+      border-radius: var(--λ-radius-control);
+      background: var(--λ-color-fill);
 
       > * {
         margin-block: 0;
@@ -171,12 +191,19 @@
       font-size: var(--λ-text-small);
     }
 
+    /* Wide enough to read. The table scrolls before its words break apart. */
     th,
     td {
+      min-width: 8em;
       padding: 11px 12px;
       border-block-end: 1px solid var(--λ-color-thumb);
       text-align: start;
       vertical-align: baseline;
+    }
+
+    /* The last column is often the one that explains. */
+    :is(th, td):nth-child(n + 3):last-child {
+      min-width: 16em;
     }
 
     th {
