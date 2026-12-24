@@ -444,6 +444,12 @@ function isShown(dialog: HTMLDialogElement | null) {
 function open(dialog: HTMLDialogElement, frame: HTMLElement, link: Element) {
   // It is still open when another picture opens before the last one is back.
   if (!dialog.open) {
+    // Or the dialog gives the focus back to the link that opened it, and a Carousel around that
+    // one would follow. The focus goes to the last picture instead.
+    if (document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur()
+    }
+
     dialog.showModal()
   }
 
