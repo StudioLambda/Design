@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.2.2] - 2026-12-24
+
+### 🐛 Bug fixes
+
+- Centre the mark of Indicator on the edge of its element
 ## [1.2.1] - 2026-12-24
 
 ### 🐛 Bug fixes
