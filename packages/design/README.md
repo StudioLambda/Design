@@ -8,7 +8,8 @@ Components for anything from a landing page to a full application, in black, whi
   need it.
 - **Plain CSS.** One stylesheet in cascade layers, so your own styles always win.
 - **Native platform.** Dialogs, popovers and forms are the ones of the browser.
-- **One runtime dependency**, [`motion`](https://motion.dev).
+- **One runtime dependency**, [`motion`](https://motion.dev), and only Toaster, TagInput and
+  FileUpload load it.
 
 ## Installation
 
@@ -50,6 +51,19 @@ export function Subscribe() {
 
 The button shows a spinner and ignores further presses until the promise settles. So does every other
 component that takes an `action`.
+
+## Fewer styles
+
+`styles.css` has the styles of every component, about 16 KB compressed. For a site that uses a few of
+them, import one file for each in its place, from a stylesheet of your own:
+
+```css
+@import '@studiolambda/design/styles/Button.css';
+@import '@studiolambda/design/styles/Dialog.css';
+```
+
+Each file also brings the tokens and what the component is made of, and your bundler keeps one copy
+of what they share.
 
 ## Theme
 

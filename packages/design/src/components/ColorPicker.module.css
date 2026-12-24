@@ -106,7 +106,8 @@
     }
   }
 
-  .hue {
+  /* Stronger than what RangeInput has, whichever comes first. */
+  .hue[class] {
     --_own-track: linear-gradient(
       to right,
       #f00,

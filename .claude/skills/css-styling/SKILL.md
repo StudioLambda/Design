@@ -34,6 +34,8 @@ Each component has a CSS Module: `Button.module.css` beside `Button.tsx`.
 - **Wrap everything in `@layer λ.components`.** The order is `λ.tokens, λ.base,
   λ.components`. An app's own unlayered CSS then always wins, so `!important` is never needed.
 - **Name classes by role**: `.root` for the outer element, then `.label`, `.icon`, `.panel`.
+- **Win over another component with a stronger selector**, such as `.root > .title` or `.root[class]`,
+  and never by coming later: an app that imports a few components gets their styles in any order.
 - **Style state through attributes**: `[data-variant='solid']`, `[aria-current]`, `[aria-busy='true']`,
   `:disabled`. The accessible state and the visible state are then the same thing.
 - **Nest one level**, for states and media queries of the same element.

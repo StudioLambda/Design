@@ -40,6 +40,10 @@
     "./styles.css": {
       "types": "./styles.d.ts",
       "default": "./dist/styles.css"
+    },
+    "./styles/*.css": {
+      "types": "./styles.d.ts",
+      "default": "./dist/styles/*.css"
     }
   },
   "publishConfig": {
