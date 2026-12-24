@@ -14,6 +14,15 @@ import styles from './Progress.module.css'
  */
 export interface ProgressProps extends Omit<ComponentProps<'span'>, 'children'> {
   /**
+   * How thick the bar is: 4px, 6px or 10px. A ring is as large as the text
+   * around it, so it changes nothing there. Defaults to `medium`.
+   *
+   * @example
+   * const view = <Progress size="large" label="Beds taken" value={0.8} />
+   */
+  readonly size?: 'small' | 'medium' | 'large'
+
+  /**
    * What is under way, for screen readers. It is not shown.
    *
    * @example
@@ -57,6 +66,7 @@ export function Progress({
   label,
   value,
   variant = 'bar',
+  size = 'medium',
   className,
   style,
   ...props
@@ -64,6 +74,7 @@ export function Progress({
   return (
     <span
       role="progressbar"
+      data-size={size}
       aria-label={label}
       aria-valuenow={value === undefined ? undefined : Math.round(value * 100)}
       className={joinClassNames(styles[variant], className)}

@@ -13,12 +13,25 @@ import styles from './Trend.module.css'
  */
 export interface TrendProps extends ComponentProps<'span'> {
   /**
-   * Which way the number went. It says nothing about whether that is good.
+   * Which way the number went. It also picks the color, unless there is a
+   * `tone`.
    *
    * @example
    * const view = <Trend direction="down">3%</Trend>
    */
   readonly direction: 'up' | 'down'
+
+  /**
+   * Its color: green for `success`, amber for `warning` and red for
+   * `danger`. With `ink` it has none, and is as the text around it, and
+   * `soft` is fainter. Set it when up is not good, as with costs, or when it
+   * is neither. For any other color use `style`. Defaults to `success` when
+   * it goes up and `danger` when it goes down.
+   *
+   * @example
+   * const view = <Trend direction="down" tone="success">3%</Trend>
+   */
+  readonly tone?: 'success' | 'warning' | 'danger' | 'ink' | 'soft'
 
   /**
    * The direction in words, for screen readers. Defaults to `Up` or
@@ -40,7 +53,8 @@ export interface TrendProps extends ComponentProps<'span'> {
 }
 
 /**
- * Renders how a number changed, with an arrow. It is text, so it goes
+ * Renders how a number changed, with an arrow, in green when it went up and
+ * in red when it went down. It is text, so it goes
  * after the number in a DescriptionItem, or in the cell of a table.
  *
  * @param props - Native span attributes and the direction.
@@ -50,6 +64,7 @@ export interface TrendProps extends ComponentProps<'span'> {
  */
 export function Trend({
   direction,
+  tone = direction === 'up' ? 'success' : 'danger',
   directionLabel = direction === 'up' ? 'Up' : 'Down',
   iconPosition = 'end',
   className,
@@ -67,7 +82,7 @@ export function Trend({
   )
 
   return (
-    <span className={joinClassNames(styles.root, className)} {...props}>
+    <span className={joinClassNames(styles.root, className)} data-tone={tone} {...props}>
       {iconPosition === 'start' && <>{arrow} </>}
       {children}
       {iconPosition === 'end' && <> {arrow}</>}

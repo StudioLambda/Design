@@ -148,6 +148,16 @@ export interface TableDataProps {
  */
 export interface TableProps extends ComponentProps<'div'>, TableDataProps {
   /**
+   * How much room its rows have, and how large their text is. Use `small`
+   * for many rows to compare, with small buttons and badges in them. Defaults
+   * to `medium`.
+   *
+   * @example
+   * const view = <Table size="small" caption="Files">{rows}</Table>
+   */
+  readonly size?: 'small' | 'medium' | 'large'
+
+  /**
    * What the table shows. It is the visible caption, and it also names
    * the area that scrolls.
    *
@@ -247,6 +257,7 @@ export interface TableProps extends ComponentProps<'div'>, TableDataProps {
  * )
  */
 export function Table({
+  size = 'medium',
   caption,
   bar,
   rows,
@@ -263,7 +274,7 @@ export function Table({
   const captionId = useId()
 
   const table = (
-    <div className={joinClassNames(styles.root, className)} {...props}>
+    <div className={joinClassNames(styles.root, className)} data-size={size} {...props}>
       <div
         role="region"
         aria-labelledby={captionId}

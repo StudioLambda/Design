@@ -10,7 +10,7 @@
   .input {
     /* The whole box when there is one, and what the date needs when there are two. */
     flex: 1 1 auto;
-    height: 42px;
+    height: calc(var(--_control) - 2px);
     /* Safari on iOS draws a date input as a button otherwise. */
     appearance: none;
 

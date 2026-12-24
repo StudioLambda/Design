@@ -11,7 +11,7 @@
 
     &[data-surface='panel'] {
       background: var(--λ-color-panel);
-      box-shadow: var(--λ-shadow-raise);
+      box-shadow: var(--λ-shadow-panel);
     }
 
     &[data-surface='fill'] {

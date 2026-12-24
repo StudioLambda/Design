@@ -1,20 +1,34 @@
 @layer λ.components {
   .control {
+    --_thumb: 16px;
     --_width: 40px;
     --_height: 24px;
     --_radius: var(--λ-radius-control);
     /* One column as wide as the control, which the margins below measure. */
     --_justify: stretch;
 
+    [data-size='small'] > & {
+      --_thumb: 12px;
+      --_width: 32px;
+      --_height: 20px;
+    }
+
+    [data-size='large'] > & {
+      --_thumb: 20px;
+      --_width: 48px;
+      --_height: 28px;
+      --_radius: var(--λ-radius-panel);
+    }
+
     &::before {
       content: '';
       /* Held, it stretches towards where it will go. */
-      width: calc(16px + var(--_held) * 6px);
+      width: calc(var(--_thumb) + var(--_held) * 6px);
       /* Even, as the height of the control is, so it is centered on whole pixels. */
-      height: 16px;
+      height: var(--_thumb);
       /* A margin and not a translation, so that it follows the direction of the text. */
-      margin-inline-start: calc(50% - 16px);
-      border-radius: 8px;
+      margin-inline-start: calc(50% - var(--_thumb));
+      border-radius: calc(var(--_thumb) / 2);
       background: var(--λ-color-soft);
       transition:
         width var(--λ-motion-glide),
@@ -47,7 +61,7 @@
     }
 
     &::after {
-      margin-inline-start: calc(50% - 13px);
+      margin-inline-start: calc(50% - var(--_thumb) / 2 - 5px);
       transition: margin-inline-start var(--λ-motion-glide);
     }
 
@@ -55,7 +69,7 @@
       --_ring: var(--λ-color-ink);
 
       &::after {
-        margin-inline-start: calc(50% + 3px);
+        margin-inline-start: calc(50% + var(--_thumb) / 2 - 5px);
       }
     }
   }
@@ -69,5 +83,14 @@
     color: var(--λ-color-soft);
     font-size: var(--λ-text-small);
     line-height: 1.5;
+
+    &[data-size='small'] {
+      padding-inline-start: 42px;
+      font-size: var(--λ-text-caption);
+    }
+
+    &[data-size='large'] {
+      padding-inline-start: 58px;
+    }
   }
 }

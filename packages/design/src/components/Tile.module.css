@@ -17,7 +17,7 @@
     align-items: center;
     justify-items: center;
     min-height: 240px;
-    padding: 40px var(--λ-space-large);
+    padding: 40px 24px;
     /* Shows only in forced colors, where the fill disappears. */
     border: 1px solid transparent;
     border-radius: var(--λ-radius-surface);

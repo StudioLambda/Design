@@ -23,6 +23,16 @@ export interface SelectProps extends Omit<
   'multiple' | 'size' | 'value' | 'defaultValue'
 > {
   /**
+   * How large it is: 32px high for `small`, such as a filter above a table,
+   * 44px for `medium` and 52px for `large`. On a touch screen a small one
+   * stays at 44px. Defaults to `medium`.
+   *
+   * @example
+   * const view = <Select size="small" aria-label="Hut">{options}</Select>
+   */
+  readonly size?: 'small' | 'medium' | 'large'
+
+  /**
    * The value of the chosen option, when the caller keeps it.
    *
    * @example
@@ -72,7 +82,7 @@ export interface SelectProps extends Omit<
  *   </Field>
  * )
  */
-export function Select({ action, className, style, ...props }: SelectProps) {
+export function Select({ size = 'medium', action, className, style, ...props }: SelectProps) {
   const field = use(FieldContext)
   const { value, change, isPending } = useSavedValue({
     value: props.value,
@@ -100,6 +110,7 @@ export function Select({ action, className, style, ...props }: SelectProps) {
     <span className={joinClassNames(styles.root, className)} style={style}>
       <select
         {...field?.control}
+        data-size={size}
         className={joinClassNames(controlStyles.root, styles.select)}
         {...props}
         {...(action === undefined ? {} : saved)}

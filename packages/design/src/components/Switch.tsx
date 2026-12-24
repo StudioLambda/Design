@@ -15,7 +15,16 @@ import styles from './Switch.module.css'
  * const props: SwitchProps = { name: 'digest', children: 'Weekly summary' }
  * const view = <Switch {...props} />
  */
-export interface SwitchProps extends Omit<SavedCheckProps, 'type' | 'role'> {
+export interface SwitchProps extends Omit<SavedCheckProps, 'type' | 'role' | 'size'> {
+  /**
+   * How large the switch and its label are. Use `small` in a dense list or a
+   * filter. On a touch screen its row stays at 44px. Defaults to `medium`.
+   *
+   * @example
+   * const view = <Switch size="small" name="texts">Send texts</Switch>
+   */
+  readonly size?: 'small' | 'medium' | 'large'
+
   /**
    * What the setting does, below the label. Screen readers read it after
    * the label.
@@ -44,7 +53,14 @@ export interface SwitchProps extends Omit<SavedCheckProps, 'type' | 'role'> {
  * @example
  * const view = <Switch checked={isPublic} action={savePublic}>Public profile</Switch>
  */
-export function Switch({ hint, className, style, children, ...props }: SwitchProps) {
+export function Switch({
+  size = 'medium',
+  hint,
+  className,
+  style,
+  children,
+  ...props
+}: SwitchProps) {
   const input = useSavedCheck(props)
   const field = use(FieldContext)
   const hintId = useId()
@@ -52,7 +68,7 @@ export function Switch({ hint, className, style, children, ...props }: SwitchPro
 
   return (
     <div className={className} style={style}>
-      <label className={choiceStyles.root}>
+      <label data-size={size} className={choiceStyles.root}>
         <input
           {...field?.control}
           aria-describedby={descriptions.filter(Boolean).join(' ') || undefined}
@@ -64,7 +80,7 @@ export function Switch({ hint, className, style, children, ...props }: SwitchPro
         {children !== undefined && <span className={choiceStyles.label}>{children}</span>}
       </label>
       {hint !== undefined && (
-        <span id={hintId} className={styles.hint}>
+        <span id={hintId} data-size={size} className={styles.hint}>
           {hint}
         </span>
       )}

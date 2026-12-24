@@ -24,6 +24,21 @@ export interface DescriptionListProps extends ComponentProps<'dl'> {
    * )
    */
   readonly variant?: 'rows' | 'stats'
+
+  /**
+   * How large it is. In `stats`, use `large` for the main numbers of a
+   * page, which have a faint line between them, `medium` for those inside a
+   * card, and `small` for those of a row or a narrow panel. In `rows` it sets
+   * the text and the space. Defaults to `medium`.
+   *
+   * @example
+   * const view = (
+   *   <DescriptionList variant="stats" size="large">
+   *     <DescriptionItem term="Visitors" description="940 today">12,480</DescriptionItem>
+   *   </DescriptionList>
+   * )
+   */
+  readonly size?: 'small' | 'medium' | 'large'
 }
 
 /**
@@ -31,7 +46,7 @@ export interface DescriptionListProps extends ComponentProps<'dl'> {
  * when the list is at least 22rem wide, and below it when it is not. The
  * list fills its parent.
  *
- * @param props - Native `<dl>` attributes and the variant.
+ * @param props - Native `<dl>` attributes, the variant and the size.
  *
  * @example
  * const view = (
@@ -41,6 +56,18 @@ export interface DescriptionListProps extends ComponentProps<'dl'> {
  *   </DescriptionList>
  * )
  */
-export function DescriptionList({ variant = 'rows', className, ...props }: DescriptionListProps) {
-  return <dl className={joinClassNames(styles.root, className)} data-variant={variant} {...props} />
+export function DescriptionList({
+  variant = 'rows',
+  size = 'medium',
+  className,
+  ...props
+}: DescriptionListProps) {
+  return (
+    <dl
+      className={joinClassNames(styles.root, className)}
+      data-variant={variant}
+      data-size={size}
+      {...props}
+    />
+  )
 }

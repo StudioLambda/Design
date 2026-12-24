@@ -9,6 +9,7 @@ import {
   type ComponentProps,
   type KeyboardEvent,
 } from 'react'
+import { HoverFill } from 'design:components/HoverFill'
 import { toTabsId, useTabs } from 'design:components/useTabs'
 import { joinClassNames } from 'design:joinClassNames'
 import { moveFocus } from 'design:moveFocus'
@@ -29,7 +30,17 @@ const fade = 48
  * const props: TabsListProps = { 'aria-label': 'Project' }
  * const view = <TabsList {...props}>{tabs}</TabsList>
  */
-export interface TabsListProps extends ComponentProps<'div'> {}
+export interface TabsListProps extends ComponentProps<'div'> {
+  /**
+   * How large its tabs are: 32px high for `small`, such as inside a card, 44px
+   * for `medium` and 52px for `large`. On a touch screen a small one stays at
+   * 44px. Defaults to `medium`.
+   *
+   * @example
+   * const view = <TabsList size="small" aria-label="Project">{tabs}</TabsList>
+   */
+  readonly size?: 'small' | 'medium' | 'large'
+}
 
 /**
  * Renders the bar that holds the Tab components. Tab goes to the
@@ -38,6 +49,9 @@ export interface TabsListProps extends ComponentProps<'div'> {}
  *
  * A bar wider than its space scrolls sideways, and keeps the selected
  * tab in view without moving the page.
+ *
+ * One faint fill follows the pointer from tab to tab, and fades out over
+ * the selected one, which has its highlight.
  *
  * When there are more tabs than fit, the bar scrolls. It fades on each side
  * that has more, with an arrow that goes there. `className` and `style` go
@@ -54,7 +68,14 @@ export interface TabsListProps extends ComponentProps<'div'> {}
  *   </TabsList>
  * )
  */
-export function TabsList({ ref, className, style, onKeyDown, ...props }: TabsListProps) {
+export function TabsList({
+  size = 'medium',
+  ref,
+  className,
+  style,
+  onKeyDown,
+  ...props
+}: TabsListProps) {
   const { id, selectedValue } = useTabs('TabsList')
   const scroller = useRef<HTMLDivElement>(null)
   const list = useRef<HTMLDivElement>(null)
@@ -126,13 +147,14 @@ export function TabsList({ ref, className, style, onKeyDown, ...props }: TabsLis
   }
 
   return (
-    <div className={joinClassNames(styles.root, className)} style={style}>
+    <div className={joinClassNames(styles.root, className)} style={style} data-size={size}>
       <div
         ref={scroller}
         className={styles.scroller}
         data-more-left={hasMore.left || undefined}
         data-more-right={hasMore.right || undefined}
         onScroll={measure}>
+        <HoverFill />
         <div
           ref={list}
           role="tablist"

@@ -15,7 +15,15 @@ import styles from './Textarea.module.css'
  * const props: TextareaProps = { rows: 5, maxLength: 500 }
  * const view = <Textarea {...props} />
  */
-export interface TextareaProps extends ComponentProps<'textarea'> {}
+export interface TextareaProps extends ComponentProps<'textarea'> {
+  /**
+   * How large its text and the room around it are. Defaults to `medium`.
+   *
+   * @example
+   * const view = <Textarea size="small" aria-label="Note" />
+   */
+  readonly size?: 'small' | 'medium' | 'large'
+}
 
 /**
  * Renders a native textarea, as wide as its parent, that grows with its
@@ -31,7 +39,7 @@ export interface TextareaProps extends ComponentProps<'textarea'> {}
  *   </Field>
  * )
  */
-export function Textarea({ rows = 3, className, style, ...props }: TextareaProps) {
+export function Textarea({ size = 'medium', rows = 3, className, style, ...props }: TextareaProps) {
   const field = use(FieldContext)
   // `field-sizing` ignores `rows`, so the stylesheet applies it.
   const resolvedStyle = { '--_rows': rows, ...style } as CSSProperties
@@ -39,6 +47,7 @@ export function Textarea({ rows = 3, className, style, ...props }: TextareaProps
   return (
     <textarea
       {...field?.control}
+      data-size={size}
       rows={rows}
       className={joinClassNames(joinClassNames(controlStyles.root, styles.root), className)}
       style={resolvedStyle}

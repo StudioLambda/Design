@@ -1,5 +1,11 @@
 @layer λ.components {
   .root {
+    /* Those of the highlight. */
+    --_hover-inset: 4px;
+    --_hover-radius: var(--λ-radius-small);
+
+    /* Contains the fill under the pointer. */
+    position: relative;
     display: grid;
     /* Equal widths, unless a word needs more. */
     grid-auto-columns: 1fr;
@@ -15,9 +21,29 @@
     background: var(--λ-color-fill);
     /* Keeps the highlight above this fill and behind every label. */
     isolation: isolate;
+
+    &[data-size='small'] {
+      --_highlight-inset: 3px;
+      --_hover-inset: 3px;
+      --_hover-radius: 5px;
+      --_highlight-radius: 5px;
+
+      border-radius: var(--λ-radius-small);
+    }
+
+    &[data-size='large'] {
+      --_hover-radius: 10px;
+      --_highlight-radius: 10px;
+
+      border-radius: var(--λ-radius-panel);
+    }
   }
 
   .item {
+    /* An Indicator around the text puts its mark on the corner of all this. */
+    --_indicator-position: static;
+    --_indicator-edge: -6px;
+
     position: relative;
     display: flex;
     align-items: center;
@@ -50,6 +76,31 @@
     .root[aria-busy='true'] > & {
       cursor: progress;
     }
+  }
+
+  .root[data-size='small'] > .item {
+    /* The border is around them. */
+    min-height: calc(var(--λ-size-small) - 2px);
+    padding: var(--λ-space-tiny) 12px;
+    font-size: var(--λ-text-caption);
+
+    /* It looks small, and the press still has the room of a full target. */
+    &::before {
+      content: '';
+      position: absolute;
+      inset-block: calc((var(--λ-size-small) - 2px - var(--λ-size-target)) / 2);
+      inset-inline: 0;
+    }
+
+    > .input {
+      border-radius: var(--λ-radius-small);
+    }
+  }
+
+  .root[data-size='large'] > .item {
+    min-height: calc(var(--λ-size-large) - 2px);
+    padding-inline: 20px;
+    font-size: var(--λ-text-body);
   }
 
   /* Covers the item, so the whole of it takes the press and the focus. */

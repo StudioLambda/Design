@@ -51,7 +51,8 @@ export interface SectionProps extends Omit<ComponentProps<'div'>, 'title'> {
   readonly level?: 1 | 2 | 3 | 4 | 5 | 6
 
   /**
-   * Visual size of the title, as in Heading. Defaults to that of its
+   * Visual size of the title, as in Heading. Use `body` inside a panel, where
+   * small actions leave the title in place. Defaults to that of its
    * level.
    *
    * @example
@@ -108,18 +109,21 @@ export function Section({
 }: SectionProps) {
   const titleId = useId()
   const isCentered = align === 'center'
+  // The larger the title, the more room it needs around it.
+  const isLarge = ['display', 'title'].includes(titleSize ?? (level === 1 ? 'title' : ''))
+  const isSmall = titleSize === 'body' && !isCentered
+  const smallClass = isSmall ? styles.small : undefined
+  const titleClass = isCentered ? styles.centered : smallClass
 
   return (
     <Stack as="section" gap={gap} aria-labelledby={titleId} {...props}>
       <Stack
         direction={isCentered ? 'column' : 'row'}
-        align={isCentered ? 'center' : 'end'}
+        align={isCentered || isSmall ? 'center' : 'end'}
         justify="between"
-        gap={isCentered ? 'large' : 'medium'}
-        className={isCentered ? styles.centered : undefined}>
-        <Stack
-          gap={titleSize === 'display' ? 'medium' : 'small'}
-          align={isCentered ? 'center' : 'stretch'}>
+        gap={isCentered || isLarge ? 'large' : 'medium'}
+        className={titleClass}>
+        <Stack gap={isLarge ? 'medium' : 'small'} align={isCentered ? 'center' : 'stretch'}>
           <Heading level={level} size={titleSize} id={titleId}>
             {title}
           </Heading>

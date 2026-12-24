@@ -30,14 +30,18 @@
     --λ-color-warning: light-dark(#a34a05, #fbbf24);
     /** Behind text in the color for a warning. */
     --λ-color-warning-fill: light-dark(rgb(217 119 6 / 0.12), rgb(251 191 36 / 0.14));
+    /** A number that changed for the better. */
+    --λ-color-success: light-dark(#157a3c, #4ade80);
     /** The current page in a bar. */
-    --λ-color-current: light-dark(rgb(0 0 0 / 0.17), rgb(255 255 255 / 0.26));
+    --λ-color-current: light-dark(rgb(0 0 0 / 0.09), rgb(255 255 255 / 0.18));
     /** The tint of glass. In dark it also dims, so labels stay readable over bright content. */
-    --λ-color-glass: light-dark(rgb(255 255 255 / 0.45), rgb(11 11 11 / 0.6));
+    --λ-color-glass: light-dark(rgb(255 255 255 / 0.74), rgb(24 24 24 / 0.76));
     /** The bright edge of glass. */
     --λ-color-lip: light-dark(rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.2));
     /** What covers the page behind a dialog, over its blur. */
     --λ-color-veil: light-dark(rgb(255 255 255 / 0.4), rgb(21 21 21 / 0.5));
+    /** Between a picture and the text over it, dark enough for any picture. */
+    --λ-color-shade: rgb(0 0 0 / 0.6);
 
     /** The first words of a landing page. */
     --λ-text-display: clamp(2.75rem, 6.4vw, 5rem);
@@ -66,7 +70,7 @@
     /** Items of a group. */
     --λ-space-medium: 16px;
     /** Groups, and the padding of a card. */
-    --λ-space-large: 24px;
+    --λ-space-large: 32px;
     /** Blocks of a section. */
     --λ-space-huge: 48px;
     /** Sections of a page. */
@@ -74,10 +78,16 @@
 
     /** The least height of anything that can be pressed. */
     --λ-size-target: 44px;
+    /** Height of a control with `size="small"`. */
+    --λ-size-small: 32px;
+    /** Height of a control with `size="large"`. */
+    --λ-size-large: 52px;
     /** A column of reading text. */
     --λ-size-column: 720px;
     /** A wide layout. */
     --λ-size-wide: 1120px;
+    /** An app, with room for a Sidebar beside its page. */
+    --λ-size-app: 1280px;
 
     /** Floating bars and sheets. */
     --λ-radius-surface: 18px;
@@ -90,11 +100,14 @@
     /** Photographs. */
     --λ-radius-photo: 4px;
 
-    /** An opaque surface that holds content. */
+    /** An opaque surface over the page, such as a dialog. */
     --λ-shadow-raise:
       0 0 0 0.5px light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.12)),
       0 2px 4px light-dark(rgb(0 0 0 / 0.06), rgb(0 0 0 / 0.4)),
       0 22px 48px -14px light-dark(rgb(0 0 0 / 0.24), rgb(0 0 0 / 0.8));
+    /** An opaque surface that is part of the page, such as a card. An AppShell on the floor has a
+     quieter one, since the two colors tell them apart already. */
+    --λ-shadow-panel: var(--λ-shadow-raise);
     /** A picture in front of others, such as the middle one of a Carousel. */
     --λ-shadow-lift:
       0 2px 4px light-dark(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.5)),
@@ -102,10 +115,12 @@
       0 28px 48px -12px light-dark(rgb(0 0 0 / 0.42), rgb(0 0 0 / 0.9));
     /** Glass, above content that moves behind it. */
     --λ-shadow-glass:
-      inset 0 0 0 0.5px var(--λ-color-lip), inset 0 1px 0 var(--λ-color-lip),
-      0 1px 2px rgb(0 0 0 / 0.14), 0 16px 40px -8px rgb(0 0 0 / 0.32);
+      inset 0 0 0 0.5px var(--λ-color-lip),
+      0 0 0 0.5px light-dark(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.5)),
+      0 1px 2px light-dark(rgb(0 0 0 / 0.04), rgb(0 0 0 / 0.2)),
+      0 12px 32px -12px light-dark(rgb(0 0 0 / 0.16), rgb(0 0 0 / 0.5));
     /** How much glass blurs the content behind it. */
-    --λ-blur-glass: 12px;
+    --λ-blur-glass: 20px;
     /** How much a dialog blurs the page behind it. */
     --λ-blur-veil: 8px;
     /** What glass does to the content behind it. */

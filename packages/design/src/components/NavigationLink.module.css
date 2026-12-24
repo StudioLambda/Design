@@ -1,6 +1,10 @@
 /* SidebarToggle looks the same, so it uses these classes too. */
 @layer λ.components {
   .root {
+    /* An Indicator around the text puts its mark on the corner of all this. */
+    --_indicator-position: static;
+    --_indicator-edge: -6px;
+
     /* Contains the highlight of a Header. */
     position: relative;
     display: flex;
@@ -12,6 +16,7 @@
     color: inherit;
     font-weight: 500;
     text-decoration: none;
+    cursor: pointer;
     transition: background-color var(--λ-motion-hover);
 
     & > svg {
@@ -25,13 +30,14 @@
 
     @media (hover: hover) {
       &:hover {
-        background: var(--λ-color-hover);
+        /* In a Header and a Sidebar one fill is shared: see HoverFill. */
+        background: var(--_hover, var(--λ-color-hover));
       }
     }
 
     /* The press shows at once, and fades when it is let go. */
     &:active {
-      background: var(--λ-color-thumb);
+      background: var(--_press, var(--λ-color-thumb));
       transition: none;
     }
 

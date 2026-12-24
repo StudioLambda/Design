@@ -1,5 +1,9 @@
 @layer λ.components {
   .root {
+    /* An Indicator around the text puts its mark on the corner of all this. */
+    --_indicator-position: static;
+    --_indicator-edge: -6px;
+
     /* Contains the spinner that covers the label. */
     position: relative;
     /* The fill in each state. A variant changes these and leaves the state rules alone. */
@@ -82,6 +86,47 @@
 
     > * {
       flex-shrink: 0;
+    }
+  }
+
+  .root[data-size='small'] {
+    --_padding-inline: 12px;
+
+    min-height: var(--λ-size-small);
+    padding-block: var(--λ-space-tiny);
+    border-radius: var(--λ-radius-small);
+    font-size: var(--λ-text-caption);
+
+    /* It looks small, and the press still has the room of a full target. */
+    &::after {
+      content: '';
+      position: absolute;
+      inset-block: calc((var(--λ-size-small) - var(--λ-size-target)) / 2 - 1px);
+      inset-inline: 0;
+    }
+
+    &[data-icon] {
+      --_padding-inline: 0;
+
+      width: var(--λ-size-small);
+
+      &::after {
+        inset-inline: calc((var(--λ-size-small) - var(--λ-size-target)) / 2 - 1px);
+      }
+    }
+  }
+
+  .root[data-size='large'] {
+    --_padding-inline: 24px;
+
+    min-height: var(--λ-size-large);
+    border-radius: var(--λ-radius-panel);
+    font-size: var(--λ-text-body);
+
+    &[data-icon] {
+      --_padding-inline: 0;
+
+      width: var(--λ-size-large);
     }
   }
 

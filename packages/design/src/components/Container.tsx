@@ -22,13 +22,13 @@ export interface ContainerProps extends ComponentProps<'div'> {
 
   /**
    * The most room the content takes: `reading` for a column of text,
-   * `wide` for a gallery or a dashboard, and `full` for no limit.
-   * Defaults to `wide`.
+   * `wide` for a gallery or a landing page, `app` for one with a Sidebar,
+   * and `full` for no limit. Defaults to `wide`.
    *
    * @example
    * const view = <Container size="reading">A long article</Container>
    */
-  readonly size?: 'reading' | 'wide' | 'full'
+  readonly size?: 'reading' | 'wide' | 'app' | 'full'
 }
 
 /**

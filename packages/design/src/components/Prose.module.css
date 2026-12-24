@@ -13,6 +13,13 @@
     line-height: 1.5;
     overflow-wrap: break-word;
 
+    &[data-size='small'] {
+      --_space: 12px;
+      --_break: 12px;
+
+      font-size: var(--λ-text-small);
+    }
+
     &[data-size='large'] {
       --_space: 1.3em;
       --_break: 2em;
@@ -70,11 +77,11 @@
     }
 
     > * + h2 {
-      margin-block-start: var(--λ-space-huge);
+      margin-block-start: 48px;
     }
 
     > * + :is(h3, h4, h5, h6) {
-      margin-block-start: calc(var(--λ-space-large) + var(--λ-space-small));
+      margin-block-start: calc(24px + var(--λ-space-small));
     }
 
     > :is(h1, h2, h3, h4, h5, h6) + * {
@@ -130,7 +137,7 @@
 
     blockquote {
       margin-inline: 0;
-      padding: 20px var(--λ-space-large);
+      padding: 20px 24px;
       /* Shows only in forced colors, where the fill disappears. */
       border: 1px solid transparent;
       border-radius: var(--λ-radius-control);
@@ -226,7 +233,7 @@
 
     > * + hr,
     > hr + * {
-      margin-block-start: var(--λ-space-huge);
+      margin-block-start: 48px;
     }
 
     img,

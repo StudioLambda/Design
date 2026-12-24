@@ -13,6 +13,16 @@ import styles from './Pagination.module.css'
  */
 export interface PaginationProps extends Omit<ComponentProps<'nav'>, 'children'> {
   /**
+   * How large its links are: 32px for `small`, such as below a table in a
+   * card, 44px for `medium` and 52px for `large`. On a touch screen a small
+   * one stays at 44px. Defaults to `medium`.
+   *
+   * @example
+   * const view = <Pagination size="small" page={2} total={9} href="/huts/?page={page}" />
+   */
+  readonly size?: 'small' | 'medium' | 'large'
+
+  /**
    * The current page. The first one is 1.
    *
    * @example
@@ -83,7 +93,15 @@ export function getPageSlots(page: number, total: number): readonly (number | nu
  * @example
  * const view = <Pagination page={3} total={12} href="/blog/?page={page}" />
  */
-export function Pagination({ page, total, href, className, style, ...props }: PaginationProps) {
+export function Pagination({
+  size = 'medium',
+  page,
+  total,
+  href,
+  className,
+  style,
+  ...props
+}: PaginationProps) {
   function toHref(target: number) {
     return href.replaceAll('{page}', String(target))
   }
@@ -91,6 +109,7 @@ export function Pagination({ page, total, href, className, style, ...props }: Pa
   return (
     <nav
       aria-label="Pagination"
+      data-size={size}
       className={joinClassNames(styles.root, className)}
       // Slots are as wide as the longest number, so all of them are equal.
       style={{ '--_digits': String(total).length, ...style } as CSSProperties}

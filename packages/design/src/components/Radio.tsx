@@ -11,7 +11,16 @@ import styles from './Radio.module.css'
  * const props: RadioProps = { name: 'plan', value: 'free', children: 'Free' }
  * const view = <Radio {...props} />
  */
-export interface RadioProps extends Omit<ComponentProps<'input'>, 'type'> {}
+export interface RadioProps extends Omit<ComponentProps<'input'>, 'type' | 'size'> {
+  /**
+   * How large the button and its label are. Use `small` in a dense list or a
+   * filter. On a touch screen its row stays at 44px. Defaults to `medium`.
+   *
+   * @example
+   * const view = <Radio size="small" name="plan" value="free">Free</Radio>
+   */
+  readonly size?: 'small' | 'medium' | 'large'
+}
 
 /**
  * Renders a native radio button with its label beside it. The whole row
@@ -27,9 +36,9 @@ export interface RadioProps extends Omit<ComponentProps<'input'>, 'type'> {}
  * @example
  * const view = <Radio name="plan" value="free" defaultChecked>Free</Radio>
  */
-export function Radio({ className, style, children, ...props }: RadioProps) {
+export function Radio({ size = 'medium', className, style, children, ...props }: RadioProps) {
   return (
-    <label className={joinClassNames(choiceStyles.root, className)} style={style}>
+    <label data-size={size} className={joinClassNames(choiceStyles.root, className)} style={style}>
       <input
         {...props}
         type="radio"

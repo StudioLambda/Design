@@ -5,6 +5,22 @@
     font-weight: 500;
     letter-spacing: normal;
     white-space: nowrap;
+
+    &[data-tone='success'] {
+      color: var(--λ-color-success);
+    }
+
+    &[data-tone='warning'] {
+      color: var(--λ-color-warning);
+    }
+
+    &[data-tone='danger'] {
+      color: var(--λ-color-danger);
+    }
+
+    &[data-tone='soft'] {
+      color: var(--λ-color-soft);
+    }
   }
 
   .arrow > svg {

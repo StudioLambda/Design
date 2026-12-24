@@ -7,8 +7,9 @@
 
     &::before {
       content: '';
-      width: 8px;
-      height: 8px;
+      /* Even, as the box is, so it is centered on whole pixels. */
+      width: calc(var(--_box) / 2 - 2px);
+      height: calc(var(--_box) / 2 - 2px);
       border-radius: 50%;
       background: var(--_mark);
       opacity: 0;

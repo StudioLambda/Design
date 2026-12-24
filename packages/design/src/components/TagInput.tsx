@@ -40,6 +40,7 @@ import styles from './TagInput.module.css'
 export interface TagInputProps extends Omit<
   ComponentProps<'input'>,
   | 'type'
+  | 'size'
   | 'role'
   | 'list'
   | 'value'
@@ -49,6 +50,16 @@ export interface TagInputProps extends Omit<
   | 'onPaste'
   | 'onBlur'
 > {
+  /**
+   * How large it is with one line of tags: 32px high
+   * for `small`, 44px for `medium` and 52px for `large`. On a touch screen a small one
+   * stays at 44px. Defaults to `medium`.
+   *
+   * @example
+   * const view = <TagInput size="small" aria-label="Labels" />
+   */
+  readonly size?: 'small' | 'medium' | 'large'
+
   /**
    * The tags, when the caller keeps them.
    *
@@ -118,6 +129,7 @@ export interface TagInputProps extends Omit<
  * const view = <Field label="Topics" name="topics"><TagInput defaultValue={['design']} /></Field>
  */
 export function TagInput({
+  size = 'medium',
   value,
   defaultValue = [],
   onChange,
@@ -280,6 +292,7 @@ export function TagInput({
     <MotionConfig reducedMotion="user" transition={glide}>
       <div
         ref={rootReference}
+        data-size={size}
         className={joinClassNames(controlStyles.root, controlStyles.box, styles.root, className)}
         style={style}
         onMouseDown={onMouseDown}>

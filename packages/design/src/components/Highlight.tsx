@@ -116,7 +116,7 @@ export function Highlight({ layoutId, radius = 8, className, children }: Highlig
     <span
       ref={root}
       className={joinClassNames(styles.root, className)}
-      style={{ borderRadius: radius }}
+      style={{ borderRadius: `var(--_highlight-radius, ${radius}px)` }}
       data-highlight>
       {children}
     </span>

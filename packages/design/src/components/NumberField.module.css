@@ -9,7 +9,7 @@
   }
 
   .input {
-    --_padding-end: calc(2 * var(--λ-size-target) + var(--λ-space-tiny));
+    --_padding-end: calc(2 * var(--_control) + var(--λ-space-tiny));
 
     appearance: textfield;
     font-variant-numeric: tabular-nums;

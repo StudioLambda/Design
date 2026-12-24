@@ -36,8 +36,17 @@ export type SliderValue = number | readonly [number, number]
  */
 export interface SliderProps<Value extends SliderValue = number> extends Omit<
   ComponentProps<'input'>,
-  'type' | 'value' | 'defaultValue' | 'onChange' | 'min' | 'max' | 'step'
+  'type' | 'size' | 'value' | 'defaultValue' | 'onChange' | 'min' | 'max' | 'step'
 > {
+  /**
+   * How large the thumb, the track and the number are. On a touch screen a
+   * small one can still be pressed over 44px. Defaults to `medium`.
+   *
+   * @example
+   * const view = <Slider size="small" aria-label="Volume" />
+   */
+  readonly size?: 'small' | 'medium' | 'large'
+
   /**
    * The number or the pair, when the caller keeps it.
    *
@@ -148,6 +157,7 @@ export interface SliderProps<Value extends SliderValue = number> extends Omit<
  * const view = <Field label="Price" name="price"><Slider defaultValue={[20, 80]} /></Field>
  */
 export function Slider<Value extends SliderValue = number>({
+  size = 'medium',
   value,
   min = 0,
   max = 100,
@@ -225,6 +235,7 @@ export function Slider<Value extends SliderValue = number>({
       className={joinClassNames(styles.root, className)}
       style={style}
       data-range={isRange || undefined}
+      data-size={size}
       role={isRange ? 'group' : undefined}
       aria-label={isRange ? ariaLabel : undefined}
       aria-labelledby={isRange && ariaLabel === undefined ? field?.labelId : undefined}>

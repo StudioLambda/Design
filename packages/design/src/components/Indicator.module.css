@@ -3,6 +3,11 @@
   .root {
     position: relative;
     display: inline-grid;
+    anchor-scope: --λ-indicator;
+
+    & > :first-child:not(.frame) {
+      anchor-name: --λ-indicator;
+    }
   }
 
   /* Covers the element, so that the mark can follow its size and its press. */
@@ -13,6 +18,12 @@
     pointer-events: none;
     transition: scale var(--λ-motion-hover);
 
+    /* The element can be smaller than its place, such as an Avatar in a column that stretches. */
+    @supports (anchor-scope: --λ-indicator) {
+      position-anchor: --λ-indicator;
+      inset: anchor(top, 0px) anchor(right, 0px) anchor(bottom, 0px) anchor(left, 0px);
+    }
+
     /* A button shrinks while it is held, and takes the mark along. */
     @media (prefers-reduced-motion: no-preference) {
       .root:has(> button:active:not(:disabled, [aria-disabled='true'])) > & {
@@ -22,10 +33,14 @@
     }
   }
 
-  /* A point that the mark is centred on, where the rounded corner of the element passes. That
-     is 0.293 of its radius from each side: 1 - cos(45deg). */
+  /* A point where the rounded corner of the element passes, which is 0.293 of its radius from
+     each side: 1 - cos(45deg). IndicatorMark reads the radius. The mark is centred there, and
+     then moves out by a part of its own size, to leave what is in the element readable. */
   .corner {
-    --_inset: calc(min(var(--λ-radius-control), 50cqmin) * 0.293);
+    --_inset-inline: calc(var(--_radius-inline, min(var(--λ-radius-control), 50cqmin)) * 0.293);
+    --_inset-block: calc(var(--_radius-block, min(var(--λ-radius-control), 50cqmin)) * 0.293);
+
+    --_forward: 1;
 
     position: absolute;
     display: grid;
@@ -33,36 +48,79 @@
     width: 0;
     height: 0;
 
+    &:dir(rtl) {
+      --_forward: -1;
+    }
+
+    & > * {
+      translate: calc(var(--_out-inline) * var(--_forward)) var(--_out-block);
+    }
+
     .root:has(> [data-round]) > .frame > & {
-      --_inset: calc(50cqmin * 0.293);
+      --_inset-inline: calc(50cqw * 0.293);
+      --_inset-block: calc(50cqh * 0.293);
     }
 
     [data-placement^='top'] > & {
-      inset-block-start: var(--_inset);
+      --_out-block: -15%;
+
+      inset-block-start: var(--_inset-block);
     }
 
     [data-placement^='bottom'] > & {
-      inset-block-end: var(--_inset);
+      --_out-block: 15%;
+
+      inset-block-end: var(--_inset-block);
     }
 
     [data-placement$='start'] > & {
-      inset-inline-start: var(--_inset);
+      --_out-inline: -15%;
+
+      inset-inline-start: var(--_inset-inline);
     }
 
     [data-placement$='end'] > & {
-      inset-inline-end: var(--_inset);
+      --_out-inline: 15%;
+
+      inset-inline-end: var(--_inset-inline);
+    }
+  }
+
+  /* With no element before the frame there is only text. The mark then goes on the corner of the
+     whole control that holds the text, such as a tab, which sets these two variables. On its own,
+     it goes over the end of the text. */
+  .root:has(> .frame:first-child) {
+    position: var(--_indicator-position, relative);
+  }
+
+  .frame:first-child {
+    --_edge: var(--_indicator-edge, -14px);
+    --_icon-size: 1rem;
+
+    z-index: 1;
+
+    & > .corner {
+      inset-block: -6px auto;
+      inset-inline: auto var(--_edge);
+      /* As large as a number of one digit. A longer one grows inwards, since what is around the
+         control can cut off what is outside of it. */
+      width: auto;
+      min-width: 1.125rem;
+      height: 1.125rem;
     }
 
-    /* With no element before the frame there is only text. The mark then starts where the
-       text ends, to leave its letters readable. */
-    .frame:first-child[data-placement$='start'] > & {
-      inset-inline-start: -2px;
-      justify-content: end;
+    & > .corner > * {
+      grid-area: 1 / 1;
+      place-self: center;
+      translate: none;
     }
 
-    .frame:first-child[data-placement$='end'] > & {
-      inset-inline-end: -2px;
-      justify-content: start;
+    &[data-placement^='bottom'] > .corner {
+      inset-block: auto -6px;
+    }
+
+    &[data-placement$='start'] > .corner {
+      inset-inline: var(--_edge) auto;
     }
   }
 

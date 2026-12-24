@@ -20,6 +20,18 @@ export interface ButtonBaseProps extends ComponentProps<'button'> {
   readonly variant?: 'solid' | 'soft' | 'bare' | 'danger'
 
   /**
+   * How large it looks: 32px high for `small`, 44px for `medium` and 52px
+   * for `large`. Use `small` beside the title of a card or in a row of a
+   * list, where it can still be pressed over 44px, so leave 12px above and
+   * below it. Use `large` for the main step of a landing page. Defaults to
+   * `medium`.
+   *
+   * @example
+   * const view = <Button size="small" href="/huts/">See the huts</Button>
+   */
+  readonly size?: 'small' | 'medium' | 'large'
+
+  /**
    * Where it goes. It is then a native link that looks like a button, for
    * the main step of a page. Only for going somewhere, so `disabled` and
    * the props below do nothing with it. Defaults to no link.
@@ -153,6 +165,7 @@ export function Button({
   icon,
   label,
   variant = icon === undefined ? 'soft' : 'bare',
+  size = 'medium',
   href,
   action,
   command,
@@ -169,6 +182,7 @@ export function Button({
     'className': joinClassNames(styles.root, className),
     'aria-label': label ?? props['aria-label'],
     'data-variant': variant,
+    'data-size': size,
     'data-icon': icon === undefined ? undefined : true,
   }
 

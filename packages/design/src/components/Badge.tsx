@@ -12,6 +12,15 @@ import styles from './Badge.module.css'
  */
 export interface BadgeProps extends ComponentProps<'span'> {
   /**
+   * How large it is. Use `small` in a row of a table or beside small text,
+   * and `large` beside a large title. Defaults to `medium`.
+   *
+   * @example
+   * const view = <Badge size="small" variant="warning">Late</Badge>
+   */
+  readonly size?: 'small' | 'medium' | 'large'
+
+  /**
    * Use `soft` for a label and `solid` for the ones that stand out in a
    * set. `warning` and `danger` add a color to a state that needs care
    * or has failed. Defaults to `soft`.
@@ -33,8 +42,13 @@ export interface BadgeProps extends ComponentProps<'span'> {
  * @example
  * const view = <Badge>Beta</Badge>
  */
-export function Badge({ variant = 'soft', className, ...props }: BadgeProps) {
+export function Badge({ variant = 'soft', size = 'medium', className, ...props }: BadgeProps) {
   return (
-    <span className={joinClassNames(styles.root, className)} data-variant={variant} {...props} />
+    <span
+      className={joinClassNames(styles.root, className)}
+      data-variant={variant}
+      data-size={size}
+      {...props}
+    />
   )
 }

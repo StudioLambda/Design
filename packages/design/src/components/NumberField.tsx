@@ -38,8 +38,18 @@ const dragDistance = 4
  */
 export interface NumberFieldProps extends Omit<
   ComponentProps<'input'>,
-  'type' | 'value' | 'defaultValue' | 'onChange' | 'step'
+  'type' | 'size' | 'value' | 'defaultValue' | 'onChange' | 'step'
 > {
+  /**
+   * How large it is: 32px high for `small`, such as a filter above a table,
+   * 44px for `medium` and 52px for `large`. On a touch screen a small one
+   * stays at 44px. Defaults to `medium`.
+   *
+   * @example
+   * const view = <NumberField size="small" aria-label="People" />
+   */
+  readonly size?: 'small' | 'medium' | 'large'
+
   /**
    * The number, when the caller keeps it, or `null` when there is none.
    *
@@ -107,6 +117,7 @@ export interface NumberFieldProps extends Omit<
  * const view = <Field label="Guests" name="guests"><NumberField min={1} /></Field>
  */
 export function NumberField({
+  size = 'medium',
   value,
   defaultValue = null,
   onChange,
@@ -256,6 +267,7 @@ export function NumberField({
         // The arrow keys of the input do the same.
         tabIndex={-1}
         className={styles.button}
+        size={size}
         label={label}
         icon={<Icon path={path} />}
         disabled={isLocked || isAtLimit}
@@ -275,6 +287,7 @@ export function NumberField({
         inputMode={Number.isInteger(step) ? 'numeric' : 'decimal'}
         {...props}
         className={styles.input}
+        size={size}
         type="number"
         step={step}
         value={resolvedValue ?? ''}

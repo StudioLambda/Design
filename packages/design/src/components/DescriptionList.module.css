@@ -10,9 +10,32 @@
     font-size: var(--λ-text-small);
     line-height: 1.5;
 
-    &[data-variant='stats'] {
-      grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
+    &[data-size='small'] {
+      gap: var(--λ-space-small);
+      font-size: var(--λ-text-caption);
+    }
+
+    &[data-variant='rows'][data-size='large'] {
       gap: var(--λ-space-large);
+      font-size: var(--λ-text-body);
+    }
+
+    &[data-variant='stats'] {
+      /* Two side by side on a phone, as long as each has room for a short number. */
+      --_between: var(--λ-space-large);
+      --_column: 9rem;
+      --_half: max(6.5rem, 50% - var(--_between) / 2);
+
+      grid-template-columns: repeat(auto-fit, minmax(min(var(--_column), var(--_half), 100%), 1fr));
+      gap: var(--λ-space-large) var(--_between);
+    }
+
+    &[data-variant='stats'][data-size='large'] {
+      --_between: clamp(var(--λ-space-large), 5%, 3rem);
+      --_column: 11rem;
+
+      /* Hides the line before the first number of each row, with room for a focus outline. */
+      clip-path: inset(-8px);
     }
   }
 
@@ -32,6 +55,20 @@
         grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
         column-gap: var(--λ-space-large);
       }
+    }
+  }
+
+  /* In the middle of the gap. A border and not a background, so it stays in forced colors. */
+  [data-variant='stats'][data-size='large'] > .item {
+    position: relative;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      /* The same as the gap, whose 5% would be of the item here. */
+      inset-inline-start: calc(clamp(var(--λ-space-large), 5cqi, 3rem) / -2);
+      border-inline-start: 1px solid var(--λ-color-thumb);
     }
   }
 
@@ -55,5 +92,30 @@
       letter-spacing: -0.022em;
       line-height: 1.35;
     }
+
+    [data-variant='stats'][data-size='small'] > .item > & {
+      font-size: 1.375rem;
+      letter-spacing: -0.015em;
+    }
+
+    [data-variant='stats'][data-size='large'] > .item > & {
+      font-size: 2.25rem;
+      letter-spacing: -0.03em;
+      line-height: 1.25;
+
+      @container (width >= 40rem) {
+        font-size: 2.75rem;
+      }
+    }
+  }
+
+  .description {
+    /* Below the value, in one column or in two. */
+    grid-column: -2;
+    min-width: 0;
+    margin: 0;
+    color: var(--λ-color-soft);
+    font-size: var(--λ-text-caption);
+    overflow-wrap: anywhere;
   }
 }

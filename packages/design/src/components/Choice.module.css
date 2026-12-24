@@ -1,13 +1,17 @@
 /* Shared by Checkbox, Radio and Switch: the row, and the box that the native input becomes. */
 @layer λ.components {
   .root {
+    --_row: var(--λ-size-target);
+    --_box: 20px;
+    --_text: var(--λ-text-small);
+
     display: flex;
     gap: 10px;
     min-width: 0;
-    min-height: var(--λ-size-target);
+    min-height: var(--_row);
     /* Centers one line, and keeps the box on the first when there are more. */
-    padding-block: calc((var(--λ-size-target) - 1lh) / 2);
-    font-size: var(--λ-text-small);
+    padding-block: calc((var(--_row) - 1lh) / 2);
+    font-size: var(--_text);
     line-height: 1.5;
     cursor: pointer;
 
@@ -47,6 +51,23 @@
     }
   }
 
+  .root[data-size='small'] {
+    --_row: var(--λ-size-small);
+    --_box: 16px;
+    --_text: var(--λ-text-caption);
+
+    /* A finger needs all of the target. */
+    @media (pointer: coarse) {
+      --_row: var(--λ-size-target);
+    }
+  }
+
+  .root[data-size='large'] {
+    --_row: var(--λ-size-large);
+    --_box: 24px;
+    --_text: var(--λ-text-body);
+  }
+
   .label {
     min-width: 0;
     overflow-wrap: anywhere;
@@ -54,7 +75,7 @@
 
   .control {
     /* What each control sets: its size, its corners and where the mark goes. */
-    --_block-size: var(--_height, 20px);
+    --_block-size: var(--_height, var(--_box));
     /* The color of the mark: a check, a dot or a thumb. */
     --_mark: var(--λ-color-bg);
 
@@ -63,7 +84,7 @@
     flex: none;
     align-content: center;
     justify-content: var(--_justify, center);
-    width: var(--_width, 20px);
+    width: var(--_width, var(--_box));
     height: var(--_block-size);
     margin: 0;
     margin-block-start: calc((1lh - var(--_block-size)) / 2);

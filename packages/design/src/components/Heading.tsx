@@ -40,7 +40,7 @@ export interface HeadingProps extends ComponentProps<'h1'> {
    * @example
    * const view = <Heading level={2} size="subhead">Related posts</Heading>
    */
-  readonly size?: 'display' | 'title' | 'heading' | 'subhead'
+  readonly size?: 'display' | 'title' | 'heading' | 'subhead' | 'body'
 }
 
 /**

@@ -1,8 +1,9 @@
 'use client'
 
-import { useState, type ReactNode } from 'react'
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { RollingText } from 'design:components/RollingText'
 import { usePresence } from 'design:hooks/usePresence'
+import { readCorner } from 'design:readCorner'
 import styles from './IndicatorMark.module.css'
 
 /**
@@ -17,9 +18,9 @@ const sizes = [
 ]
 
 /**
- * Props for the IndicatorMark component.
+ * Props for the Mark component.
  */
-export interface IndicatorMarkProps {
+interface MarkProps {
   /**
    * Whether there is a mark. It comes in and leaves with an animation,
    * except on the first render.
@@ -38,23 +39,47 @@ export interface IndicatorMarkProps {
 }
 
 /**
- * Renders the mark of an Indicator, centred on the corner it is given.
+ * Props for the IndicatorMark component.
+ */
+export interface IndicatorMarkProps extends MarkProps {
+  /**
+   * Class of the point that the mark is placed on.
+   */
+  readonly className: string | undefined
+}
+
+/**
+ * Renders the mark of an Indicator, on the corner of its element.
  * It is internal, and apart from Indicator because only this part needs
  * JavaScript. With reduced motion, only the opacity changes over time.
  *
- * @param props - The number or the icon, and whether to show it.
+ * @param props - The number or the icon, whether to show it, and where.
  *
  * @example
- * const view = <IndicatorMark isShown={count > 0} count={count} />
+ * const view = <IndicatorMark className={styles.corner} isShown={count > 0} count={count} />
  */
-export function IndicatorMark({ isShown, count, icon }: IndicatorMarkProps) {
+export function IndicatorMark({ className, isShown, count, icon }: IndicatorMarkProps) {
   const hasIcon = Boolean(icon)
+  const corner = useRef<HTMLSpanElement>(null)
+
+  // After every render, since the element can be another one.
+  useLayoutEffect(function () {
+    const frame = corner.current?.parentElement
+    const element = frame?.previousElementSibling
+
+    if (element instanceof HTMLElement) {
+      const radius = readCorner(element, frame?.dataset.placement ?? 'top-end')
+
+      corner.current?.style.setProperty('--_radius-inline', radius.inline)
+      corner.current?.style.setProperty('--_radius-block', radius.block)
+    }
+  })
 
   return (
-    <>
+    <span ref={corner} className={className}>
       <Mark isShown={isShown && hasIcon} count={count} icon={icon} />
       <Mark isShown={isShown && !hasIcon} count={count} />
-    </>
+    </span>
   )
 }
 
@@ -62,7 +87,7 @@ export function IndicatorMark({ isShown, count, icon }: IndicatorMarkProps) {
  * Renders the dot or the pill, which resizes to fit its text. It stays
  * until it is gone, with what it showed last.
  */
-function Mark({ isShown, count, icon }: IndicatorMarkProps) {
+function Mark({ isShown, count, icon }: MarkProps) {
   const [last, setLast] = useState({ count, icon })
   const { phase, onTransitionEnd } = usePresence(isShown)
 

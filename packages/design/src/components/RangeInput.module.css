@@ -1,6 +1,6 @@
 @layer λ.components {
   .root {
-    --_thumb: 20px;
+    --_thumb: var(--_slider-thumb, 20px);
     /* ColorPicker sets this one and the track. */
     --_thumb-fill: var(--_own-thumb, var(--λ-color-ink));
 
@@ -8,19 +8,19 @@
     display: block;
     width: 100%;
     min-width: 0;
-    height: var(--λ-size-target);
+    height: var(--_slider-height, var(--λ-size-target));
     margin: 0;
     background: none;
     cursor: pointer;
 
     &::-webkit-slider-runnable-track {
-      height: var(--_track-height, 6px);
+      height: var(--_track-height, var(--_slider-bar, 6px));
       border-radius: 6px;
       background: var(--_own-track, none);
     }
 
     &::-moz-range-track {
-      height: var(--_track-height, 6px);
+      height: var(--_track-height, var(--_slider-bar, 6px));
       border-radius: 6px;
       background: var(--_own-track, none);
     }
@@ -31,7 +31,7 @@
       box-sizing: border-box;
       width: var(--_thumb);
       height: var(--_thumb);
-      margin-block-start: calc((var(--_track-height, 6px) - var(--_thumb)) / 2);
+      margin-block-start: calc((var(--_track-height, var(--_slider-bar, 6px)) - var(--_thumb)) / 2);
       border: var(--_thumb-border, 0);
       border-radius: 50%;
       background: var(--_thumb-fill);

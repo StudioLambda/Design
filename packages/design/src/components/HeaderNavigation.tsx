@@ -3,9 +3,12 @@
 import { use, useEffect, useId, useRef, type ReactNode } from 'react'
 import { HeaderViewContext } from 'design:components/HeaderViewContext'
 import { Highlight } from 'design:components/Highlight'
+import { HoverFill } from 'design:components/HoverFill'
 import { NavigationMarkContext } from 'design:components/NavigationMark'
 import { followSections } from 'design:followSections'
+import { joinClassNames } from 'design:joinClassNames'
 import styles from './Header.module.css'
+import popoverStyles from './Popover.module.css'
 
 /**
  * Props for the HeaderNavigation component.
@@ -15,6 +18,12 @@ export interface HeaderNavigationProps {
    * Name of the navigation for screen readers.
    */
   readonly label: string
+
+  /**
+   * The `id` that a button opens it by, for links that go into a menu when
+   * there is no room for them.
+   */
+  readonly menuId?: string | undefined
 
   /**
    * The links, as items of a list.
@@ -28,7 +37,7 @@ export interface HeaderNavigationProps {
  * the links with a `section`. It is internal, and apart from Header so that
  * the links themselves can still come from the server.
  */
-export function HeaderNavigation({ label, children }: HeaderNavigationProps) {
+export function HeaderNavigation({ label, menuId, children }: HeaderNavigationProps) {
   const id = useId()
   const shared = use(HeaderViewContext)
   const navigation = useRef<HTMLElement>(null)
@@ -47,7 +56,16 @@ export function HeaderNavigation({ label, children }: HeaderNavigationProps) {
   })
 
   return (
-    <nav ref={navigation} className={styles.navigation} aria-label={label}>
+    <nav
+      ref={navigation}
+      id={menuId}
+      popover={menuId === undefined ? undefined : 'auto'}
+      className={joinClassNames(
+        styles.navigation,
+        menuId === undefined ? undefined : popoverStyles.root
+      )}
+      aria-label={label}>
+      <HoverFill />
       <span ref={fill} className={styles.section} aria-hidden="true" />
       <ul className={styles.list}>
         <NavigationMarkContext

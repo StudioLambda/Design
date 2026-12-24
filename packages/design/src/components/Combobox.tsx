@@ -63,6 +63,7 @@ export interface ComboboxOption {
 export interface ComboboxProps extends Omit<
   ComponentProps<'input'>,
   | 'type'
+  | 'size'
   | 'role'
   | 'list'
   | 'value'
@@ -72,6 +73,16 @@ export interface ComboboxProps extends Omit<
   | 'onKeyDown'
   | 'onBlur'
 > {
+  /**
+   * How large it is: 32px high for `small`, such as a filter above a table,
+   * 44px for `medium` and 52px for `large`. On a touch screen a small one
+   * stays at 44px. Defaults to `medium`.
+   *
+   * @example
+   * const view = <Combobox size="small" aria-label="Country" options={countries} />
+   */
+  readonly size?: 'small' | 'medium' | 'large'
+
   /**
    * What there is to choose from. With `searchAction` it is what shows
    * before anything is typed. It also gives `value` its label, so

@@ -14,6 +14,16 @@
 
     &[data-direction='row'] {
       flex-wrap: wrap;
+
+      &[data-flush] {
+        padding-inline: 0;
+
+        /* The words stay in line, and the fill of the hover goes past them. */
+        &:has(.link) {
+          margin-inline: -12px;
+          padding-inline: 12px;
+        }
+      }
     }
 
     &[data-direction='column'] {
@@ -22,8 +32,31 @@
       flex-direction: column;
       justify-content: center;
       gap: var(--λ-space-medium);
-      padding: var(--λ-space-large);
+      padding: 24px;
       text-align: center;
+    }
+
+    &[data-size='small'] {
+      --_circle: 1.75rem;
+
+      padding-block: var(--λ-space-tiny);
+
+      &[data-direction='column'] {
+        gap: var(--λ-space-small);
+        padding: var(--λ-space-medium);
+      }
+    }
+
+    &[data-size='large'] {
+      --_circle: 3rem;
+
+      column-gap: var(--λ-space-medium);
+      padding-block: 12px;
+
+      &[data-direction='column'] {
+        gap: 24px;
+        padding: 48px;
+      }
     }
 
     &:has(.link) {
@@ -50,8 +83,8 @@
 
     /* As large as an Avatar, so that the two line up in a list. */
     &:has(> svg) {
-      width: var(--_media, 2.5rem);
-      height: var(--_media, 2.5rem);
+      width: var(--_media, var(--_circle, 2.5rem));
+      height: var(--_media, var(--_circle, 2.5rem));
       border-radius: 50%;
       background: var(--λ-color-fill);
     }
@@ -111,6 +144,8 @@
     gap: var(--λ-space-small);
     color: var(--λ-color-soft);
     font-size: var(--λ-text-small);
+    /* Times and amounts line up from one item to the next. */
+    font-variant-numeric: tabular-nums;
 
     [data-direction='row'] > & {
       margin-inline-start: auto;

@@ -34,5 +34,13 @@
     color: var(--λ-color-soft);
     /* A press on the arrow opens the select below it. */
     pointer-events: none;
+
+    [data-size='small'] + & {
+      margin-inline-end: 8px;
+    }
+
+    [data-size='large'] + & {
+      margin-inline-end: 16px;
+    }
   }
 }

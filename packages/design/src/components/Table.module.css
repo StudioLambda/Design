@@ -10,6 +10,18 @@
     grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     min-width: 0;
     max-height: 80dvh;
+
+    &[data-size='small'] {
+      --_cell: 6px;
+      --_head: 36px;
+      --_cell-text: var(--λ-text-caption);
+    }
+
+    &[data-size='large'] {
+      --_cell: 16px;
+      --_head: 52px;
+      --_cell-text: var(--λ-text-body);
+    }
   }
 
   .surface {
@@ -29,7 +41,7 @@
     /* The track would show the color of the page. */
     scrollbar-color: var(--λ-color-soft) transparent;
     background: var(--λ-color-panel);
-    box-shadow: var(--λ-shadow-raise);
+    box-shadow: var(--λ-shadow-panel);
     color: var(--λ-color-ink);
   }
 
@@ -39,11 +51,11 @@
     /* Collapsed borders do not follow a header that sticks. */
     border-collapse: separate;
     border-spacing: 0;
-    font-size: var(--λ-text-small);
+    font-size: var(--_cell-text, var(--λ-text-small));
     line-height: 1.5;
 
     & :is(th, td) {
-      padding: 11px 12px;
+      padding: var(--_cell, 11px) 12px;
       border-block-end: 1px solid var(--λ-color-fill);
       font-weight: 400;
       text-align: start;
@@ -76,7 +88,7 @@
       z-index: 1;
       /* With a bar, the caption stays in view too. */
       inset-block-start: var(--_header-top, 0px);
-      height: calc(var(--λ-size-target) + var(--_inset) + var(--λ-space-tiny));
+      height: calc(var(--_head, var(--λ-size-target)) + var(--_inset) + var(--λ-space-tiny));
       padding-block: var(--_inset) var(--λ-space-tiny);
       border: 0;
       background: var(--λ-color-panel);
@@ -123,7 +135,7 @@
       align-items: center;
       gap: var(--λ-space-tiny);
       width: 100%;
-      min-height: var(--λ-size-target);
+      min-height: var(--_head, var(--λ-size-target));
       padding: 0 12px;
       border: 0;
       border-radius: var(--_radius);
@@ -323,6 +335,12 @@
     vertical-align: middle;
   }
 
+  /* A button is as tall as a row already, so it adds nothing to it. */
+  .table td:has(> button) {
+    padding-block: 0;
+    vertical-align: middle;
+  }
+
   .rows {
     transition: opacity var(--λ-motion-hover);
 
@@ -341,7 +359,7 @@
   }
 
   .table .empty {
-    padding-block: var(--λ-space-huge);
+    padding-block: 48px;
     color: var(--λ-color-soft);
     text-align: center;
   }

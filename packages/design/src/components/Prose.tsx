@@ -13,13 +13,13 @@ import styles from './Prose.module.css'
 export interface ProseProps extends ComponentProps<'div'> {
   /**
    * Use `large` for an article that people sit down to read. Its text is
-   * a little larger, with more room between lines and paragraphs. Defaults
-   * to `medium`.
+   * a little larger, with more room between lines and paragraphs. Use
+   * `small` for notes, such as in a panel. Defaults to `medium`.
    *
    * @example
    * const view = <Prose size="large" dangerouslySetInnerHTML={{ __html: post.html }} />
    */
-  readonly size?: 'medium' | 'large'
+  readonly size?: 'small' | 'medium' | 'large'
 }
 
 /**

@@ -2,7 +2,7 @@
   .root {
     /* Grows with the text. Elsewhere it scrolls, with the height of `rows`. */
     field-sizing: content;
-    --_min-height: calc(var(--_rows) * 1lh + 2 * var(--λ-space-small) + 2px);
+    --_min-height: calc(var(--_rows) * 1lh + 2 * var(--_block) + 2px);
     resize: vertical;
   }
 }

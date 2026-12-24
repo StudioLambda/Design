@@ -1,22 +1,27 @@
 /* Shared by Input, Textarea and Select. With `.box` as well, by what holds several inputs. */
 @layer λ.components {
   .root {
+    --_control: var(--λ-size-target);
+    --_block: var(--λ-space-small);
+    --_side: 14px;
+    --_text: var(--λ-text-small);
+
     display: block;
     width: 100%;
     min-width: 0;
     /* Textarea sets --_min-height, for its rows. */
-    min-height: var(--_min-height, var(--λ-size-target));
+    min-height: var(--_min-height, var(--_control));
     margin: 0;
-    padding-block: var(--λ-space-small);
-    /* Select sets --_padding-end, to leave room for its arrow. */
-    padding-inline: 14px var(--_padding-end, 14px);
+    padding-block: var(--_block);
+    /* Select sets --_padding-end, to leave room for its arrow, and Input the start, for its icon. */
+    padding-inline: var(--_padding-start, var(--_side)) var(--_padding-end, var(--_side));
     /* Marks an invalid control. In forced colors, where the fill disappears, it always shows. */
     border: 1px solid transparent;
     border-radius: var(--λ-radius-control);
     background: var(--λ-color-fill);
     color: var(--λ-color-ink);
     font-family: inherit;
-    font-size: var(--λ-text-small);
+    font-size: var(--_text);
     line-height: 1.5;
     transition:
       background-color var(--λ-motion-hover),
@@ -24,7 +29,7 @@
 
     /* iOS zooms in on a focused control whose text is smaller than this. */
     @media (any-pointer: coarse) {
-      font-size: max(16px, var(--λ-text-small));
+      font-size: max(16px, var(--_text));
     }
 
     @media (hover: hover) {
@@ -36,6 +41,18 @@
     &::placeholder {
       color: var(--λ-color-soft);
       opacity: 1;
+    }
+
+    /* Clears a search. The browser shows it while there is something to clear. */
+    &::-webkit-search-cancel-button {
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      margin-inline-end: -5px;
+      background: currentColor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round'%3E%3Cpath d='m4.5 4.5 9 9m0-9-9 9'/%3E%3C/svg%3E")
+        center / 18px no-repeat;
+      cursor: pointer;
     }
 
     &:is(:user-invalid, [aria-invalid='true']) {
@@ -50,6 +67,29 @@
         color: GrayText;
       }
     }
+  }
+
+  .root[data-size='small'] {
+    --_control: var(--λ-size-small);
+    --_block: 5px;
+    --_side: 10px;
+    --_text: var(--λ-text-caption);
+
+    border-radius: var(--λ-radius-small);
+
+    /* A finger needs all of the target. */
+    @media (pointer: coarse) {
+      --_control: var(--λ-size-target);
+    }
+  }
+
+  .root[data-size='large'] {
+    --_control: var(--λ-size-large);
+    --_block: 12px;
+    --_side: 16px;
+    --_text: var(--λ-text-body);
+
+    border-radius: var(--λ-radius-panel);
   }
 
   /* Looks like one input, and the native inputs inside have no look of their own. */

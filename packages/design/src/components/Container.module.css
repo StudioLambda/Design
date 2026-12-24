@@ -20,6 +20,10 @@
       --_limit: var(--λ-size-wide);
     }
 
+    &[data-size='app'] {
+      --_limit: var(--λ-size-app);
+    }
+
     &[data-size='full'] {
       --_limit: 100%;
     }

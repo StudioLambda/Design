@@ -5,7 +5,24 @@
     z-index: 1;
     inset-block-start: max(var(--λ-space-small), env(safe-area-inset-top, 0px));
     /* A size container has no width of its own, so it would collapse in a flex row. */
-    width: 100%;
+    width: min(100%, var(--_limit, 100%));
+    margin-inline: auto;
+
+    @supports (container-type: scroll-state) {
+      container-type: inline-size scroll-state;
+    }
+
+    &[data-width='reading'] {
+      --_limit: var(--λ-size-column);
+    }
+
+    &[data-width='wide'] {
+      --_limit: var(--λ-size-wide);
+    }
+
+    &[data-width='app'] {
+      --_limit: var(--λ-size-app);
+    }
 
     &[data-placement='bottom'] {
       inset-block: auto calc(20px + env(safe-area-inset-bottom, 0px));
@@ -23,7 +40,7 @@
 
   /* That space is not for what is in the bar, which is always in view. Without this, the page
      would scroll when a link of the bar gets the focus. */
-  .bar :not([popover] *, dialog *) {
+  .bar :not(:popover-open, :popover-open *, dialog *) {
     scroll-margin-block-start: calc(-1 * (var(--λ-size-target) + var(--λ-space-huge)));
 
     .root[data-placement='bottom'] & {
@@ -32,20 +49,105 @@
   }
 
   .bar {
+    --_inset: 6px;
+
     /* Contains the view that leaves. */
     position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    padding: 6px;
+    padding: var(--_inset);
     /* Shows only in forced colors, where the glass disappears. */
     border: 1px solid transparent;
-    border-radius: var(--λ-radius-surface);
+    /* Parallel to the corners of the controls in it. */
+    border-radius: calc(var(--λ-radius-control) + var(--_inset));
     background: var(--λ-color-glass);
     backdrop-filter: var(--λ-filter-glass);
     box-shadow: var(--λ-shadow-glass);
     color: var(--λ-color-ink);
     font-size: var(--λ-text-small);
     line-height: 1.5;
+    transition:
+      background-color var(--λ-motion-state),
+      backdrop-filter var(--λ-motion-state),
+      box-shadow var(--λ-motion-state);
+
+    /* The surface reaches past the content on both sides, and what is in it stays in line with
+       the content. The border is part of that reach. */
+    .root[data-placement='top'] > & {
+      --_reach: var(--λ-space-small);
+
+      margin-inline: calc(-1 * var(--_reach));
+      padding-inline: calc(var(--_reach) - 1px);
+
+      /* Nothing is behind it at the start of the page, so it has no glass. Only the surface
+         changes, so nothing moves. */
+      @container not scroll-state(stuck: top) {
+        background: transparent;
+        backdrop-filter: none;
+        box-shadow: none;
+
+        @media (forced-colors: active) {
+          border-color: Canvas;
+        }
+      }
+    }
+
+    .root[data-size='small'] > & {
+      --_inset: 2px;
+      --_link: 12px;
+      --_brand: 12px;
+
+      font-size: var(--λ-text-caption);
+    }
+
+    /* On a phone it is as the other one, since the room is for the page. */
+    .root[data-size='large'] > & {
+      @container (width >= 56rem) {
+        --_inset: 12px;
+        --_between: var(--λ-space-small);
+        --_link: 18px;
+        --_brand: 24px;
+
+        font-size: var(--λ-text-body);
+      }
+    }
+
+    /* Further where the bar has reached its limit, and the page has room beside it. */
+    @media (width >= 75rem) {
+      .root[data-width='wide'] > & {
+        @container (width >= 1120px) {
+          --_reach: var(--λ-space-medium);
+        }
+      }
+
+      .root[data-width='reading'] > & {
+        @container (width >= 720px) {
+          --_reach: var(--λ-space-medium);
+        }
+      }
+    }
+
+    @media (width >= 75rem) {
+      .root[data-size='large'][data-width='wide'] > & {
+        @container (width >= 1120px) {
+          --_reach: 24px;
+        }
+      }
+    }
+
+    @media (width >= 85rem) {
+      .root[data-width='app'] > & {
+        @container (width >= 1280px) {
+          --_reach: var(--λ-space-medium);
+        }
+      }
+
+      .root[data-size='large'][data-width='app'] > & {
+        @container (width >= 1280px) {
+          --_reach: 24px;
+        }
+      }
+    }
 
     .root[data-placement='bottom'] > & {
       width: fit-content;
@@ -85,7 +187,7 @@
     /* Out of the way, so that the bar takes the size of the next one. */
     &[data-phase='leaving'] {
       position: absolute;
-      inset-block-start: 6px;
+      inset-block-start: var(--_inset);
       left: 50%;
       translate: -50%;
     }
@@ -115,6 +217,12 @@
     animation: none;
   }
 
+  ::view-transition-group(.large) {
+    @media (width >= 56rem) {
+      border-radius: calc(var(--λ-radius-control) + 12px);
+    }
+  }
+
   ::view-transition-old(.steady) {
     display: none;
   }
@@ -127,9 +235,13 @@
     display: flex;
     align-items: center;
     min-height: var(--λ-size-target);
-    padding-inline: 12px;
+    padding-inline: 12px var(--_brand, var(--λ-space-medium));
     font-weight: 600;
     white-space: nowrap;
+
+    .root[data-placement='top'] & {
+      padding-inline-start: 0;
+    }
 
     & > a {
       display: flex;
@@ -143,11 +255,20 @@
   }
 
   .navigation {
-    /* Contains the fill of the section. */
+    --_room: 6px;
+
+    /* Contains the fills of the section and of the pointer, above the glass. */
     position: relative;
+    isolation: isolate;
     flex: 1;
     min-width: 0;
     overflow-x: auto;
+    /* Room for the mark of an Indicator, which the scroll would clip. */
+    &:not([popover]) {
+      margin: calc(-1 * var(--_room));
+      padding: var(--_room);
+    }
+
     overscroll-behavior-x: contain;
     /* A link that is cut at the edge already shows that there is more. */
     scrollbar-width: none;
@@ -156,16 +277,74 @@
       order: 1;
       flex-basis: 100%;
     }
+
+    /* A menu, with the look of a Popover. */
+    &[popover] {
+      --_padding: 6px;
+      --_area: block-end span-inline-start;
+      /* Clear of the bar, whose padding is around the button. */
+      --_margin: calc(6px + var(--λ-space-small)) 0;
+
+      min-width: 14rem;
+    }
+
+    /* In the bar, where nothing of that look stays. One that is open while the window grows
+       keeps it until it is closed. */
+    @container (width >= 56rem) {
+      &[popover]:not(:popover-open) {
+        position: relative;
+        inset: auto;
+        display: block;
+        min-width: 0;
+        max-width: none;
+        max-height: none;
+        margin: calc(-1 * var(--_room));
+        padding: var(--_room);
+        border: 0;
+        border-radius: 0;
+        background: none;
+        color: inherit;
+        box-shadow: none;
+        opacity: 1;
+        scale: 1;
+        transition: none;
+      }
+    }
+  }
+
+  .bar .opener {
+    margin-inline-start: auto;
+
+    .actions + & {
+      margin-inline-start: 0;
+    }
+
+    /* As far from the side of the glass as from its top. */
+    .root[data-placement='top'] & {
+      margin-inline-end: -2px;
+    }
+
+    @container (width >= 56rem) {
+      display: none;
+    }
   }
 
   /* The section in view. `followSections.ts` moves it, and shows it over the first one. */
   .section {
     position: absolute;
-    inset-block: 0;
+    inset-block: var(--_room);
     left: 0;
     border-radius: var(--λ-radius-control);
-    background: var(--λ-color-thumb);
+    /* Between that of the current page and that of the pointer. */
+    background: color-mix(in srgb, var(--λ-color-current) 75%, transparent);
     opacity: 0;
+
+    /* It goes sideways, and the links of a menu do not. */
+    [popover] > & {
+      @container (width < 56rem) {
+        display: none;
+      }
+    }
   }
 
   .actions {
@@ -183,11 +362,17 @@
     /* Keeps the highlight above the glass and behind every label. */
     isolation: isolate;
     display: flex;
-    gap: 2px;
+    gap: var(--_between, 2px);
     margin: 0;
     padding: 0;
     list-style: none;
     white-space: nowrap;
+
+    [popover] > & {
+      @container (width < 56rem) {
+        flex-direction: column;
+      }
+    }
 
     & > li {
       flex: none;
@@ -198,26 +383,55 @@
     }
 
     /* Only its own links, and not those of a Popover that opens from here. */
-    & > li > a {
+    & > li > :is(a, button[data-variant='bare']) {
       justify-content: center;
-      padding-inline: 14px;
+      padding-inline: var(--_link, 14px);
+      font-size: inherit;
       /* Stronger as the fill of its section gets there. */
       color: color-mix(
         in srgb,
         var(--λ-color-ink) calc(var(--_near, 0) * 65%),
         var(--λ-color-soft)
       );
-      transition:
-        background-color var(--λ-motion-hover),
-        color var(--λ-motion-hover);
+      transition: color var(--λ-motion-state);
 
-      &:is(:hover, [aria-current]) {
-        color: inherit;
+      /* A button stays strong while what it opens is there. */
+      &:is([aria-current], :active, :has(+ :popover-open)) {
+        color: var(--λ-color-ink);
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          color: var(--λ-color-ink);
+        }
+      }
+
+      [popover] & {
+        @container (width < 56rem) {
+          justify-content: start;
+        }
       }
 
       /* The highlight is its fill. */
       &:is([aria-current='page'], [aria-current='location']) {
         --_current: transparent;
+      }
+    }
+
+    /* The space between two links is part of the second, so the hover does not blink there. */
+    & > li + li > a::before {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      inset-inline-end: 100%;
+      width: var(--_between, 2px);
+
+      [popover] & {
+        @container (width < 56rem) {
+          inset: auto 0 100%;
+          width: auto;
+          height: 2px;
+        }
       }
     }
   }

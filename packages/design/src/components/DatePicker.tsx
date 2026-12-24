@@ -34,8 +34,18 @@ export type DatePickerValue = string | readonly [string, string]
  */
 export interface DatePickerProps<Value extends DatePickerValue = string> extends Omit<
   ComponentProps<'input'>,
-  'type' | 'value' | 'defaultValue' | 'onChange' | 'min' | 'max'
+  'type' | 'size' | 'value' | 'defaultValue' | 'onChange' | 'min' | 'max'
 > {
+  /**
+   * How large it is: 32px high for `small`, such as a filter above a table,
+   * 44px for `medium` and 52px for `large`. On a touch screen a small one
+   * stays at 44px. Defaults to `medium`.
+   *
+   * @example
+   * const view = <DatePicker size="small" aria-label="Arrival" />
+   */
+  readonly size?: 'small' | 'medium' | 'large'
+
   /**
    * The date as `YYYY-MM-DD` or the pair, when the caller keeps it. Empty
    * when there is none.
@@ -165,6 +175,7 @@ export interface DatePickerProps<Value extends DatePickerValue = string> extends
  * const view = <Field label="Stay" name="stay"><DatePicker defaultValue={['', '']} /></Field>
  */
 export function DatePicker<Value extends DatePickerValue = string>({
+  size = 'medium',
   value,
   defaultValue,
   onChange,
@@ -228,6 +239,7 @@ export function DatePicker<Value extends DatePickerValue = string>({
   return (
     <div
       ref={rootReference}
+      data-size={size}
       className={joinClassNames(controlStyles.root, controlStyles.box, styles.root, className)}
       style={style}
       role={isRange ? 'group' : undefined}
@@ -265,6 +277,7 @@ export function DatePicker<Value extends DatePickerValue = string>({
       )}
       <Button
         className={styles.button}
+        size={size}
         label={resolvedOpenLabel}
         aria-haspopup="dialog"
         popoverTarget={popoverId}

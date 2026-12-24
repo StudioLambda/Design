@@ -1,0 +1,41 @@
+@layer λ.components {
+  .root {
+    display: grid;
+    align-items: center;
+
+    > * {
+      grid-area: 1 / 1;
+    }
+  }
+
+  .input {
+    --_padding-start: 42px;
+
+    &[data-size='small'] {
+      --_padding-start: 34px;
+    }
+
+    &[data-size='large'] {
+      --_padding-start: 46px;
+    }
+  }
+
+  .icon {
+    display: grid;
+    place-content: center;
+    justify-self: start;
+    width: 18px;
+    margin-inline-start: 14px;
+    color: var(--λ-color-soft);
+    /* A press on it goes to the input below. */
+    pointer-events: none;
+
+    [data-size='small'] + & {
+      margin-inline-start: 10px;
+    }
+
+    [data-size='large'] + & {
+      margin-inline-start: 16px;
+    }
+  }
+}

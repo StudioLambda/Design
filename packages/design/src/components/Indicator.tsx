@@ -63,15 +63,17 @@ export interface IndicatorProps extends ComponentProps<'span'> {
  * Avatar: a dot, a number or an icon. The element keeps its size, its place and its
  * presses, and stays rendered on the server: only the mark sends
  * JavaScript, to animate. Around plain text, such as the label of a tab,
- * the mark sits after the last letter and not over it.
+ * the mark goes on the corner of the whole tab. A Button, a NavigationLink
+ * and an option of a SegmentedControl do the same.
  *
  * A change is not announced, because it would interrupt. Use `toast` for
  * news that cannot wait. For a word or a number that takes its own place
  * in a line, use Badge.
  *
- * It is as large as its element would be on its own. Where a column
- * stretches an element of a fixed width, set `align` on that Stack, or
- * the mark goes to the edge of the column.
+ * The mark sits on the edge of the element, wherever its corner passes, and
+ * a little more outside than inside, to leave the element readable. It reads
+ * how round the corner is once the page has loaded, and takes that of a
+ * control until then.
  *
  * @param props - Native span attributes, the label, the corner and what the mark shows.
  *
@@ -104,9 +106,7 @@ export function Indicator({
     <span className={joinClassNames(styles.root, className)} {...props}>
       {children}
       <span className={styles.frame} data-placement={placement} aria-hidden="true">
-        <span className={styles.corner}>
-          <IndicatorMark isShown={isShown} count={count} icon={icon} />
-        </span>
+        <IndicatorMark className={styles.corner} isShown={isShown} count={count} icon={icon} />
       </span>
       {isShown && <span className={styles.label}>{label}</span>}
     </span>

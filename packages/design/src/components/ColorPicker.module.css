@@ -10,7 +10,7 @@
 
   /* An element as well, to win over Control in any order of the stylesheets. */
   input.input {
-    padding-inline-start: var(--λ-size-target);
+    padding-inline-start: var(--_control);
     font-variant-numeric: tabular-nums;
   }
 
@@ -59,6 +59,31 @@
   .opener {
     position: relative;
     justify-self: start;
+
+    [data-size='small'] + & {
+      width: var(--λ-size-small);
+      height: var(--λ-size-small);
+
+      &::before {
+        width: 18px;
+        height: 18px;
+      }
+
+      @media (pointer: coarse) {
+        width: var(--λ-size-target);
+        height: var(--λ-size-target);
+      }
+    }
+
+    [data-size='large'] + & {
+      width: var(--λ-size-large);
+      height: var(--λ-size-large);
+
+      &::before {
+        width: 28px;
+        height: 28px;
+      }
+    }
   }
 
   .popover[popover] {

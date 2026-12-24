@@ -1,6 +1,8 @@
 import { useId, type ComponentProps } from 'react'
 import { Button } from 'design:components/Button'
+import { HoverFill } from 'design:components/HoverFill'
 import { Icon } from 'design:components/Icon'
+import { SidebarLinks } from 'design:components/SidebarLinks'
 import { joinClassNames } from 'design:joinClassNames'
 import styles from './Sidebar.module.css'
 
@@ -36,9 +38,13 @@ export interface SidebarProps extends ComponentProps<'nav'> {
  * same navigation stands in place, and stays in view while the page
  * scrolls.
  *
+ * The highlight slides to the link with `aria-current="page"` when that
+ * changes, as long as the Sidebar stays on the page. A fainter fill follows
+ * the pointer.
+ *
  * A link that loads a new document closes the sheet. A client router
- * keeps it, so give the Sidebar the path as its `key`, or call
- * `hidePopover()` on its `ref`.
+ * keeps it, so call `hidePopover()` on its `ref` when the path
+ * changes.
  *
  * Add a SidebarToggle after the groups to let it collapse to icons.
  *
@@ -55,7 +61,7 @@ export interface SidebarProps extends ComponentProps<'nav'> {
  *   </Sidebar>
  * )
  */
-export function Sidebar({ label = 'Menu', id, className, ...props }: SidebarProps) {
+export function Sidebar({ label = 'Menu', id, className, children, ...props }: SidebarProps) {
   const generatedId = useId()
   const resolvedId = id ?? generatedId
 
@@ -70,8 +76,10 @@ export function Sidebar({ label = 'Menu', id, className, ...props }: SidebarProp
         popover="auto"
         aria-label={label}
         className={joinClassNames(styles.root, className)}
-        {...props}
-      />
+        {...props}>
+        <HoverFill />
+        <SidebarLinks>{children}</SidebarLinks>
+      </nav>
     </>
   )
 }

@@ -34,13 +34,15 @@ export interface BoxProps extends ComponentProps<'div'> {
   readonly surface?: 'panel' | 'fill' | 'floor'
 
   /**
-   * Space around the content, from the space tokens. Defaults to `large`
-   * with a surface and to `none` without one.
+   * Space around the content, from the space tokens. Use `panel` for a
+   * card beside a Table, so that its title lines up with the caption. With
+   * no surface it keeps only the space above, for a title beside a card.
+   * Defaults to `large` with a surface and to `none` without one.
    *
    * @example
    * const view = <Box surface="panel" padding={{ base: 'medium', wide: 'huge' }}>Query</Box>
    */
-  readonly padding?: Responsive<Space | 'none'>
+  readonly padding?: Responsive<Space | 'none' | 'panel'>
 
   /**
    * Radius of the corners, from the radius tokens. Inside another
@@ -82,9 +84,28 @@ export interface BoxProps extends ComponentProps<'div'> {
 }
 
 /**
+ * Turns a value of `padding` into CSS. That of `panel` is the room around
+ * the caption of a Table. With no surface only the room above it is left,
+ * so the content stays in line with the page.
+ */
+function toPadding(value: Space | 'none' | 'panel', hasSurface: boolean) {
+  if (value === 'none') {
+    return '0px'
+  }
+
+  if (value === 'panel') {
+    return hasSurface ? '14px 18px 18px' : '14px 0 0'
+  }
+
+  return toSpace(value)
+}
+
+/**
  * Renders a region with room, a surface or a size of its own. With a
- * `surface` it is a card. Separate things inside a card with space,
- * because a card inside a card reads as noise.
+ * `surface` it is a card. Give one to what people work with as one thing,
+ * such as a chart, a form or an option to choose, and leave what they only
+ * read on the page. Separate things inside a card with space, because a
+ * card inside a card reads as noise.
  *
  * It places nothing: use Stack or Grid inside it to arrange several
  * things, and Container for the margins of a page.
@@ -122,7 +143,7 @@ export function Box({
       data-ratio={ratio}
       data-grow={grow || undefined}
       style={{
-        ...toVariables('padding', padding, (value) => (value === 'none' ? '0px' : toSpace(value))),
+        ...toVariables('padding', padding, (value) => toPadding(value, surface !== undefined)),
         ...style,
       }}
       {...props}

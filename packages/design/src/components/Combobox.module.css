@@ -34,6 +34,16 @@
     }
   }
 
+  :is(.arrow, .spinner) {
+    [data-size='small'] + & {
+      margin-inline-end: 8px;
+    }
+
+    [data-size='large'] + & {
+      margin-inline-end: 16px;
+    }
+  }
+
   /* In the place of the arrow while it searches. */
   .spinner {
     display: grid;

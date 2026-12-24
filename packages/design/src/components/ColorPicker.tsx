@@ -29,8 +29,18 @@ import styles from './ColorPicker.module.css'
  */
 export interface ColorPickerProps extends Omit<
   ComponentProps<'input'>,
-  'type' | 'value' | 'defaultValue' | 'onChange' | 'onBlur' | 'onKeyDown'
+  'type' | 'size' | 'value' | 'defaultValue' | 'onChange' | 'onBlur' | 'onKeyDown'
 > {
+  /**
+   * How large it is: 32px high for `small`, such as a filter above a table,
+   * 44px for `medium` and 52px for `large`. On a touch screen a small one
+   * stays at 44px. Defaults to `medium`.
+   *
+   * @example
+   * const view = <ColorPicker size="small" aria-label="Accent" />
+   */
+  readonly size?: 'small' | 'medium' | 'large'
+
   /**
    * The color as `#rrggbb` in lower case, when the caller keeps it.
    *

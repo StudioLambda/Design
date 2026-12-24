@@ -1,18 +1,23 @@
 @layer λ.components {
   .root {
+    /* An Indicator around the text puts its mark on the corner of all this. */
+    --_indicator-position: static;
+    --_indicator-edge: -6px;
+
     position: relative;
     display: flex;
     flex-shrink: 0;
     align-items: center;
     gap: var(--λ-space-small);
-    min-height: var(--λ-size-target);
-    padding: var(--λ-space-small) var(--λ-space-medium);
+    /* TabsList sets these, for its size. */
+    min-height: var(--_tab-height, var(--λ-size-target));
+    padding: var(--λ-space-tiny) var(--_tab-side, var(--λ-space-medium));
     border: 0;
     border-radius: var(--λ-radius-control);
     background: none;
     color: var(--λ-color-soft);
     font-family: inherit;
-    font-size: var(--λ-text-small);
+    font-size: var(--_tab-text, var(--λ-text-small));
     font-weight: 500;
     line-height: 1.5;
     white-space: nowrap;

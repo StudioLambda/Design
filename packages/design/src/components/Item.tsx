@@ -13,6 +13,15 @@ import styles from './Item.module.css'
  */
 export interface ItemProps extends Omit<ComponentProps<'div'>, 'title' | 'children'> {
   /**
+   * How large its text is and how much room it has. Give what is in `media`
+   * and `actions` the same size. Defaults to `medium`.
+   *
+   * @example
+   * const view = <Item size="small" media={<Avatar size="small" name="Ana Puig" />} title="Ana Puig" />
+   */
+  readonly size?: 'small' | 'medium' | 'large'
+
+  /**
    * What it is.
    *
    * @example
@@ -65,6 +74,16 @@ export interface ItemProps extends Omit<ComponentProps<'div'>, 'title' | 'childr
   readonly direction?: 'row' | 'column'
 
   /**
+   * Lines up a row with what is above it, such as the title of a Section,
+   * with no room of its own at the sides. A row with a link then shows its
+   * hover 12px past them, so leave that much around it. Defaults to `false`.
+   *
+   * @example
+   * const view = <Section title="Crew"><Item flush title="Ana Puig" /></Section>
+   */
+  readonly flush?: boolean
+
+  /**
    * Element to render. Use `li` inside a list, such as a Stack or a
    * Timeline. Defaults to `div`.
    *
@@ -92,23 +111,28 @@ export interface ItemProps extends Omit<ComponentProps<'div'>, 'title' | 'childr
  * )
  */
 export function Item({
+  size = 'medium',
   title,
   media,
   description,
   actions,
   href,
   direction = 'row',
+  flush = false,
   as = 'div',
   className,
   ...props
 }: ItemProps) {
   // Every element here takes the same attributes, which its type cannot say.
   const Element = as as 'div'
+  const isBig = size === 'large' || (size === 'medium' && direction === 'column')
 
   return (
     <Element
       className={joinClassNames(styles.root, className)}
       data-direction={direction}
+      data-size={size}
+      data-flush={flush || undefined}
       {...props}>
       {media !== undefined && (
         <div className={styles.media} data-media>
@@ -116,7 +140,7 @@ export function Item({
         </div>
       )}
       <div className={styles.words}>
-        <Text as="div" size={direction === 'row' ? 'small' : 'body'} className={styles.title}>
+        <Text as="div" size={isBig ? 'body' : 'small'} className={styles.title}>
           {href === undefined ? (
             title
           ) : (
@@ -126,7 +150,7 @@ export function Item({
           )}
         </Text>
         {description !== undefined && (
-          <Text as="div" size="small" tone="soft">
+          <Text as="div" size={size === 'small' ? 'caption' : 'small'} tone="soft">
             {description}
           </Text>
         )}

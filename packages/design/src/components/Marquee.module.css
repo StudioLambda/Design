@@ -1,6 +1,6 @@
 @layer λ.components {
   .root {
-    --_space: var(--λ-space-huge);
+    --_space: 48px;
 
     position: relative;
     display: flex;

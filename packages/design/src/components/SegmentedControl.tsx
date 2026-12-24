@@ -11,6 +11,7 @@ import {
 } from 'react'
 import { BusyLabel } from 'design:components/BusyLabel'
 import { Highlight } from 'design:components/Highlight'
+import { HoverFill } from 'design:components/HoverFill'
 import { useFormReset } from 'design:hooks/useFormReset'
 import { useSavedValue } from 'design:hooks/useSavedValue'
 import { joinClassNames } from 'design:joinClassNames'
@@ -80,6 +81,16 @@ export interface SegmentedControlProps extends Omit<
   readonly options: readonly SegmentedControlOption[]
 
   /**
+   * How large it looks. Use `small` beside the title of a card, where it
+   * can still be pressed over 44px, so leave 12px above and below it.
+   * Defaults to `medium`.
+   *
+   * @example
+   * const view = <SegmentedControl size="small" aria-label="Range" options={ranges} />
+   */
+  readonly size?: 'small' | 'medium' | 'large'
+
+  /**
    * The chosen value, when the caller keeps it. Change it in `onChange`
    * or in `action`. Leave it out to let the control keep its own.
    *
@@ -137,6 +148,7 @@ export interface SegmentedControlProps extends Omit<
  */
 export function SegmentedControl({
   options,
+  size = 'medium',
   value,
   defaultValue,
   onChange,
@@ -174,8 +186,10 @@ export function SegmentedControl({
     <fieldset
       ref={root}
       className={joinClassNames(styles.root, className)}
+      data-size={size}
       aria-busy={isPending}
       {...props}>
+      <HoverFill />
       {options.map((option) => (
         <label key={option.value} className={styles.item}>
           <input

@@ -15,7 +15,16 @@ import styles from './Checkbox.module.css'
  * const props: CheckboxProps = { name: 'terms', children: 'I accept the terms' }
  * const view = <Checkbox {...props} />
  */
-export interface CheckboxProps extends Omit<SavedCheckProps, 'type'> {
+export interface CheckboxProps extends Omit<SavedCheckProps, 'type' | 'size'> {
+  /**
+   * How large the box and its label are. Use `small` in a dense list or a
+   * filter. On a touch screen its row stays at 44px. Defaults to `medium`.
+   *
+   * @example
+   * const view = <Checkbox size="small" name="late">Late</Checkbox>
+   */
+  readonly size?: 'small' | 'medium' | 'large'
+
   /**
    * Shows a dash in place of the check, for a parent whose children are
    * only partly checked. It changes the look and not the submitted value.
@@ -43,6 +52,7 @@ export interface CheckboxProps extends Omit<SavedCheckProps, 'type'> {
  * const view = <Checkbox name="terms" required>I accept the terms</Checkbox>
  */
 export function Checkbox({
+  size = 'medium',
   indeterminate = false,
   className,
   style,
@@ -67,7 +77,11 @@ export function Checkbox({
   )
 
   return (
-    <label ref={row} className={joinClassNames(choiceStyles.root, className)} style={style}>
+    <label
+      ref={row}
+      data-size={size}
+      className={joinClassNames(choiceStyles.root, className)}
+      style={style}>
       <input
         {...field?.control}
         {...input}

@@ -1,6 +1,10 @@
-import { type ComponentProps, type ReactNode } from 'react'
+import { useId, type ComponentProps, type ReactNode } from 'react'
+import { Button } from 'design:components/Button'
+import { type ContainerProps } from 'design:components/Container'
 import { HeaderNavigation } from 'design:components/HeaderNavigation'
 import { HeaderViews } from 'design:components/HeaderViews'
+import { Icon } from 'design:components/Icon'
+import { PopoverAnchor } from 'design:components/PopoverAnchor'
 import { joinClassNames } from 'design:joinClassNames'
 import styles from './Header.module.css'
 
@@ -42,6 +46,21 @@ export interface HeaderProps extends ComponentProps<'header'> {
   readonly label?: string
 
   /**
+   * Name of a button that opens the navigation, such as `Menu`. With it,
+   * the links go into a menu while the bar is narrower than 56rem, and are
+   * in the bar when there is room. Use it when there are more links than a
+   * phone fits. Defaults to none, and then the links stay in view.
+   *
+   * @example
+   * const view = (
+   *   <Header menu="Menu">
+   *     <NavigationLink href="/work/">Work</NavigationLink>
+   *   </Header>
+   * )
+   */
+  readonly menu?: string
+
+  /**
    * The edge of the screen it stays at. At the `bottom` it is as wide as
    * what is in it, in the middle and above the home indicator of a
    * phone. It then goes last in the element that holds the page.
@@ -55,6 +74,29 @@ export interface HeaderProps extends ComponentProps<'header'> {
    * )
    */
   readonly placement?: 'top' | 'bottom'
+
+  /**
+   * How roomy it is. A `large` one has bigger text and more space around
+   * everything, for a site with a few links. It is as the `medium` one while
+   * the bar is narrower than 56rem. A `small` one has smaller text and less
+   * space, for a tool that needs its room. Its links stay at 44px. Defaults
+   * to `medium`.
+   *
+   * @example
+   * const view = <Header size="large" brand={<a href="/">Studio</a>} />
+   */
+  readonly size?: 'small' | 'medium' | 'large'
+
+  /**
+   * The most room it takes at the top: `reading`, `wide`, `app` or `full`.
+   * Give it the `size` of the Container below, or the `width` of the AppShell
+   * around, so that the brand and the actions are in line with the content.
+   * Defaults to `wide`.
+   *
+   * @example
+   * const view = <Header width="reading" brand={<a href="/">Studio</a>} />
+   */
+  readonly width?: ContainerProps['size']
 
   /**
    * Name of the bar in a view transition, such as one between two pages.
@@ -109,11 +151,20 @@ function hasContent(node: ReactNode) {
 }
 
 /**
- * Renders the bar of an app, on glass, which stays in view while its
- * parent scrolls. Put it directly in the element that holds the page: it
- * cannot stay in view beyond the end of its parent. At the bottom, that
- * element also has to be as tall as the screen, and a flex column then
- * keeps the bar at the edge on a short page.
+ * Renders the bar of an app, which stays in view while its parent scrolls.
+ * At the start of the page it is part of the page, with no surface. Once it
+ * sticks, glass appears around it, past the content on both sides, and what
+ * is in the bar does not move. A browser that cannot tell when it sticks
+ * always shows the glass.
+ *
+ * Leave at least 8px above it and at its sides, as AppShell does. The room
+ * above cannot be padding of the element that scrolls: the bar would then
+ * stick from the start.
+ *
+ * Put it directly in the element that holds the page: it cannot stay in view
+ * beyond the end of its parent. At the bottom, that element also has to be as
+ * tall as the screen, and a flex column then keeps the bar at the edge on a
+ * short page.
  *
  * The highlight slides to the link with `aria-current="page"` when that
  * changes, as long as the Header stays on the page. On a page with
@@ -121,7 +172,8 @@ function hasContent(node: ReactNode) {
  * the server, and only the navigation and a `view` ship JavaScript.
  *
  * In a narrow container the navigation takes its own row. Links that do
- * not fit scroll sideways, so all of them stay reachable.
+ * not fit scroll sideways, so all of them stay reachable. With many of them,
+ * set `menu`.
  *
  * @param props - Native `header` attributes and what goes in the bar.
  *
@@ -139,26 +191,51 @@ export function Header({
   brand,
   actions,
   label = 'Main',
+  menu,
   placement = 'top',
+  size = 'medium',
+  width = 'wide',
   viewTransitionName,
   view,
   className,
   children,
   ...props
 }: HeaderProps) {
+  // The last view stays for a moment, so each one has its own.
+  const menuId = `${useId()}${view ?? ''}`
+  const hasMenu = menu !== undefined && hasContent(children)
   const contents = (
     <>
       {hasContent(brand) && <div className={styles.brand}>{brand}</div>}
-      {hasContent(children) && <HeaderNavigation label={label}>{children}</HeaderNavigation>}
+      {hasContent(children) && (
+        <HeaderNavigation label={label} menuId={hasMenu ? menuId : undefined}>
+          {children}
+        </HeaderNavigation>
+      )}
       {hasContent(actions) && <div className={styles.actions}>{actions}</div>}
+      {hasMenu && (
+        <>
+          <Button
+            variant="bare"
+            className={styles.opener}
+            label={menu}
+            icon={<Icon path="M3 5h12M3 9h12M3 13h12" />}
+            popoverTarget={menuId}
+          />
+          <PopoverAnchor id={menuId} />
+        </>
+      )}
     </>
   )
-  const style = { viewTransitionName, viewTransitionClass: styles.steady }
+  const viewTransitionClass = size === 'large' ? `${styles.steady} ${styles.large}` : styles.steady
+  const style = { viewTransitionName, viewTransitionClass }
 
   return (
     <header
       className={joinClassNames(styles.root, className)}
       data-placement={placement}
+      data-size={size}
+      data-width={placement === 'top' ? width : undefined}
       {...props}>
       {view === undefined ? (
         <div className={styles.bar} style={style}>

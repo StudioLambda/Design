@@ -18,6 +18,17 @@ import styles from './Dialog.module.css'
  */
 export interface DialogProps extends Omit<ComponentProps<'dialog'>, 'title'> {
   /**
+   * How wide it can be: 360px for `small`, such as a question, 480px for
+   * `medium` and 720px for `large`. At the start or the end it is 320px, 400px
+   * or 560px, and at the bottom 480px, 640px or 860px. On a phone it takes the
+   * width of the screen. Defaults to `medium`.
+   *
+   * @example
+   * const view = <Dialog size="small" id="remove" title="Delete the booking?" />
+   */
+  readonly size?: 'small' | 'medium' | 'large'
+
+  /**
    * Names the dialog, on screen and for screen readers. It stays in
    * view while the content scrolls.
    *
@@ -97,6 +108,7 @@ export interface DialogProps extends Omit<ComponentProps<'dialog'>, 'title'> {
  */
 export function Dialog({
   title,
+  size = 'medium',
   side,
   actions,
   closeLabel = 'Close',
@@ -116,6 +128,7 @@ export function Dialog({
       closedby="any"
       aria-labelledby={titleId}
       data-side={side}
+      data-size={size}
       {...props}>
       <div className={styles.header}>
         <Heading level={2} size="subhead" id={titleId} className={styles.title}>

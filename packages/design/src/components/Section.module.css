@@ -2,4 +2,9 @@
   .centered {
     text-align: center;
   }
+
+  /* Small controls are a little taller than such a title, and must not push it down. */
+  .small > :not(:first-child) {
+    margin-block: calc(var(--λ-space-tiny) * -1);
+  }
 }

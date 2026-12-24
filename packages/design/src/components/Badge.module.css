@@ -15,6 +15,18 @@
     line-height: 1.5;
     white-space: nowrap;
 
+    &[data-size='small'] {
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 0.6875rem;
+    }
+
+    &[data-size='large'] {
+      padding: 4px 10px;
+      border-radius: 10px;
+      font-size: var(--λ-text-small);
+    }
+
     &[data-variant='warning'] {
       background: var(--λ-color-warning-fill);
       color: var(--λ-color-warning);

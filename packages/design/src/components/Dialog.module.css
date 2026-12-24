@@ -13,8 +13,11 @@
     --_away-opacity: 0;
     --_enter: var(--λ-motion-enter);
     --_leave: var(--λ-motion-leave);
+    --_center-width: 480px;
+    --_side-width: 400px;
+    --_bottom-width: 640px;
 
-    width: min(100vw - 40px, 480px);
+    width: min(100vw - 40px, var(--_center-width));
     max-width: none;
     max-height: calc(100dvh - 80px);
     margin: auto;
@@ -71,6 +74,18 @@
     }
   }
 
+  .root[data-size='small'] {
+    --_center-width: 360px;
+    --_side-width: 320px;
+    --_bottom-width: 480px;
+  }
+
+  .root[data-size='large'] {
+    --_center-width: 720px;
+    --_side-width: 560px;
+    --_bottom-width: 860px;
+  }
+
   .root::backdrop {
     background: var(--λ-color-veil);
     backdrop-filter: blur(var(--λ-blur-veil));
@@ -111,7 +126,7 @@
     inset-block-start: 0;
     align-items: center;
     padding: 6px;
-    padding-inline-start: var(--λ-space-large);
+    padding-inline-start: 24px;
   }
 
   .title {
@@ -123,7 +138,7 @@
   .body {
     /* Responsive props inside follow the width of the dialog, and not that of the window. */
     container-type: inline-size;
-    padding: var(--λ-space-small) var(--λ-space-large) var(--λ-space-large);
+    padding: var(--λ-space-small) 24px 24px;
     overflow-wrap: break-word;
   }
 
@@ -131,7 +146,7 @@
     inset-block-end: 0;
     flex-wrap: wrap;
     justify-content: end;
-    padding: var(--λ-space-small) var(--λ-space-large) var(--λ-space-large);
+    padding: var(--λ-space-small) 24px 24px;
   }
 
   /* A drawer. An attribute more, to win over the rules of the centre and of the sheet. */
@@ -142,7 +157,7 @@
     --_away-opacity: 1;
 
     flex-direction: column;
-    width: min(100vw - 3 * var(--λ-space-medium), 400px);
+    width: min(100vw - 3 * var(--λ-space-medium), var(--_side-width));
     height: calc(100dvh - 2 * var(--_gap));
     max-height: none;
     margin: var(--_gap);
@@ -192,7 +207,7 @@
     &[data-side='bottom'] {
       --_away: 0 100%;
 
-      width: min(100%, 640px);
+      width: min(100%, var(--_bottom-width));
       height: fit-content;
       max-height: calc(100dvh - 48px);
       margin: auto auto 0;

@@ -1,9 +1,12 @@
 @layer λ.components {
   .root {
+    --_thumb: var(--_slider-thumb, 20px);
     /* The middle of a thumb, which never leaves the track. A fill from 0 has no
        thumb there, so it takes the edge as well: `min` is 0 only at 0. */
-    --_from: calc(min(10px, var(--_start) * 9999px) + var(--_start) * (100% - 20px));
-    --_to: calc(10px + var(--_end) * (100% - 20px));
+    --_from: calc(
+      min(var(--_thumb) / 2, var(--_start) * 9999px) + var(--_start) * (100% - var(--_thumb))
+    );
+    --_to: calc(var(--_thumb) / 2 + var(--_end) * (100% - var(--_thumb)));
 
     display: grid;
     flex: 1;
@@ -21,7 +24,7 @@
 
   .bar,
   .marks {
-    height: 6px;
+    height: var(--_slider-bar, 6px);
     pointer-events: none;
   }
 
@@ -43,11 +46,11 @@
 
   /* One tile for each place the thumb can stop at, with a dot in its middle. */
   .marks {
-    --_gap: calc(var(--_step) * (100% - 20px));
+    --_gap: calc(var(--_step) * (100% - var(--_thumb)));
 
     display: grid;
     width: calc(var(--_gap) * var(--_marks));
-    margin-inline-start: calc(10px - var(--_gap) / 2);
+    margin-inline-start: calc(var(--_thumb) / 2 - var(--_gap) / 2);
 
     &::before,
     &::after {

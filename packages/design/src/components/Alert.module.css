@@ -1,22 +1,25 @@
 @layer λ.components {
   .root {
+    --_tint: var(--λ-color-fill);
+
     display: flex;
     gap: 12px;
     padding: 12px;
     /* Shows only in forced colors, where the fill disappears. */
     border: 1px solid transparent;
     border-radius: var(--λ-radius-control);
-    background: var(--λ-color-fill);
+    /* The tint is over a panel, so it stays clean on any surface. */
+    background: linear-gradient(var(--_tint) 0 0) var(--λ-color-panel);
     color: var(--λ-color-ink);
     font-size: var(--λ-text-small);
     line-height: 1.5;
 
     &[data-status='warning'] {
-      background: var(--λ-color-warning-fill);
+      --_tint: var(--λ-color-warning-fill);
     }
 
     &[data-status='error'] {
-      background: var(--λ-color-danger-fill);
+      --_tint: var(--λ-color-danger-fill);
     }
   }
 

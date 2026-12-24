@@ -1,6 +1,6 @@
 @layer λ.components {
   .control {
-    --_radius: 6px;
+    --_radius: calc(var(--_box) * 0.3);
     --_check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 9.5l3 3 6-7'/%3E%3C/svg%3E");
     --_dash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M5 9h8'/%3E%3C/svg%3E");
 
@@ -9,8 +9,8 @@
 
     &::before {
       content: '';
-      width: 18px;
-      height: 18px;
+      width: calc(var(--_box) - 2px);
+      height: calc(var(--_box) - 2px);
       background: var(--_mark);
       mask: var(--_check) center / contain no-repeat;
       opacity: 0;

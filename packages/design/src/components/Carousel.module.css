@@ -19,7 +19,7 @@
 
   .slides {
     /* How much of the next slide shows. ScrollArea fades most of it. */
-    --_peek: var(--λ-space-huge);
+    --_peek: 48px;
     --_space: var(--λ-space-medium);
 
     display: grid;
@@ -57,7 +57,7 @@
       grid-auto-columns: calc(var(--_slide) - var(--_space));
       width: max-content;
       /* The first and the last one reach the middle, and the shadows fit. */
-      padding-block: var(--λ-space-medium) calc(var(--λ-space-huge) + var(--λ-space-medium));
+      padding-block: var(--λ-space-medium) calc(48px + var(--λ-space-medium));
       padding-inline: calc((100cqi - var(--_slide) + var(--_space)) / 2);
       isolation: isolate;
 

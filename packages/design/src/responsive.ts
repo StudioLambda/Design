@@ -51,7 +51,7 @@ export type Responsive<Value extends string | number> =
  * const style = toVariables('gap', { base: 'small', wide: 'large' }, toSpace)
  */
 export function toVariables<Value extends string | number>(
-  name: 'align' | 'columns' | 'flow' | 'gap' | 'padding' | 'row-span' | 'span',
+  name: 'align' | 'columns' | 'flow' | 'gap' | 'padding' | 'ratio' | 'row-span' | 'span',
   value: Responsive<Value>,
   toCss: (value: Value) => string
 ) {

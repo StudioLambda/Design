@@ -20,27 +20,64 @@
     border: 1px solid transparent;
     border-radius: var(--λ-radius-control);
     background: var(--λ-color-fill);
+
+    /* The tabs and their highlight read these. */
+    &[data-size='small'] {
+      /* The border is around them. */
+      --_tab-height: calc(var(--λ-size-small) - 2px);
+      --_tab-side: 12px;
+      --_tab-text: var(--λ-text-caption);
+      --_highlight-inset: 3px;
+      --_highlight-radius: 5px;
+
+      border-radius: var(--λ-radius-small);
+
+      /* A finger needs all of the target, and the bar clips what is outside of it. */
+      @media (pointer: coarse) {
+        --_tab-height: var(--λ-size-target);
+      }
+    }
+
+    &[data-size='large'] {
+      --_tab-height: calc(var(--λ-size-large) - 2px);
+      --_tab-side: 20px;
+      --_tab-text: var(--λ-text-body);
+      --_highlight-radius: 10px;
+
+      border-radius: var(--λ-radius-panel);
+    }
   }
 
   .scroller {
     /* The same as in TabsList.tsx. */
     --_fade: 48px;
+    /* Those of the highlight. */
+    --_hover-inset: var(--_highlight-inset, 4px);
+    --_hover-radius: var(--_highlight-radius, var(--λ-radius-small));
+
+    /* Room for the mark of an Indicator, which the scroll would clip. The list has that of the
+       sides, so that it scrolls along. */
+    margin: -6px;
+    padding-block: 6px;
+    /* What is around the bar can still be pressed. */
+    pointer-events: none;
+    /* Contains the fill under the pointer. */
+    position: relative;
 
     overflow-x: auto;
     overscroll-behavior-inline: contain;
     scrollbar-width: none;
     /* Keeps a tab that takes focus clear of the faded sides. */
     scroll-padding-inline: var(--_fade);
-    border-radius: inherit;
     /* Keeps the highlight above the fill of the bar and behind every label. */
     isolation: isolate;
     /* Empty where the arrow is, and then up to the whole label. */
     mask-image: linear-gradient(
       to right,
-      transparent calc(var(--_fade-left) * 0.4),
-      #000 var(--_fade-left),
-      #000 calc(100% - var(--_fade-right)),
-      transparent calc(100% - var(--_fade-right) * 0.4)
+      transparent calc(var(--_fade-left) * 0.525),
+      #000 calc(var(--_fade-left) * 1.125),
+      #000 calc(100% - var(--_fade-right) * 1.125),
+      transparent calc(100% - var(--_fade-right) * 0.525)
     );
     transition:
       --_fade-left var(--λ-motion-state),
@@ -62,6 +99,11 @@
   .list {
     display: flex;
     width: max-content;
+    padding-inline: 6px;
+
+    > * {
+      pointer-events: auto;
+    }
   }
 
   .arrow {

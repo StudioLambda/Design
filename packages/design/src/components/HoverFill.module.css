@@ -1,0 +1,91 @@
+/*
+ * One fill for all the links of a navigation, or all the choices of a bar. It follows the one
+ * under the pointer, which carries the anchor, as the fill of the rows does in Table.module.css.
+ * What is around it can set `--_hover-inset` and `--_hover-radius`, to match its highlight.
+ */
+@layer λ.components {
+  .root {
+    --_fade: 150ms;
+    --_inset: var(--_hover-inset, 0px);
+
+    position: absolute;
+    position-anchor: --λ-hover-fill;
+    position-visibility: always;
+    /* Below the highlight of the current page, and everything else. */
+    z-index: -1;
+    /* Without a link under the pointer there is no anchor, and only the fallbacks count. */
+    top: calc(anchor(top, 0px) + var(--_inset));
+    left: calc(anchor(left, 0px) + var(--_inset));
+    display: none;
+    width: calc(anchor-size(width, 0px) - 2 * var(--_inset));
+    height: calc(anchor-size(height, 0px) - 2 * var(--_inset));
+    border-radius: var(--_hover-radius, var(--λ-radius-control));
+    background: var(--λ-color-hover);
+    opacity: 0;
+    pointer-events: none;
+    /* It leaves from where it is: its place changes only once it is gone. */
+    transition:
+      opacity var(--_fade) ease,
+      display var(--_fade) allow-discrete,
+      top 0s var(--_fade),
+      left 0s var(--_fade),
+      width 0s var(--_fade),
+      height 0s var(--_fade);
+  }
+
+  /* Two groups do not take the anchor of each other. */
+  :has(> .root) {
+    anchor-scope: --λ-hover-fill;
+  }
+
+  @media (hover: hover) {
+    /* The fill is the hover, so a link has none of its own. What opens from here is apart. */
+    :has(> .root) :is(a, button, input[type='radio']):not(li [popover] *) {
+      --_hover: transparent;
+      --_press: transparent;
+
+      /* The current one has its highlight. So a press on another one fades the fill, as soon as
+         that is the current one, while the highlight slides there. */
+      &:hover:not(
+          [aria-current],
+          [aria-selected='true'],
+          :checked,
+          :disabled,
+          [aria-disabled='true']
+        ) {
+        anchor-name: --λ-hover-fill;
+      }
+    }
+
+    :has(
+        :is(a, button, input[type='radio']):hover:not(
+            [aria-current],
+            [aria-selected='true'],
+            :checked,
+            :disabled,
+            [aria-disabled='true'],
+            li [popover] *
+          )
+      )
+      > .root {
+      display: block;
+      opacity: 1;
+      transition:
+        opacity var(--_fade) ease,
+        top var(--λ-motion-glide),
+        left var(--λ-motion-glide),
+        width var(--λ-motion-glide),
+        height var(--λ-motion-glide);
+      /* The same spring, but quicker, to keep up with a pointer that crosses many links. */
+      transition-duration: var(--_fade), 300ms, 300ms, 300ms, 300ms;
+
+      @starting-style {
+        opacity: 0;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: opacity var(--_fade) ease;
+      }
+    }
+  }
+}

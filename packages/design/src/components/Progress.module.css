@@ -8,6 +8,15 @@
     border-radius: 6px;
     background: var(--λ-color-thumb);
 
+    &[data-size='small'] {
+      height: 4px;
+    }
+
+    &[data-size='large'] {
+      height: 10px;
+      border-radius: 10px;
+    }
+
     &::before {
       content: '';
       display: block;

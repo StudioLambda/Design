@@ -5,6 +5,28 @@
     gap: var(--λ-space-medium);
     font-size: var(--λ-text-small);
 
+    /* RangeInput and SliderTrack read these. */
+    &[data-size='small'] {
+      --_slider-height: var(--λ-size-small);
+      --_slider-thumb: 16px;
+      --_slider-bar: 4px;
+
+      font-size: var(--λ-text-caption);
+
+      /* A finger needs all of the target. */
+      @media (pointer: coarse) {
+        --_slider-height: var(--λ-size-target);
+      }
+    }
+
+    &[data-size='large'] {
+      --_slider-height: var(--λ-size-large);
+      --_slider-thumb: 24px;
+      --_slider-bar: 8px;
+
+      font-size: var(--λ-text-body);
+    }
+
     /* Two numbers go below their ends of the track. */
     &[data-range] {
       display: block;

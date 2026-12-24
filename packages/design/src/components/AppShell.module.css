@@ -15,6 +15,18 @@
     /* A size container has no width of its own, so it would collapse in a flex row. */
     width: 100%;
 
+    &[data-width='reading'] {
+      --_limit: var(--λ-size-column);
+    }
+
+    &[data-width='wide'] {
+      --_limit: var(--λ-size-wide);
+    }
+
+    &[data-width='app'] {
+      --_limit: var(--λ-size-app);
+    }
+
     /* No more specific than the class, so that a bar below can move the top. */
     &:where(:not([data-nested])) {
       /* Where the sidebar and the panel stop. */
@@ -37,6 +49,25 @@
           var(--λ-space-medium)
       );
     }
+
+    /* A large bar has 12px more, where it has the room to be large. */
+    &:has(> header[data-size='large']) {
+      @media (width >= 56rem) {
+        --λ-sidebar-top: calc(
+          max(var(--λ-space-small), env(safe-area-inset-top, 0px)) + var(--λ-size-target) + 26px +
+            var(--λ-space-medium)
+        );
+      }
+    }
+  }
+
+  /* The whole page is recessed, past the end of the shell too, and what is in it rises. */
+  :root:has(.root[data-surface='floor']:not([data-nested])) {
+    --λ-color-bg: var(--λ-color-floor);
+    --λ-shadow-panel:
+      0 0 0 0.5px light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.1)),
+      0 1px 2px light-dark(rgb(0 0 0 / 0.05), rgb(0 0 0 / 0.3)),
+      0 8px 24px -12px light-dark(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.5));
   }
 
   /* A link to a part of the page, or the focus, does not end up behind the bar. */
@@ -54,6 +85,15 @@
 
     @container (width >= 32rem) {
       grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    .root:not([data-width='full']) > & {
+      width: min(100%, var(--_limit));
+      margin-inline: auto;
+
+      @container (width >= 56rem) {
+        column-gap: var(--λ-space-huge);
+      }
     }
   }
 

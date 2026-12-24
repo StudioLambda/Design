@@ -43,7 +43,7 @@
 
   .stage {
     /* What is around the picture, and the bar below it. */
-    --_margin: var(--λ-space-huge);
+    --_margin: 48px;
     --_bar: 64px;
 
     position: absolute;
