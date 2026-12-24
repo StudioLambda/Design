@@ -378,11 +378,12 @@ export function Lightbox({
 }
 
 /**
- * Lists the links around a picture, in the order of the page.
+ * Lists the links around a picture, in the order of the page. The copies
+ * that a Carousel makes to go around are inert, and do not count.
  */
 function findLinks(root: HTMLElement | null) {
   return [...(root?.querySelectorAll('a') ?? [])].filter(
-    (link) => link.querySelector('img') !== null
+    (link) => link.querySelector('img') !== null && link.closest('[inert]') === null
   )
 }
 

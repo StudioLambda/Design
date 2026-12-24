@@ -45,6 +45,12 @@
   .root[data-overlap] {
     container-type: inline-size;
 
+    /* The slides go from edge to edge, and the controls stay with the text around them. */
+    .controls {
+      width: min(100% - 2 * var(--λ-space-medium), var(--λ-size-column));
+      margin-inline: auto;
+    }
+
     .slides {
       --_slide: calc(75cqi / var(--_columns));
 

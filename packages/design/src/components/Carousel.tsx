@@ -1,11 +1,14 @@
 'use client'
 
 import {
+  Fragment,
   useEffect,
   useEffectEvent,
   useImperativeHandle,
+  useLayoutEffect,
   useRef,
   useState,
+  useSyncExternalStore,
   type ComponentProps,
   type FocusEvent,
   type MouseEvent,
@@ -56,6 +59,17 @@ export interface CarouselProps extends ComponentProps<'div'> {
    * const view = <Carousel label="Photographs" columns={3} overlap>{slides}</Carousel>
    */
   readonly overlap?: boolean
+
+  /**
+   * Goes on from the last slide to the first one, in the same direction,
+   * so both sides are always full. It repeats the slides in the page once
+   * JavaScript loads, and the copies are out of reach of the keyboard and
+   * of screen readers. Defaults to `false`.
+   *
+   * @example
+   * const view = <Carousel label="Photographs" overlap loop>{slides}</Carousel>
+   */
+  readonly loop?: boolean
 
   /**
    * How long each slide stays before the next one comes, in milliseconds.
@@ -138,6 +152,7 @@ export function Carousel({
   label,
   columns = 1,
   overlap = false,
+  loop = false,
   interval,
   previousLabel = 'Previous',
   nextLabel = 'Next',
@@ -152,11 +167,17 @@ export function Carousel({
   const toggle = useRef<HTMLButtonElement>(null)
   const scroller = useRef<HTMLDivElement>(null)
   const slides = useRef<HTMLUListElement>(null)
-  // Counted from 1. Nothing is known until the browser has laid it out.
+  // Counted from 1, with the copies. Nothing is known until the browser has laid it out.
   const [view, setView] = useState({ first: 1, last: 0, total: 0 })
+  // The server has no copies, and the first slide starts at the edge there.
+  const hasCopies = useSyncExternalStore(
+    subscribe,
+    () => loop,
+    () => false
+  )
   const [isPaused, setIsPaused] = useState(false)
-  const isStart = view.first === 1
-  const isEnd = view.last === view.total
+  const isStart = !hasCopies && view.first === 1
+  const isEnd = !hasCopies && view.last === view.total
 
   useImperativeHandle(ref, () => root.current as HTMLDivElement)
 
@@ -180,9 +201,9 @@ export function Carousel({
       }
     }
 
-    const total = slides.current.childElementCount
+    const total = slides.current.childElementCount / (hasCopies ? 3 : 1)
     const first = inView.at(0) ?? 1
-    const last = inView.at(-1) ?? total
+    const last = inView.at(-1) ?? slides.current.childElementCount
 
     setView((current) =>
       current.first === first && current.last === last && current.total === total
@@ -202,6 +223,59 @@ export function Carousel({
 
     return () => observer.disconnect()
   }, [])
+
+  useLayoutEffect(function () {
+    if (!hasCopies || scroller.current === null || slides.current === null) {
+      return
+    }
+
+    const total = slides.current.childElementCount / 3
+
+    // React has no way to add this to the elements of the caller.
+    for (const [index, slide] of Array.from(slides.current.children).entries()) {
+      slide.toggleAttribute('inert', index < total || index >= 2 * total)
+    }
+  })
+
+  /**
+   * Goes from a copy to the slide it is a copy of, which looks the same,
+   * and tells how far that was, in slides.
+   */
+  function leaveCopies() {
+    const all = Array.from(slides.current?.children ?? [])
+    const total = all.length / 3
+    const [first, second] = [all[0], all[total]]
+
+    if (!hasCopies || scroller.current === null || first === undefined || second === undefined) {
+      return 0
+    }
+
+    const area = scroller.current.getBoundingClientRect()
+    const edge = overlap ? area.left + area.width / 2 : area.left
+    const start = first.getBoundingClientRect()
+    const width = second.getBoundingClientRect().left - start.left
+    const from = overlap ? start.left + start.width / 2 : start.left
+    // Half a slide of room, because a place can be a fraction of a pixel off.
+    const sets = 1 - Math.floor((edge - from) / width + 0.5 / total)
+
+    if (sets !== 0) {
+      scroller.current.scrollBy({ left: width * sets, behavior: 'instant' })
+    }
+
+    return sets * total
+  }
+
+  const onCopies = useEffectEvent(() => void leaveCopies())
+
+  useLayoutEffect(
+    function () {
+      if (hasCopies) {
+        // The browser may already have followed the first slide to its new place.
+        onCopies()
+      }
+    },
+    [hasCopies]
+  )
 
   const goOn = useEffectEvent(function () {
     const focused = root.current?.querySelector(':focus-visible') ?? null
@@ -253,7 +327,8 @@ export function Carousel({
   )
 
   function goTo(number: number) {
-    const slide = slides.current?.children[Math.max(number, 1) - 1]
+    const next = number + leaveCopies()
+    const slide = slides.current?.children[Math.max(next, 1) - 1]
 
     if (scroller.current === null || slide === undefined) {
       return
@@ -271,17 +346,27 @@ export function Carousel({
 
   /**
    * Finds the number of the slide at one side that something happened in.
+   * The browser skips a copy, so a press on one is found by its place.
    */
-  function findSide(target: EventTarget) {
-    const index = Array.from(slides.current?.children ?? []).findIndex((slide) =>
-      slide.contains(target as Node)
-    )
+  function findSide(target: EventTarget, x?: number) {
+    const all = Array.from(slides.current?.children ?? [])
+    const index =
+      x !== undefined && target === slides.current
+        ? findAt(all, x, view.first - 1)
+        : all.findIndex((slide) => slide.contains(target as Node))
 
     return overlap && index !== -1 && index + 1 !== view.first ? index + 1 : undefined
   }
 
+  /**
+   * Writes the number of a slide without counting the copies.
+   */
+  function toNumber(number: number) {
+    return ((number - 1) % view.total) + 1
+  }
+
   function onClickCapture(event: MouseEvent<HTMLUListElement>) {
-    const number = findSide(event.target)
+    const number = findSide(event.target, event.clientX)
 
     // What is in the slide, such as a link, answers once it is in the middle.
     if (number !== undefined) {
@@ -311,20 +396,23 @@ export function Carousel({
         label={label}
         direction="row"
         className={styles.scroller}
-        onScroll={measure}>
+        onScroll={measure}
+        onScrollEnd={leaveCopies}>
         <ul
           ref={slides}
           className={joinClassNames(styles.slides, responsive.root)}
           style={toVariables('columns', columns, String)}
           onClickCapture={onClickCapture}
           onFocus={onFocus}>
-          {children}
+          {hasCopies && <Fragment key="before">{children}</Fragment>}
+          <Fragment key="slides">{children}</Fragment>
+          {hasCopies && <Fragment key="after">{children}</Fragment>}
         </ul>
       </ScrollArea>
       <div className={styles.controls}>
         <span className={styles.position}>
           {view.total > 0 && (
-            <bdi dir="ltr">{`${toRange(view.first, view.last)} / ${view.total}`}</bdi>
+            <bdi dir="ltr">{`${toRange(toNumber(view.first), toNumber(view.last))} / ${view.total}`}</bdi>
           )}
         </span>
         {interval !== undefined && (
@@ -352,6 +440,26 @@ export function Carousel({
       </div>
     </div>
   )
+}
+
+/**
+ * Nothing to listen to: only the server and the browser differ.
+ */
+function subscribe() {
+  return () => {}
+}
+
+/**
+ * Finds the slide whose content is at a place across the screen. Where
+ * two overlap, the one closer to the middle is in front.
+ */
+function findAt(slides: readonly Element[], x: number, middle: number) {
+  const found = slides
+    .map((slide, index) => ({ index, box: slide.firstElementChild?.getBoundingClientRect() }))
+    .filter(({ box }) => box !== undefined && box.left <= x && x <= box.right)
+    .sort((a, b) => Math.abs(a.index - middle) - Math.abs(b.index - middle))
+
+  return found[0]?.index ?? -1
 }
 
 /**

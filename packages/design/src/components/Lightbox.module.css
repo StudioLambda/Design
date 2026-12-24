@@ -83,8 +83,8 @@
     }
 
     .dialog[data-shown] & {
-      /* With room at the sides, for a picture that comes in. */
-      clip-path: inset(0px calc(var(--_travel) * -1));
+      /* With room for the shadow, and at the sides for a picture that comes in. */
+      clip-path: inset(calc(var(--_travel) * -1) calc(var(--_travel) * -1) -96px);
       scale: 1;
       translate: 0 0;
     }
@@ -107,6 +107,9 @@
       /* The small file is large enough to show as it is. */
       --_preview-blur: 0px;
       --_preview-scale: 1;
+
+      border-radius: var(--λ-radius-photo);
+      box-shadow: var(--λ-shadow-lift);
 
       &[data-direction='1'] {
         --_from: var(--_travel);

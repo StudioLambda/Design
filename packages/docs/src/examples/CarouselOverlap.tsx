@@ -35,7 +35,7 @@ export function CarouselOverlap() {
         style={{ alignSelf: 'center' }}
       />
       <Lightbox key={name} label="Photographs">
-        <Carousel label="Photographs" columns={{ base: 1, medium: 3 }} overlap interval={3600}>
+        <Carousel label="Photographs" columns={{ base: 1, medium: 3 }} overlap loop interval={3600}>
           {series[name as keyof typeof series].map(({ src, alt }) => (
             <li key={src}>
               <a href={src}>

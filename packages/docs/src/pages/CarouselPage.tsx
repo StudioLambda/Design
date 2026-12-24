@@ -14,8 +14,9 @@ export function CarouselPage() {
       </Example>
       <Example name="CarouselOverlap" title="One in front of the others">
         With overlap the one in the middle is the largest, and a press on another one brings it
-        there. With an interval it goes on by itself, until someone holds it or presses pause. The
-        two work without each other. Around it, a Lightbox opens the picture in the middle.
+        there. With loop it never ends, and with an interval it goes on by itself, until someone
+        holds it or presses pause. Each works without the others. Around it, a Lightbox opens the
+        picture in the middle.
       </Example>
       <PropList<CarouselProps, 'div'>
         element="div"
@@ -30,6 +31,11 @@ export function CarouselPage() {
             type: 'boolean',
             initial: 'false',
             text: 'Shows one slide in the middle, over smaller ones at its sides. Each list item then holds one element.',
+          },
+          loop: {
+            type: 'boolean',
+            initial: 'false',
+            text: 'Goes on from the last slide to the first one, so both sides are always full.',
           },
           interval: {
             type: 'number',
