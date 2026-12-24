@@ -21,10 +21,21 @@
     scroll-padding-block-end: calc(var(--λ-size-target) + var(--λ-space-huge));
   }
 
+  /* That space is not for what is in the bar, which is always in view. Without this, the page
+     would scroll when a link of the bar gets the focus. */
+  .bar :not([popover] *, dialog *) {
+    scroll-margin-block-start: calc(-1 * (var(--λ-size-target) + var(--λ-space-huge)));
+
+    .root[data-placement='bottom'] & {
+      scroll-margin-block: 0 calc(-1 * (var(--λ-size-target) + var(--λ-space-huge)));
+    }
+  }
+
   .bar {
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    /* Contains the view that leaves. */
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     padding: 6px;
     /* Shows only in forced colors, where the glass disappears. */
     border: 1px solid transparent;
@@ -35,10 +46,6 @@
     color: var(--λ-color-ink);
     font-size: var(--λ-text-small);
     line-height: 1.5;
-
-    @container (width < 30rem) {
-      flex-wrap: wrap;
-    }
 
     .root[data-placement='bottom'] > & {
       width: fit-content;
@@ -51,6 +58,72 @@
       background: var(--λ-color-bg);
       backdrop-filter: none;
     }
+  }
+
+  .view {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    @container (width < 30rem) {
+      flex-wrap: wrap;
+    }
+
+    &[data-phase] {
+      transition:
+        opacity var(--λ-motion-state),
+        filter var(--λ-motion-state);
+    }
+
+    &[data-phase='shown'] {
+      @starting-style {
+        opacity: 0;
+        filter: blur(6px);
+      }
+    }
+
+    /* Out of the way, so that the bar takes the size of the next one. */
+    &[data-phase='leaving'] {
+      position: absolute;
+      inset-block-start: 6px;
+      left: 50%;
+      translate: -50%;
+      opacity: 0;
+      filter: blur(6px);
+      transition-duration: 0.14s;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &[data-phase] {
+        filter: none;
+      }
+    }
+  }
+
+  /* Holds the highlight on its way to another view, below both. */
+  .stage {
+    position: absolute;
+    pointer-events: none;
+
+    & > * {
+      z-index: 0;
+    }
+  }
+
+  /* In a view transition the bar moves by itself, so its picture only follows. The blur is here
+     because a picture has none. */
+  ::view-transition-group(.steady) {
+    border-radius: var(--λ-radius-surface);
+    backdrop-filter: var(--λ-filter-glass);
+    animation: none;
+  }
+
+  ::view-transition-old(.steady) {
+    display: none;
+  }
+
+  ::view-transition-new(.steady) {
+    animation: none;
   }
 
   .brand {
@@ -73,6 +146,8 @@
   }
 
   .navigation {
+    /* Contains the fill of the section. */
+    position: relative;
     flex: 1;
     min-width: 0;
     overflow-x: auto;
@@ -84,6 +159,16 @@
       order: 1;
       flex-basis: 100%;
     }
+  }
+
+  /* The section in view. `followSections.ts` moves it, and shows it over the first one. */
+  .section {
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    border-radius: var(--λ-radius-control);
+    background: var(--λ-color-thumb);
+    opacity: 0;
   }
 
   .actions {
@@ -119,7 +204,12 @@
     & > li > a {
       justify-content: center;
       padding-inline: 14px;
-      color: var(--λ-color-soft);
+      /* Stronger as the fill of its section gets there. */
+      color: color-mix(
+        in srgb,
+        var(--λ-color-ink) calc(var(--_near, 0) * 65%),
+        var(--λ-color-soft)
+      );
       transition:
         background-color var(--λ-motion-hover),
         color var(--λ-motion-hover);
