@@ -23,7 +23,7 @@
   }
 
   @media (prefers-reduced-transparency: reduce) {
-    background: var(--λ-color-bg);
+    background: var(--λ-color-page);
     backdrop-filter: none;
   }
 
@@ -132,7 +132,7 @@
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background: var(--λ-color-current);
+    background: var(--λ-color-active);
   }
 
   /* Only between pages, because it is slow and would hold up the transitions inside one. */
@@ -167,9 +167,9 @@
   border-radius: 24px;
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: var(--λ-color-panel);
+  background: var(--λ-color-float);
   color: var(--λ-color-ink);
-  box-shadow: var(--λ-shadow-raise);
+  box-shadow: var(--λ-shadow-float);
   opacity: 0;
   translate: 0 12px;
   transition:
@@ -232,7 +232,7 @@
   }
 
   &[aria-current] {
-    background: var(--λ-color-thumb);
+    background: var(--λ-color-active);
     font-weight: 600;
   }
 }

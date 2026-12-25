@@ -7,7 +7,7 @@ export function CarouselPreview() {
     <Box size="medium">
       <Carousel label="Towns" columns={{ base: 1, medium: 2 }}>
         {towns.map((town) => (
-          <Box key={town} as="li" surface="fill" ratio="photo">
+          <Box key={town} as="li" surface="card" ratio="photo">
             <Text>{town}</Text>
           </Box>
         ))}

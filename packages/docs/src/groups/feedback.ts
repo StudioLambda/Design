@@ -18,7 +18,7 @@ export const feedback: Group = {
       summary: 'Says something that matters, and stays on the page.',
       environment: 'server',
       preview: 'AlertPreview',
-      span: 4,
+      height: 71,
       Content: AlertPage,
     },
     {
@@ -27,7 +27,7 @@ export const feedback: Group = {
       summary: 'Shows how far something is.',
       environment: 'server',
       preview: 'ProgressPreview',
-      span: 2,
+      height: 6,
       Content: ProgressPage,
     },
     {
@@ -36,7 +36,7 @@ export const feedback: Group = {
       summary: 'Shows that work is under way.',
       environment: 'server',
       preview: 'SpinnerPreview',
-      span: 2,
+      height: 26,
       Content: SpinnerPage,
     },
     {
@@ -45,8 +45,7 @@ export const feedback: Group = {
       summary: 'Holds the place of what is loading.',
       environment: 'server',
       preview: 'SkeletonPreview',
-      span: 2,
-      height: 240,
+      height: 262,
       Content: SkeletonPage,
     },
     {
@@ -55,7 +54,7 @@ export const feedback: Group = {
       summary: 'Brings content in when it is ready.',
       environment: 'server',
       preview: 'RevealPreview',
-      span: 2,
+      height: 86,
       Content: RevealPage,
     },
     {
@@ -64,7 +63,7 @@ export const feedback: Group = {
       summary: 'Contains a failure, and offers another try.',
       environment: 'client',
       preview: 'ErrorBoundaryPreview',
-      span: 2,
+      height: 86,
       Content: ErrorBoundaryPage,
     },
     {
@@ -73,7 +72,7 @@ export const feedback: Group = {
       summary: 'Says what just happened, without interrupting.',
       environment: 'client',
       preview: 'ToasterPreview',
-      span: 4,
+      height: 80,
       Content: ToasterPage,
     },
     {
@@ -82,7 +81,6 @@ export const feedback: Group = {
       summary: 'Marks a corner of an element, to say that something is there.',
       environment: 'client',
       preview: 'IndicatorPreview',
-      span: 6,
       Content: IndicatorPage,
     },
   ],

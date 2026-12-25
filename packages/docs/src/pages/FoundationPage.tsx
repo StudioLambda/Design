@@ -144,6 +144,25 @@ export function FoundationPage() {
       </Section>
 
       <Section
+        title="Padding"
+        text="Every surface of one kind has the same room inside it, so titles beside each other line up.">
+        <Stack as="ul">
+          {getTokens('inset').map(({ name, value, use }) => (
+            <li key={name} className={styles.space} style={toStyle(name)}>
+              <div className={styles.token}>
+                <code>{name}</code>
+                <Text size="small" tone="soft">
+                  {use}
+                </Text>
+              </div>
+              <div className={styles.length} />
+              <code className={styles.value}>{value}</code>
+            </li>
+          ))}
+        </Stack>
+      </Section>
+
+      <Section
         title="Shape"
         text="Corners nest. The inner radius is the outer one minus the padding between them, so the two curves stay parallel.">
         <Grid as="ul" columns="small" gap="large">
@@ -163,22 +182,29 @@ export function FoundationPage() {
 
       <Section
         title="Elevation"
-        text="Two raised surfaces. A panel is opaque and holds content. Glass floats above content that moves behind it, and is for nothing else.">
-        <Grid columns={{ base: 1, medium: 2 }} gap="large">
-          <div className={styles.surface}>
-            <Box surface="panel">
-              <Heading level={3}>Panel</Heading>
-              <Text tone="soft">Holds content.</Text>
-            </Box>
+        text="Three surfaces, and each is as light as the one below it, or lighter. People read on the page and work in a card, which is flat. Only what floats over something has a shadow. The same three shades work on all of them.">
+        <Grid columns={{ base: 1, medium: 3 }} gap="large">
+          <div className={styles.page}>
+            <Level title="Page" text="What people read." />
           </div>
-          <div className={styles.surface}>
-            <div className={styles.photo} aria-hidden="true" />
-            <div className={styles.glass}>
-              <Heading level={3}>Glass</Heading>
-              <Text>Floats above it.</Text>
-            </div>
-          </div>
+          <Box surface="card">
+            <Level title="Card" text="What people work with." />
+          </Box>
+          <Box surface="float" padding="large">
+            <Level title="Float" text="What covers something." />
+          </Box>
         </Grid>
+        <Text>
+          Glass is apart from them. It is for a bar with content that moves behind it, and for
+          nothing else.
+        </Text>
+        <div className={styles.surface}>
+          <div className={styles.photo} aria-hidden="true" />
+          <div className={styles.glass}>
+            <Heading level={3}>Glass</Heading>
+            <Text>Lets through what moves behind it.</Text>
+          </div>
+        </div>
         <Stack as="ul">
           {getTokens('blur').map(({ name, value, use }) => (
             <li key={name} className={styles.space} style={toStyle(name)}>
@@ -220,6 +246,42 @@ export function FoundationPage() {
           </Stack>
         </div>
       </Section>
+    </Stack>
+  )
+}
+
+/**
+ * Props for the Level component.
+ */
+interface LevelProps {
+  /**
+   * Name of the surface.
+   */
+  readonly title: string
+
+  /**
+   * What the surface is for.
+   */
+  readonly text: string
+}
+
+/**
+ * Renders the name of a surface and the shades that a control has on it.
+ */
+function Level({ title, text }: LevelProps) {
+  return (
+    <Stack gap="medium">
+      <div>
+        <Heading level={3}>{title}</Heading>
+        <Text tone="soft">{text}</Text>
+      </div>
+      <Stack gap="tiny">
+        {['hover', 'fill', 'active'].map((shade) => (
+          <div key={shade} className={styles.shade} style={toStyle(`--λ-color-${shade}`)}>
+            {shade}
+          </div>
+        ))}
+      </Stack>
     </Stack>
   )
 }

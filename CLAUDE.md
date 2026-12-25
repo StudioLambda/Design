@@ -21,8 +21,8 @@ releases it on every push to `main` that changes it. [PRODUCT.md](PRODUCT.md) sa
 3. **Never block, never jump.** Async work runs in transitions, and fallbacks keep their size.
 4. **Simple, elegant, documented.** Fewer props, less code, a comment for every public symbol.
 5. **Space first, cards second.** What people work with, such as a chart, a table or a form, gets a
-   surface. What they only read stays on the page, held together by generous space. `css-styling` has the
-   questions to ask before adding a card.
+   surface. What they only read stays on the page, held together by generous space. There are three surfaces and
+   three shades, and no others: `css-styling` has them, and the questions to ask before adding a card.
 
 ## Skills
 
@@ -51,8 +51,9 @@ packages/
     test-helpers.ts
   docs/src/
     entries/        server.tsx, html.tsx, browser.tsx, one per Vite environment
-    components/     Document, Dock, Specimen, Stage, Example, PropList, Code
+    components/     Document, Dock, Specimen, Showcase, Stage, Example, PropList, Code
     examples/       ButtonPreview.tsx, one file for each live example
+    posters/        MenuPreview.tsx, what the gallery shows in place of an example
     recipes/        Hero.tsx, one file for each part of a landing page, and the whole
     sites/          landing/, dashboard/, one folder for each example site
     pages/          ButtonPage.tsx, its examples and props
@@ -72,7 +73,11 @@ TypeScript. Paths in the skills are inside `packages/design` unless they say oth
    the file and prints its source, so it needs no JSDoc.
 2. Write `pages/ButtonPage.tsx` with `Example` and `PropList`. A prop missing from the list is a type
    error.
-3. Add it to the group of its purpose in `groups/`, where the spans of a row add up to six. The gallery, the dock and the page come from there.
+3. Add it to the group of its purpose in `groups/`. The gallery, the dock and the page come from there.
+
+Nothing in the gallery can be pressed, and a piece of it is about 330px wide. When the example needs a press or more
+room, add a poster with the same name in `posters/`: it draws the open state, or puts the component in a `Miniature`,
+with `Blank` for the rest of the page.
 
 **A recipe** is a part of a page to copy, such as a hero or the pricing. It is made of components
 alone, with no CSS, `style` or `className`, and it is never exported from the library. Write it in

@@ -2,7 +2,7 @@ import { Grid, Item, Reveal, Section, Skeleton, Tile } from '@studiolambda/desig
 import { catalogue, type Entry } from 'docs:catalogue'
 import { LazyPreview } from 'docs:components/LazyPreview'
 import { toStageStyle } from 'docs:components/Stage'
-import { getExample } from 'docs:examples'
+import { getPoster } from 'docs:examples'
 import { recipes } from 'docs:recipes'
 import { sites } from 'docs:sites'
 import styles from './OverviewPage.module.css'
@@ -68,13 +68,13 @@ interface PieceProps {
  * Renders a component of the gallery, as a link to its page.
  */
 function Piece({ entry, isLazy }: PieceProps) {
-  const { Preview } = getExample(entry.preview)
+  const { Preview } = getPoster(entry.preview)
 
   return (
     <Tile
       as="li"
+      surface="none"
       className={styles.item}
-      data-span={entry.span}
       title={entry.title}
       description={entry.summary}
       href={entry.path}

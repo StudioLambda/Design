@@ -1,7 +1,7 @@
 import { renderToReadableStream } from '@vitejs/plugin-rsc/rsc/server'
 import { catalogue } from 'docs:catalogue'
 import { Document } from 'docs:components/Document'
-import { getExample } from 'docs:examples'
+import { getPoster } from 'docs:examples'
 import { pages, type Page } from 'docs:pages'
 import { NotFoundPage } from 'docs:pages/NotFoundPage'
 import { parsePath, toPayloadPath, toPreviewPath } from 'docs:payload'
@@ -24,11 +24,11 @@ const options = { filterStackFrame: () => false }
 const previews = catalogue.flatMap((group) => group.entries.map((entry) => entry.preview))
 
 /**
- * Renders an example of the gallery to a React Server Components payload.
+ * Renders a piece of the gallery to a React Server Components payload.
  * The prefix keeps its ids apart from those of the others.
  */
 function renderPreview(name: string) {
-  const { Preview } = getExample(name)
+  const { Preview } = getPoster(name)
 
   return renderToReadableStream(<Preview />, { ...options, identifierPrefix: name })
 }

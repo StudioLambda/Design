@@ -49,7 +49,7 @@ export function Bento() {
           id="messages"
           title="A text when it is ready"
           description="Written once, sent for every job.">
-          <Box surface="panel" size="small">
+          <Box surface="float" size="small">
             <Text size="small">
               Hi Marta, your espresso machine is ready. We are open until 18:30.
             </Text>

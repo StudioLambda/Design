@@ -1,0 +1,19 @@
+.root {
+  display: grid;
+  gap: 14px;
+}
+
+.line {
+  height: 10px;
+  border-radius: 5px;
+  background: var(--λ-color-fill);
+
+  &:last-child:not(:first-child) {
+    width: 60%;
+  }
+}
+
+.block {
+  border-radius: var(--λ-radius-control);
+  background: var(--λ-color-fill);
+}

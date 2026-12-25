@@ -1,0 +1,49 @@
+/* Over a page in a miniature, as an open dialog is. */
+.veil {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--λ-color-fill);
+}
+
+/* As in Tooltip.module.css. */
+.tooltip {
+  padding: 6px 10px;
+  border-radius: var(--λ-radius-small);
+  background: var(--λ-color-ink);
+  color: var(--λ-color-page);
+  font-size: var(--λ-text-caption);
+  line-height: 1.4;
+}
+
+/* As in Menu.module.css. */
+.menu {
+  width: 220px;
+  max-width: 100%;
+  padding: var(--λ-inset-controls);
+
+  > hr {
+    margin-block: 6px;
+  }
+}
+
+.palette {
+  width: 300px;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: var(--λ-space-small);
+  min-height: var(--λ-size-target);
+  padding-inline: 12px;
+}
+
+.current {
+  background: var(--λ-color-active);
+}
+
+.end {
+  margin-inline-start: auto;
+}

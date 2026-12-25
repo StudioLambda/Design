@@ -41,14 +41,9 @@ export interface Entry {
   readonly preview: string
 
   /**
-   * How much of a row it takes in the gallery. Each row adds up to six.
-   */
-  readonly span: 2 | 4 | 6
-
-  /**
    * How tall its example is in the gallery, in pixels, so that nothing
-   * moves when it loads. Defaults to 160, which is right for any smaller
-   * one, because a tile is at least that tall.
+   * moves when it loads. Defaults to 44, the height of a control. The first
+   * group needs none, because it is in the HTML.
    */
   readonly height?: number
 

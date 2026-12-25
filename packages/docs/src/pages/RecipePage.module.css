@@ -1,6 +1,6 @@
 .piece,
 .page {
-  border: 1px solid var(--λ-color-thumb);
+  border: 1px solid var(--λ-color-active);
   border-radius: var(--λ-radius-surface);
 }
 

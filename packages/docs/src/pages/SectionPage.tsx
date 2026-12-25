@@ -40,7 +40,7 @@ export function SectionPage() {
           titleSize: {
             type: "'display' | 'title' | 'heading' | 'subhead' | 'body'",
             initial: 'the size of the level',
-            text: 'Visual size of the title. Use body inside a panel.',
+            text: 'Visual size of the title. Use body inside a card.',
           },
           align: {
             type: "'start' | 'center'",

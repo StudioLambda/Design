@@ -17,8 +17,7 @@ export const data: Group = {
       summary: 'Numbers as a line or as bars, with others to compare.',
       environment: 'server',
       preview: 'ChartPreview',
-      span: 6,
-      height: 262,
+      height: 259,
       Content: ChartPage,
     },
     {
@@ -27,8 +26,7 @@ export const data: Group = {
       summary: 'Rows to compare, sort, select and act on.',
       environment: 'server',
       preview: 'TablePreview',
-      span: 2,
-      height: 246,
+      height: 274,
       Content: TablePage,
     },
     {
@@ -37,7 +35,7 @@ export const data: Group = {
       summary: 'A short label for a status or a category.',
       environment: 'server',
       preview: 'BadgePreview',
-      span: 2,
+      height: 68,
       Content: BadgePage,
     },
     {
@@ -46,7 +44,7 @@ export const data: Group = {
       summary: 'A date in the time zone of the visitor.',
       environment: 'client',
       preview: 'LocalTimePreview',
-      span: 2,
+      height: 26,
       Content: LocalTimePage,
     },
     {
@@ -55,8 +53,7 @@ export const data: Group = {
       summary: 'Terms and values, or a few large numbers.',
       environment: 'server',
       preview: 'DescriptionListPreview',
-      span: 2,
-      height: 172,
+      height: 93,
       Content: DescriptionListPage,
     },
     {
@@ -65,7 +62,7 @@ export const data: Group = {
       summary: 'How a number changed.',
       environment: 'server',
       preview: 'TrendPreview',
-      span: 2,
+      height: 57,
       Content: TrendPage,
     },
     {
@@ -74,7 +71,7 @@ export const data: Group = {
       summary: 'Events in order, down or across.',
       environment: 'server',
       preview: 'TimelinePreview',
-      span: 2,
+      height: 168,
       Content: TimelinePage,
     },
   ],

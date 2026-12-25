@@ -34,6 +34,25 @@ export function getExample(name: string, folder: 'examples' | 'recipes' = 'examp
   return { Preview, code: code.trim(), file: `${name}.tsx` }
 }
 
+const posters = import.meta.glob<Record<string, ComponentType>>('./posters/*.tsx', {
+  eager: true,
+})
+
+/**
+ * Finds what the gallery shows for a component: its poster, or its
+ * example when it has none. Nothing in the gallery can be used, so a poster draws open what an
+ * example opens on a press, and makes small what needs more room.
+ *
+ * @param name - Name of the example. A poster has the same one, in `posters/`.
+ * @returns The component to show.
+ *
+ * @example
+ * const { Preview } = getPoster('MenuPreview')
+ */
+export function getPoster(name: string) {
+  return { Preview: posters[`./posters/${name}.tsx`]?.[name] ?? getExample(name).Preview }
+}
+
 const siteModules = import.meta.glob<Record<string, ComponentType>>('./sites/*/*.tsx', {
   eager: true,
 })

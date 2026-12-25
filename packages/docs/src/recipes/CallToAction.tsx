@@ -2,7 +2,7 @@ import { Box, Button, Section, Stack } from '@studiolambda/design'
 
 export function CallToAction() {
   return (
-    <Box surface="floor" corners="surface" padding={{ base: 'large', medium: 'huge' }}>
+    <Box surface="card" padding={{ base: 'large', medium: 'huge' }}>
       <Section
         id="start"
         align="center"

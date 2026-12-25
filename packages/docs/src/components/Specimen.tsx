@@ -1,8 +1,7 @@
 import { Fragment } from 'react'
-import { Badge, Box, Section, Stack } from '@studiolambda/design'
+import { Badge, Section, Stack } from '@studiolambda/design'
 import { type Entry } from 'docs:catalogue'
-import { Code } from 'docs:components/Code'
-import { Stage } from 'docs:components/Stage'
+import { Showcase } from 'docs:components/Showcase'
 import { getExample } from 'docs:examples'
 
 /**
@@ -41,10 +40,7 @@ export function Specimen({ entry }: SpecimenProps) {
         title={toBreakable(entry.title)}
         description={entry.summary}
         actions={<Badge>{environments[entry.environment]}</Badge>}>
-        <Stage Preview={Preview} path={entry.path} hasThemes />
-        <Box surface="panel" padding="none">
-          <Code file={file} code={code} />
-        </Box>
+        <Showcase Preview={Preview} path={entry.path} hasThemes file={file} code={code} />
       </Section>
       <Content />
     </Stack>

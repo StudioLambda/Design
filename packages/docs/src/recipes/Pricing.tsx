@@ -69,7 +69,7 @@ export function Pricing() {
       gap="huge">
       <Grid as="ul" columns={{ base: 1, wide: 3 }} gap="huge">
         {plans.map(({ name, text, month, year, isUsual = false, features }) => (
-          <Box key={name} as="li" surface="panel">
+          <Box key={name} as="li" surface="card">
             <Stack gap="large">
               <Stack gap="tiny">
                 <Stack direction="row" gap="small" justify="between">

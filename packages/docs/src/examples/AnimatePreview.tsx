@@ -9,7 +9,7 @@ export function AnimatePreview() {
         <Stack as="ul" gap="small">
           {towns.map((town) => (
             <Animate key={town} as="li">
-              <Box surface="fill" padding="small">
+              <Box surface="card" padding="small">
                 <Item title={town} />
               </Box>
             </Animate>

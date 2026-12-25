@@ -28,7 +28,7 @@ export function Prices() {
       gap="huge">
       <Grid as="ul" columns={{ base: 1, wide: 3 }} gap="huge">
         {walks.map(({ days, name, price, stages, extras, isFirst }) => (
-          <Box key={days} as="li" surface="floor" corners="surface" padding="large">
+          <Box key={days} as="li" surface="card">
             <Stack gap="large">
               <Heading level={3}>{name}</Heading>
               <DescriptionList variant="stats">

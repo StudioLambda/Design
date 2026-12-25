@@ -25,7 +25,8 @@ export interface StageProps {
 }
 
 /**
- * Renders the recessed surface that a component is displayed on.
+ * Renders the surface that a component is displayed on: the color of
+ * the page, so that a card on it looks as it does in an app.
  *
  * @param props - What to display, and how.
  */
@@ -35,7 +36,7 @@ export function Stage({ Preview, hasThemes = false, path }: StageProps) {
   if (!hasThemes) {
     return (
       <div className={styles.root} style={style}>
-        <div className={styles.floor}>
+        <div className={styles.stage}>
           <Preview />
         </div>
       </div>
@@ -44,10 +45,10 @@ export function Stage({ Preview, hasThemes = false, path }: StageProps) {
 
   return (
     <div className={styles.root} style={style}>
-      <div className={styles.floor} data-theme="light" role="group" aria-label="Light theme">
+      <div className={styles.stage} data-theme="light" role="group" aria-label="Light theme">
         <Preview />
       </div>
-      <div className={styles.floor} data-theme="dark" role="group" aria-label="Dark theme">
+      <div className={styles.stage} data-theme="dark" role="group" aria-label="Dark theme">
         <Preview />
       </div>
     </div>

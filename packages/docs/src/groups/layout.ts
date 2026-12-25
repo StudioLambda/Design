@@ -18,8 +18,7 @@ export const layout: Group = {
       summary: 'The frame of an app, from the bar to the footer.',
       environment: 'server',
       preview: 'AppShellPreview',
-      span: 6,
-      height: 296,
+      height: 206,
       Content: AppShellPage,
     },
     {
@@ -28,7 +27,7 @@ export const layout: Group = {
       summary: 'A titled part of a page, or the page itself.',
       environment: 'server',
       preview: 'SectionPreview',
-      span: 4,
+      height: 207,
       Content: SectionPage,
     },
     {
@@ -37,8 +36,7 @@ export const layout: Group = {
       summary: 'Even space between things in a line.',
       environment: 'server',
       preview: 'StackPreview',
-      span: 2,
-      height: 243,
+      height: 291,
       Content: StackPage,
     },
     {
@@ -47,8 +45,7 @@ export const layout: Group = {
       summary: 'A surface, room or a size. Cards are made of it.',
       environment: 'server',
       preview: 'BoxPreview',
-      span: 2,
-      height: 177,
+      height: 193,
       Content: BoxPage,
     },
     {
@@ -57,7 +54,7 @@ export const layout: Group = {
       summary: 'Columns that line up, and adapt to the room.',
       environment: 'server',
       preview: 'GridPreview',
-      span: 4,
+      height: 191,
       Content: GridPage,
     },
     {
@@ -66,7 +63,7 @@ export const layout: Group = {
       summary: 'Centers the content of a page.',
       environment: 'server',
       preview: 'ContainerPreview',
-      span: 2,
+      height: 92,
       Content: ContainerPage,
     },
     {
@@ -75,7 +72,6 @@ export const layout: Group = {
       summary: 'A region that scrolls, and shows that there is more.',
       environment: 'server',
       preview: 'ScrollAreaPreview',
-      span: 2,
       height: 240,
       Content: ScrollAreaPage,
     },
@@ -85,7 +81,7 @@ export const layout: Group = {
       summary: 'A hairline between two groups.',
       environment: 'server',
       preview: 'SeparatorPreview',
-      span: 2,
+      height: 84,
       Content: SeparatorPage,
     },
   ],

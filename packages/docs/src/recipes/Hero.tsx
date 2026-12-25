@@ -41,7 +41,7 @@ export function Hero() {
           <Button href="#board">See the board</Button>
         </Stack>
       }>
-      <Box surface="floor" corners="surface" padding={{ base: 'medium', medium: 'large' }}>
+      <Box surface="card" padding={{ base: 'medium', medium: 'large' }}>
         <Grid columns={{ base: 1, medium: 3 }} gap="medium">
           {benches.map(({ name, tickets }) => (
             <Stack key={name} gap="small">
@@ -49,7 +49,7 @@ export function Hero() {
                 {name}
               </Text>
               {tickets.map(({ title, description, note }) => (
-                <Box key={title} surface="panel" padding="tiny">
+                <Box key={title} surface="float" padding="tiny">
                   <Item title={title} description={description} actions={<Badge>{note}</Badge>} />
                 </Box>
               ))}

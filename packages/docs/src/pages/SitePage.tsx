@@ -1,4 +1,4 @@
-import { Box, Link, Section, Tab, Tabs, TabsList, TabsPanel } from '@studiolambda/design'
+import { Link, Section, Tab, Tabs, TabsList, TabsPanel } from '@studiolambda/design'
 import { Code } from 'docs:components/Code'
 import { getSite } from 'docs:examples'
 import { type Site } from 'docs:sites'
@@ -47,9 +47,7 @@ export function SitePage({ site }: SitePageProps) {
         </TabsList>
         {files.map(({ file, code }) => (
           <TabsPanel key={file} value={file}>
-            <Box surface="panel" padding="none">
-              <Code file={file} code={code} />
-            </Box>
+            <Code file={file} code={code} />
           </TabsPanel>
         ))}
       </Tabs>

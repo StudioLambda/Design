@@ -1,9 +1,7 @@
 import { type ReactNode } from 'react'
-import { Box, Grid, GridItem, Heading, Stack, Text } from '@studiolambda/design'
-import { Code } from 'docs:components/Code'
-import { Stage } from 'docs:components/Stage'
+import { Grid, GridItem, Heading, Stack, Text } from '@studiolambda/design'
+import { Showcase } from 'docs:components/Showcase'
 import { getExample } from 'docs:examples'
-import styles from './Example.module.css'
 
 /**
  * Props for the Example component.
@@ -48,10 +46,7 @@ export function Example({ name, title, children }: ExampleProps) {
           <Text>{children}</Text>
         </Stack>
       </GridItem>
-      <Box surface="panel" className={styles.panel}>
-        <Stage Preview={Preview} />
-        <Code file={file} code={code} />
-      </Box>
+      <Showcase Preview={Preview} file={file} code={code} />
     </Grid>
   )
 }

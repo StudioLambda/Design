@@ -54,7 +54,6 @@ export function Dashboard() {
   return (
     <AppShell
       width="app"
-      surface="floor"
       gap="huge"
       navbar={<Navigation view={view} late={late.length} />}
       sidebar={view.startsWith('huts') && <HutsNavigation view={view} />}>

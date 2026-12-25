@@ -1,4 +1,4 @@
-.panel {
+.root {
   /* The stage inside keeps its corners parallel to these. */
   padding: 5px;
   border-radius: calc(var(--λ-radius-surface) + 6px);

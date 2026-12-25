@@ -13,7 +13,7 @@ export const people: Group = {
       summary: 'The picture of a person, or the initials.',
       environment: 'client',
       preview: 'AvatarPreview',
-      span: 2,
+      height: 64,
       Content: AvatarPage,
     },
     {
@@ -22,7 +22,7 @@ export const people: Group = {
       summary: 'Several people in little room.',
       environment: 'server',
       preview: 'AvatarGroupPreview',
-      span: 2,
+      height: 40,
       Content: AvatarGroupPage,
     },
     {
@@ -31,7 +31,7 @@ export const people: Group = {
       summary: 'One thing in a list, with what it can do.',
       environment: 'server',
       preview: 'ItemPreview',
-      span: 2,
+      height: 126,
       Content: ItemPage,
     },
   ],

@@ -14,7 +14,7 @@ export const overlays: Group = {
       summary: 'Asks for an answer in the centre, or holds more in a drawer from a side.',
       environment: 'client',
       preview: 'DialogPreview',
-      span: 2,
+      height: 211,
       Content: DialogPage,
     },
     {
@@ -23,7 +23,7 @@ export const overlays: Group = {
       summary: 'Shows more beside the button that opens it.',
       environment: 'fallback',
       preview: 'PopoverPreview',
-      span: 2,
+      height: 207,
       Content: PopoverPage,
     },
     {
@@ -32,7 +32,7 @@ export const overlays: Group = {
       summary: 'Describes a control on hover and focus.',
       environment: 'client',
       preview: 'TooltipPreview',
-      span: 2,
+      height: 82,
       Content: TooltipPage,
     },
     {
@@ -41,7 +41,6 @@ export const overlays: Group = {
       summary: 'Pictures at full size, each out of its place in the page.',
       environment: 'client',
       preview: 'LightboxPreview',
-      span: 6,
       height: 208,
       Content: LightboxPage,
     },

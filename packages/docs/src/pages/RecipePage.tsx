@@ -1,4 +1,4 @@
-import { Box, Link, Section } from '@studiolambda/design'
+import { Link, Section } from '@studiolambda/design'
 import { Code } from 'docs:components/Code'
 import { getExample } from 'docs:examples'
 import { type Recipe } from 'docs:recipes'
@@ -46,9 +46,7 @@ export function RecipePage({ recipe }: RecipePageProps) {
         // oxlint-disable-next-line react/iframe-missing-sandbox
         <iframe className={styles.page} src={pagePath} title={title} />
       )}
-      <Box surface="panel" padding="none">
-        <Code file={file} code={code} />
-      </Box>
+      <Code file={file} code={code} />
     </Section>
   )
 }

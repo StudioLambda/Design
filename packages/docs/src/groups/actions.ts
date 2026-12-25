@@ -13,7 +13,7 @@ export const actions: Group = {
       summary: 'Does something, and waits until it is done.',
       environment: 'server',
       preview: 'ButtonPreview',
-      span: 2,
+      height: 104,
       Content: ButtonPage,
     },
     {
@@ -22,7 +22,7 @@ export const actions: Group = {
       summary: 'A list of actions behind a button.',
       environment: 'client',
       preview: 'MenuPreview',
-      span: 2,
+      height: 209,
       Content: MenuPage,
     },
     {
@@ -31,7 +31,7 @@ export const actions: Group = {
       summary: 'Searches everything the app can do.',
       environment: 'client',
       preview: 'CommandPalettePreview',
-      span: 2,
+      height: 201,
       Content: CommandPalettePage,
     },
   ],

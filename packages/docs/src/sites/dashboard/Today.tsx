@@ -32,10 +32,10 @@ export function Today({ arrivals, onOpen }: TodayProps) {
       />
       <Warning />
       <Grid columns={{ base: 1, wide: '2:1' }} gap="huge">
-        <Box surface="panel" padding="panel">
+        <Box surface="card">
           <Nights />
         </Box>
-        <Box padding="panel">
+        <Box padding="surface">
           <Beds />
         </Box>
       </Grid>

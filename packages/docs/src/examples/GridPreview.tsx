@@ -3,10 +3,10 @@ import { Box, Grid } from '@studiolambda/design'
 export function GridPreview() {
   return (
     <Grid columns="small" gap="small">
-      <Box surface="panel">Lisbon</Box>
-      <Box surface="panel">Porto</Box>
-      <Box surface="panel">Faro</Box>
-      <Box surface="panel">Braga</Box>
+      <Box surface="card">Lisbon</Box>
+      <Box surface="card">Porto</Box>
+      <Box surface="card">Faro</Box>
+      <Box surface="card">Braga</Box>
     </Grid>
   )
 }

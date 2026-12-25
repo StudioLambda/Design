@@ -60,7 +60,7 @@ export function Huts({ arrivals }: HutsProps) {
             </tbody>
           </Table>
         </GridItem>
-        <Box padding="panel">
+        <Box padding="surface">
           <Section titleSize="body" title="What they wrote today">
             <Stack as="ul" gap="large">
               {notes.map(({ author, text, time }) => (

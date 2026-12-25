@@ -9,7 +9,7 @@ export function GridRatio() {
           <Text tone="soft">What you pay for, and how.</Text>
         </Stack>
       </GridItem>
-      <Box surface="panel" padding="huge">
+      <Box surface="card" padding="huge">
         Nothing to pay this month.
       </Box>
     </Grid>

@@ -25,7 +25,7 @@ export function RevealPreview() {
   }
 
   return (
-    <Stack align="center" style={{ width: 300 }}>
+    <Stack align="start" style={{ width: 300 }}>
       <Reveal
         key={request.id}
         fallback={

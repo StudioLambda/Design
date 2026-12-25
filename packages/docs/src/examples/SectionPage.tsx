@@ -9,7 +9,7 @@ export function SectionPage() {
           <Text>Asynchronous data for any framework.</Text>
         </Section>
         <Section title="Members" gap="medium">
-          <Box surface="fill">
+          <Box surface="card">
             <Text>Ada Lovelace</Text>
           </Box>
         </Section>

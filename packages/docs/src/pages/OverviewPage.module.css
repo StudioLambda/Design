@@ -1,33 +1,130 @@
+/*
+ * The pieces touch, and the room between them is their padding. So the highlight never loses the
+ * pointer on its way from one to the next, and the names still line up with the page.
+ */
 .gallery {
+  /* Left clear around the highlight, so that those of two pieces would be 24px apart. */
+  --_clear: 12px;
+  --_block: 48px;
+  --_inline: 20px;
+
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 40px 24px;
-  margin: 0;
+  /* Above, only the clear part reaches out, so that the highlight stays below the title. */
+  margin: calc(-1 * var(--_clear)) calc(-1 * var(--_inline)) calc(-1 * var(--_block));
   padding: 0;
+  /* Keeps the highlight behind the pieces and above the page. */
+  isolation: isolate;
   list-style: none;
+  /* The piece under the pointer, for the highlight of this group alone. */
+  anchor-scope: --gallery-piece;
 
   @media (width >= 700px) {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Only here does the page have more than 20px at its sides, which the pieces reach into. */
+  @media (width >= 1200px) {
+    --_inline: 32px;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* One fill for all the pieces, as in Tabs. It follows the one under the pointer. */
+  &::after {
+    --_fade: 150ms;
+
+    content: '';
+    position: absolute;
+    position-anchor: --gallery-piece;
+    position-visibility: always;
+    z-index: -1;
+    top: calc(anchor(top, 0px) + var(--_clear));
+    left: calc(anchor(left, 0px) + var(--_clear));
+    display: none;
+    width: calc(anchor-size(width, 0px) - 2 * var(--_clear));
+    height: calc(anchor-size(height, 0px) - 2 * var(--_clear));
+    border-radius: var(--λ-radius-surface);
+    background: var(--λ-color-hover);
+    opacity: 0;
+    pointer-events: none;
+    /* It leaves from where it is: its place changes only once it is gone. */
+    transition:
+      opacity var(--_fade) ease,
+      display var(--_fade) allow-discrete,
+      top 0s var(--_fade),
+      left 0s var(--_fade),
+      width 0s var(--_fade),
+      height 0s var(--_fade);
+  }
+
+  @media (hover: hover) {
+    &:has(> .item:hover)::after {
+      display: block;
+      opacity: 1;
+      transition:
+        opacity var(--_fade) ease,
+        top var(--λ-motion-glide),
+        left var(--λ-motion-glide),
+        width var(--λ-motion-glide),
+        height var(--λ-motion-glide);
+      /* The same spring, but quicker, to keep up with the pointer. */
+      transition-duration: var(--_fade), 300ms, 300ms, 300ms, 300ms;
+
+      @starting-style {
+        opacity: 0;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: opacity var(--_fade) ease;
+      }
+    }
   }
 }
 
 .item {
+  padding: var(--_block) var(--_inline);
+
+  /* The label of what is above, as in a museum. The line tells the two apart. */
+  & > :last-child {
+    padding-block-start: 16px;
+    border-block-start: 1px solid var(--λ-color-fill);
+  }
+
+  /* The focus goes around the same area as the highlight. */
+  & a:focus-visible::after {
+    outline-offset: calc(-1 * var(--_clear));
+  }
+
   @media (width >= 700px) {
-    &[data-span='2'] {
-      grid-column: span 2;
+    /* The names of a row line up, however long the words below them are. */
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+
+    /* Every piece has the same room, unless what it shows is taller. */
+    & > :first-child {
+      min-height: 260px;
+    }
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      /* A card has the color of the highlight, so on it a card is one step up. */
+      --λ-color-card: var(--λ-color-float);
+
+      anchor-name: --gallery-piece;
     }
 
-    &[data-span='4'] {
-      grid-column: span 4;
-    }
-
-    &[data-span='6'] {
-      grid-column: span 6;
+    /* The highlight says it already. */
+    &:hover a {
+      text-decoration: none;
     }
   }
 }
 
 .skeleton {
   width: min(100%, 280px);
-  height: 160px;
+  height: 44px;
 }

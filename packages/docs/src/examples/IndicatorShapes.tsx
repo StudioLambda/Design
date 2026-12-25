@@ -10,7 +10,7 @@ export function IndicatorShapes() {
         <Avatar name="Ana Puig" size="large" />
       </Indicator>
       <Indicator count={3} label="3 notes">
-        <Box surface="panel">
+        <Box surface="card">
           <Text size="small">A card</Text>
         </Box>
       </Indicator>

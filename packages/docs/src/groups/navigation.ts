@@ -17,7 +17,7 @@ export const navigation: Group = {
       summary: 'The bar of an app, always in view.',
       environment: 'client',
       preview: 'HeaderPreview',
-      span: 6,
+      height: 183,
       Content: HeaderPage,
     },
     {
@@ -26,7 +26,7 @@ export const navigation: Group = {
       summary: 'The path to this page.',
       environment: 'server',
       preview: 'BreadcrumbsPreview',
-      span: 2,
+      height: 183,
       Content: BreadcrumbsPage,
     },
     {
@@ -35,8 +35,7 @@ export const navigation: Group = {
       summary: 'The navigation of an app, at the side.',
       environment: 'client',
       preview: 'SidebarPreview',
-      span: 4,
-      height: 182,
+      height: 189,
       Content: SidebarPage,
     },
     {
@@ -45,7 +44,7 @@ export const navigation: Group = {
       summary: 'Links to the pages of a long list.',
       environment: 'server',
       preview: 'PaginationPreview',
-      span: 4,
+      height: 185,
       Content: PaginationPage,
     },
     {
@@ -54,7 +53,7 @@ export const navigation: Group = {
       summary: 'Shows one of several panels at a time.',
       environment: 'client',
       preview: 'TabsPreview',
-      span: 2,
+      height: 104,
       Content: TabsPage,
     },
     {
@@ -63,7 +62,7 @@ export const navigation: Group = {
       summary: 'The steps of something, and which one it is at.',
       environment: 'server',
       preview: 'StepperPreview',
-      span: 6,
+      height: 171,
       Content: StepperPage,
     },
     {
@@ -72,8 +71,7 @@ export const navigation: Group = {
       summary: 'The headings of an article, and which one is being read.',
       environment: 'client',
       preview: 'TableOfContentsPreview',
-      span: 6,
-      height: 311,
+      height: 205,
       Content: TableOfContentsPage,
     },
   ],

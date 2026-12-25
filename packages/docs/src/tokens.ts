@@ -45,7 +45,7 @@ export function getTokens(kind: string) {
  * @returns The light and the dark color.
  *
  * @example
- * splitThemes('light-dark(#fff, #151515)') // ['#fff', '#151515']
+ * splitThemes('light-dark(#fff, #0e0e0e)') // ['#fff', '#0e0e0e']
  */
 export function splitThemes(value: string) {
   const [, light = value, dark = value] = /^light-dark\((.+?\)|[^,]+), (.+)\)$/.exec(value) ?? []

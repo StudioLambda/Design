@@ -18,7 +18,6 @@ export const forms: Group = {
       summary: 'Sends fields, and shows what went wrong.',
       environment: 'client',
       preview: 'FormPreview',
-      span: 4,
       height: 248,
       Content: FormPage,
     },
@@ -28,7 +27,7 @@ export const forms: Group = {
       summary: 'A control with its label, hint and error.',
       environment: 'client',
       preview: 'FieldPreview',
-      span: 2,
+      height: 97,
       Content: FieldPage,
     },
     {
@@ -37,7 +36,6 @@ export const forms: Group = {
       summary: 'One line of text.',
       environment: 'client',
       preview: 'InputPreview',
-      span: 2,
       Content: InputPage,
     },
     {
@@ -46,7 +44,7 @@ export const forms: Group = {
       summary: 'Several lines of text.',
       environment: 'client',
       preview: 'TextareaPreview',
-      span: 2,
+      height: 116,
       Content: TextareaPage,
     },
     {
@@ -55,7 +53,7 @@ export const forms: Group = {
       summary: 'A number with a button for each direction.',
       environment: 'client',
       preview: 'NumberFieldPreview',
-      span: 2,
+      height: 75,
       Content: NumberFieldPage,
     },
     {
@@ -64,7 +62,7 @@ export const forms: Group = {
       summary: 'Several short texts in one input.',
       environment: 'client',
       preview: 'TagInputPreview',
-      span: 2,
+      height: 75,
       Content: TagInputPage,
     },
     {
@@ -73,7 +71,6 @@ export const forms: Group = {
       summary: 'A text to change where it is.',
       environment: 'client',
       preview: 'InlineEditPreview',
-      span: 4,
       Content: InlineEditPage,
     },
     {
@@ -82,7 +79,7 @@ export const forms: Group = {
       summary: 'Files to drop or choose, with their progress.',
       environment: 'client',
       preview: 'FileUploadPreview',
-      span: 6,
+      height: 159,
       Content: FileUploadPage,
     },
   ],

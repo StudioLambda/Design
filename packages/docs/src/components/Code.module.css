@@ -11,9 +11,6 @@
   --shiki-token-string: var(--λ-color-ink);
   --shiki-token-string-expression: var(--λ-color-ink);
 
-  /* It is always on a panel here. */
-  background: none;
-
   & [style*='token-function'] {
     font-weight: 600;
   }

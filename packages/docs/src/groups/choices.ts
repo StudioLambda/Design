@@ -20,7 +20,7 @@ export const choices: Group = {
       summary: 'One choice from a closed list.',
       environment: 'client',
       preview: 'SelectPreview',
-      span: 2,
+      height: 75,
       Content: SelectPage,
     },
     {
@@ -29,7 +29,7 @@ export const choices: Group = {
       summary: 'Finds one option among many by typing.',
       environment: 'client',
       preview: 'ComboboxPreview',
-      span: 2,
+      height: 75,
       Content: ComboboxPage,
     },
     {
@@ -38,7 +38,7 @@ export const choices: Group = {
       summary: 'A date, or a range of them, to type or to pick from a calendar.',
       environment: 'client',
       preview: 'DatePickerPreview',
-      span: 2,
+      height: 75,
       Content: DatePickerPage,
     },
     {
@@ -47,7 +47,7 @@ export const choices: Group = {
       summary: 'A number, or a range, on a track.',
       environment: 'client',
       preview: 'SliderPreview',
-      span: 4,
+      height: 75,
       Content: SliderPage,
     },
     {
@@ -56,7 +56,7 @@ export const choices: Group = {
       summary: 'A color, typed or picked from an area.',
       environment: 'client',
       preview: 'ColorPickerPreview',
-      span: 2,
+      height: 75,
       Content: ColorPickerPage,
     },
     {
@@ -65,7 +65,6 @@ export const choices: Group = {
       summary: 'Yes or no, or several of many.',
       environment: 'client',
       preview: 'CheckboxPreview',
-      span: 2,
       Content: CheckboxPage,
     },
     {
@@ -74,7 +73,7 @@ export const choices: Group = {
       summary: 'One option of a choice.',
       environment: 'server',
       preview: 'RadioPreview',
-      span: 2,
+      height: 88,
       Content: RadioPage,
     },
     {
@@ -83,7 +82,7 @@ export const choices: Group = {
       summary: 'Names a choice between a few options.',
       environment: 'client',
       preview: 'RadioGroupPreview',
-      span: 2,
+      height: 155,
       Content: RadioGroupPage,
     },
     {
@@ -92,7 +91,6 @@ export const choices: Group = {
       summary: 'Turns a setting on or off, and can save it at once.',
       environment: 'client',
       preview: 'SwitchPreview',
-      span: 2,
       Content: SwitchPage,
     },
     {
@@ -101,7 +99,6 @@ export const choices: Group = {
       summary: 'Picks one of a few options.',
       environment: 'client',
       preview: 'SegmentedControlPreview',
-      span: 4,
       Content: SegmentedControlPage,
     },
   ],

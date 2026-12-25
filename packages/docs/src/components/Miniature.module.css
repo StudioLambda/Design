@@ -1,0 +1,15 @@
+.root {
+  max-width: 100%;
+  overflow: clip;
+}
+
+.page {
+  /* What a poster puts over the page, such as a dialog, covers all of it. */
+  position: relative;
+  scale: var(--_scale);
+  transform-origin: 0 0;
+
+  .root[data-surface] > & {
+    padding: 20px;
+  }
+}

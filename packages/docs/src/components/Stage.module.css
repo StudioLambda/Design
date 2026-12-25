@@ -9,7 +9,7 @@
   }
 }
 
-.floor {
+.stage {
   /* So that a layout on display adapts to the stage. */
   container-type: inline-size;
   display: grid;
@@ -18,14 +18,14 @@
   justify-items: center;
   min-height: 240px;
   padding: 40px 24px;
-  background: var(--λ-color-floor);
+  background: var(--λ-color-page);
   color: var(--λ-color-ink);
 }
 
 /* In a layer, so that a component with a width of its own keeps it. */
 @layer λ.base {
   /* An overlay floats, so the stage does not limit it. */
-  .floor > :not([popover], dialog) {
+  .stage > :not([popover], dialog) {
     max-width: 100%;
   }
 }

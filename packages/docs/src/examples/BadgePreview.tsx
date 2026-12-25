@@ -1,14 +1,14 @@
-import { Badge, Stack } from '@studiolambda/design'
+import { Badge, Grid } from '@studiolambda/design'
 
 export function BadgePreview() {
   return (
-    <Stack direction="row" gap="small">
-      <Badge>Routing</Badge>
-      <Badge variant="solid">Validation</Badge>
-      <Badge>Sessions</Badge>
-      <Badge variant="solid">Database</Badge>
-      <Badge variant="warning">Trial ends soon</Badge>
-      <Badge variant="danger">Offline</Badge>
-    </Stack>
+    <Grid columns={3} gap="medium" style={{ justifyItems: 'center' }}>
+      <Badge>Draft</Badge>
+      <Badge variant="solid">Live</Badge>
+      <Badge>Private</Badge>
+      <Badge variant="warning">Expiring</Badge>
+      <Badge variant="danger">Failed</Badge>
+      <Badge variant="solid">New</Badge>
+    </Grid>
   )
 }

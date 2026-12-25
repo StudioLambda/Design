@@ -11,12 +11,15 @@ export function TilePage() {
       <Example name="TileLive" title="Without a link">
         What is on display can be used. With an href it cannot, because all of the tile is one link.
       </Example>
+      <Example name="TilePlain" title="On the page">
+        A control needs no frame. With no surface it stands on the page.
+      </Example>
       <PropList<TileProps, 'div'>
         element="div"
         items={{
           children: {
             type: 'ReactNode',
-            text: 'What is on display, centered on the recessed surface.',
+            text: 'What is on display, centered on the card.',
           },
           title: {
             type: 'ReactNode',
@@ -37,6 +40,11 @@ export function TilePage() {
             initial: '3',
             text: 'Level of the title in the outline of the page.',
           },
+          surface: {
+            type: "'card' | 'none'",
+            initial: "'card'",
+            text: 'What it stands on. With none it stands on the page.',
+          },
           as: {
             type: "'div' | 'article' | 'li'",
             initial: "'div'",
@@ -45,7 +53,7 @@ export function TilePage() {
           stageStyle: {
             type: 'CSSProperties',
             initial: 'none',
-            text: 'Style of the recessed surface, for a viewTransitionName that it shares with the page it goes to.',
+            text: 'Style of the surface, for a viewTransitionName that it shares with the page it goes to.',
           },
         }}
       />

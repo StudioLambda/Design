@@ -9,9 +9,9 @@ export function BoxPage() {
   return (
     <>
       <Example name="BoxSurfaces" title="Surfaces">
-        Use a panel for what people work with as one thing, such as a chart, a form or a price to
-        choose. Leave what they only read, such as notes or a list of people, on the page. A fill
-        groups quietly, and a floor is recessed, for something on display.
+        Give a card to what people work with as one thing, such as a chart, a form or a price to
+        choose. Leave what they only read, such as notes or a list of people, on the page. A float
+        is over something else, so it has the shadow. A fill groups something inside a card.
       </Example>
       <Example name="BoxSize" title="A named width">
         It fills its parent up to that width, so it needs no breakpoint.
@@ -28,18 +28,18 @@ export function BoxPage() {
             text: 'Element to render.',
           },
           surface: {
-            type: "'panel' | 'fill' | 'floor'",
-            initial: 'nothing',
-            text: 'What it is made of: raised, a soft fill, or recessed.',
+            type: "'card' | 'float' | 'fill'",
+            initial: 'no surface',
+            text: 'What it is made of. A card is flat, a float has a shadow, and a fill groups something inside a card.',
           },
           padding: {
-            type: "Responsive<Space | 'none' | 'panel'>",
-            initial: 'large with a surface, none without one',
-            text: 'Space around the content. Use panel for a card beside a Table, to line up the titles, or with no surface for a title beside a card.',
+            type: "Responsive<Space | 'none' | 'surface'>",
+            initial: 'surface with a surface, none without one',
+            text: 'Space around the content. The one called surface is that of every card or float. With no surface it lines up a title with that of a card beside it.',
           },
           corners: {
-            type: "'photo' | 'small' | 'control' | 'panel' | 'surface'",
-            initial: "'panel'",
+            type: "'photo' | 'small' | 'control' | 'large' | 'surface'",
+            initial: "'surface'",
             text: 'Radius of the corners, from the radius tokens.',
           },
           size: {
