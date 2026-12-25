@@ -1,8 +1,8 @@
 import '@studiolambda/design/styles.css'
 import 'docs:styles/site.css'
-import { Container, Link, Text } from '@studiolambda/design'
-import { Dock } from 'docs:components/Dock'
-import { Specimen } from 'docs:components/Specimen'
+import { AppShell, Container, Link, Text } from '@studiolambda/design'
+import { SiteHeader } from 'docs:components/SiteHeader'
+import { SiteSearch } from 'docs:components/SiteSearch'
 import { type Page } from 'docs:pages'
 import styles from './Document.module.css'
 
@@ -17,7 +17,7 @@ const pageTransitions =
 
 /**
  * Names the one stage that both pages have, so that it moves from one to
- * the other. Every named stage is lifted out of the page as a picture fixed
+ * the other. It is the stage of the deeper page, since the other is the way there. Every named stage is lifted out of the page as a picture fixed
  * to the screen, so naming all of them left rows behind on a scroll.
  *
  * It also ends the transition as soon as the visitor scrolls. The listeners
@@ -30,8 +30,10 @@ const stageSheet = new CSSStyleSheet()
 document.adoptedStyleSheets.push(stageSheet)
 function nameStage(other) {
   if (!other) return
-  const path = [new URL(other).pathname, location.pathname].find((path) => path !== '/')
-  stageSheet.replaceSync(':root:active-view-transition-type(page) [style*="--stage"][style*="' + path + '"] { view-transition-name: stage }')
+  const path = [new URL(other).pathname, location.pathname].toSorted((a, b) => b.length - a.length)[0]
+  // A page such as /recipes/ is in the path of all of its stages.
+  const isPiece = /^\\/(components|recipes)\\/[^/]+\\/$/.test(path)
+  stageSheet.replaceSync(isPiece ? ':root:active-view-transition-type(page) [style*="--stage"][style*="' + path + '"] { view-transition-name: stage }' : '')
 }
 addEventListener('pageswap', function ({ viewTransition, activation }) {
   if (viewTransition) nameStage(activation?.entry.url)
@@ -64,7 +66,7 @@ export interface DocumentProps {
  * @param props - The page to show.
  */
 export function Document({ page }: DocumentProps) {
-  const { Content, entry, isBare = false } = page
+  const { path, Content, sidebar, isBare = false } = page
 
   return (
     <html lang="en">
@@ -76,22 +78,28 @@ export function Document({ page }: DocumentProps) {
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <style>{pageTransitions}</style>
         <script dangerouslySetInnerHTML={{ __html: pageTransition }} />
-        <title>{`${page.title} · @studiolambda/design`}</title>
+        <title>{path === '/' ? 'λ Design' : `${page.title} · λ Design`}</title>
       </head>
       <body>
         {isBare ? (
           <Content />
         ) : (
           <>
-            <Container as="main" className={styles.content}>
-              {entry === undefined ? <Content /> : <Specimen entry={entry} />}
-            </Container>
-            <Container as="footer" className={styles.footer}>
-              <Text size="small" tone="soft">
-                The look comes from <Link href="https://erik.cat">erik.cat</Link>.
-              </Text>
-            </Container>
-            <Dock page={page} />
+            <AppShell
+              width="app"
+              gap="huge"
+              navbar={<SiteHeader path={path} />}
+              sidebar={sidebar}
+              footer={
+                <Container size="app" className={styles.footer}>
+                  <Text size="small" tone="soft">
+                    The look comes from <Link href="https://erik.cat">erik.cat</Link>.
+                  </Text>
+                </Container>
+              }>
+              <Content />
+            </AppShell>
+            <SiteSearch />
           </>
         )}
       </body>

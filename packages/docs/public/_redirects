@@ -1,0 +1,5 @@
+/sites/landing/full/* /examples/landing/ 301
+/sites/landing/* /examples/landing/ 301
+/sites/dashboard/full/* /examples/dashboard/ 301
+/sites/dashboard/* /examples/dashboard/ 301
+/recipes/landing-page/full/* /recipes/landing-page/ 301

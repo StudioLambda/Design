@@ -8,7 +8,7 @@ export function NotFoundPage() {
     <Stack gap="small" align="start">
       <Heading level={1}>Not found</Heading>
       <Text>This page does not exist, or it has moved.</Text>
-      <Link variant="standalone" href="/">
+      <Link variant="standalone" href="/components/">
         See every component
       </Link>
     </Stack>

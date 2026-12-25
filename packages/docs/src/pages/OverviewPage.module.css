@@ -1,130 +1,65 @@
-/*
- * The pieces touch, and the room between them is their padding. So the highlight never loses the
- * pointer on its way from one to the next, and the names still line up with the page.
- */
-.gallery {
-  /* Left clear around the highlight, so that those of two pieces would be 24px apart. */
-  --_clear: 12px;
-  --_block: 48px;
-  --_inline: 20px;
-
-  position: relative;
+.index {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  /* Above, only the clear part reaches out, so that the highlight stays below the title. */
-  margin: calc(-1 * var(--_clear)) calc(-1 * var(--_inline)) calc(-1 * var(--_block));
+  margin: 0;
   padding: 0;
-  /* Keeps the highlight behind the pieces and above the page. */
-  isolation: isolate;
   list-style: none;
-  /* The piece under the pointer, for the highlight of this group alone. */
-  anchor-scope: --gallery-piece;
+}
 
-  @media (width >= 700px) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.group {
+  display: grid;
+  gap: 8px;
+  padding-block: 48px;
+  border-block-start: 1px solid var(--λ-color-fill);
 
-  /* Only here does the page have more than 20px at its sides, which the pieces reach into. */
-  @media (width >= 1200px) {
-    --_inline: 32px;
-
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  /* One fill for all the pieces, as in Tabs. It follows the one under the pointer. */
-  &::after {
-    --_fade: 150ms;
-
-    content: '';
-    position: absolute;
-    position-anchor: --gallery-piece;
-    position-visibility: always;
-    z-index: -1;
-    top: calc(anchor(top, 0px) + var(--_clear));
-    left: calc(anchor(left, 0px) + var(--_clear));
-    display: none;
-    width: calc(anchor-size(width, 0px) - 2 * var(--_clear));
-    height: calc(anchor-size(height, 0px) - 2 * var(--_clear));
-    border-radius: var(--λ-radius-surface);
-    background: var(--λ-color-hover);
-    opacity: 0;
-    pointer-events: none;
-    /* It leaves from where it is: its place changes only once it is gone. */
-    transition:
-      opacity var(--_fade) ease,
-      display var(--_fade) allow-discrete,
-      top 0s var(--_fade),
-      left 0s var(--_fade),
-      width 0s var(--_fade),
-      height 0s var(--_fade);
-  }
-
-  @media (hover: hover) {
-    &:has(> .item:hover)::after {
-      display: block;
-      opacity: 1;
-      transition:
-        opacity var(--_fade) ease,
-        top var(--λ-motion-glide),
-        left var(--λ-motion-glide),
-        width var(--λ-motion-glide),
-        height var(--λ-motion-glide);
-      /* The same spring, but quicker, to keep up with the pointer. */
-      transition-duration: var(--_fade), 300ms, 300ms, 300ms, 300ms;
-
-      @starting-style {
-        opacity: 0;
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        transition: opacity var(--_fade) ease;
-      }
-    }
+  @container (width >= 680px) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    gap: 48px;
   }
 }
 
-.item {
-  padding: var(--_block) var(--_inline);
+.purpose {
+  color: inherit;
+  text-decoration: none;
+}
 
-  /* The label of what is above, as in a museum. The line tells the two apart. */
-  & > :last-child {
-    padding-block-start: 16px;
-    border-block-start: 1px solid var(--λ-color-fill);
-  }
+/* The names are what people look for, so they are larger than the title of their group. */
+.names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 40px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
 
-  /* The focus goes around the same area as the highlight. */
-  & a:focus-visible::after {
-    outline-offset: calc(-1 * var(--_clear));
-  }
-
-  @media (width >= 700px) {
-    /* The names of a row line up, however long the words below them are. */
-    display: grid;
-    grid-row: span 2;
-    grid-template-rows: subgrid;
-
-    /* Every piece has the same room, unless what it shows is taller. */
-    & > :first-child {
-      min-height: 260px;
-    }
-  }
+.name {
+  display: block;
+  /* With the space between two rows, as tall as a target. */
+  padding-block: 4px;
+  border-radius: var(--λ-radius-small);
+  color: var(--λ-color-soft);
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+  text-decoration: none;
+  transition: color var(--λ-motion-state);
 
   @media (hover: hover) {
+    /* The one under the pointer comes forward. */
     &:hover {
-      /* A card has the color of the highlight, so on it a card is one step up. */
-      --λ-color-card: var(--λ-color-float);
-
-      anchor-name: --gallery-piece;
+      color: var(--λ-color-ink);
     }
+  }
 
-    /* The highlight says it already. */
-    &:hover a {
-      text-decoration: none;
-    }
+  &:focus-visible {
+    color: var(--λ-color-ink);
   }
 }
 
-.skeleton {
-  width: min(100%, 280px);
-  height: 44px;
+/* The words stay in line with the page, and the hover has the same room on every side. The space
+   of the grid is 48px, so 16px stay clear between two of them. */
+.recipe {
+  margin: -16px;
+  padding: 16px;
 }

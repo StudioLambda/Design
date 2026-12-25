@@ -1,0 +1,148 @@
+/*
+ * The space between two pieces is part of one of them, so the highlight never loses the pointer on
+ * its way from one to the next. It reaches past the page at both sides, and the names still line
+ * up with the page.
+ */
+.gallery {
+  /* Between the content and the edge of the highlight, the same on every side. */
+  --_room: 16px;
+  /* Left clear between the highlights of two pieces, across and down. */
+  --_between: 24px;
+  --_below: 72px;
+
+  /* Here the page has more than the 16px that an AppShell leaves at its sides. */
+  @media (width >= 84rem) {
+    --_room: 24px;
+  }
+
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: var(--_between);
+  /* Only the highlight reaches past the page, so the content starts where everything else does. */
+  margin: calc(-1 * var(--_room)) calc(-1 * var(--_room)) calc(-1 * var(--_room) - var(--_below));
+  padding: 0;
+  /* Keeps the highlight behind the pieces and above the page. */
+  isolation: isolate;
+  list-style: none;
+  /* The piece under the pointer, for the highlight of this group alone. */
+  anchor-scope: --gallery-piece;
+
+  @container (width >= 680px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @container (width >= 960px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* One fill for all the pieces, as in Tabs. It follows the one under the pointer. */
+  &::after {
+    --_fade: 150ms;
+
+    content: '';
+    position: absolute;
+    position-anchor: --gallery-piece;
+    position-visibility: always;
+    z-index: -1;
+    top: anchor(top, 0px);
+    left: anchor(left, 0px);
+    display: none;
+    width: anchor-size(width, 0px);
+    height: calc(anchor-size(height, 0px) - var(--_below));
+    border-radius: var(--λ-radius-surface);
+    background: var(--λ-color-hover);
+    opacity: 0;
+    pointer-events: none;
+    /* It leaves from where it is: its place changes only once it is gone. */
+    transition:
+      opacity var(--_fade) ease,
+      display var(--_fade) allow-discrete,
+      top 0s var(--_fade),
+      left 0s var(--_fade),
+      width 0s var(--_fade),
+      height 0s var(--_fade);
+  }
+
+  @media (hover: hover) {
+    &:has(> .item:hover)::after {
+      display: block;
+      opacity: 1;
+      transition:
+        opacity var(--_fade) ease,
+        top var(--λ-motion-glide),
+        left var(--λ-motion-glide),
+        width var(--λ-motion-glide),
+        height var(--λ-motion-glide);
+      /* The same spring, but quicker, to keep up with the pointer. */
+      transition-duration: var(--_fade), 300ms, 300ms, 300ms, 300ms;
+
+      @starting-style {
+        opacity: 0;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: opacity var(--_fade) ease;
+      }
+    }
+  }
+}
+
+.item {
+  padding: var(--_room);
+  padding-block-end: calc(var(--_room) + var(--_below));
+
+  /* The space before it. Only on this side, where it cannot make the page scroll. */
+  &::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline: calc(-1 * var(--_between)) 100%;
+  }
+
+  /* The label of what is above, as in a museum. The line tells the two apart. */
+  & > :last-child {
+    padding-block-start: 16px;
+    border-block-start: 1px solid var(--λ-color-fill);
+  }
+
+  /* The focus goes around the same area as the highlight. */
+  & a::after {
+    inset: 0 0 var(--_below);
+  }
+
+  & a:focus-visible::after {
+    outline-offset: -2px;
+  }
+
+  @container (width >= 680px) {
+    /* The names of a row line up, however long the words below them are. */
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+
+    /* Every piece has the same room, unless what it shows is taller. */
+    & > :first-child {
+      min-height: 260px;
+    }
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      /* A card has the color of the highlight, so on it a card is one step up. */
+      --λ-color-card: var(--λ-color-float);
+
+      anchor-name: --gallery-piece;
+    }
+
+    /* The highlight says it already. */
+    &:hover a {
+      text-decoration: none;
+    }
+  }
+}
+
+.skeleton {
+  width: min(100%, 280px);
+  height: 44px;
+}

@@ -42,7 +42,9 @@ export function Example({ name, title, children }: ExampleProps) {
     <Grid as="section" columns={{ base: 1, wide: '2:3' }} gap={{ base: 'large', wide: 'huge' }}>
       <GridItem sticky>
         <Stack gap="small">
-          <Heading level={2}>{title}</Heading>
+          <Heading level={2} size="subhead">
+            {title}
+          </Heading>
           <Text>{children}</Text>
         </Stack>
       </GridItem>

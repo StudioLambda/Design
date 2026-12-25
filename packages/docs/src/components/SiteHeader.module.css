@@ -1,0 +1,22 @@
+/* On a phone the icon says it. */
+.word {
+  @media (width < 700px) {
+    display: none;
+  }
+}
+
+.key {
+  display: none;
+  margin-inline-start: 6px;
+  color: var(--λ-color-soft);
+
+  @media (width >= 900px) and (hover: hover) {
+    display: inline;
+  }
+}
+
+/* Slides to the link of the next page. Only between pages, because it is slow and would hold up
+   the transitions inside one. */
+:root:active-view-transition-type(page) .link > [data-highlight] {
+  view-transition-name: header-highlight;
+}

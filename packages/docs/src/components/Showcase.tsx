@@ -1,7 +1,6 @@
-import { Box } from '@studiolambda/design'
 import { Code } from 'docs:components/Code'
+import { Frame } from 'docs:components/Frame'
 import { Stage, type StageProps } from 'docs:components/Stage'
-import styles from './Showcase.module.css'
 
 /**
  * Props for the Showcase component, with those of the Stage in it.
@@ -27,9 +26,9 @@ export interface ShowcaseProps extends StageProps {
  */
 export function Showcase({ file, code, ...stage }: ShowcaseProps) {
   return (
-    <Box surface="card" className={styles.root}>
+    <Frame>
       <Stage {...stage} />
       <Code file={file} code={code} />
-    </Box>
+    </Frame>
   )
 }

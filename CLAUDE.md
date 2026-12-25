@@ -51,7 +51,7 @@ packages/
     test-helpers.ts
   docs/src/
     entries/        server.tsx, html.tsx, browser.tsx, one per Vite environment
-    components/     Document, Dock, Specimen, Showcase, Stage, Example, PropList, Code
+    components/     Document, SiteHeader, SiteSearch, the sidebars, Gallery, Showcase, Plate, SiteWindow
     examples/       ButtonPreview.tsx, one file for each live example
     posters/        MenuPreview.tsx, what the gallery shows in place of an example
     recipes/        Hero.tsx, one file for each part of a landing page, and the whole
@@ -73,7 +73,8 @@ TypeScript. Paths in the skills are inside `packages/design` unless they say oth
    the file and prints its source, so it needs no JSDoc.
 2. Write `pages/ButtonPage.tsx` with `Example` and `PropList`. A prop missing from the list is a type
    error.
-3. Add it to the group of its purpose in `groups/`. The gallery, the dock and the page come from there.
+3. Add it to the group of its purpose in `groups/`. The gallery, the sidebar, the
+   search and the page come from there. Give it `keywords` when others know it by another name.
 
 Nothing in the gallery can be pressed, and a piece of it is about 330px wide. When the example needs a press or more
 room, add a poster with the same name in `posters/`: it draws the open state, or puts the component in a `Miniature`,
@@ -81,11 +82,11 @@ with `Blank` for the rest of the page.
 
 **A recipe** is a part of a page to copy, such as a hero or the pricing. It is made of components
 alone, with no CSS, `style` or `className`, and it is never exported from the library. Write it in
-`recipes/`, and add it to `recipes.ts`. When it needs something that a component cannot do, give the
+`recipes/`, and add it to `recipes.ts`. `/recipes/` shows all of them at their own size, in the order of a page. When it needs something that a component cannot do, give the
 component a plain prop.
 
 **An example site** is a whole page, under the same rules as a recipe. It has a folder in `sites/`, whose
-files are all printed below it, and an entry in `sites.ts`. It is there to find what the library lacks,
+files are all printed in a page of their own, and an entry in `sites.ts`. Its address shows the site alone, and `/examples/` shows it in a window. It is there to find what the library lacks,
 and to show how little a page needs: see "Space before everything" in `css-styling`.
 
 The site imports only from `@studiolambda/design`, as an app would. Its icons come from

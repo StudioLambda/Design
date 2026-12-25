@@ -1,95 +1,124 @@
-import { Grid, Item, Reveal, Section, Skeleton, Tile } from '@studiolambda/design'
-import { catalogue, type Entry } from 'docs:catalogue'
-import { LazyPreview } from 'docs:components/LazyPreview'
-import { toStageStyle } from 'docs:components/Stage'
-import { getPoster } from 'docs:examples'
+import { Button, Grid, Heading, Item, Section, Stack } from '@studiolambda/design'
+import { catalogue, toGroupId } from 'docs:catalogue'
+import { Code } from 'docs:components/Code'
+import { Frame } from 'docs:components/Frame'
+import { Gallery } from 'docs:components/Gallery'
+import { SiteWindow } from 'docs:components/SiteWindow'
 import { recipes } from 'docs:recipes'
 import { sites } from 'docs:sites'
 import styles from './OverviewPage.module.css'
 
+const entries = catalogue.flatMap((group) => group.entries)
+
 /**
- * Renders the gallery: every component, running, as a way into its
- * page, in one section for each purpose, and then the example sites and the
- * recipes. The first section is in the HTML, so it shows at once. The others load when they are
- * scrolled into view.
+ * A few components that show the look at once: one of each kind.
+ */
+const featured = ['Chart', 'CommandPalette', 'Table', 'Dialog', 'Button', 'Menu'].flatMap((title) =>
+  entries.filter((entry) => entry.title === title)
+)
+
+/**
+ * The site in the window at the top.
+ */
+const opening = sites.filter(({ folder }) => folder === 'dashboard')
+
+/**
+ * What it takes to start, as it is written in an app.
+ */
+const start = `// npm install @studiolambda/design
+import '@studiolambda/design/styles.css'
+import { Button } from '@studiolambda/design'
+
+export function Publish() {
+  return <Button variant="solid">Publish</Button>
+}`
+
+/**
+ * Renders the way in: what it looks like as a whole page, a few of the
+ * components at work, and then the name of every one of them.
  */
 export function OverviewPage() {
   return (
-    <Section
-      level={1}
-      title="Design system"
-      description="React components in black, white and opacity. Every one here is running."
-      gap="section">
-      {catalogue.map((group, index) => (
-        <Section key={group.title} title={group.title} description={group.summary}>
-          <ul className={styles.gallery}>
-            {group.entries.map((entry) => (
-              <Piece key={entry.path} entry={entry} isLazy={index > 0} />
-            ))}
-          </ul>
-        </Section>
-      ))}
+    <Stack gap="section">
       <Section
-        title="Example sites"
-        description="Whole pages of one invented company, made of these components and no CSS.">
-        <Grid as="ul" columns="large" gap="small">
-          {sites.map(({ path, title, summary }) => (
-            <Item key={path} as="li" title={title} description={summary} href={path} />
-          ))}
-        </Grid>
+        level={1}
+        titleSize="display"
+        title="A quiet design system for React"
+        description="Components, recipes and whole example pages, ready to copy into your app."
+        gap="huge"
+        actions={
+          <Stack direction="row" gap="small">
+            <Button size="large" variant="solid" href="/components/">
+              See the components
+            </Button>
+            <Button size="large" href="/examples/">
+              Examples
+            </Button>
+          </Stack>
+        }>
+        {opening.map((site) => (
+          <SiteWindow key={site.path} site={site} />
+        ))}
       </Section>
-      <Section title="Recipes" description="Parts of a page, made of these components and no CSS.">
-        <Grid as="ul" columns="large" gap="small">
+
+      <Section
+        title="At work"
+        description="A few of them, running."
+        actions={<Button href="/components/">All {entries.length}</Button>}>
+        <Gallery entries={featured} isLazy />
+      </Section>
+
+      <Section title="By purpose" description="Every component, by what it is for.">
+        <ul className={styles.index}>
+          {catalogue.map((group) => (
+            <li key={group.title} className={styles.group}>
+              <Heading level={3} size="body">
+                <a className={styles.purpose} href={`/components/#${toGroupId(group)}`}>
+                  {group.title}
+                </a>
+              </Heading>
+              <ul className={styles.names} aria-label={group.title}>
+                {group.entries.map(({ path, title }) => (
+                  <li key={path}>
+                    <a className={styles.name} href={path}>
+                      {title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section
+        title="Recipes"
+        description="Parts of a page to copy, made of these components and no CSS."
+        actions={<Button href="/recipes/">All recipes</Button>}>
+        <Grid as="ul" columns="large" gap="huge">
           {recipes.map(({ path, title, summary }) => (
-            <Item key={path} as="li" title={title} description={summary} href={path} />
+            <Item
+              key={path}
+              as="li"
+              className={styles.recipe}
+              title={title}
+              description={summary}
+              href={path}
+              flush
+            />
           ))}
         </Grid>
       </Section>
-    </Section>
-  )
-}
 
-/**
- * Props for the Piece component.
- */
-interface PieceProps {
-  /**
-   * The component to show.
-   */
-  readonly entry: Entry
-
-  /**
-   * Whether it loads on scroll, and not with the page.
-   */
-  readonly isLazy: boolean
-}
-
-/**
- * Renders a component of the gallery, as a link to its page.
- */
-function Piece({ entry, isLazy }: PieceProps) {
-  const { Preview } = getPoster(entry.preview)
-
-  return (
-    <Tile
-      as="li"
-      surface="none"
-      className={styles.item}
-      title={entry.title}
-      description={entry.summary}
-      href={entry.path}
-      stageStyle={toStageStyle(entry.path)}>
-      {isLazy ? (
-        <Reveal
-          lazy
-          fallback={
-            <Skeleton shape="block" className={styles.skeleton} style={{ height: entry.height }} />
-          }>
-          <LazyPreview name={entry.preview} />
-        </Reveal>
-      ) : (
-        <Preview />
-      )}
-    </Tile>
+      <Grid as="section" columns={{ base: 1, wide: '2:3' }} gap={{ base: 'large', wide: 'huge' }}>
+        <Section
+          title="Start"
+          description="Install the package, import its styles once, and use a component anywhere, in a server component too."
+        />
+        <Frame>
+          <Code file="Publish.tsx" code={start} />
+        </Frame>
+      </Grid>
+    </Stack>
   )
 }

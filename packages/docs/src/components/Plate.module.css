@@ -1,0 +1,10 @@
+.root {
+  /* So that the recipe adapts to the room it has here. */
+  container-type: inline-size;
+  padding: clamp(20px, 5vw, 56px);
+  border-radius: var(--λ-radius-surface);
+  background: var(--λ-color-page);
+  overflow: clip;
+  /* A bar on display stays below that of the site. */
+  isolation: isolate;
+}

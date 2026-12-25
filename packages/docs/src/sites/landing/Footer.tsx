@@ -11,7 +11,7 @@ export function Footer() {
           <Link variant="standalone" href="mailto:hello@carena.example">
             hello@carena.example
           </Link>
-          <Link variant="standalone" href="/sites/dashboard/full/">
+          <Link variant="standalone" href="/examples/dashboard/">
             Our desk
           </Link>
         </Stack>

@@ -9,7 +9,7 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 4px;
 
-  @media (width >= 700px) {
+  @container (width >= 600px) {
     grid-template-columns: 160px minmax(0, var(--λ-size-column));
   }
 }

@@ -23,6 +23,10 @@ export function SidebarPage() {
         still there for screen readers. Start with defaultCollapsed when the visitor chose it
         before.
       </Example>
+      <Example name="SidebarCollapsible" title="With many links">
+        When there are more links than fit, give each group collapsible. Start the one of the
+        current page open and the others closed, so every link is two presses away at most.
+      </Example>
       <PropList<SidebarProps, 'nav'>
         element="nav"
         items={{
@@ -37,6 +41,11 @@ export function SidebarPage() {
         title="SidebarGroup"
         items={{
           label: { type: 'string', initial: 'none', text: 'Title of the group.' },
+          collapsible: {
+            type: "'open' | 'closed'",
+            initial: 'none',
+            text: 'Lets the visitor open and close the group by its label, and says how it starts.',
+          },
         }}
       />
       <PropList<NavigationLinkProps, 'a'>

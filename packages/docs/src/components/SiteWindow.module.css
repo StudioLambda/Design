@@ -1,0 +1,44 @@
+/* The page inside has the width of a real window, and is then made to fit. */
+.root {
+  --_width: 1440px;
+  --_height: 900px;
+
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--λ-radius-surface);
+  background: var(--λ-color-page);
+  overflow: clip;
+
+  /* On a phone it is the page as a phone has it. */
+  @media (width < 700px) {
+    --_width: 400px;
+    --_height: 600px;
+
+    aspect-ratio: 2 / 3;
+  }
+}
+
+.page {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: var(--_width);
+  height: var(--_height);
+  border: 0;
+  /* The room there is over the width of the page, as a number. */
+  scale: tan(atan2(100cqw, var(--_width)));
+  transform-origin: 0 0;
+}
+
+.link {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transition: background-color var(--λ-motion-hover);
+
+  @media (hover: hover) {
+    &:hover {
+      background: var(--λ-color-hover);
+    }
+  }
+}

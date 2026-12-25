@@ -3,7 +3,7 @@ import { Box } from '@studiolambda/design'
 import styles from './Miniature.module.css'
 
 /**
- * Width of every miniature in the gallery, in pixels.
+ * The most that a miniature takes, in pixels. In a narrower piece it is smaller.
  */
 const outerWidth = 320
 
@@ -41,15 +41,17 @@ export interface MiniatureProps {
  * @param props - What it shows, and the size of the page.
  */
 export function Miniature({ children, width, height, isBare = false }: MiniatureProps) {
-  const scale = outerWidth / width
-
   return (
     <Box
       surface={isBare ? undefined : 'float'}
       padding="none"
       className={styles.root}
-      style={{ width: outerWidth, height: height * scale }}>
-      <div className={styles.page} style={{ '--_scale': scale, width, height } as CSSProperties}>
+      style={
+        { '--_most': `${outerWidth}px`, 'aspectRatio': `${width} / ${height}` } as CSSProperties
+      }>
+      <div
+        className={styles.page}
+        style={{ '--_page': `${width}px`, width, height } as CSSProperties}>
         {children}
       </div>
     </Box>

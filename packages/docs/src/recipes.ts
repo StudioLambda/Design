@@ -21,12 +21,16 @@ export interface Recipe {
    * Name of the file in `recipes/`, and of its export.
    */
   readonly name: string
+}
 
-  /**
-   * Where the recipe is shown on its own, without this site around it. Only
-   * for one that is a whole page.
-   */
-  readonly pagePath?: string
+/**
+ * All of the recipes as one page, which is shown with nothing around it.
+ */
+export const wholePage: Recipe = {
+  title: 'Landing page',
+  path: '/recipes/landing-page/',
+  summary: 'All of the recipes, as one page.',
+  name: 'LandingPage',
 }
 
 /**
@@ -34,13 +38,6 @@ export interface Recipe {
  * has no page.
  */
 export const recipes: readonly Recipe[] = [
-  {
-    title: 'Landing page',
-    path: '/recipes/landing-page/',
-    summary: 'All of the recipes, as one page.',
-    name: 'LandingPage',
-    pagePath: '/recipes/landing-page/full/',
-  },
   {
     title: 'Navigation menu',
     path: '/recipes/navigation-menu/',

@@ -30,6 +30,11 @@ export interface Entry {
   readonly summary: string
 
   /**
+   * Other names it goes by elsewhere, for the search.
+   */
+  readonly keywords?: string
+
+  /**
    * Where the component runs. A `client` one sends JavaScript, and a
    * `fallback` one only a small script for older browsers.
    */
@@ -89,3 +94,16 @@ export const catalogue: readonly Group[] = [
   overlays,
   feedback,
 ]
+
+/**
+ * Builds the `id` of a group in the page of all components, for links to it.
+ *
+ * @param group - The group.
+ * @returns The `id`.
+ *
+ * @example
+ * toGroupId(forms) // 'forms'
+ */
+export function toGroupId(group: Group) {
+  return group.title.toLowerCase()
+}

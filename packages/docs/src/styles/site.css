@@ -1,5 +1,5 @@
 /*
- * Moving between pages. The dock stays, its highlight slides, and the
+ * Moving between pages. The bar stays, its highlight slides, and the
  * stage of a component grows from the gallery into its page. What turns
  * this on, and names that stage, is in `Document.tsx`.
  */
@@ -21,21 +21,7 @@
   object-fit: cover;
 }
 
-::view-transition-group(dock) {
-  z-index: 1;
-  border-radius: var(--λ-radius-surface);
-  backdrop-filter: var(--λ-filter-glass);
-}
-
-::view-transition-old(dock) {
-  display: none;
-}
-
-::view-transition-new(dock) {
-  animation: none;
-}
-
-::view-transition-group(dock-highlight) {
+::view-transition-group(header-highlight) {
   z-index: 2;
   animation-duration: 320ms;
   animation-timing-function: linear(

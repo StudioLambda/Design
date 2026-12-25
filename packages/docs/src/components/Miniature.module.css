@@ -1,12 +1,16 @@
 .root {
-  max-width: 100%;
+  /* Of the stage of its Tile, which is the container. */
+  --_width: min(var(--_most), 100cqw);
+
+  width: var(--_width);
   overflow: clip;
 }
 
 .page {
   /* What a poster puts over the page, such as a dialog, covers all of it. */
   position: relative;
-  scale: var(--_scale);
+  /* The room there is over the width of the page, as a number. */
+  scale: tan(atan2(var(--_width), var(--_page)));
   transform-origin: 0 0;
 
   .root[data-surface] > & {

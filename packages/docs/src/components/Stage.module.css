@@ -3,8 +3,11 @@
   grid-auto-columns: minmax(0, 1fr);
   border-radius: var(--λ-radius-surface);
   overflow: clip;
+  /* A bar on display stays below that of the site. */
+  isolation: isolate;
 
-  @media (width >= 700px) {
+  /* Of the page beside the sidebar, and not of the window. */
+  @container (width >= 600px) {
     grid-auto-flow: column;
   }
 }

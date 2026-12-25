@@ -1,32 +1,30 @@
 ---
 version: 1
 slug: 'src-pages-ts'
-primary_target: 'src/pages.ts'
+primary_target: 'src/pages.tsx'
 related_targets: []
 ---
 
 # Showroom site
 
-- **Scope:** every page of `packages/docs`: overview, foundation and one page for each component.
+- **Scope:** every page of `packages/docs`: the overview, the components, the foundation, the recipes and the examples.
 - **Mode:** Read, with a gallery as its index.
-- **Audience and job:** Èrik, who knows React. See a component running, check its variants, copy the code.
-- **Constraints:** the look of erik.cat, kept faithfully. Built from the library. Static, with no server.
+- **Audience and job:** Èrik, who knows React. Find a component in seconds, see it running, copy the code.
+- **Constraints:** the look of erik.cat. Built from the library. Static, with no server.
 
 ## Direction contract
 
-- **THESIS:** The showroom floor. The index is the components themselves, running at display size. It
-  refuses the documentation default of a sidebar of names beside a column of prose.
-- **OWN-WORLD:** White or near-black, one ink, soft fills. Recessed stages hold live pieces, raised
-  panels hold code, and one glass dock floats at the bottom with a highlight that slides.
-- **STORY:** See every piece at once, open one, find it in light and dark, copy its code.
-- **FIRST VIEWPORT:** Title and one sentence at the top left. The first row of the gallery starts
-  directly below, with a large Heading stage beside a narrow Text stage. The dock is centred at the
-  bottom and its Components button opens the full list.
-- **FORM:** Gallery index, then specimen pages. seed: none (pinned) "Keep it faithfully", "a showroom
-  documentation site where we can see examples of each component we design"
-- **FINISH:** "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"
+- **THESIS:** The library shows itself by being used: the site has the same bar, sidebar and search that an app
+  made with it would have, and every picture of a component is the component.
+- **OWN-WORLD:** White or near-black, one ink, soft fills. A thin card frames what is on display, and what is read
+  stays on the page.
+- **NAVIGATION:** Four parts in the bar. A part with many pages has a sidebar, where only the group of the current
+  page is open. The search finds everything, also by the names that other libraries use.
+- **FIRST VIEWPORT:** One large sentence, two ways on, and an example site in a window as wide as the page.
+- **RECIPES:** A landing page taken apart, each part at its own size and working.
+- **EXAMPLES:** A press opens the site itself. Its code is one press away and never in between.
 
 ## Signature
 
-Opening a component grows its stage from the gallery into the page. The dock's highlight slides to the
-current section. Both are view transitions between documents, with no JavaScript.
+Opening a component or a recipe grows its stage into the next page, and the highlight of the bar slides to the
+current part. Both are view transitions between documents, with no JavaScript.

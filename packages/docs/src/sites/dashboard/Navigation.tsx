@@ -50,8 +50,8 @@ export function Navigation({ view, late }: NavigationProps) {
         </NavigationLink>
       </Header>
       <Menu id="account" label="Your account">
-        <MenuItem href="/sites/landing/full/">See the site</MenuItem>
-        <MenuItem href="/sites/dashboard/">See the code</MenuItem>
+        <MenuItem href="/examples/landing/">See the site</MenuItem>
+        <MenuItem href="/examples/dashboard/code/">See the code</MenuItem>
       </Menu>
     </>
   )

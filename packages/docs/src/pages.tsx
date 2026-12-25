@@ -1,11 +1,18 @@
-import { type ComponentType } from 'react'
+import { type ComponentType, type ReactNode } from 'react'
 import { catalogue, type Entry } from 'docs:catalogue'
+import { ComponentsSidebar } from 'docs:components/ComponentsSidebar'
+import { ContentsSidebar } from 'docs:components/ContentsSidebar'
+import { RecipesSidebar } from 'docs:components/RecipesSidebar'
+import { Specimen } from 'docs:components/Specimen'
 import { getExample, getSite } from 'docs:examples'
+import { ComponentsPage } from 'docs:pages/ComponentsPage'
+import { ExamplesPage } from 'docs:pages/ExamplesPage'
 import { FoundationPage } from 'docs:pages/FoundationPage'
 import { OverviewPage } from 'docs:pages/OverviewPage'
 import { RecipePage } from 'docs:pages/RecipePage'
-import { SitePage } from 'docs:pages/SitePage'
-import { recipes, type Recipe } from 'docs:recipes'
+import { recipeHeadings, RecipesPage } from 'docs:pages/RecipesPage'
+import { getFileHeadings, SiteCodePage } from 'docs:pages/SiteCodePage'
+import { recipes, wholePage, type Recipe } from 'docs:recipes'
 import { sites, type Site } from 'docs:sites'
 
 /**
@@ -18,7 +25,7 @@ export interface Page {
   readonly path: string
 
   /**
-   * Name shown in the dock and in the browser tab.
+   * Name shown in the browser tab.
    */
   readonly title: string
 
@@ -28,44 +35,61 @@ export interface Page {
   readonly Content: ComponentType
 
   /**
-   * The component that the page is about, if it is about one.
+   * The navigation beside the page, for a part of the site with many pages
+   * or for a long page. Defaults to none.
    */
-  readonly entry?: Entry
+  readonly sidebar?: ReactNode
 
   /**
-   * Shows the content alone, without the margins, the footer and the dock
+   * Shows the content alone, without the bar, the margins and the footer
    * of the site. Defaults to `false`.
    */
   readonly isBare?: boolean
 }
 
 /**
- * Builds the page of a recipe, and the one that shows it on its own.
+ * Builds an example site, and the page with its code.
  */
-function toRecipePages(recipe: Recipe): Page[] {
-  const { title, path, name, pagePath } = recipe
-  const page = { path, title, Content: () => <RecipePage recipe={recipe} /> }
-
-  if (pagePath === undefined) {
-    return [page]
-  }
+function toSitePages(site: Site): Page[] {
+  const { title, path, folder, name, codePath } = site
 
   return [
-    page,
-    { path: pagePath, title, Content: getExample(name, 'recipes').Preview, isBare: true },
+    { path, title, Content: getSite(folder, name).Preview, isBare: true },
+    {
+      path: codePath,
+      title: `Code of ${title}`,
+      Content: () => <SiteCodePage site={site} />,
+      sidebar: <ContentsSidebar label="Files" headings={getFileHeadings(site)} />,
+    },
   ]
 }
 
 /**
- * Builds the page about an example site, and the site itself.
+ * Builds the page of a recipe.
  */
-function toSitePages(site: Site): Page[] {
-  const { title, path, folder, name, pagePath } = site
+function toRecipePage(recipe: Recipe): Page {
+  const { title, path } = recipe
 
-  return [
-    { path, title, Content: () => <SitePage site={site} /> },
-    { path: pagePath, title, Content: getSite(folder, name).Preview, isBare: true },
-  ]
+  return {
+    path,
+    title,
+    Content: () => <RecipePage recipe={recipe} />,
+    sidebar: <RecipesSidebar path={path} />,
+  }
+}
+
+/**
+ * Builds the page of a component.
+ */
+function toComponentPage(entry: Entry): Page {
+  const { title, path } = entry
+
+  return {
+    path,
+    title,
+    Content: () => <Specimen entry={entry} />,
+    sidebar: <ComponentsSidebar path={path} />,
+  }
 }
 
 /**
@@ -75,9 +99,26 @@ function toSitePages(site: Site): Page[] {
 export const pages: readonly Page[] = [
   { path: '/', title: 'Overview', Content: OverviewPage },
   { path: '/foundation/', title: 'Foundation', Content: FoundationPage },
+  { path: '/examples/', title: 'Examples', Content: ExamplesPage },
   ...sites.flatMap(toSitePages),
-  ...recipes.flatMap(toRecipePages),
-  ...catalogue
-    .flatMap((group) => group.entries)
-    .map((entry) => ({ path: entry.path, title: entry.title, Content: entry.Content, entry })),
+  {
+    path: '/recipes/',
+    title: 'Recipes',
+    Content: RecipesPage,
+    sidebar: <ContentsSidebar label="Recipes" headings={recipeHeadings} />,
+  },
+  ...recipes.map(toRecipePage),
+  {
+    path: wholePage.path,
+    title: wholePage.title,
+    Content: getExample(wholePage.name, 'recipes').Preview,
+    isBare: true,
+  },
+  {
+    path: '/components/',
+    title: 'Components',
+    Content: ComponentsPage,
+    sidebar: <ComponentsSidebar path="/components/" />,
+  },
+  ...catalogue.flatMap((group) => group.entries).map(toComponentPage),
 ]

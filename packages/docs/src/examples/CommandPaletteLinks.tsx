@@ -5,8 +5,8 @@ const groups = [
   {
     title: 'Components',
     commands: [
-      { label: 'Combobox', href: '/components/combobox/' },
-      { label: 'DatePicker', href: '/components/date-picker/' },
+      { label: 'Combobox', keywords: 'autocomplete', href: '/components/combobox/' },
+      { label: 'DatePicker', keywords: 'calendar', href: '/components/date-picker/' },
     ],
   },
 ]

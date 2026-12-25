@@ -8,7 +8,7 @@ export interface Site {
   readonly title: string
 
   /**
-   * Where its page lives. Starts and ends with a slash.
+   * Where the site is, with none of this one around it.
    */
   readonly path: string
 
@@ -28,9 +28,9 @@ export interface Site {
   readonly name: string
 
   /**
-   * Where the site is shown on its own, without this one around it.
+   * Where the page with its code lives.
    */
-  readonly pagePath: string
+  readonly codePath: string
 }
 
 /**
@@ -40,19 +40,19 @@ export interface Site {
 export const sites: readonly Site[] = [
   {
     title: 'Walking company',
-    path: '/sites/landing/',
+    path: '/examples/landing/',
     summary: 'A landing page, with a planner that draws the way.',
     folder: 'landing',
     name: 'Landing',
-    pagePath: '/sites/landing/full/',
+    codePath: '/examples/landing/code/',
   },
   {
     title: 'Booking desk',
-    path: '/sites/dashboard/',
+    path: '/examples/dashboard/',
     summary:
       'The dashboard of the walking company, with the day at a glance, its arrivals and an area for the huts.',
     folder: 'dashboard',
     name: 'Dashboard',
-    pagePath: '/sites/dashboard/full/',
+    codePath: '/examples/dashboard/code/',
   },
 ]

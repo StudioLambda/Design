@@ -9,15 +9,16 @@ export function CommandPalettePage() {
   return (
     <>
       <Example name="CommandPaletteLinks" title="Only links">
-        A command with an href is a real link, so a router can handle it. Commands without actions
-        are plain data, and the palette can be used from a server component.
+        A command with an href is a real link, so a router can handle it. Its keywords are other
+        words for the same thing: here, calendar finds DatePicker. Commands without actions are
+        plain data, and the palette can be used from a server component.
       </Example>
       <PropList<CommandPaletteProps, 'dialog'>
         element="dialog"
         items={{
           groups: {
             type: 'readonly { title: string; commands: readonly Command[] }[]',
-            text: 'What there is to search. A command has a label, an optional hint for its shortcut, and either an href or an action. An action returns a promise, and runs in a transition after the palette closes. Its command cannot be chosen again until it settles.',
+            text: 'What there is to search. A command has a label, optional keywords that also find it, an optional hint for its shortcut, and either an href or an action. An action returns a promise, and runs in a transition after the palette closes. Its command cannot be chosen again until it settles.',
           },
           shortcut: {
             type: 'string',

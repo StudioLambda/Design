@@ -1,0 +1,19 @@
+/* Where a Sidebar would be, and as wide. The room keeps the outline of the focus. */
+.root {
+  position: sticky;
+  inset-block-start: var(--λ-sidebar-top, 0px);
+  align-self: start;
+  width: 12rem;
+  max-height: calc(100dvh - var(--λ-sidebar-top, 0px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  @container (width >= 56rem) {
+    width: 16rem;
+  }
+
+  /* With no room beside the page, it would only push it down. */
+  @container (width < 32rem) {
+    display: none;
+  }
+}
