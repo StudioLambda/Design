@@ -1,5 +1,10 @@
 # Changelog
 
+## [2.1.0] - 2026-12-25
+
+### 🚀 Features
+
+- Add collapsible groups to Sidebar and keywords to CommandPalette
 ## [2.0.0] - 2026-12-25
 
 ### 💥 Breaking changes
