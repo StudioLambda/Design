@@ -24,7 +24,7 @@ export interface AppShellProps extends ComponentProps<'div'> {
 
   /**
    * The navigation at the side, a Sidebar. It stays in view, and under
-   * 32rem it becomes a button that opens it as a sheet.
+   * 40rem it becomes a button that opens it as a sheet.
    *
    * @example
    * const view = (

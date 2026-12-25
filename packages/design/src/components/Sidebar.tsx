@@ -32,7 +32,7 @@ export interface SidebarProps extends ComponentProps<'nav'> {
  * Renders the main navigation of an app at the side. It goes in the
  * `sidebar` of an AppShell, whose width it follows.
  *
- * In a shell under 32rem wide it is a button that opens the navigation
+ * In a shell under 40rem wide it is a button that opens the navigation
  * as a sheet over the page. The sheet is a native popover, so Escape or
  * a press outside closes it, with no JavaScript. In a wider one the
  * same navigation stands in place, and stays in view while the page

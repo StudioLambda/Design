@@ -1,13 +1,13 @@
 /*
  * Everything here asks for the width of the AppShell around it, the nearest
- * container. 32rem is where the sidebar and a readable page fit side by side.
+ * container. From 40rem the sidebar leaves the page more room than a phone has.
  */
 @layer λ.components {
   /* More than the one class that Button has, so the order of the stylesheets does not matter. */
   .opener:has(+ .root) {
     justify-self: start;
 
-    @container (width >= 32rem) {
+    @container (width >= 40rem) {
       display: none;
     }
   }
@@ -109,7 +109,7 @@
      * Stands in place. A sheet that is open while the window grows keeps its
      * look until it is closed, because it cannot leave the top layer sooner.
      */
-    @container (width >= 32rem) {
+    @container (width >= 40rem) {
       &:not(:popover-open) {
         display: block;
         position: sticky;
@@ -297,7 +297,7 @@
     text-align: start;
     cursor: pointer;
 
-    @container (width >= 32rem) {
+    @container (width >= 40rem) {
       display: flex;
     }
   }

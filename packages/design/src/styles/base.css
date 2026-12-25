@@ -18,6 +18,8 @@
     font-family: var(--λ-font-sans);
     font-size: var(--λ-text-body);
     line-height: 1.5;
+    /* A long name or address goes to the next line, and never makes the page scroll sideways. */
+    overflow-wrap: break-word;
     -webkit-font-smoothing: antialiased;
   }
 

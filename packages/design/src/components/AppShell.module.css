@@ -1,7 +1,7 @@
 /*
  * Everything here asks for the width of `.root`, and so does the Sidebar in it.
- * 32rem is where the sidebar and a readable page fit side by side, and 56rem
- * where a panel fits as well.
+ * 40rem is where the sidebar still leaves the page more room than a phone has, and
+ * 56rem where a panel fits as well.
  */
 @layer λ.components {
   .root {
@@ -74,7 +74,7 @@
     align-content: start;
     gap: var(--λ-space-medium) var(--λ-space-large);
 
-    @container (width >= 32rem) {
+    @container (width >= 40rem) {
       grid-template-columns: auto minmax(0, 1fr);
     }
 
