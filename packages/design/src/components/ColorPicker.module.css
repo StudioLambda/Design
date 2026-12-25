@@ -34,7 +34,7 @@
       border-radius: 6px;
       background: var(--_color);
       /* Keeps a color that is the same as the surface in sight. */
-      box-shadow: inset 0 0 0 1px var(--λ-color-thumb);
+      box-shadow: inset 0 0 0 1px var(--λ-color-active);
       forced-color-adjust: none;
       transition: scale var(--λ-motion-hover);
     }

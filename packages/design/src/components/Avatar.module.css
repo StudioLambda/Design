@@ -35,7 +35,7 @@
     /* Shows only in forced colors, where the fill disappears. */
     border: 1px solid transparent;
     border-radius: 50%;
-    background: var(--λ-color-thumb);
+    background: var(--λ-color-active);
     color: var(--λ-color-ink);
     font-size: calc(var(--_size) * 0.36);
     font-weight: 500;
@@ -65,7 +65,7 @@
 
   /* A drawing with transparent parts would show the initials through them. */
   .image[data-status='loaded'] {
-    background: var(--λ-color-panel);
+    background: var(--λ-color-page);
   }
 
   .status {

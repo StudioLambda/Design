@@ -6,7 +6,7 @@
     height: var(--_height, 6px);
     overflow: hidden;
     border-radius: 6px;
-    background: var(--λ-color-thumb);
+    background: var(--λ-color-active);
 
     &[data-size='small'] {
       height: 4px;

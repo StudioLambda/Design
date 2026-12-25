@@ -11,9 +11,9 @@
     overflow: clip;
     /* Shows only in forced colors, where the shadow and the fill disappear. */
     border: 1px solid transparent;
-    background: var(--λ-color-panel);
+    background: var(--λ-color-float);
     color: var(--λ-color-ink);
-    box-shadow: var(--λ-shadow-raise);
+    box-shadow: var(--λ-shadow-float);
     font-size: var(--λ-text-small);
     cursor: grab;
     pointer-events: auto;

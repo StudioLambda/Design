@@ -34,7 +34,7 @@
 
     @media (hover: hover) {
       &:hover:not(:disabled) {
-        background: var(--λ-color-thumb);
+        background: var(--λ-color-active);
       }
     }
 
@@ -89,7 +89,7 @@
     --_side: 16px;
     --_text: var(--λ-text-body);
 
-    border-radius: var(--λ-radius-panel);
+    border-radius: var(--λ-radius-large);
   }
 
   /* Looks like one input, and the native inputs inside have no look of their own. */

@@ -7,7 +7,7 @@
     overflow: clip;
     border-radius: 1rem;
     background: var(--λ-color-danger);
-    color: var(--λ-color-bg);
+    color: var(--λ-color-page);
     font-size: 0.6875rem;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
@@ -55,9 +55,9 @@
 
     width: var(--_size);
     height: var(--_size);
-    background: var(--λ-color-panel);
+    background: var(--λ-color-float);
     color: var(--λ-color-ink);
-    box-shadow: var(--λ-shadow-raise);
+    box-shadow: var(--λ-shadow-float);
 
     & > svg {
       width: calc(var(--_size) * 0.65);

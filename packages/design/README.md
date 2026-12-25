@@ -33,7 +33,7 @@ async function subscribe(data: FormData) {
 
 export function Subscribe() {
   return (
-    <Box surface="panel" size="small">
+    <Box surface="card" size="small">
       <Form action={subscribe}>
         <Stack>
           <Field label="Email" name="email" required>

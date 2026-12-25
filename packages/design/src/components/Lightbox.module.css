@@ -37,7 +37,7 @@
     }
 
     &[data-shown] {
-      background: var(--λ-color-bg);
+      background: var(--λ-color-page);
     }
   }
 
@@ -161,7 +161,7 @@
     }
 
     @media (prefers-reduced-transparency: reduce) {
-      background: var(--λ-color-bg);
+      background: var(--λ-color-page);
       backdrop-filter: none;
     }
 

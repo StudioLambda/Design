@@ -8,6 +8,8 @@
   /* The dialog itself scrolls, and not its body, so that the arrow keys
      scroll it from any control inside, the close button included. */
   .root {
+    /* A card in here is one step up from it, and not down. */
+    --λ-color-card: color-mix(in srgb, var(--λ-color-ink) 4%, var(--λ-color-float));
     /* Where it comes from and goes to. */
     --_away: 0 24px;
     --_away-opacity: 0;
@@ -29,9 +31,9 @@
     /* Shows only in forced colors, where the shadow and the fill disappear. */
     border: 1px solid transparent;
     border-radius: var(--λ-radius-surface);
-    background: var(--λ-color-panel);
+    background: var(--λ-color-float);
     color: var(--λ-color-ink);
-    box-shadow: var(--λ-shadow-raise);
+    box-shadow: var(--λ-shadow-float);
     opacity: var(--_away-opacity);
     translate: var(--_away);
     transition:
@@ -107,7 +109,7 @@
 
   @media (prefers-reduced-transparency: reduce) {
     .root::backdrop {
-      background: var(--λ-color-bg);
+      background: var(--λ-color-page);
       backdrop-filter: none;
     }
   }
@@ -118,15 +120,15 @@
     z-index: 1;
     display: flex;
     gap: var(--λ-space-small);
-    background: var(--λ-color-panel);
+    background: var(--λ-color-float);
   }
 
   /* 6px around the close button keeps its corners parallel to those of the dialog. */
   .header {
     inset-block-start: 0;
     align-items: center;
-    padding: 6px;
-    padding-inline-start: 24px;
+    padding: var(--λ-inset-controls);
+    padding-inline-start: var(--λ-inset-float);
   }
 
   .title {
@@ -138,7 +140,7 @@
   .body {
     /* Responsive props inside follow the width of the dialog, and not that of the window. */
     container-type: inline-size;
-    padding: var(--λ-space-small) 24px 24px;
+    padding: var(--λ-space-small) var(--λ-inset-float) var(--λ-inset-float);
     overflow-wrap: break-word;
   }
 
@@ -146,7 +148,7 @@
     inset-block-end: 0;
     flex-wrap: wrap;
     justify-content: end;
-    padding: var(--λ-space-small) 24px 24px;
+    padding: var(--λ-space-small) var(--λ-inset-float) var(--λ-inset-float);
   }
 
   /* A drawer. An attribute more, to win over the rules of the centre and of the sheet. */
@@ -228,7 +230,7 @@
           width: 36px;
           height: 4px;
           border-radius: 4px;
-          background: var(--λ-color-thumb);
+          background: var(--λ-color-active);
         }
       }
     }

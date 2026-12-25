@@ -77,7 +77,7 @@
     /* What each control sets: its size, its corners and where the mark goes. */
     --_block-size: var(--_height, var(--_box));
     /* The color of the mark: a check, a dot or a thumb. */
-    --_mark: var(--λ-color-bg);
+    --_mark: var(--λ-color-page);
 
     appearance: none;
     display: grid;

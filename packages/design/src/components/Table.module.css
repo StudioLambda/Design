@@ -2,7 +2,7 @@
   /* Holds the surface, and the bar over its caption. */
   .root {
     /* As high as the caption, which the bar covers. */
-    --_bar: 50px;
+    --_bar: calc(var(--λ-inset-card) + 1.5 * var(--λ-text-body) + var(--λ-space-tiny));
 
     position: relative;
     display: grid;
@@ -25,23 +25,22 @@
   }
 
   .surface {
-    /* Around the rows, so that their corners follow those of the surface. */
-    --_inset: 6px;
-    --_radius: calc(var(--λ-radius-panel) - var(--_inset));
+    /* Around the rows, whose words then line up with the caption. */
+    --_inset: calc(var(--λ-inset-card) - 12px);
+    --_radius: var(--λ-radius-small);
 
     position: relative;
     /* Keeps the z-index of the header row and of the highlight inside. */
     isolation: isolate;
     /* The row under the pointer, for the highlight of this table alone. */
     anchor-scope: --λ-table-row;
-    /* Shows only in forced colors, where the shadow disappears. */
+    /* Shows only in forced colors, where the fill disappears. */
     border: 1px solid transparent;
-    border-radius: var(--λ-radius-panel);
+    border-radius: var(--λ-radius-surface);
     overflow: auto;
     /* The track would show the color of the page. */
     scrollbar-color: var(--λ-color-soft) transparent;
-    background: var(--λ-color-panel);
-    box-shadow: var(--λ-shadow-panel);
+    background: var(--λ-color-card);
     color: var(--λ-color-ink);
   }
 
@@ -82,16 +81,16 @@
       }
     }
 
-    /* The header is one band. It is drawn over an opaque cell, which hides the rows below it. */
+    /* A line below the header, and an opaque cell, which hides the rows that scroll below it. */
     & thead th {
       position: sticky;
       z-index: 1;
       /* With a bar, the caption stays in view too. */
       inset-block-start: var(--_header-top, 0px);
-      height: calc(var(--_head, var(--λ-size-target)) + var(--_inset) + var(--λ-space-tiny));
-      padding-block: var(--_inset) var(--λ-space-tiny);
+      height: calc(var(--_head, var(--λ-size-target)) + 6px + var(--λ-space-tiny));
+      padding-block: 6px var(--λ-space-tiny);
       border: 0;
-      background: var(--λ-color-panel);
+      background: var(--λ-color-card);
       color: var(--λ-color-soft);
       font-size: var(--λ-text-caption);
       font-weight: 500;
@@ -101,24 +100,9 @@
       &::before {
         content: '';
         position: absolute;
-        z-index: -1;
-        inset: var(--_inset) 0 var(--λ-space-tiny);
-        background: linear-gradient(var(--λ-color-fill), var(--λ-color-fill)) var(--λ-color-panel);
-      }
-
-      /* Over the cell before it, so that no seam shows between two. */
-      &:not(:first-child)::before {
-        inset-inline-start: -1px;
-      }
-
-      &:first-child::before {
-        border-start-start-radius: var(--_radius);
-        border-end-start-radius: var(--_radius);
-      }
-
-      &:last-child::before {
-        border-start-end-radius: var(--_radius);
-        border-end-end-radius: var(--_radius);
+        inset: auto 0 var(--λ-space-tiny);
+        height: 1px;
+        background: var(--λ-color-active);
       }
 
       @media (forced-colors: active) {
@@ -302,8 +286,9 @@
   }
 
   .caption {
-    padding: 14px 18px var(--λ-space-small);
+    padding: var(--λ-inset-card) var(--λ-inset-card) var(--λ-space-tiny);
     font-size: var(--λ-text-body);
+    line-height: 1.5;
     font-weight: 600;
     letter-spacing: -0.01em;
     text-align: start;
@@ -311,7 +296,7 @@
     /* Stays in place while the columns scroll. */
     & > span {
       position: sticky;
-      inset-inline-start: 18px;
+      inset-inline-start: var(--λ-inset-card);
     }
   }
 
@@ -324,7 +309,7 @@
       z-index: 2;
       inset-block-start: 0;
       height: var(--_bar);
-      background: var(--λ-color-panel);
+      background: var(--λ-color-card);
     }
   }
 
@@ -350,7 +335,7 @@
     }
 
     & > tr[data-selected] > * {
-      background: var(--λ-color-hover);
+      background: var(--λ-color-fill);
 
       @media (forced-colors: active) {
         border-block-end-color: Highlight;

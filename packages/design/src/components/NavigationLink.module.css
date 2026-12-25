@@ -37,13 +37,13 @@
 
     /* The press shows at once, and fades when it is let go. */
     &:active {
-      background: var(--_press, var(--λ-color-thumb));
+      background: var(--_press, var(--λ-color-active));
       transition: none;
     }
 
     &[aria-current] {
       /* Glass needs a stronger one, so Header sets it. */
-      background: var(--_current, var(--λ-color-thumb));
+      background: var(--_current, var(--λ-color-active));
       font-weight: 600;
 
       @media (forced-colors: active) {

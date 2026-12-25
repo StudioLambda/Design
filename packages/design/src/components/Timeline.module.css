@@ -37,7 +37,7 @@
       &:not(:last-child)::after {
         content: '';
         position: absolute;
-        border: 0 solid var(--λ-color-thumb);
+        border: 0 solid var(--λ-color-active);
       }
     }
 

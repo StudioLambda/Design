@@ -61,15 +61,6 @@
     }
   }
 
-  /* The whole page is recessed, past the end of the shell too, and what is in it rises. */
-  :root:has(.root[data-surface='floor']:not([data-nested])) {
-    --λ-color-bg: var(--λ-color-floor);
-    --λ-shadow-panel:
-      0 0 0 0.5px light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.1)),
-      0 1px 2px light-dark(rgb(0 0 0 / 0.05), rgb(0 0 0 / 0.3)),
-      0 8px 24px -12px light-dark(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.5));
-  }
-
   /* A link to a part of the page, or the focus, does not end up behind the bar. */
   :root:has(.root:not([data-nested]) > header) {
     scroll-padding-block-start: calc(var(--λ-size-target) + var(--λ-space-huge));

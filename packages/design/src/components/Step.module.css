@@ -20,7 +20,7 @@
       position: absolute;
       inset-block: calc(50% + var(--_marker) / 2 + 4px) calc(-50% + var(--_marker) / 2 + 4px);
       inset-inline-start: calc(var(--_marker) / 2 - 0.5px);
-      border: 0 solid var(--λ-color-thumb);
+      border: 0 solid var(--λ-color-active);
       border-inline-start-width: 1px;
     }
 
@@ -69,7 +69,7 @@
 
     [data-state='current'] > & {
       background: var(--λ-color-ink);
-      color: var(--λ-color-bg);
+      color: var(--λ-color-page);
     }
 
     [data-state]:not([data-state='done']) > &::before {

@@ -21,8 +21,25 @@ warnings and someone away, and green for a number that got better, which only Tr
   space cannot group something. When a page feels full, take things out or give them a view of their
   own: never make them smaller.
 - **Fills over borders.** A control is a soft fill. Edges come from a half-pixel ring inside a shadow.
-- **Two raised surfaces.** _Glass_ floats above content that moves behind it, such as a bar. _Panel_
-  is opaque and holds content, such as code or a dialog. Everything else is flat.
+- **Three surfaces, and nothing between them.** Each is as light as the one below it, or lighter, in both
+  themes:
+  - _Page_ (`--λ-color-page`) is what people read. No shadow and no edge.
+  - _Card_ (`--λ-color-card`) is what people work with: a chart, a Table, a form, a price, code. Flat, with
+    `--λ-inset-card` inside.
+  - _Float_ (`--λ-color-float`) covers something: a dialog, a menu, a toast. The only one with a shadow,
+    `--λ-shadow-float`, and with `--λ-inset-float` inside, or `--λ-inset-controls` around a list of controls.
+
+  All have `--λ-radius-surface`. A card never holds a card: use space, or a fill. A float may hold one. A Tile is a card
+  only when what it shows needs a frame, such as a photograph: `surface="none"` puts the rest on the page, as in the
+  gallery of the site. A Tile that is a card may have one on display, which then takes the color of a float and stays flat. A
+  float on a card, such as a ticket on a board, is for pictures of a product only. _Glass_ is apart: a bar
+  that content moves behind.
+
+- **Three shades for controls, on any surface.** _Hover_ is the pointer over something with no fill. _Fill_ is
+  a control at rest. _Active_ is selected, pressed, the pointer over a fill, the option that Enter takes, a
+  line and a track. Two things are too large or too many for active and take fill: a selected row or a
+  range of days, and the lines between rows. The main action, and a choice that must stand out, is solid ink.
+  Never mix a shade of your own. When none fits, the design is what to change.
 - **Space says what belongs together.** Each step out has a larger gap than the one inside it: `small`
   between a label and its value, `medium` between controls, `large` between the items of a list,
   `huge` between the blocks of a view, cards included, `section` between the sections of a page. When
@@ -38,14 +55,12 @@ warnings and someone away, and green for a number that got better, which only Tr
      button in a row does not change that. Space and a title hold it together.
 
   Then look at the balance. A view has at most three surfaces, tables included, and a view that is one list has none. When two blocks share a row, the one that people work with has
-  the card and its companion has none: `Box padding="panel"` with no `surface` keeps both titles on one
+  the card and its companion has none: `Box padding="surface"` with no `surface` keeps both titles on one
   line. With too many, take the card from what is read most. Never add one only to fill the page.
 
-- **An app rises from the floor.** White panels on a white page need a heavy shadow, which smudges when
-  there are several. An `AppShell` with `surface="floor"` recesses the page, and its panels get a light
-  shadow.
-- **Card titles line up.** A card with a title is a `Box` with `padding="panel"` around a `Section` with
-  `titleSize="body"`, which puts the title where a Table has its caption. Its controls have `size="small"`.
+- **Card titles line up.** Never set the padding of a card with a title: that of the surface is the default, and
+  Table and CodeBlock have the same. Put a `Section` with `titleSize="body"` in it. Its controls have
+  `size="small"`.
 - **Three sizes.** A component that is used both in a dense place and in an open one takes
   `size?: 'small' | 'medium' | 'large'`, and `medium` is the default. A control is `--λ-size-small`,
   `--λ-size-target` or `--λ-size-large` high, with caption, small or body text, so what is in one row
@@ -59,8 +74,7 @@ warnings and someone away, and green for a number that got better, which only Tr
   The rows of a table share one hover fill in the same way, anchored to the row in CSS. See
   `Table.module.css`.
   A Header has a second, fainter one, which follows the scroll over the links with a `section`.
-- **Selected** is ink on background, inverted. Hover is one step stronger fill.
-  In a Header, a Sidebar, Tabs and a SegmentedControl one fill, fainter than that of the current one,
+- **A hover that slides.** In a Header, a Sidebar, Tabs and a SegmentedControl one fill, fainter than that of the current one,
   slides from one to the next and fades over the current one: see `HoverFill.module.css`.
 - **A chart has one ink.** What it is about is ink, and what that is compared with is soft, and dashed in
   a line. That tells two series apart and no more, so a third one needs a chart of its own.

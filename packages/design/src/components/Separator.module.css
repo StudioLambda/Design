@@ -3,7 +3,7 @@
     flex: none;
     margin: 0;
     /* A border and not a background, so it stays in forced colors. */
-    border: 0 solid var(--λ-color-thumb);
+    border: 0 solid var(--λ-color-active);
 
     &[aria-orientation='horizontal'] {
       border-block-start-width: 1px;

@@ -8,8 +8,8 @@
     position: relative;
     /* The fill in each state. A variant changes these and leaves the state rules alone. */
     --_rest: var(--λ-color-fill);
-    --_hover: var(--λ-color-thumb);
-    --_press: var(--λ-color-current);
+    --_hover: var(--λ-color-active);
+    --_press: var(--λ-color-active);
 
     display: inline-flex;
     align-items: center;
@@ -120,7 +120,7 @@
     --_padding-inline: 24px;
 
     min-height: var(--λ-size-large);
-    border-radius: var(--λ-radius-panel);
+    border-radius: var(--λ-radius-large);
     font-size: var(--λ-text-body);
 
     &[data-icon] {
@@ -132,11 +132,11 @@
 
   .root[data-variant='solid'] {
     --_rest: var(--λ-color-ink);
-    --_hover: color-mix(in srgb, var(--λ-color-ink) 85%, var(--λ-color-bg));
-    --_press: color-mix(in srgb, var(--λ-color-ink) 70%, var(--λ-color-bg));
-    --_label-disabled: var(--λ-color-bg);
+    --_hover: color-mix(in srgb, var(--λ-color-ink) 85%, var(--λ-color-page));
+    --_press: color-mix(in srgb, var(--λ-color-ink) 70%, var(--λ-color-page));
+    --_label-disabled: var(--λ-color-page);
 
-    color: var(--λ-color-bg);
+    color: var(--λ-color-page);
 
     &:is(:disabled, [aria-disabled='true']:not([aria-busy='true'])) {
       --_rest: var(--λ-color-soft);
@@ -148,9 +148,9 @@
     --_rest: var(--λ-color-danger);
     --_hover: color-mix(in srgb, var(--λ-color-danger) 88%, var(--λ-color-ink));
     --_press: color-mix(in srgb, var(--λ-color-danger) 76%, var(--λ-color-ink));
-    --_label-disabled: var(--λ-color-bg);
+    --_label-disabled: var(--λ-color-page);
 
-    color: var(--λ-color-bg);
+    color: var(--λ-color-page);
 
     &:is(:disabled, [aria-disabled='true']:not([aria-busy='true'])) {
       --_rest: var(--λ-color-soft);
@@ -159,7 +159,7 @@
 
   .root[data-variant='bare'] {
     --_rest: transparent;
-    --_hover: var(--λ-color-fill);
-    --_press: var(--λ-color-thumb);
+    --_hover: var(--λ-color-hover);
+    --_press: var(--λ-color-active);
   }
 }

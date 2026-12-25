@@ -157,7 +157,7 @@
       position: absolute;
       inset-block: 0;
       inset-inline: calc(50% - 0.5px);
-      background: var(--λ-color-thumb);
+      background: var(--λ-color-active);
       opacity: 0;
       transition: opacity var(--λ-motion-hover);
     }
@@ -240,7 +240,7 @@
     border: 1px solid transparent;
     border-radius: var(--λ-radius-small);
     background: var(--λ-color-ink);
-    color: var(--λ-color-bg);
+    color: var(--λ-color-page);
     /* It never comes between the pointer and the next place. */
     pointer-events: none;
     opacity: 0;

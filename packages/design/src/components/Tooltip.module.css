@@ -6,7 +6,7 @@
     border: 1px solid transparent;
     border-radius: var(--λ-radius-small);
     background: var(--λ-color-ink);
-    color: var(--λ-color-bg);
+    color: var(--λ-color-page);
     font-size: var(--λ-text-caption);
     line-height: 1.4;
     text-wrap: pretty;

@@ -39,7 +39,7 @@
 
     &[data-variant='solid'] {
       background: var(--λ-color-ink);
-      color: var(--λ-color-bg);
+      color: var(--λ-color-page);
     }
   }
 }

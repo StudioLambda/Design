@@ -39,7 +39,7 @@
 
     @media (hover: hover) {
       &:hover:not(:disabled, [aria-busy='true']) {
-        background: var(--λ-color-fill);
+        background: var(--λ-color-hover);
       }
     }
 

@@ -89,13 +89,13 @@
 
     @media (hover: hover) {
       &[href]:hover {
-        background: var(--λ-color-fill);
+        background: var(--λ-color-hover);
       }
     }
 
     /* The press shows at once, and fades when it is let go. */
     &[href]:active {
-      background: var(--λ-color-thumb);
+      background: var(--λ-color-active);
       transition: none;
     }
 
@@ -112,7 +112,7 @@
     &[aria-current],
     &[aria-current]:is(:hover, :active) {
       background: var(--λ-color-ink);
-      color: var(--λ-color-bg);
+      color: var(--λ-color-page);
 
       @media (forced-colors: active) {
         background: SelectedItem;

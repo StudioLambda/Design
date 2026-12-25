@@ -17,7 +17,7 @@
       --_thumb: 20px;
       --_width: 48px;
       --_height: 28px;
-      --_radius: var(--λ-radius-panel);
+      --_radius: var(--λ-radius-large);
     }
 
     &::before {
@@ -53,7 +53,7 @@
 
   /* The ring goes on the thumb. */
   .control[aria-busy='true'] {
-    --_ring: var(--λ-color-bg);
+    --_ring: var(--λ-color-page);
     --_ring-justify: start;
 
     &::before {

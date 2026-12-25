@@ -34,9 +34,9 @@
     border-radius: 6px;
     background: linear-gradient(
       var(--_direction),
-      var(--λ-color-thumb) var(--_from),
+      var(--λ-color-active) var(--_from),
       var(--λ-color-ink) var(--_from) var(--_to),
-      var(--λ-color-thumb) var(--_to)
+      var(--λ-color-active) var(--_to)
     );
 
     &:dir(rtl) {
@@ -61,14 +61,14 @@
     }
 
     &::before {
-      --_dot: var(--λ-color-current);
+      --_dot: var(--λ-color-active);
     }
 
     /* The same dots over the filled part, in the color that shows there. */
     &::after {
       --_tile: calc(100% / var(--_marks));
       --_all: calc(var(--_tile) / var(--_step));
-      --_dot: color-mix(in srgb, var(--λ-color-bg) 60%, transparent);
+      --_dot: color-mix(in srgb, var(--λ-color-page) 60%, transparent);
       --_before: calc(min(var(--_tile) / 2, var(--_start) * 9999%) + var(--_start) * var(--_all));
       --_after: calc(100% - var(--_tile) / 2 - var(--_end) * var(--_all));
 

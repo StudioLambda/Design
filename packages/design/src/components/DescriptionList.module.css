@@ -68,7 +68,7 @@
       inset-block: 0;
       /* The same as the gap, whose 5% would be of the item here. */
       inset-inline-start: calc(clamp(var(--λ-space-large), 5cqi, 3rem) / -2);
-      border-inline-start: 1px solid var(--λ-color-thumb);
+      border-inline-start: 1px solid var(--λ-color-active);
     }
   }
 

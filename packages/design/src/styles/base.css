@@ -6,14 +6,14 @@
   }
 
   html {
-    background: var(--λ-color-bg);
-    scrollbar-color: var(--λ-color-soft) var(--λ-color-bg);
+    background: var(--λ-color-page);
+    scrollbar-color: var(--λ-color-soft) var(--λ-color-page);
     text-size-adjust: 100%;
   }
 
   body {
     margin: 0;
-    background: var(--λ-color-bg);
+    background: var(--λ-color-page);
     color: var(--λ-color-ink);
     font-family: var(--λ-font-sans);
     font-size: var(--λ-text-body);
@@ -58,7 +58,7 @@
 
   ::selection {
     background: var(--λ-color-ink);
-    color: var(--λ-color-bg);
+    color: var(--λ-color-page);
   }
 
   :focus-visible {

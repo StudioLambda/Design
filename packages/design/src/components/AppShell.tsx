@@ -80,22 +80,6 @@ export interface AppShellProps extends ComponentProps<'div'> {
   readonly width?: ContainerProps['size']
 
   /**
-   * What the page is made of. On the `floor` it is recessed, so a Table or a
-   * Box with the surface `panel` rises from it with a light shadow. Use it
-   * for an app with several of them on a page, and leave titles and the main
-   * numbers straight on it. A `nested` shell has none. Defaults to the plain
-   * page.
-   *
-   * @example
-   * const view = (
-   *   <AppShell surface="floor">
-   *     <Box surface="panel">Nights booked</Box>
-   *   </AppShell>
-   * )
-   */
-  readonly surface?: 'floor'
-
-  /**
    * Puts the shell inside a page or another shell, such as settings with
    * a Sidebar of their own. The content is then a `<div>`, because a page
    * has one `<main>`, and the shell is as tall as what it holds. Defaults
@@ -142,7 +126,6 @@ export function AppShell({
   footer,
   gap = 'large',
   width = 'full',
-  surface,
   nested = false,
   className,
   style,
@@ -156,7 +139,6 @@ export function AppShell({
       className={joinClassNames(styles.root, responsive.root, className)}
       data-nested={nested || undefined}
       data-width={width}
-      data-surface={surface}
       style={{ ...toVariables('gap', gap, toSpace), ...style }}
       {...props}>
       {navbar}

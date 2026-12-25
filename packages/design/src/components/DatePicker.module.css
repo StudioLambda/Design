@@ -45,7 +45,7 @@
 
   /* An attribute as well, to win over Popover in any order of the stylesheets. */
   .popover[popover] {
-    --_padding: 6px;
+    --_padding: var(--λ-inset-controls);
     /* The end of the calendar lines up with the end of the input. */
     --_area: block-end span-inline-start;
     --_margin: var(--λ-space-small) 0;

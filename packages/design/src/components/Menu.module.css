@@ -1,7 +1,7 @@
 @layer λ.components {
   .root {
     /* 6px keeps the corners of the items parallel to those of the panel. */
-    --_padding: 6px;
+    --_padding: var(--λ-inset-controls);
     --_margin: var(--λ-space-small) 0;
     --_area: block-end span-inline-end;
 

@@ -17,11 +17,11 @@
 
     /* The focus follows the pointer, so there is one highlight and no hover. */
     &:focus {
-      background: var(--λ-color-fill);
+      background: var(--λ-color-hover);
     }
 
     &:active {
-      background: var(--λ-color-thumb);
+      background: var(--λ-color-active);
     }
 
     &[data-variant='danger'] {

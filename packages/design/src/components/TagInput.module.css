@@ -35,7 +35,7 @@
     /* Shows only in forced colors, where the fill disappears. */
     border: 1px solid transparent;
     border-radius: calc(var(--_tag) * 0.22);
-    background: var(--λ-color-panel);
+    background: var(--λ-color-active);
     color: var(--λ-color-ink);
     font-size: var(--_text);
     font-weight: 500;

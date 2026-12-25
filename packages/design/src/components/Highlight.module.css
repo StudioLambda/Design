@@ -6,7 +6,7 @@
     inset: var(--_highlight-inset, 4px);
     /* Shows only in forced colors, where the fill disappears. */
     border: 1px solid transparent;
-    background: var(--_highlight, var(--λ-color-thumb));
+    background: var(--_highlight, var(--λ-color-active));
     /* Not `translate`, which Highlight.tsx animates. */
     transition: scale var(--λ-motion-glide);
 

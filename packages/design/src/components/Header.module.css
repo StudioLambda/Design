@@ -157,7 +157,7 @@
     }
 
     @media (prefers-reduced-transparency: reduce) {
-      background: var(--λ-color-bg);
+      background: var(--λ-color-page);
       backdrop-filter: none;
     }
   }
@@ -280,7 +280,7 @@
 
     /* A menu, with the look of a Popover. */
     &[popover] {
-      --_padding: 6px;
+      --_padding: var(--λ-inset-controls);
       --_area: block-end span-inline-start;
       /* Clear of the bar, whose padding is around the button. */
       --_margin: calc(6px + var(--λ-space-small)) 0;
@@ -336,7 +336,7 @@
     left: 0;
     border-radius: var(--λ-radius-control);
     /* Between that of the current page and that of the pointer. */
-    background: color-mix(in srgb, var(--λ-color-current) 75%, transparent);
+    background: var(--λ-color-fill);
     opacity: 0;
 
     /* It goes sideways, and the links of a menu do not. */
@@ -355,8 +355,8 @@
   }
 
   .list {
-    --_current: var(--λ-color-current);
-    --_highlight: var(--λ-color-current);
+    --_current: var(--λ-color-active);
+    --_highlight: var(--λ-color-active);
     --_highlight-inset: 0;
 
     /* Keeps the highlight above the glass and behind every label. */

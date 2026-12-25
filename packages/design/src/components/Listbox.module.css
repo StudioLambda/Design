@@ -43,7 +43,7 @@
 
     /* The ink says it as well, because the fill is faint. */
     &[data-active] {
-      background: var(--λ-color-thumb);
+      background: var(--λ-color-active);
       color: var(--λ-color-ink);
       /* Shows only in forced colors, where the fill disappears. */
       outline: 2px solid transparent;
@@ -51,7 +51,7 @@
     }
 
     &:active:not([aria-disabled='true']) {
-      background: var(--λ-color-current);
+      background: var(--λ-color-active);
     }
 
     &[aria-busy='true'] {

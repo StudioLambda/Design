@@ -132,7 +132,7 @@ export interface CarouselProps extends ComponentProps<'div'> {
  *
  * It is a ScrollArea, so touch, the wheel and the arrow keys come from the
  * browser, and it works before JavaScript loads. It clips what is outside
- * of it, which includes the shadow of a `panel`, so give the slides a
+ * of it, which includes the shadow of a `float`, so give the slides a
  * `fill` or a picture. With `overlap` it makes room for the shadows.
  *
  * @param props - Native `div` attributes, the name, the columns and how

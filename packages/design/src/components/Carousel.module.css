@@ -106,7 +106,7 @@
   /* Every slide touches the next one, and the further it is the more it tucks in. */
   @keyframes gather {
     0% {
-      box-shadow: var(--λ-shadow-raise);
+      box-shadow: var(--λ-shadow-float);
       scale: 0.8;
       translate: -52%;
     }
@@ -117,7 +117,7 @@
     }
 
     33.333% {
-      box-shadow: var(--λ-shadow-raise);
+      box-shadow: var(--λ-shadow-float);
       scale: 0.86;
       translate: -10%;
     }
@@ -129,7 +129,7 @@
     }
 
     66.667% {
-      box-shadow: var(--λ-shadow-raise);
+      box-shadow: var(--λ-shadow-float);
       scale: 0.86;
       translate: 10%;
     }
@@ -140,7 +140,7 @@
     }
 
     100% {
-      box-shadow: var(--λ-shadow-raise);
+      box-shadow: var(--λ-shadow-float);
       scale: 0.8;
       translate: 52%;
     }

@@ -68,7 +68,7 @@
 
       /* The press shows at once, and fades when it is let go. */
       &:has(.link:active) {
-        background: var(--λ-color-thumb);
+        background: var(--λ-color-active);
         transition: none;
       }
     }

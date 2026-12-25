@@ -14,7 +14,7 @@ import styles from './Tile.module.css'
  */
 export interface TileProps extends Omit<ComponentProps<'div'>, 'title'> {
   /**
-   * What is on display, centered on the recessed surface. With an `href`
+   * What is on display, centered on the card. With an `href`
    * it cannot be used, because the whole tile is one link.
    *
    * @example
@@ -56,6 +56,16 @@ export interface TileProps extends Omit<ComponentProps<'div'>, 'title'> {
   readonly level?: 2 | 3 | 4 | 5 | 6
 
   /**
+   * What it stands on. Use `none` for something that needs no frame,
+   * such as a control: it then stands on the page.
+   * Defaults to `card`.
+   *
+   * @example
+   * const view = <Tile surface="none" title="Switch"><Switch label="Alerts" /></Tile>
+   */
+  readonly surface?: 'card' | 'none'
+
+  /**
    * Element to render. Use `li` inside a list, and `article` when the
    * content makes sense on its own. Defaults to `div`.
    *
@@ -65,7 +75,7 @@ export interface TileProps extends Omit<ComponentProps<'div'>, 'title'> {
   readonly as?: 'div' | 'article' | 'li'
 
   /**
-   * Style of the recessed surface, for a `viewTransitionName` that it
+   * Style of the surface, for a `viewTransitionName` that it
    * shares with the page it goes to.
    *
    * @example
@@ -77,8 +87,8 @@ export interface TileProps extends Omit<ComponentProps<'div'>, 'title'> {
 }
 
 /**
- * Renders a piece of a gallery: something on display on a recessed
- * surface, with its name below. A Box holds content to read, and a Tile
+ * Renders a piece of a gallery: something on display, on a card or
+ * straight on the page, with its name below. A Box holds content to read, and a Tile
  * shows a thing and leads to it.
  *
  * Tiles in one row of a grid share their height.
@@ -97,6 +107,7 @@ export function Tile({
   description,
   href,
   level = 3,
+  surface = 'card',
   as = 'div',
   stageStyle,
   className,
@@ -108,7 +119,11 @@ export function Tile({
 
   return (
     <Element className={joinClassNames(styles.root, className)} {...props}>
-      <div className={styles.stage} style={stageStyle} inert={href !== undefined}>
+      <div
+        className={styles.stage}
+        data-surface={surface}
+        style={stageStyle}
+        inert={href !== undefined}>
         {children}
       </div>
       <div>

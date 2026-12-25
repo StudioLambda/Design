@@ -64,13 +64,13 @@
 
     @media (hover: hover) {
       &:hover {
-        background: var(--λ-color-fill);
+        background: var(--λ-color-hover);
       }
     }
 
     /* The press shows at once, and fades when it is let go. */
     &:active {
-      background: var(--λ-color-thumb);
+      background: var(--λ-color-active);
       transition: none;
     }
 
@@ -94,12 +94,12 @@
 
     &[aria-selected='true'] {
       background: var(--λ-color-ink);
-      color: var(--λ-color-bg);
+      color: var(--λ-color-page);
       font-weight: 600;
 
       /* Against the ink of the day itself. */
       &:focus-visible {
-        outline-color: var(--λ-color-bg);
+        outline-color: var(--λ-color-page);
         outline-offset: -5px;
       }
 

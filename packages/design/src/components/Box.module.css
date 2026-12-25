@@ -9,17 +9,20 @@
       color: var(--λ-color-ink);
     }
 
-    &[data-surface='panel'] {
-      background: var(--λ-color-panel);
-      box-shadow: var(--λ-shadow-panel);
+    &[data-surface='card'] {
+      background: var(--λ-color-card);
+    }
+
+    &[data-surface='float'] {
+      /* A card in here is one step up from it, and not down. */
+      --λ-color-card: color-mix(in srgb, var(--λ-color-ink) 4%, var(--λ-color-float));
+
+      background: var(--λ-color-float);
+      box-shadow: var(--λ-shadow-float);
     }
 
     &[data-surface='fill'] {
       background: var(--λ-color-fill);
-    }
-
-    &[data-surface='floor'] {
-      background: var(--λ-color-floor);
     }
 
     &[data-corners='photo'] {
@@ -34,8 +37,8 @@
       border-radius: var(--λ-radius-control);
     }
 
-    &[data-corners='panel'] {
-      border-radius: var(--λ-radius-panel);
+    &[data-corners='large'] {
+      border-radius: var(--λ-radius-large);
     }
 
     &[data-corners='surface'] {

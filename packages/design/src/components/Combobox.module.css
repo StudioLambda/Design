@@ -55,7 +55,7 @@
   /* The input opens the list, so it is the anchor that gives the width. An
      attribute as well, to win over Popover in any order of the stylesheets. */
   .popover[popover] {
-    --_padding: 6px;
+    --_padding: var(--λ-inset-controls);
     --_margin: var(--λ-space-small) 0;
 
     /* The first is for followAnchor.ts, in browsers without the second. */

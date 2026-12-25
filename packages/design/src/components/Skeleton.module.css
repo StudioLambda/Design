@@ -11,7 +11,7 @@
     }
 
     &[data-shape='block'] {
-      border-radius: var(--λ-radius-panel);
+      border-radius: var(--λ-radius-large);
     }
 
     /* What is seen. In a line it is smaller than the box, so that lines stay apart. */
@@ -20,7 +20,7 @@
       /* Shows only in forced colors, where the fill disappears. */
       border: 1px solid transparent;
       border-radius: inherit;
-      background: var(--λ-color-thumb);
+      background: var(--λ-color-active);
       /* Only opacity changes, so it stays with reduced motion. */
       animation: wait 1200ms ease-in-out infinite alternate;
     }

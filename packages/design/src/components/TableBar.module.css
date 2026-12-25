@@ -8,9 +8,11 @@
     align-items: center;
     gap: var(--λ-space-medium);
     height: var(--_bar);
-    padding-inline: 18px 3px;
-    border-radius: var(--λ-radius-panel) var(--λ-radius-panel) 0 0;
-    background: var(--λ-color-panel);
+    /* Centers it on the words of the caption. */
+    padding-block-start: calc(var(--λ-inset-card) - var(--λ-space-tiny));
+    padding-inline: var(--λ-inset-card) calc(var(--λ-inset-card) - 15px);
+    border-radius: var(--λ-radius-surface) var(--λ-radius-surface) 0 0;
+    background: var(--λ-color-card);
     font-size: var(--λ-text-small);
     transition: opacity 150ms ease-out;
 

@@ -15,7 +15,7 @@
     margin-inline: 12px;
     overflow: clip;
     border-radius: 3px;
-    background: var(--λ-color-thumb);
+    background: var(--λ-color-active);
 
     @supports (animation-timeline: view()) {
       display: block;
@@ -69,12 +69,12 @@
     }
 
     &:active {
-      background: var(--λ-color-thumb);
+      background: var(--λ-color-active);
       transition: none;
     }
 
     &[aria-current] {
-      background: var(--λ-color-thumb);
+      background: var(--λ-color-active);
       font-weight: 600;
 
       @media (forced-colors: active) {

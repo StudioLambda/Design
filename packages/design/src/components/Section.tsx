@@ -51,7 +51,7 @@ export interface SectionProps extends Omit<ComponentProps<'div'>, 'title'> {
   readonly level?: 1 | 2 | 3 | 4 | 5 | 6
 
   /**
-   * Visual size of the title, as in Heading. Use `body` inside a panel, where
+   * Visual size of the title, as in Heading. Use `body` inside a card, where
    * small actions leave the title in place. Defaults to that of its
    * level.
    *

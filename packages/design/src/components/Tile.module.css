@@ -14,6 +14,16 @@
     display: grid;
     flex: 1;
     grid-template-columns: minmax(0, 1fr);
+    color: var(--λ-color-ink);
+
+    /* An overlay floats, so the stage does not limit it. */
+    > :where(:not([popover], dialog)),
+    > [data-lazy] > :where(:not([popover], dialog)) {
+      max-width: 100%;
+    }
+  }
+
+  .stage[data-surface='card'] {
     align-items: center;
     justify-items: center;
     min-height: 240px;
@@ -21,15 +31,21 @@
     /* Shows only in forced colors, where the fill disappears. */
     border: 1px solid transparent;
     border-radius: var(--λ-radius-surface);
-    background: var(--λ-color-floor);
-    color: var(--λ-color-ink);
+    background: var(--λ-color-card);
     overflow: clip;
 
-    /* An overlay floats, so the stage does not limit it. */
-    > :where(:not([popover], dialog)),
-    > [data-lazy] > :where(:not([popover], dialog)) {
-      max-width: 100%;
+    /* A card on display is one step up from the stage, so that it shows. */
+    > * {
+      --λ-color-card: var(--λ-color-float);
     }
+  }
+
+  /* No frame, so only the middle of the row. */
+  .stage[data-surface='none'] {
+    align-items: center;
+    justify-items: center;
+    /* More than the space between two things on display. */
+    padding-block-end: 20px;
   }
 
   .link {

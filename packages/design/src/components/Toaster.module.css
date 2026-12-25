@@ -36,8 +36,8 @@
     /* Shows only in forced colors, where the shadow and the fill disappear. */
     border: 1px solid transparent;
     border-radius: var(--λ-radius-control);
-    background: var(--λ-color-panel);
-    box-shadow: var(--λ-shadow-raise);
+    background: var(--λ-color-float);
+    box-shadow: var(--λ-shadow-float);
     color: var(--λ-color-soft);
     font-size: var(--λ-text-caption);
     font-variant-numeric: tabular-nums;

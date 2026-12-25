@@ -4,8 +4,8 @@
     margin: 0;
     /* Shows only in forced colors, where the fill disappears. */
     border: 1px solid transparent;
-    border-radius: var(--λ-radius-panel);
-    background: var(--λ-color-fill);
+    border-radius: var(--λ-radius-surface);
+    background: var(--λ-color-card);
     color: var(--λ-color-ink);
   }
 
@@ -15,7 +15,7 @@
     justify-content: space-between;
     gap: var(--λ-space-medium);
     /* The button keeps its corner parallel to that of the block. */
-    padding: 2px 2px 0 20px;
+    padding: 6px 6px 0 var(--λ-inset-card);
     color: var(--λ-color-soft);
     font-size: var(--λ-text-caption);
     line-height: 1.5;
@@ -30,7 +30,7 @@
     /* Fits the longest line, so that the padding at its end scrolls along. */
     width: fit-content;
     margin: 0;
-    padding: var(--λ-space-tiny) 20px 20px;
+    padding: var(--λ-space-tiny) var(--λ-inset-card) var(--λ-inset-card);
     font-family: var(--λ-font-mono);
     font-size: 0.875rem;
     line-height: 1.65;

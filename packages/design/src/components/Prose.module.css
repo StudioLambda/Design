@@ -154,10 +154,10 @@
 
     /* As CodeBlock. */
     pre {
-      padding: 20px;
-      border-radius: var(--λ-radius-panel);
+      padding: var(--λ-inset-card);
+      border-radius: var(--λ-radius-surface);
       overflow-x: auto;
-      background: var(--λ-color-fill);
+      background: var(--λ-color-card);
       font-size: 0.875rem;
       line-height: 1.65;
       direction: ltr;
@@ -203,7 +203,7 @@
     td {
       min-width: 8em;
       padding: 11px 12px;
-      border-block-end: 1px solid var(--λ-color-thumb);
+      border-block-end: 1px solid var(--λ-color-active);
       text-align: start;
       vertical-align: baseline;
     }
@@ -227,7 +227,7 @@
     }
 
     hr {
-      border: 0 solid var(--λ-color-thumb);
+      border: 0 solid var(--λ-color-active);
       border-block-start-width: 1px;
     }
 

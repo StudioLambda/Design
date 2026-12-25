@@ -6,22 +6,22 @@
   :root {
     color-scheme: light dark;
 
-    /** The page. */
-    --λ-color-bg: light-dark(#fff, #151515);
-    /** A raised surface, such as a card or a dialog. */
-    --λ-color-panel: light-dark(#fff, #1f1f1f);
-    /** A recessed surface, for something on display. */
-    --λ-color-floor: light-dark(#f4f4f4, #0e0e0e);
+    /** The first surface, with what people read. */
+    --λ-color-page: light-dark(#fff, #0e0e0e);
+    /** The second, on the page, with what people work with: a chart, a table, a form, code. */
+    --λ-color-card: light-dark(#f5f5f5, #171717);
+    /** The third, over the other two, always with its shadow: a dialog, a menu, a toast. */
+    --λ-color-float: light-dark(#fff, #222222);
     /** Text, icons, focus and anything selected. */
     --λ-color-ink: light-dark(#111, #f5f5f5);
     /** Secondary text. */
     --λ-color-soft: light-dark(rgb(0 0 0 / 0.6), rgb(255 255 255 / 0.64));
-    /** Hover on something with no fill of its own. */
-    --λ-color-hover: light-dark(rgb(0 0 0 / 0.04), rgb(255 255 255 / 0.06));
-    /** A control at rest. */
-    --λ-color-fill: light-dark(rgb(0 0 0 / 0.05), rgb(255 255 255 / 0.08));
-    /** A control on hover, a moving highlight, a hairline. */
-    --λ-color-thumb: light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.17));
+    /** The pointer over something that has no fill. */
+    --λ-color-hover: light-dark(rgb(0 0 0 / 0.04), rgb(255 255 255 / 0.05));
+    /** A control at rest, and the lines between rows. */
+    --λ-color-fill: light-dark(rgb(0 0 0 / 0.07), rgb(255 255 255 / 0.09));
+    /** Selected, pressed, the pointer over a fill, a line and a track. */
+    --λ-color-active: light-dark(rgb(0 0 0 / 0.12), rgb(255 255 255 / 0.16));
     /** An error, an action that cannot be undone, and someone offline. */
     --λ-color-danger: light-dark(#be123c, #fb7185);
     /** Behind text in the color for danger. */
@@ -32,14 +32,12 @@
     --λ-color-warning-fill: light-dark(rgb(217 119 6 / 0.12), rgb(251 191 36 / 0.14));
     /** A number that changed for the better. */
     --λ-color-success: light-dark(#157a3c, #4ade80);
-    /** The current page in a bar. */
-    --λ-color-current: light-dark(rgb(0 0 0 / 0.09), rgb(255 255 255 / 0.18));
     /** The tint of glass. In dark it also dims, so labels stay readable over bright content. */
     --λ-color-glass: light-dark(rgb(255 255 255 / 0.74), rgb(24 24 24 / 0.76));
     /** The bright edge of glass. */
     --λ-color-lip: light-dark(rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.2));
     /** What covers the page behind a dialog, over its blur. */
-    --λ-color-veil: light-dark(rgb(255 255 255 / 0.4), rgb(21 21 21 / 0.5));
+    --λ-color-veil: light-dark(rgb(255 255 255 / 0.4), rgb(14 14 14 / 0.5));
     /** Between a picture and the text over it, dark enough for any picture. */
     --λ-color-shade: rgb(0 0 0 / 0.6);
 
@@ -69,12 +67,19 @@
     --λ-space-small: 8px;
     /** Items of a group. */
     --λ-space-medium: 16px;
-    /** Groups, and the padding of a card. */
+    /** Groups. */
     --λ-space-large: 32px;
     /** Blocks of a section. */
     --λ-space-huge: 48px;
     /** Sections of a page. */
     --λ-space-section: clamp(6rem, 11vw, 10rem);
+
+    /** Around the content of a card. */
+    --λ-inset-card: clamp(1.25rem, 5vw, 2rem);
+    /** Around the content of what floats, such as a dialog. */
+    --λ-inset-float: 24px;
+    /** Around a list of controls that floats, such as a menu, so that their corners nest. */
+    --λ-inset-controls: 6px;
 
     /** The least height of anything that can be pressed. */
     --λ-size-target: 44px;
@@ -89,10 +94,10 @@
     /** An app, with room for a Sidebar beside its page. */
     --λ-size-app: 1280px;
 
-    /** Floating bars and sheets. */
+    /** Cards and everything that floats. */
     --λ-radius-surface: 18px;
-    /** Cards and code. */
-    --λ-radius-panel: 14px;
+    /** Controls with `size="large"`. */
+    --λ-radius-large: 14px;
     /** Buttons, tabs and inputs. */
     --λ-radius-control: 12px;
     /** Badges. */
@@ -100,14 +105,11 @@
     /** Photographs. */
     --λ-radius-photo: 4px;
 
-    /** An opaque surface over the page, such as a dialog. */
-    --λ-shadow-raise:
+    /** What floats. A card has none. */
+    --λ-shadow-float:
       0 0 0 0.5px light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.12)),
       0 2px 4px light-dark(rgb(0 0 0 / 0.06), rgb(0 0 0 / 0.4)),
       0 22px 48px -14px light-dark(rgb(0 0 0 / 0.24), rgb(0 0 0 / 0.8));
-    /** An opaque surface that is part of the page, such as a card. An AppShell on the floor has a
-     quieter one, since the two colors tell them apart already. */
-    --λ-shadow-panel: var(--λ-shadow-raise);
     /** A picture in front of others, such as the middle one of a Carousel. */
     --λ-shadow-lift:
       0 2px 4px light-dark(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.5)),

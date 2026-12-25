@@ -29,8 +29,8 @@
     border-radius: var(--λ-radius-surface);
     overflow-y: auto;
     overscroll-behavior: contain;
-    background: var(--λ-color-panel);
-    box-shadow: var(--λ-shadow-raise);
+    background: var(--λ-color-float);
+    box-shadow: var(--λ-shadow-float);
     color: var(--λ-color-ink);
     font-size: var(--λ-text-small);
     line-height: 1.5;
@@ -57,7 +57,7 @@
 
     @media (prefers-reduced-transparency: reduce) {
       &::backdrop {
-        background: var(--λ-color-bg);
+        background: var(--λ-color-page);
         backdrop-filter: none;
       }
     }

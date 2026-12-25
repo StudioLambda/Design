@@ -3,7 +3,7 @@
     color: var(--λ-color-ink);
 
     > :not(:last-child) {
-      border-block-end: 1px solid var(--λ-color-thumb);
+      border-block-end: 1px solid var(--λ-color-active);
     }
   }
 }

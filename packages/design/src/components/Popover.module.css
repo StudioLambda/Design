@@ -1,19 +1,22 @@
 @layer λ.components {
   .root {
+    /* A card in here is one step up from it, and not down. */
+    --λ-color-card: color-mix(in srgb, var(--λ-color-ink) 4%, var(--λ-color-float));
+
     max-width: min(100vw - 2 * var(--λ-space-small), 360px);
     max-height: calc(100dvh - 2 * var(--λ-space-small));
     /* A component that renders a Popover sets --_padding. Menu does. */
-    padding: var(--_padding, var(--λ-space-medium));
+    padding: var(--_padding, var(--λ-inset-float));
     overflow: auto;
     overscroll-behavior: contain;
     /* Shows only in forced colors, where the shadow and the fill disappear. */
     border: 1px solid transparent;
     border-radius: var(--λ-radius-surface);
-    background: var(--λ-color-panel);
+    background: var(--λ-color-float);
     color: var(--λ-color-ink);
     /* The bar that it opens from can keep its own words on one line. */
     white-space: normal;
-    box-shadow: var(--λ-shadow-raise);
+    box-shadow: var(--λ-shadow-float);
     opacity: 0;
     scale: 0.96;
     /* Leaves faster than it comes. PopoverAnchor sets the origin, at its opener. */

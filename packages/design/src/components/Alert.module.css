@@ -8,8 +8,7 @@
     /* Shows only in forced colors, where the fill disappears. */
     border: 1px solid transparent;
     border-radius: var(--λ-radius-control);
-    /* The tint is over a panel, so it stays clean on any surface. */
-    background: linear-gradient(var(--_tint) 0 0) var(--λ-color-panel);
+    background: var(--_tint);
     color: var(--λ-color-ink);
     font-size: var(--λ-text-small);
     line-height: 1.5;

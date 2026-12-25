@@ -1,6 +1,6 @@
 # Tokens
 
-Taken from the stylesheet of [erik.cat](https://erik.cat). The values are the site's own. The `--λ-*`
+Taken from the stylesheet of [erik.cat](https://erik.cat). The values started as the site's own, and the surfaces and shades are a scale of this library. The `--λ-*`
 names are this library's. `packages/design/src/styles/tokens.css` is the source of truth: change values
 there, and keep this file for the reasoning. Every token there has a `/** … */` comment that says what
 it is for, and the Foundation page of the site shows it. The names hold a non-ASCII character, so the stylesheet has to be decoded as UTF-8.
@@ -12,27 +12,27 @@ setting `color-scheme` on any element.
 
 | Token                    | Light                     | Dark                      | Use                                  |
 | ------------------------ | ------------------------- | ------------------------- | ------------------------------------ |
-| `--λ-color-bg`           | `#fff`                    | `#151515`                 | Page                                 |
-| `--λ-color-panel`        | `#fff`                    | `#1f1f1f`                 | Raised surface                       |
-| `--λ-color-floor`        | `#f4f4f4`                 | `#0e0e0e`                 | Recessed surface                     |
+| `--λ-color-page`         | `#fff`                    | `#0e0e0e`                 | First surface, to read               |
+| `--λ-color-card`         | `#f5f5f5`                 | `#171717`                 | Second surface, to work with         |
+| `--λ-color-float`        | `#fff`                    | `#222222`                 | Third surface, over the others       |
 | `--λ-color-ink`          | `#111`                    | `#f5f5f5`                 | Text, icons, focus, selected fill    |
 | `--λ-color-soft`         | `rgb(0 0 0 / 0.6)`        | `rgb(255 255 255 / 0.64)` | Secondary text                       |
-| `--λ-color-hover`        | `rgb(0 0 0 / 0.04)`       | `rgb(255 255 255 / 0.06)` | Hover on a bare item                 |
-| `--λ-color-fill`         | `rgb(0 0 0 / 0.05)`       | `rgb(255 255 255 / 0.08)` | Control at rest                      |
-| `--λ-color-thumb`        | `rgb(0 0 0 / 0.1)`        | `rgb(255 255 255 / 0.17)` | Control on hover, moving highlight   |
+| `--λ-color-hover`        | `rgb(0 0 0 / 0.04)`       | `rgb(255 255 255 / 0.05)` | Pointer over something with no fill  |
+| `--λ-color-fill`         | `rgb(0 0 0 / 0.07)`       | `rgb(255 255 255 / 0.09)` | Control at rest                      |
+| `--λ-color-active`       | `rgb(0 0 0 / 0.12)`       | `rgb(255 255 255 / 0.16)` | Selected, pressed, line, track       |
 | `--λ-color-danger`       | `#be123c`                 | `#fb7185`                 | Error, irreversible action           |
 | `--λ-color-danger-fill`  | `rgb(190 18 60 / 0.08)`   | `rgb(251 113 133 / 0.14)` | Behind danger text                   |
 | `--λ-color-warning`      | `#a34a05`                 | `#fbbf24`                 | Something to be careful with         |
 | `--λ-color-warning-fill` | `rgb(217 119 6 / 0.12)`   | `rgb(251 191 36 / 0.14)`  | Behind warning text                  |
 | `--λ-color-success`      | `#157a3c`                 | `#4ade80`                 | A number that changed for the better |
-| `--λ-color-current`      | `rgb(0 0 0 / 0.09)`       | `rgb(255 255 255 / 0.18)` | Current page in a bar                |
 | `--λ-color-glass`        | `rgb(255 255 255 / 0.74)` | `rgb(24 24 24 / 0.76)`    | Glass tint                           |
 | `--λ-color-lip`          | `rgb(255 255 255 / 0.8)`  | `rgb(255 255 255 / 0.2)`  | Bright edge of glass                 |
-| `--λ-color-veil`         | `rgb(255 255 255 / 0.4)`  | `rgb(21 21 21 / 0.5)`     | Over the page, behind a dialog       |
+| `--λ-color-veil`         | `rgb(255 255 255 / 0.4)`  | `rgb(14 14 14 / 0.5)`     | Over the page, behind a dialog       |
 | `--λ-color-shade`        | `rgb(0 0 0 / 0.6)`        | `rgb(0 0 0 / 0.6)`        | Over a picture, behind text          |
 
-Contrast on the page background: ink 18.9:1 light and 16.8:1 dark, soft 5.7:1 light and 7.9:1 dark.
-Soft stays above 4.5:1 on fills and panels.
+Contrast of ink on the page is 18.9:1 in light and 17.7:1 in dark. Soft stays above 4.5:1 on each of the three
+shades over each of the three surfaces. The lowest is active on a float in dark, at 5:1, so a stronger shade or a
+lighter surface breaks it.
 
 These are the only three hues, and each keeps its meaning: rose for errors, for what cannot be undone and
 for a number that got worse, amber for warnings, and green only for a number that got better, in a Trend.
@@ -42,8 +42,8 @@ Any other success, and information, stay in ink. Text or an icon always says it 
 
 | Token                | Value    | Use                         |
 | -------------------- | -------- | --------------------------- |
-| `--λ-radius-surface` | `18px`   | Floating bars, sheets       |
-| `--λ-radius-panel`   | `14px`   | Panels, code                |
+| `--λ-radius-surface` | `18px`   | Cards and what floats       |
+| `--λ-radius-large`   | `14px`   | Large controls              |
 | `--λ-radius-control` | `12px`   | Buttons, tabs, inputs       |
 | `--λ-radius-small`   | `8px`    | Tags                        |
 | `--λ-radius-photo`   | `4px`    | Photographs                 |
@@ -57,13 +57,16 @@ Any other success, and information, stay in ink. Text or an icon always says it 
 Space has six steps: `--λ-space-tiny` (4px), `-small` (8px), `-medium` (16px), `-large` (32px), `-huge`
 (48px) and `-section` (`clamp(6rem, 11vw, 10rem)`).
 
+Room inside a surface has three: `--λ-inset-card` (`clamp(20px, 5vw, 32px)`), `--λ-inset-float` (24px) and
+`--λ-inset-controls` (6px), around the controls of a menu, so that their corners nest.
+
 Page gutters are `max(20px, safe area)`. Sections are `clamp(96px, 11vw, 160px)` apart. The site's one
 main breakpoint is 700px. Components use container queries instead.
 
 ## Elevation
 
 ```css
---λ-shadow-raise:
+--λ-shadow-float:
   0 0 0 0.5px light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.12)),
   0 2px 4px light-dark(rgb(0 0 0 / 0.06), rgb(0 0 0 / 0.4)),
   0 22px 48px -14px light-dark(rgb(0 0 0 / 0.24), rgb(0 0 0 / 0.8));
@@ -79,8 +82,7 @@ main breakpoint is 700px. Components use container queries instead.
   0 12px 32px -12px light-dark(rgb(0 0 0 / 0.16), rgb(0 0 0 / 0.5));
 ```
 
-`--λ-shadow-raise` is for what is over the page, such as a dialog. A card that is part of the page has
-`--λ-shadow-panel`: the same one, or a lighter one in an `AppShell` on the floor.
+`--λ-shadow-float` is for the third surface alone. A card has no shadow.
 
 `--λ-shadow-lift` is for one picture in front of others, as in a Carousel with `overlap`.
 

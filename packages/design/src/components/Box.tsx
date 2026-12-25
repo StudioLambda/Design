@@ -9,7 +9,7 @@ import styles from './Box.module.css'
  * including `ref`.
  *
  * @example
- * const props: BoxProps = { surface: 'panel', children: 'Lambda Query' }
+ * const props: BoxProps = { surface: 'card', children: 'Lambda Query' }
  * const view = <Box {...props} />
  */
 export interface BoxProps extends ComponentProps<'div'> {
@@ -19,39 +19,40 @@ export interface BoxProps extends ComponentProps<'div'> {
    * Defaults to `div`.
    *
    * @example
-   * const view = <Box as="article" surface="panel">Lambda Query</Box>
+   * const view = <Box as="article" surface="card">Lambda Query</Box>
    */
   readonly as?: 'div' | 'article' | 'section' | 'li'
 
   /**
-   * What it is made of. `panel` lifts content off the page, `fill` is a
-   * quieter group, and `floor` is recessed, for something on display.
-   * Defaults to nothing, which only takes room.
+   * What it is made of. `card` is flat, for what people work with as one
+   * thing. `float` has a shadow, for what is over something else. `fill`
+   * groups something inside the other two. Defaults to nothing, which
+   * only takes room.
    *
    * @example
    * const view = <Box surface="fill">Needs Go 1.27</Box>
    */
-  readonly surface?: 'panel' | 'fill' | 'floor'
+  readonly surface?: 'card' | 'float' | 'fill'
 
   /**
-   * Space around the content, from the space tokens. Use `panel` for a
-   * card beside a Table, so that its title lines up with the caption. With
-   * no surface it keeps only the space above, for a title beside a card.
-   * Defaults to `large` with a surface and to `none` without one.
+   * Space around the content, from the space tokens. `surface` is the one
+   * that every surface of its kind has. With no surface it is only the
+   * space above, so that a title lines up with that of a card beside it.
+   * Defaults to `surface` with a surface and to `none` without one.
    *
    * @example
-   * const view = <Box surface="panel" padding={{ base: 'medium', wide: 'huge' }}>Query</Box>
+   * const view = <Box surface="card" padding={{ base: 'medium', wide: 'huge' }}>Query</Box>
    */
-  readonly padding?: Responsive<Space | 'none' | 'panel'>
+  readonly padding?: Responsive<Space | 'none' | 'surface'>
 
   /**
    * Radius of the corners, from the radius tokens. Inside another
-   * surface, use a smaller one than around it. Defaults to `panel`.
+   * surface, use a smaller one than around it. Defaults to `surface`.
    *
    * @example
-   * const view = <Box surface="floor" corners="surface">Lisbon</Box>
+   * const view = <Box surface="fill" corners="control">Lisbon</Box>
    */
-  readonly corners?: 'photo' | 'small' | 'control' | 'panel' | 'surface'
+  readonly corners?: 'photo' | 'small' | 'control' | 'large' | 'surface'
 
   /**
    * The most room it takes: 20rem for `small`, such as a form, 32rem for
@@ -84,27 +85,29 @@ export interface BoxProps extends ComponentProps<'div'> {
 }
 
 /**
- * Turns a value of `padding` into CSS. That of `panel` is the room around
- * the caption of a Table. With no surface only the room above it is left,
- * so the content stays in line with the page.
+ * Turns a value of `padding` into CSS. With no surface only the room above
+ * is left, so the content stays in line with the page.
  */
-function toPadding(value: Space | 'none' | 'panel', hasSurface: boolean) {
+function toPadding(value: Space | 'none' | 'surface', surface: BoxProps['surface']) {
   if (value === 'none') {
     return '0px'
   }
 
-  if (value === 'panel') {
-    return hasSurface ? '14px 18px 18px' : '14px 0 0'
+  if (value === 'surface') {
+    if (surface === undefined) {
+      return 'var(--λ-inset-card) 0 0'
+    }
+
+    return surface === 'float' ? 'var(--λ-inset-float)' : 'var(--λ-inset-card)'
   }
 
   return toSpace(value)
 }
 
 /**
- * Renders a region with room, a surface or a size of its own. With a
- * `surface` it is a card. Give one to what people work with as one thing,
- * such as a chart, a form or an option to choose, and leave what they only
- * read on the page. Separate things inside a card with space, because a
+ * Renders a region with room, a surface or a size of its own. Give the
+ * surface `card` to what people work with as one thing, such as a chart, a
+ * form or an option to choose, and leave what they only read on the page. Separate things inside a card with space, because a
  * card inside a card reads as noise.
  *
  * It places nothing: use Stack or Grid inside it to arrange several
@@ -114,7 +117,7 @@ function toPadding(value: Space | 'none' | 'panel', hasSurface: boolean) {
  *
  * @example
  * const view = (
- *   <Box as="article" surface="panel">
+ *   <Box as="article" surface="card">
  *     <Heading level={3}>Lambda Query</Heading>
  *   </Box>
  * )
@@ -122,8 +125,8 @@ function toPadding(value: Space | 'none' | 'panel', hasSurface: boolean) {
 export function Box({
   as = 'div',
   surface,
-  padding = surface === undefined ? 'none' : 'large',
-  corners = 'panel',
+  padding = surface === undefined ? 'none' : 'surface',
+  corners = 'surface',
   size,
   ratio,
   grow = false,
@@ -143,7 +146,7 @@ export function Box({
       data-ratio={ratio}
       data-grow={grow || undefined}
       style={{
-        ...toVariables('padding', padding, (value) => toPadding(value, surface !== undefined)),
+        ...toVariables('padding', padding, (value) => toPadding(value, surface)),
         ...style,
       }}
       {...props}
