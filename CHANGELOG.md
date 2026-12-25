@@ -1,5 +1,10 @@
 # Changelog
 
+## [2.0.0] - 2026-12-25
+
+### 💥 Breaking changes
+
+- [**breaking**] Define three surfaces, three shades and one padding for each
 ## [1.3.0] - 2026-12-24
 
 ### 🚀 Features
