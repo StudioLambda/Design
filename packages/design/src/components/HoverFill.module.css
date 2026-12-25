@@ -40,7 +40,7 @@
 
   @media (hover: hover) {
     /* The fill is the hover, so a link has none of its own. What opens from here is apart. */
-    :has(> .root) :is(a, button, input[type='radio']):not(li [popover] *) {
+    :has(> .root) :is(a, button, summary, input[type='radio']):not(li [popover] *) {
       --_hover: transparent;
       --_press: transparent;
 
@@ -58,7 +58,7 @@
     }
 
     :has(
-        :is(a, button, input[type='radio']):hover:not(
+        :is(a, button, summary, input[type='radio']):hover:not(
             [aria-current],
             [aria-selected='true'],
             :checked,

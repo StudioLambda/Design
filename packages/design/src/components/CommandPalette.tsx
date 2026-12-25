@@ -34,6 +34,12 @@ export type Command = {
   readonly label: string
 
   /**
+   * Other words that find it, such as `modal` for a dialog. They are not
+   * shown.
+   */
+  readonly keywords?: string
+
+  /**
    * Its own shortcut, to show at the end. The palette does not listen
    * for it.
    */
@@ -228,7 +234,9 @@ export function CommandPalette({
     .map((group) => ({
       title: group.title,
       items: group.commands
-        .filter((command) => matchesText(command.label, deferredQuery))
+        .filter((command) =>
+          matchesText(`${command.label} ${command.keywords ?? ''}`, deferredQuery)
+        )
         .map(function (command) {
           const key = getCommandKey(group, command)
 

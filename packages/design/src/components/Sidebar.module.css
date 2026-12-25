@@ -14,6 +14,7 @@
 
   .root {
     --_room: 6px;
+    --_wide: 12rem;
     /* Past the edge, with the gap beside it. */
     --_away: calc(-100% - var(--λ-space-small));
 
@@ -99,6 +100,11 @@
       }
     }
 
+    /* Where the page has room to spare. */
+    @container (width >= 56rem) {
+      --_wide: 16rem;
+    }
+
     /*
      * Stands in place. A sheet that is open while the window grows keeps its
      * look until it is closed, because it cannot leave the top layer sooner.
@@ -109,7 +115,7 @@
         position: sticky;
         inset: calc(var(--λ-sidebar-top, 0px) - var(--_room)) auto auto;
         align-self: start;
-        width: calc(12rem + 2 * var(--_room));
+        width: calc(var(--_wide) + 2 * var(--_room));
         max-height: calc(100dvh - var(--λ-sidebar-top, 0px));
         /* Room for the mark of an Indicator, which the scroll would clip. */
         margin: calc(-1 * var(--_room));
@@ -143,6 +149,104 @@
 
   .root > .group + :is(.group, .toggle) {
     margin-block-start: var(--λ-space-medium);
+  }
+
+  /* Closed, they are one list. */
+  .root > .group[data-collapsible] + .group[data-collapsible] {
+    margin-block-start: 2px;
+  }
+
+  .details {
+    interpolate-size: allow-keywords;
+
+    &::details-content {
+      block-size: 0;
+      opacity: 0;
+      overflow-y: clip;
+      /* Keeps the links visible until the height has closed over them. */
+      transition:
+        block-size var(--λ-motion-leave),
+        opacity var(--λ-motion-state),
+        content-visibility var(--λ-motion-leave) allow-discrete;
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
+    }
+
+    &[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+      transition:
+        block-size var(--λ-motion-enter),
+        opacity var(--λ-motion-enter),
+        content-visibility var(--λ-motion-enter) allow-discrete;
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
+    }
+
+    /* Below its title, and quieter than it. */
+    & > .list {
+      padding-block: 2px var(--λ-space-small);
+      padding-inline-start: 12px;
+    }
+
+    & > .list a:not([aria-current]) {
+      color: var(--λ-color-soft);
+      transition: color var(--λ-motion-state);
+
+      @media (hover: hover) {
+        &:hover {
+          color: var(--λ-color-ink);
+        }
+      }
+    }
+  }
+
+  /* As tall as a link, with the same corners and the same hover. */
+  .summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--λ-space-small);
+    min-height: var(--λ-size-target);
+    padding: var(--λ-space-small) 12px;
+    border-radius: var(--λ-radius-control);
+    font-weight: 500;
+    list-style: none;
+    cursor: pointer;
+
+    /* Safari draws its own marker. */
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:focus-visible {
+      outline-offset: -2px;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--_hover, var(--λ-color-hover));
+      }
+    }
+  }
+
+  .chevron {
+    display: grid;
+    flex: none;
+    color: var(--λ-color-soft);
+    transition: rotate var(--λ-motion-glide);
+
+    .details[open] > .summary > & {
+      rotate: 180deg;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
   }
 
   .title {

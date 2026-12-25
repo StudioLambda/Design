@@ -1,4 +1,5 @@
 import { useId, type ComponentProps, type ReactNode } from 'react'
+import { Icon } from 'design:components/Icon'
 import { joinClassNames } from 'design:joinClassNames'
 import styles from './Sidebar.module.css'
 
@@ -22,12 +23,27 @@ export interface SidebarGroupProps extends ComponentProps<'div'> {
    * const view = <SidebarGroup label="Work" />
    */
   readonly label?: ReactNode
+
+  /**
+   * Lets the visitor open and close the group by its label, and says how it
+   * starts. For a Sidebar with more links than fit: start the group of the
+   * current page `open`, and the others `closed`. It needs a `label`, and
+   * does not go with a SidebarToggle. Defaults to a group that is always
+   * open.
+   *
+   * @example
+   * const view = <SidebarGroup label="Work" collapsible="closed" />
+   */
+  readonly collapsible?: 'open' | 'closed'
 }
 
 /**
  * Renders links that belong together, in a Sidebar or in the footer of a
  * page. The title is not a heading, so it stays out of the outline of the
  * page.
+ *
+ * A collapsible one is a native `<details>`, so it works with no JavaScript,
+ * and find in page opens it.
  *
  * @param props - Native `div` attributes and the title.
  *
@@ -38,8 +54,32 @@ export interface SidebarGroupProps extends ComponentProps<'div'> {
  *   </SidebarGroup>
  * )
  */
-export function SidebarGroup({ label, className, children, ...props }: SidebarGroupProps) {
+export function SidebarGroup({
+  label,
+  collapsible,
+  className,
+  children,
+  ...props
+}: SidebarGroupProps) {
   const labelId = useId()
+
+  if (collapsible !== undefined) {
+    return (
+      <div className={joinClassNames(styles.group, className)} data-collapsible {...props}>
+        <details className={styles.details} open={collapsible === 'open'}>
+          <summary className={styles.summary}>
+            <span id={labelId}>{label}</span>
+            <span className={styles.chevron}>
+              <Icon path="M5 7.25l4 4 4-4" />
+            </span>
+          </summary>
+          <ul className={styles.list} aria-labelledby={labelId}>
+            {children}
+          </ul>
+        </details>
+      </div>
+    )
+  }
 
   return (
     <div className={joinClassNames(styles.group, className)} {...props}>

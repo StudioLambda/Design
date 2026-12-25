@@ -36,6 +36,29 @@ async function type(input: HTMLInputElement, text: string) {
 }
 
 describe('CommandPalette', function () {
+  it('finds a command by its keywords', async function ({ expect, onTestFinished }) {
+    const groups = [
+      {
+        title: 'Go to',
+        commands: [
+          { label: 'Dialog', keywords: 'modal drawer', href: '#dialog' },
+          { label: 'Menu', href: '#menu' },
+        ],
+      },
+    ]
+    const container = mount(<CommandPalette title="Commands" shortcut="k" groups={groups} />, {
+      onTestFinished,
+    })
+
+    await pressShortcut(container)
+    await type(container.querySelector('input')!, 'modal')
+
+    const options = container.querySelectorAll('[role="option"]')
+
+    expect(options).toHaveLength(1)
+    expect(options[0]?.textContent).toContain('Dialog')
+  })
+
   it('runs the match with Enter once at a time, closes, and opens clean', async function ({
     expect,
     onTestFinished,
