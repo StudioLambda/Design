@@ -1,5 +1,10 @@
 # Changelog
 
+## [2.1.1] - 2026-12-25
+
+### 🐛 Bug fixes
+
+- Keep the sidebar as a sheet until the page beside it has room
 ## [2.1.0] - 2026-12-25
 
 ### 🚀 Features
