@@ -53,6 +53,12 @@ export interface Entry {
   readonly height?: number
 
   /**
+   * Whether it takes another shape when it is narrow. Its page then gives
+   * it all of the width, with one theme below the other. Defaults to `false`.
+   */
+  readonly isWide?: boolean
+
+  /**
    * Server component with the examples and the props.
    */
   readonly Content: ComponentType

@@ -48,8 +48,6 @@ export function TableOfContentsFloating() {
       </Stack>
       <Header
         placement="bottom"
-        // Clear of the bar of this site, which is at the edge.
-        style={{ insetBlockEnd: 96 }}
         brand={<a href="#guides">Guides</a>}
         actions={
           <Button

@@ -9,7 +9,7 @@ import {
 
 export function Included() {
   return (
-    <Grid id="included" columns={{ base: 1, wide: '2:3' }} gap="huge">
+    <Grid id="included" columns={{ base: 1, medium: '2:3' }} gap="huge">
       <Image src="/pines.svg" alt="Pines in the mist" ratio={4 / 5} />
       <GridItem>
         <Section

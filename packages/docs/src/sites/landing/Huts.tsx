@@ -25,7 +25,10 @@ export function Huts() {
   return (
     <Section id="huts" titleSize="title" title="Where you sleep" gap="huge">
       <Lightbox label="Huts">
-        <Grid as="ul" columns={{ base: 1, medium: 3 }} gap="huge">
+        <Grid
+          as="ul"
+          columns={{ base: 1, medium: 3 }}
+          gap={{ base: 'huge', medium: 'medium', wide: 'huge' }}>
           {huts.map(({ name, text, src, alt }) => (
             <li key={name}>
               <Stack gap="medium">

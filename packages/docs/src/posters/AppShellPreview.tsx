@@ -13,7 +13,7 @@ import { Miniature } from 'docs:components/Miniature'
 
 export function AppShellPreview() {
   return (
-    <Miniature width={560} height={360}>
+    <Miniature width={680} height={437}>
       <AppShell
         nested
         navbar={
@@ -43,7 +43,7 @@ export function AppShellPreview() {
           <Heading level={4} size="subhead">
             Projects
           </Heading>
-          <Blank block={90} lines={3} />
+          <Blank block={150} lines={3} />
         </Stack>
       </AppShell>
     </Miniature>

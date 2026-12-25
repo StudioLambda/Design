@@ -4,7 +4,7 @@ import { Miniature } from 'docs:components/Miniature'
 
 export function SidebarPreview() {
   return (
-    <Miniature width={560} height={330}>
+    <Miniature width={680} height={401}>
       <AppShell
         nested
         sidebar={
@@ -21,7 +21,7 @@ export function SidebarPreview() {
             </SidebarGroup>
           </Sidebar>
         }>
-        <Blank block={150} lines={4} />
+        <Blank block={210} lines={4} />
       </AppShell>
     </Miniature>
   )

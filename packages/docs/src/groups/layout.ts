@@ -19,6 +19,7 @@ export const layout: Group = {
       keywords: 'layout frame',
       environment: 'server',
       preview: 'AppShellPreview',
+      isWide: true,
       height: 206,
       Content: AppShellPage,
     },

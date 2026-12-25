@@ -80,6 +80,9 @@ Nothing in the gallery can be pressed, and a piece of it is about 330px wide. Wh
 room, add a poster with the same name in `posters/`: it draws the open state, or puts the component in a `Miniature`,
 with `Blank` for the rest of the page.
 
+On its own page an example has under 32rem of room, even on a large screen. When the component takes another shape
+there, as Sidebar does, set `isWide` on its entry and on each `Example` that has to show the full one.
+
 **A recipe** is a part of a page to copy, such as a hero or the pricing. It is made of components
 alone, with no CSS, `style` or `className`, and it is never exported from the library. Write it in
 `recipes/`, and add it to `recipes.ts`. `/recipes/` shows all of them at their own size, in the order of a page. When it needs something that a component cannot do, give the

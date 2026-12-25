@@ -9,7 +9,7 @@ export function AppShellPage() {
   return (
     <>
       <Example name="AppShellNarrow" title="In a narrow space">
-        Under 32rem the sidebar opens as a sheet, and under 56rem the panel goes below the page. The
+        Under 40rem the sidebar opens as a sheet, and under 56rem the panel goes below the page. The
         width is that of the shell, so it works in part of a window too.
       </Example>
       <PropList<AppShellProps, 'div'>

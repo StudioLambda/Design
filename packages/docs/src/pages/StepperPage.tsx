@@ -8,7 +8,7 @@ import { PropList } from 'docs:components/PropList'
 export function StepperPage() {
   return (
     <>
-      <Example name="StepperLinks" title="Going back">
+      <Example name="StepperLinks" isWide title="Going back">
         Put a link or a button in a step that can be opened. It covers all of the step.
       </Example>
       <Example name="StepperNarrow" title="Little room">

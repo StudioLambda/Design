@@ -13,7 +13,7 @@
   }
 
   /* With no room beside the page, it would only push it down. */
-  @container (width < 32rem) {
+  @container (width < 40rem) {
     display: none;
   }
 }

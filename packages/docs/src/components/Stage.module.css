@@ -6,9 +6,11 @@
   /* A bar on display stays below that of the site. */
   isolation: isolate;
 
-  /* Of the page beside the sidebar, and not of the window. */
-  @container (width >= 600px) {
-    grid-auto-flow: column;
+  /* Of the page beside the sidebar, and not of the window. Each theme has the room of a phone. */
+  @container (width >= 720px) {
+    &:not([data-wide]) {
+      grid-auto-flow: column;
+    }
   }
 }
 

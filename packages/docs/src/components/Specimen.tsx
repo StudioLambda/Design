@@ -40,7 +40,14 @@ export function Specimen({ entry }: SpecimenProps) {
         title={toBreakable(entry.title)}
         description={entry.summary}
         actions={<Badge>{environments[entry.environment]}</Badge>}>
-        <Showcase Preview={Preview} path={entry.path} hasThemes file={file} code={code} />
+        <Showcase
+          Preview={Preview}
+          path={entry.path}
+          hasThemes
+          isWide={entry.isWide}
+          file={file}
+          code={code}
+        />
       </Section>
       <Content />
     </Stack>

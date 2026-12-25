@@ -18,6 +18,12 @@ export interface StageProps {
   readonly hasThemes?: boolean
 
   /**
+   * Puts the two themes one below the other, for what takes another shape
+   * when it is narrow. Defaults to `false`.
+   */
+  readonly isWide?: boolean
+
+  /**
    * Path of the page of the component. Going between that page and the
    * gallery moves the stage of one into the other.
    */
@@ -30,7 +36,7 @@ export interface StageProps {
  *
  * @param props - What to display, and how.
  */
-export function Stage({ Preview, hasThemes = false, path }: StageProps) {
+export function Stage({ Preview, hasThemes = false, isWide = false, path }: StageProps) {
   const style = path === undefined ? undefined : toStageStyle(path)
 
   if (!hasThemes) {
@@ -44,7 +50,7 @@ export function Stage({ Preview, hasThemes = false, path }: StageProps) {
   }
 
   return (
-    <div className={styles.root} style={style}>
+    <div className={styles.root} data-wide={isWide || undefined} style={style}>
       <div className={styles.stage} data-theme="light" role="group" aria-label="Light theme">
         <Preview />
       </div>

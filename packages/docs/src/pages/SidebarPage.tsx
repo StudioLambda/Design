@@ -14,16 +14,16 @@ export function SidebarPage() {
   return (
     <>
       <Example name="SidebarSheet" title="In a narrow space">
-        Under 32rem the sidebar is a button that opens it over the page. The width is that of the
+        Under 40rem the sidebar is a button that opens it over the page. The width is that of the
         AppShell, so it always needs one. With a client router, call hidePopover() on its ref when
         the path changes, so that a new page closes it.
       </Example>
-      <Example name="SidebarCollapse" title="Collapsing to icons">
+      <Example name="SidebarCollapse" isWide title="Collapsing to icons">
         Add a SidebarToggle after the groups, and an icon to every link. Collapsed, the names are
         still there for screen readers. Start with defaultCollapsed when the visitor chose it
         before.
       </Example>
-      <Example name="SidebarCollapsible" title="With many links">
+      <Example name="SidebarCollapsible" isWide title="With many links">
         When there are more links than fit, give each group collapsible. Start the one of the
         current page open and the others closed, so every link is two presses away at most.
       </Example>

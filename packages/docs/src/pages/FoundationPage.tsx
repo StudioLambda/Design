@@ -183,7 +183,7 @@ export function FoundationPage() {
       <Section
         title="Elevation"
         text="Three surfaces, and each is as light as the one below it, or lighter. People read on the page and work in a card, which is flat. Only what floats over something has a shadow. The same three shades work on all of them.">
-        <Grid columns={{ base: 1, medium: 3 }} gap="large">
+        <Grid columns={{ base: 1, wide: 3 }} gap="large">
           <div className={styles.page}>
             <Level title="Page" text="What people read." />
           </div>

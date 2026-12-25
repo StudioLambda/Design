@@ -18,6 +18,12 @@ export interface ExampleProps {
   readonly title: string
 
   /**
+   * Puts the example below its explanation, with all of the width, for what
+   * takes another shape when it is narrow. Defaults to `false`.
+   */
+  readonly isWide?: boolean
+
+  /**
    * When to use it, and what to watch for.
    */
   readonly children: ReactNode
@@ -35,11 +41,14 @@ export interface ExampleProps {
  *   </Example>
  * )
  */
-export function Example({ name, title, children }: ExampleProps) {
+export function Example({ name, title, isWide = false, children }: ExampleProps) {
   const { Preview, code, file } = getExample(name)
 
   return (
-    <Grid as="section" columns={{ base: 1, wide: '2:3' }} gap={{ base: 'large', wide: 'huge' }}>
+    <Grid
+      as="section"
+      columns={isWide ? 1 : { base: 1, wide: '2:3' }}
+      gap={isWide ? 'large' : { base: 'large', wide: 'huge' }}>
       <GridItem sticky>
         <Stack gap="small">
           <Heading level={2} size="subhead">
