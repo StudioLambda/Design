@@ -270,7 +270,7 @@ export function ColorPicker({
                 className={styles.swatch}
                 style={{ '--_color': swatch } as CSSProperties}
                 aria-label={swatch}
-                aria-pressed={swatch === resolvedValue}
+                aria-pressed={swatch.toLowerCase() === resolvedValue.toLowerCase()}
                 onClick={() => pick(hexToHsv(swatch))}
               />
             ))}
