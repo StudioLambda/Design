@@ -15,8 +15,14 @@
       flex-shrink: 0;
     }
 
+    /* Where the visitor is, in a menu of pages. Its fill stays while the focus is elsewhere. */
+    &[aria-current] {
+      background: var(--λ-color-active);
+      font-weight: 600;
+    }
+
     /* The focus follows the pointer, so there is one highlight and no hover. */
-    &:focus {
+    &:focus:not([aria-current]) {
       background: var(--λ-color-hover);
     }
 

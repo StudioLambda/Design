@@ -74,7 +74,13 @@ export function Menu({ label, className, ...props }: MenuProps) {
   function onToggle(event: ToggleEvent<HTMLDivElement>) {
     if (event.newState === 'open') {
       typed.current = { text: '', time: 0 }
-      event.currentTarget.querySelector<HTMLElement>(itemSelector)?.focus()
+      const menu = event.currentTarget
+      // In a menu of pages it starts where the visitor is.
+      const item =
+        menu.querySelector<HTMLElement>(`${itemSelector}[aria-current]`) ??
+        menu.querySelector<HTMLElement>(itemSelector)
+
+      item?.focus()
     }
   }
 

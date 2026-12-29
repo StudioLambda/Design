@@ -9,7 +9,8 @@ import styles from './MenuItem.module.css'
  * Props for the MenuItem component, extending the native `a`
  * attributes, including `ref`. With an `href` it is a real link, which
  * opens in a new tab as any other. The click belongs to `action`, so
- * `onClick` is not accepted.
+ * `onClick` is not accepted. In a menu of pages, mark the current one with
+ * `aria-current="page"`.
  *
  * @example
  * const props: MenuItemProps = { action: async () => {}, children: 'Archive' }
