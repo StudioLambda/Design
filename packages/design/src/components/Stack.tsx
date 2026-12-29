@@ -112,6 +112,7 @@ export function Stack({
     <Element
       className={joinClassNames(styles.root, responsive.root, className)}
       data-justify={justify}
+      data-line={!wrap || undefined}
       style={{
         ...toVariables('flow', direction, (value) =>
           value === 'row' && wrap ? 'row wrap' : value

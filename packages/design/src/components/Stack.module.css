@@ -19,5 +19,10 @@
     &[data-justify='between'] {
       justify-content: space-between;
     }
+
+    /* It cannot wrap, so a Box that grows gives way as far as it has to. */
+    &[data-line] > [data-grow] {
+      min-width: 0;
+    }
   }
 }
