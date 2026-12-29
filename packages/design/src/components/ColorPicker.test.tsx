@@ -120,6 +120,20 @@ describe('ColorPicker', function () {
     expect(getSwatch(container, '#2f6fed').getAttribute('aria-pressed')).toBe('false')
   })
 
+  it('says that a swatch is picked when it is in capitals', async function ({
+    expect,
+    onTestFinished,
+  }) {
+    const container = mount(<ColorPicker swatches={['#E5484D']} />, { onTestFinished })
+
+    await act(async function () {
+      getSwatch(container, '#E5484D').click()
+    })
+
+    expect(getInput(container).value).toBe('#e5484d')
+    expect(getSwatch(container, '#E5484D').getAttribute('aria-pressed')).toBe('true')
+  })
+
   it('leaves the color to the caller when controlled', async function ({ expect, onTestFinished }) {
     const onChange = vi.fn<(value: string) => void>()
     const container = mount(<ColorPicker value="#ff0000" onChange={onChange} />, {
