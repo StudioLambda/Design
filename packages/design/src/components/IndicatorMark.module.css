@@ -1,6 +1,6 @@
 @layer λ.components {
   .root {
-    --_hidden-scale: 0;
+    --_hidden-scale: 0.5;
 
     display: grid;
     place-content: center;

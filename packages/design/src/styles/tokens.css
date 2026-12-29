@@ -137,7 +137,7 @@
     /** A sheet or a view that enters. */
     --λ-motion-enter: 550ms cubic-bezier(0.32, 0.72, 0, 1);
     /** A sheet or a view that leaves. */
-    --λ-motion-leave: 420ms cubic-bezier(0.32, 0, 0.67, 0.3);
+    --λ-motion-leave: 300ms cubic-bezier(0.32, 0.72, 0, 1);
     /** A highlight that slides, as a spring. */
     --λ-motion-glide: 500ms
       linear(
