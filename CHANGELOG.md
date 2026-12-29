@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.1.2] - 2026-12-29
+
+### 🐛 Bug fixes
+
+- Keep FileUpload quiet when the picker closes without a choice
+- Show a ColorPicker swatch in capitals as picked
 ## [2.1.1] - 2026-12-25
 
 ### 🐛 Bug fixes
