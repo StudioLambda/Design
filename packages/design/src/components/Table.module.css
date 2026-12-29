@@ -320,10 +320,41 @@
     vertical-align: middle;
   }
 
-  /* A button is as tall as a row already, so it adds nothing to it. */
-  .table td:has(> button) {
+  /*
+   * A button stays inside the highlight of its row, with the same gap around it as the
+   * highlight has in the row. In rows that are too low for that, it is as high as the highlight.
+   */
+  .table td:has(> button, > a[data-size]) {
+    --_row: calc(1.5 * var(--_cell-text, var(--λ-text-small)) + 2 * var(--_cell, 11px));
+    --_button: max(24px, calc(var(--_row) - 4 * var(--λ-space-tiny)));
+
     padding-block: 0;
     vertical-align: middle;
+
+    /* The attribute wins over the sizes of Button. */
+    & > :is(button, a)[data-size] {
+      min-height: var(--_button);
+      padding-block: 0;
+      padding-inline: 12px;
+      border-radius: calc(var(--_radius) - 2px);
+
+      /* It looks low, and a press has the whole height of the row. */
+      &::after {
+        content: '';
+        position: absolute;
+        inset-block: calc((var(--_button) - var(--_row)) / 2 - 1px);
+        inset-inline: -8px;
+      }
+    }
+
+    & > [data-size][data-icon] {
+      width: var(--_button);
+      padding-inline: 0;
+    }
+
+    &:last-child > [data-size][data-icon] {
+      margin-inline-end: calc(var(--λ-space-tiny) * -1);
+    }
   }
 
   .rows {
