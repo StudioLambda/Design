@@ -1,6 +1,7 @@
 'use client'
 
 import {
+  type CSSProperties,
   useId,
   useImperativeHandle,
   useRef,
@@ -155,6 +156,7 @@ export function SegmentedControl({
   action,
   name,
   className,
+  style,
   ref,
   ...props
 }: SegmentedControlProps) {
@@ -186,6 +188,7 @@ export function SegmentedControl({
     <fieldset
       ref={root}
       className={joinClassNames(styles.root, className)}
+      style={{ '--_count': options.length, ...style } as CSSProperties}
       data-size={size}
       aria-busy={isPending}
       {...props}>

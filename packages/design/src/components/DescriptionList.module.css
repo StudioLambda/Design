@@ -73,7 +73,9 @@
   }
 
   .term {
+    min-width: 0;
     color: var(--λ-color-soft);
+    overflow-wrap: anywhere;
   }
 
   .value {

@@ -123,7 +123,10 @@ export function Section({
         justify="between"
         gap={isCentered || isLarge ? 'large' : 'medium'}
         className={titleClass}>
-        <Stack gap={isLarge ? 'medium' : 'small'} align={isCentered ? 'center' : 'stretch'}>
+        <Stack
+          gap={isLarge ? 'medium' : 'small'}
+          align={isCentered ? 'center' : 'stretch'}
+          className={styles.words}>
           <Heading level={level} size={titleSize} id={titleId}>
             {title}
           </Heading>

@@ -1,4 +1,11 @@
 @layer λ.components {
+  /* A word that is longer than the page breaks, and does not make the page scroll sideways. */
+  .words {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
   .centered {
     text-align: center;
   }

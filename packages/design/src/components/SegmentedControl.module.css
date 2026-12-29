@@ -48,6 +48,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    /* No word pushes the other options out of reach. It breaks once it would. */
+    max-width: calc(100cqi / var(--_count));
     gap: var(--λ-space-small);
     min-height: var(--λ-size-target);
     padding: var(--λ-space-small) var(--λ-space-medium);
@@ -115,6 +117,16 @@
     &:focus-visible {
       /* Inside the item, which leaves two pixels around the highlight. */
       outline-offset: -2px;
+    }
+  }
+
+  .label {
+    min-width: 0;
+
+    /* Text alone. As a flex container it would never break a word. */
+    &:not(:has(> *)) {
+      display: block;
+      overflow-wrap: break-word;
     }
   }
 

@@ -232,7 +232,7 @@ export function Chart({
             ))}
           </div>
         </div>
-        <div className={styles.labels}>
+        <div className={styles.labels} style={{ '--_every': every } as CSSProperties}>
           {labels.map((place, index) => (
             <span
               key={index}

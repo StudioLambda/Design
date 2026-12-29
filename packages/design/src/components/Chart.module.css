@@ -278,12 +278,27 @@
     color: var(--λ-color-soft);
   }
 
-  /* A label is wider than its place when there are many, and stays in its middle. */
+  /* A label is wider than its place when there are many, and stays in its middle. It takes the
+     room up to the next label at most, and is cut there. */
   .label {
-    display: grid;
+    display: flex;
     justify-content: center;
     min-width: 0;
     white-space: nowrap;
+
+    > * {
+      flex: none;
+      max-width: calc(var(--_every) * 100%);
+      overflow: hidden;
+      text-overflow: ellipsis;
+
+      /* Half of the labels are gone there, so the others have twice the room. */
+      .labels:has(> [data-extra]) > & {
+        @container (width < 26rem) {
+          max-width: calc(var(--_every) * 200%);
+        }
+      }
+    }
 
     &[data-extra] > * {
       @container (width < 26rem) {
