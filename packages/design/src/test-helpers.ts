@@ -26,3 +26,28 @@ export function mount(node: ReactNode, { onTestFinished }: Pick<TestContext, 'on
 
   return container
 }
+
+/**
+ * Types over the whole text of an input, which stays controlled.
+ */
+export async function type(input: HTMLInputElement, text: string) {
+  await act(async function () {
+    // Past the setter of React, so that it sees a change.
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set?.call(input, text)
+    input.dispatchEvent(new Event('input', { bubbles: true }))
+  })
+}
+
+/**
+ * Presses a key on an element, and gives back the event to tell whether
+ * it was handled.
+ */
+export async function press(element: Element, key: string, options: KeyboardEventInit = {}) {
+  const event = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true, ...options })
+
+  await act(async function () {
+    element.dispatchEvent(event)
+  })
+
+  return event
+}
