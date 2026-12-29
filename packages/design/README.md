@@ -54,8 +54,8 @@ component that takes an `action`.
 
 ## Fewer styles
 
-`styles.css` has the styles of every component, about 16 KB compressed. For a site that uses a few of
-them, import one file for each in its place, from a stylesheet of your own:
+`styles.css` has the styles of every component, about 24 KB with gzip or 20 KB with Brotli. For a site
+that uses a few of them, import one file for each in its place, from a stylesheet of your own:
 
 ```css
 @import '@studiolambda/design/styles/Button.css';
