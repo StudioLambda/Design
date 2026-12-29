@@ -30,7 +30,7 @@
     /* No more specific than the class, so that a bar below can move the top. */
     &:where(:not([data-nested])) {
       /* Where the sidebar and the panel stop. */
-      --λ-sidebar-top: var(--λ-space-medium);
+      --λ-sidebar-top: max(var(--λ-space-medium), env(safe-area-inset-top, 0px));
 
       min-height: 100dvh;
       padding-block: max(var(--λ-space-small), env(safe-area-inset-top, 0px))
@@ -43,7 +43,7 @@
     }
 
     /* Below the bar: where it sticks, a control inside its 7px of edge, and a gap. */
-    &:has(> header) {
+    &:has(> header[data-placement='top']) {
       --λ-sidebar-top: calc(
         max(var(--λ-space-small), env(safe-area-inset-top, 0px)) + var(--λ-size-target) + 14px +
           var(--λ-space-medium)
@@ -51,7 +51,7 @@
     }
 
     /* A large bar has 12px more, where it has the room to be large. */
-    &:has(> header[data-size='large']) {
+    &:has(> header[data-placement='top'][data-size='large']) {
       @media (width >= 56rem) {
         --λ-sidebar-top: calc(
           max(var(--λ-space-small), env(safe-area-inset-top, 0px)) + var(--λ-size-target) + 26px +
@@ -62,20 +62,37 @@
   }
 
   /* A link to a part of the page, or the focus, does not end up behind the bar. */
-  :root:has(.root:not([data-nested]) > header) {
+  :root:has(.root:not([data-nested]) > header[data-placement='top']) {
     scroll-padding-block-start: calc(var(--λ-size-target) + var(--λ-space-huge));
   }
 
   .columns {
-    display: grid;
+    /* Not a grid, where the bar of a Sidebar could not stay in view past its own row. */
+    display: flex;
+    flex-direction: column;
     /* As tall as the window, so that the footer is at the bottom. */
     flex: 1;
-    grid-template-columns: minmax(0, 1fr);
-    align-content: start;
     gap: var(--λ-space-medium) var(--λ-space-large);
 
     @container (width >= 40rem) {
+      display: grid;
       grid-template-columns: auto minmax(0, 1fr);
+      align-content: start;
+    }
+
+    /* An app whose Sidebar has the brand. With no bar above, the page needs air of its own. */
+    &:has(> [data-bar]) {
+      row-gap: var(--λ-space-large);
+
+      @container (width >= 40rem) {
+        .root:not([data-nested]) > & {
+          --λ-sidebar-top: calc(
+            max(var(--λ-space-small), env(safe-area-inset-top, 0px)) + var(--λ-space-huge)
+          );
+
+          padding-block-start: var(--λ-space-huge);
+        }
+      }
     }
 
     .root:not([data-width='full']) > & {

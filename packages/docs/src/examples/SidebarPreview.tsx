@@ -1,8 +1,10 @@
+import { Search } from 'lucide-react'
 import {
   AppShell,
   Heading,
   NavigationLink,
   Sidebar,
+  SidebarButton,
   SidebarGroup,
   Stack,
   Text,
@@ -13,12 +15,20 @@ export function SidebarPreview() {
     <AppShell
       nested
       sidebar={
-        <Sidebar>
+        <Sidebar
+          brand={<a href="#home">Studio</a>}
+          actions={<SidebarButton icon={<Search size={18} />}>Search</SidebarButton>}>
           <SidebarGroup>
             <NavigationLink href="#overview">Overview</NavigationLink>
-          </SidebarGroup>
-          <SidebarGroup label="Work">
-            <NavigationLink href="#projects" aria-current="page">
+            <NavigationLink
+              href="#projects"
+              aria-current="page"
+              pages={
+                <>
+                  <NavigationLink href="#query">Query</NavigationLink>
+                  <NavigationLink href="#router">Router</NavigationLink>
+                </>
+              }>
               Projects
             </NavigationLink>
             <NavigationLink href="#clients">Clients</NavigationLink>

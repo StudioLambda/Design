@@ -87,7 +87,7 @@
   }
 
   /* With no element before the frame there is only text. The mark then goes on the corner of the
-     whole control that holds the text, such as a tab, which sets these two variables. On its own,
+     whole control that holds the text, such as a tab, which sets these variables. On its own,
      it goes over the end of the text. */
   .root:has(> .frame:first-child) {
     position: var(--_indicator-position, relative);
@@ -100,7 +100,7 @@
     z-index: 1;
 
     & > .corner {
-      inset-block: -6px auto;
+      inset-block: var(--_indicator-top, -6px) auto;
       inset-inline: auto var(--_edge);
       /* As large as a number of one digit. A longer one grows inwards, since what is around the
          control can cut off what is outside of it. */

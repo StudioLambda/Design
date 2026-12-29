@@ -9,7 +9,7 @@
   overscroll-behavior: contain;
 
   @container (width >= 56rem) {
-    width: 16rem;
+    width: 15rem;
   }
 
   /* With no room beside the page, it would only push it down. */

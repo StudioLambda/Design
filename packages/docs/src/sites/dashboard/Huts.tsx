@@ -26,7 +26,7 @@ export function Huts({ arrivals }: HutsProps) {
     <Section
       level={1}
       titleSize="heading"
-      title="Tonight"
+      title="Huts"
       description={`${beds - taken} of ${beds} beds are free tonight.`}
       gap="huge">
       <Grid columns={{ base: 1, wide: '3:2' }} gap="huge">

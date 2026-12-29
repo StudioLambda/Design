@@ -1,4 +1,5 @@
 import { type ComponentProps, type ReactNode } from 'react'
+import { Icon } from 'design:components/Icon'
 import { NavigationMark } from 'design:components/NavigationMark'
 import { joinClassNames } from 'design:joinClassNames'
 import styles from './NavigationLink.module.css'
@@ -42,6 +43,23 @@ export interface NavigationLinkProps extends ComponentProps<'a'> {
    * )
    */
   readonly section?: string | undefined
+
+  /**
+   * The pages inside the one of this link, as more NavigationLink elements,
+   * which can have pages of their own. They show below it while one of them,
+   * or the link itself, has `aria-current`, so only the way to the current
+   * page is open. For a Sidebar. Defaults to none.
+   *
+   * @example
+   * const view = (
+   *   <NavigationLink
+   *     href="/settings/"
+   *     pages={<NavigationLink href="/settings/team/">Team</NavigationLink>}>
+   *     Settings
+   *   </NavigationLink>
+   * )
+   */
+  readonly pages?: ReactNode
 }
 
 /**
@@ -49,7 +67,7 @@ export interface NavigationLinkProps extends ComponentProps<'a'> {
  * it: that of a Header or of a SidebarGroup, which decide how it looks. In a
  * Header, the highlight behind the current page slides from the last one.
  *
- * @param props - Native anchor attributes, the icon and the section.
+ * @param props - Native anchor attributes, the icon, the section and the pages.
  *
  * @example
  * const view = (
@@ -63,6 +81,7 @@ export interface NavigationLinkProps extends ComponentProps<'a'> {
 export function NavigationLink({
   icon,
   section,
+  pages,
   className,
   children,
   ...props
@@ -70,12 +89,22 @@ export function NavigationLink({
   const current = props['aria-current']
 
   return (
-    <li>
+    <li className={styles.item}>
       <a className={joinClassNames(styles.root, className)} data-section={section} {...props}>
         {(current === 'page' || current === 'location') && <NavigationMark />}
         {icon}
         <span className={styles.label}>{children}</span>
+        {pages !== undefined && (
+          <span className={styles.arrow}>
+            <Icon path="m7 4.5 4.5 4.5L7 13.5" />
+          </span>
+        )}
       </a>
+      {pages !== undefined && (
+        <div className={styles.pages}>
+          <ul>{pages}</ul>
+        </div>
+      )}
     </li>
   )
 }

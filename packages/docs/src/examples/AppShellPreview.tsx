@@ -1,10 +1,10 @@
 import {
   AppShell,
-  Button,
-  Header,
+  Avatar,
   NavigationLink,
   Section,
   Sidebar,
+  SidebarButton,
   SidebarGroup,
   Text,
 } from '@studiolambda/design'
@@ -13,17 +13,15 @@ export function AppShellPreview() {
   return (
     <AppShell
       nested
-      navbar={
-        <Header width="full" brand={<a href="#home">Studio</a>} actions={<Button>Sign out</Button>}>
-          <NavigationLink href="#work" aria-current="page">
-            Work
-          </NavigationLink>
-          <NavigationLink href="#reports">Reports</NavigationLink>
-        </Header>
-      }
       sidebar={
-        <Sidebar>
-          <SidebarGroup label="Work">
+        <Sidebar
+          brand={<a href="#home">Studio</a>}
+          footer={
+            <SidebarButton icon={<Avatar size="small" name="Ana Puig" aria-hidden />}>
+              Ana Puig
+            </SidebarButton>
+          }>
+          <SidebarGroup>
             <NavigationLink href="#projects" aria-current="page">
               Projects
             </NavigationLink>
@@ -32,7 +30,6 @@ export function AppShellPreview() {
           </SidebarGroup>
         </Sidebar>
       }
-      aside={<Text tone="soft">Two people are here.</Text>}
       footer={
         <Text size="small" tone="soft">
           Studio Lambda, 2027

@@ -50,7 +50,7 @@ export const sites: readonly Site[] = [
     title: 'Booking desk',
     path: '/examples/dashboard/',
     summary:
-      'The dashboard of the walking company, with the day at a glance, its arrivals and an area for the huts.',
+      'The app of the walking company, with everything in one sidebar: the day at a glance, its arrivals and a page for each hut.',
     folder: 'dashboard',
     name: 'Dashboard',
     codePath: '/examples/dashboard/code/',

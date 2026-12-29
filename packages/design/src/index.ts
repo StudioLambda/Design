@@ -83,6 +83,7 @@ export {
 export { Select, type SelectProps } from 'design:components/Select'
 export { Separator, type SeparatorProps } from 'design:components/Separator'
 export { Sidebar, type SidebarProps } from 'design:components/Sidebar'
+export { SidebarButton, type SidebarButtonProps } from 'design:components/SidebarButton'
 export { SidebarGroup, type SidebarGroupProps } from 'design:components/SidebarGroup'
 export { SidebarToggle, type SidebarToggleProps } from 'design:components/SidebarToggle'
 export { Skeleton, type SkeletonProps } from 'design:components/Skeleton'

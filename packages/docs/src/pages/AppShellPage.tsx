@@ -9,8 +9,13 @@ export function AppShellPage() {
   return (
     <>
       <Example name="AppShellNarrow" title="In a narrow space">
-        Under 40rem the sidebar opens as a sheet, and under 56rem the panel goes below the page. The
-        width is that of the shell, so it works in part of a window too.
+        Under 40rem the brand stays at the top and the links open as a sheet, and under 56rem the
+        panel goes below the page. The width is that of the shell, so it works in part of a window
+        too.
+      </Example>
+      <Example name="AppShellNavbar" isWide title="With a bar">
+        A site has a Header at the top, and its Sidebar has no brand. An app does not need the bar:
+        its Sidebar holds everything, as in the <a href="/examples/dashboard/">booking desk</a>.
       </Example>
       <PropList<AppShellProps, 'div'>
         element="div"

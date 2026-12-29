@@ -1,10 +1,10 @@
 import {
   AppShell,
   Avatar,
-  Header,
   Heading,
   NavigationLink,
   Sidebar,
+  SidebarButton,
   SidebarGroup,
   Stack,
 } from '@studiolambda/design'
@@ -16,19 +16,14 @@ export function AppShellPreview() {
     <Miniature width={680} height={437}>
       <AppShell
         nested
-        navbar={
-          <Header
-            width="full"
-            brand={<a href="#home">Studio</a>}
-            actions={<Avatar name="Ana Puig" />}>
-            <NavigationLink href="#work" aria-current="page">
-              Work
-            </NavigationLink>
-            <NavigationLink href="#reports">Reports</NavigationLink>
-          </Header>
-        }
         sidebar={
-          <Sidebar>
+          <Sidebar
+            brand={<a href="#home">Studio</a>}
+            footer={
+              <SidebarButton icon={<Avatar size="small" name="Ana Puig" aria-hidden />}>
+                Ana Puig
+              </SidebarButton>
+            }>
             <SidebarGroup>
               <NavigationLink href="#projects" aria-current="page">
                 Projects
@@ -43,7 +38,7 @@ export function AppShellPreview() {
           <Heading level={4} size="subhead">
             Projects
           </Heading>
-          <Blank block={150} lines={3} />
+          <Blank block={190} lines={3} />
         </Stack>
       </AppShell>
     </Miniature>

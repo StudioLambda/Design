@@ -99,6 +99,7 @@ export function HeaderPage() {
             initial: 'none',
             text: 'The id of its part of this page, which a fill in the Header follows.',
           },
+          pages: { type: 'ReactNode', initial: 'none', text: 'Only used in a Sidebar.' },
         }}
       />
       <PropList<HeaderMarkProps>

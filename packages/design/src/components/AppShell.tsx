@@ -15,7 +15,8 @@ import styles from './AppShell.module.css'
  */
 export interface AppShellProps extends ComponentProps<'div'> {
   /**
-   * The bar at the top, a Header. It stays in view.
+   * The bar at the top, a Header. It stays in view. For a site, or a
+   * Sidebar with no `brand` of its own.
    *
    * @example
    * const view = <AppShell navbar={<Header brand={<a href="/">Studio</a>} />} />
@@ -24,7 +25,8 @@ export interface AppShellProps extends ComponentProps<'div'> {
 
   /**
    * The navigation at the side, a Sidebar. It stays in view, and under
-   * 40rem it becomes a button that opens it as a sheet.
+   * 40rem it opens as a sheet. An app needs no `navbar` when the Sidebar
+   * has the `brand`.
    *
    * @example
    * const view = (
@@ -105,9 +107,9 @@ export interface AppShellProps extends ComponentProps<'div'> {
  * @example
  * const view = (
  *   <AppShell
- *     navbar={<Header brand={<a href="/">Studio</a>} />}
+ *     width="app"
  *     sidebar={
- *       <Sidebar>
+ *       <Sidebar brand={<a href="/">Studio</a>}>
  *         <SidebarGroup>
  *           <NavigationLink href="/projects/" aria-current="page">
  *             Projects

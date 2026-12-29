@@ -1,7 +1,6 @@
 import {
   AppShell,
   Box,
-  Header,
   NavigationLink,
   Section,
   Sidebar,
@@ -14,9 +13,8 @@ export function AppShellNarrow() {
     <Box size="small">
       <AppShell
         nested
-        navbar={<Header brand={<a href="#home">Studio</a>} />}
         sidebar={
-          <Sidebar>
+          <Sidebar brand={<a href="#home">Studio</a>}>
             <SidebarGroup>
               <NavigationLink href="#projects" aria-current="page">
                 Projects

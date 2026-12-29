@@ -3,18 +3,173 @@
  * container. From 40rem the sidebar leaves the page more room than a phone has.
  */
 @layer λ.components {
-  /* More than the one class that Button has, so the order of the stylesheets does not matter. */
-  .opener:has(+ .root) {
-    justify-self: start;
+  .root {
+    /* Around the links, for the mark of an Indicator, which their scroll would clip. */
+    --_room: 6px;
+    --_wide: 12rem;
+
+    /* Where the page has room to spare. */
+    @container (width >= 56rem) {
+      --_wide: 15rem;
+    }
+
+    /* The button is a part of the page, and scrolls away. The bar stays. */
+    @container (width < 40rem) {
+      &:not([data-bar]) {
+        display: contents;
+      }
+
+      &[data-bar] {
+        position: sticky;
+        z-index: 1;
+        inset-block-start: calc(var(--λ-sidebar-top, 0px) - var(--λ-space-small));
+
+        @supports (container-type: scroll-state) {
+          container-type: scroll-state;
+        }
+      }
+    }
+
+    @container (width >= 40rem) {
+      position: sticky;
+      inset-block-start: var(--λ-sidebar-top, 0px);
+      display: flex;
+      flex-direction: column;
+      gap: var(--λ-space-medium);
+      align-self: start;
+      max-height: calc(100dvh - var(--λ-sidebar-top, 0px));
+
+      /* The footer is at the bottom of the window, where the page ends too. */
+      :not([data-nested]) > * > &:has(> .sheet > .footer) {
+        height: calc(
+          100dvh - var(--λ-sidebar-top, 0px) -
+            max(var(--λ-space-large), env(safe-area-inset-bottom, 0px))
+        );
+      }
+
+      /*
+       * The lines of a page: a Section with a title, a description and its content. The heights
+       * are those of its text, so they agree at any size of it.
+       */
+      :not([data-nested]) > * > &[data-bar] {
+        --_title: calc(1.15 * var(--λ-text-heading));
+        --_description: calc(1.5 * var(--λ-text-body));
+
+        gap: 0;
+
+        & > .bar {
+          gap: 0;
+        }
+
+        & > .bar > .brand {
+          min-height: var(--_title);
+        }
+
+        /* Its middle is that of the description. */
+        & > .bar > .brand + .button {
+          margin-block-start: calc(
+            var(--λ-space-small) + (var(--_description) - var(--λ-size-target)) / 2
+          );
+        }
+
+        & > .sheet:not(:popover-open) {
+          margin-block-start: calc(
+            var(--λ-space-huge) + (var(--_description) - var(--λ-size-target)) / 2 - var(--_room)
+          );
+        }
+
+        & > .bar:not(:has(> .button)) + .sheet:not(:popover-open) {
+          margin-block-start: calc(
+            var(--λ-space-small) + var(--_description) + var(--λ-space-huge) - var(--_room)
+          );
+        }
+      }
+    }
+  }
+
+  /* The glass is that of the Header, for the same place. */
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: var(--λ-space-tiny);
+    font-size: var(--λ-text-small);
+    line-height: 1.5;
+
+    @container (width >= 40rem) {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 2px;
+    }
+
+    @container (width < 40rem) {
+      /* Its surface reaches past the page, and what is in it stays in line. */
+      margin-inline: calc(-1 * var(--λ-space-small));
+      padding: 6px calc(var(--λ-space-small) - 1px);
+      border: 1px solid transparent;
+      border-radius: calc(var(--λ-radius-control) + 6px);
+      background: var(--λ-color-glass);
+      backdrop-filter: var(--λ-filter-glass);
+      box-shadow: var(--λ-shadow-glass);
+      transition:
+        background-color var(--λ-motion-state),
+        backdrop-filter var(--λ-motion-state),
+        box-shadow var(--λ-motion-state);
+
+      /* Nothing is behind it at the start of the page. */
+      @container not scroll-state(stuck: top) {
+        background: transparent;
+        backdrop-filter: none;
+        box-shadow: none;
+      }
+
+      @media (prefers-reduced-transparency: reduce) {
+        background: var(--λ-color-page);
+        backdrop-filter: none;
+      }
+    }
+  }
+
+  .brand {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    min-width: 0;
+    min-height: var(--λ-size-target);
+    font-weight: 600;
+
+    & > a {
+      display: flex;
+      align-items: center;
+      gap: var(--λ-space-small);
+      min-width: 0;
+      /* A full target, also where the row is as low as a title. */
+      min-height: var(--λ-size-target);
+      margin-block: -4px;
+      border-radius: var(--λ-radius-control);
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* In line with the links below it. */
+    @container (width >= 40rem) {
+      padding-inline-start: 12px;
+    }
+  }
+
+  /* Two classes, more than the one of Button, so the order of the stylesheets does not matter. */
+  .root .opener {
+    align-self: start;
+
+    .bar > & {
+      align-self: center;
+    }
 
     @container (width >= 40rem) {
       display: none;
     }
   }
 
-  .root {
-    --_room: 6px;
-    --_wide: 12rem;
+  .sheet {
     /* Past the edge, with the gap beside it. */
     --_away: calc(-100% - var(--λ-space-small));
 
@@ -24,12 +179,11 @@
     width: min(20rem, 100% - 4rem);
     height: auto;
     margin: 0;
-    padding: 6px;
+    padding: 0;
     /* Shows only in forced colors, where the shadow disappears. */
     border: 1px solid transparent;
     border-radius: var(--λ-radius-surface);
-    overflow-y: auto;
-    overscroll-behavior: contain;
+    overflow: hidden;
     background: var(--λ-color-float);
     box-shadow: var(--λ-shadow-float);
     color: var(--λ-color-ink);
@@ -74,6 +228,8 @@
     }
 
     &:popover-open {
+      display: flex;
+      flex-direction: column;
       opacity: 1;
       translate: 0;
       transition:
@@ -100,26 +256,20 @@
       }
     }
 
-    /* Where the page has room to spare. */
-    @container (width >= 56rem) {
-      --_wide: 16rem;
-    }
-
     /*
      * Stands in place. A sheet that is open while the window grows keeps its
      * look until it is closed, because it cannot leave the top layer sooner.
      */
     @container (width >= 40rem) {
       &:not(:popover-open) {
-        display: block;
-        position: sticky;
-        inset: calc(var(--λ-sidebar-top, 0px) - var(--_room)) auto auto;
-        align-self: start;
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        position: static;
+        inset: auto;
         width: calc(var(--_wide) + 2 * var(--_room));
-        max-height: calc(100dvh - var(--λ-sidebar-top, 0px));
-        /* Room for the mark of an Indicator, which the scroll would clip. */
+        min-height: 0;
         margin: calc(-1 * var(--_room));
-        padding: var(--_room);
         border: 0;
         border-radius: 0;
         background: none;
@@ -130,29 +280,94 @@
 
         /* Only for a press, so that a new page or a new width shows at once. */
         @media (prefers-reduced-motion: no-preference) {
-          &:has(> .toggle:is(:hover, :focus)) {
+          &:has(> .links > .toggle:is(:hover, :focus)) {
             transition: width var(--λ-motion-state);
           }
         }
 
         /* As wide as an icon. The rest stays where it is, so the icons do not move. */
-        &:has(> .toggle[aria-pressed='true']) {
+        &:has(> .links > .toggle[aria-pressed='true']) {
           --_label-opacity: 0;
 
           width: calc(var(--λ-size-target) + 2 * var(--_room));
-          scrollbar-width: none;
+          white-space: nowrap;
+
+          & > .links {
+            scrollbar-width: none;
+          }
+
+          /* The page is inside this one, and there is no room to show where. */
+          & li > div {
+            display: none;
+          }
+
+          & li:has(div [aria-current]) > a {
+            background: var(--λ-color-active);
+          }
+        }
+      }
+    }
+  }
+
+  /* What scrolls, with the fade of ScrollArea. It holds the fill of the hover and the highlight,
+     above the page. */
+  .links {
+    isolation: isolate;
+    flex: 0 1 auto;
+    min-height: 0;
+    padding: 6px;
+  }
+
+  .footer {
+    flex: none;
+    margin-block-start: auto;
+    padding: var(--λ-space-small) 6px 6px;
+  }
+
+  /* More than the class of NavigationLink, in any order. */
+  .button:is(button) {
+    width: 100%;
+    border: 0;
+    background-color: transparent;
+    font: inherit;
+    font-weight: 500;
+    text-align: start;
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--λ-color-hover);
+      }
+    }
+
+    &:active {
+      background-color: var(--λ-color-active);
+    }
+
+    .bar > & {
+      @container (width < 40rem) {
+        flex: none;
+        justify-content: center;
+        width: var(--λ-size-target);
+        padding: 0;
+
+        /* The name stays for screen readers. */
+        & > .label {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          clip-path: inset(50%);
           white-space: nowrap;
         }
       }
     }
   }
 
-  .root > .group + :is(.group, .toggle) {
+  .links > .group + :is(.group, .toggle) {
     margin-block-start: var(--λ-space-medium);
   }
 
   /* Closed, they are one list. */
-  .root > .group[data-collapsible] + .group[data-collapsible] {
+  .links > .group[data-collapsible] + .group[data-collapsible] {
     margin-block-start: 2px;
   }
 
@@ -234,14 +449,23 @@
     }
   }
 
+  /* As that of a NavigationLink with pages. */
   .chevron {
     display: grid;
     flex: none;
     color: var(--λ-color-soft);
-    transition: rotate var(--λ-motion-glide);
+    transition: rotate var(--λ-motion-state);
+
+    &:dir(rtl) {
+      scale: -1 1;
+    }
 
     .details[open] > .summary > & {
-      rotate: 180deg;
+      rotate: 90deg;
+
+      &:dir(rtl) {
+        rotate: -90deg;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -268,6 +492,17 @@
     padding: 0;
     list-style: none;
 
+    /* A link here has no edge to hang a mark on, so it goes at the end of the row, and before
+       the arrow of one with pages. */
+    & a {
+      --_indicator-top: calc(50% - 0.5625rem);
+      --_indicator-edge: 12px;
+    }
+
+    & li:has(> div) > a {
+      --_indicator-edge: 38px;
+    }
+
     /* The space between two links is part of the second, so the hover does not blink there. */
     & > li + li > a::before {
       content: '';
@@ -277,7 +512,7 @@
     }
   }
 
-  .root {
+  .sheet {
     --_highlight-inset: 0;
 
     /* The highlight is its fill. */
@@ -287,7 +522,22 @@
   }
 
   /* Two classes, to win over those of NavigationLink in any order. */
-  .root > .toggle {
+  /* Only the icons are left, so the name goes, and the buttons are one below the other. */
+  .root:has(> .sheet > .links > .toggle[aria-pressed='true']) > .bar {
+    @container (width >= 40rem) {
+      --_label-opacity: 0;
+
+      flex-direction: column;
+      width: var(--λ-size-target);
+      white-space: nowrap;
+
+      & > .brand {
+        display: none;
+      }
+    }
+  }
+
+  .links > .toggle {
     display: none;
     width: 100%;
     border: 0;

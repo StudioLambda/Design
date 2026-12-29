@@ -70,6 +70,8 @@ warnings and someone away, and green for a number that got better, which only Tr
   of the page it is part of the page, and in line with the content. See `Header.module.css`.
 - **Nested corners.** Inner radius is the outer radius minus the padding: 18px with 6px padding holds
   12px controls.
+- **A fill inside a fill has a gap.** The hover of a control never passes the fill that it is in, or touches its
+  edge. Make the control look smaller, and keep its target with an `::after`. See the buttons of `Table.module.css`.
 - **One highlight that moves.** A group of choices has a single thumb that slides to the current one.
   The rows of a table share one hover fill in the same way, anchored to the row in CSS. See
   `Table.module.css`.
@@ -97,6 +99,9 @@ Each component has a CSS Module: `Button.module.css` beside `Button.tsx`.
 - **Component variables start with `--_`** when private. Public ones are `--λ-button-*`, and are
   documented on the props interface.
 - **Use logical properties**: `margin-inline`, `padding-block`, `inset`.
+- **A long word breaks, and never pushes.** Text in a flex or grid parent needs `min-width: 0` on every
+  box down to it. Add `overflow-wrap: anywhere` where the text also sets the width. A row of labels has an
+  ellipsis instead.
 - **Leave outer margin and width to the parent.** `Stack` and `Grid` are the only ones that put space
   between others, and `Box` and `Container` give things a width.
 - **Give a surface a transparent 1px border.** Forced colors removes fills and shadows, and the border
@@ -144,6 +149,25 @@ browsers that lack it: see `src/followAnchor.ts` and `src/components/DialogFallb
 outside Baseline, such as `interpolate-size` or customizable `<select>`, is allowed as an enhancement
 when the component still works without it. Check status at [webstatus.dev](https://webstatus.dev).
 
+## The frame of an app
+
+An app has one Sidebar for everything, and no bar above it: the `brand`, the search below it, the
+links, and the account in the `footer`. It is on the page itself, with no surface, so only the current link has a fill. `/examples/dashboard/`
+is the model. A site keeps its links in a Header.
+
+- **Pages inside pages** go in the `pages` of a NavigationLink. Only the way to the current page is open, so the
+  menu is short at any depth, and the deeper links are soft. Each part has a page of its own.
+- **One thing a row.** The brand has its row to itself. What is for the whole app is a SidebarButton in `actions`, and
+  what is for the person is in the `footer`.
+- **The menu and the page share their lines.** The brand is level with the title, the search with the description, and
+  the first link with the content. So a page is a Section with `titleSize="heading"`, a `description` and
+  `gap="huge"`, and starts 56px from the top.
+- **Icons are for the first level**, on all of it or on none.
+- **What belongs to one app**, such as a choice of project, is a Button and a Menu above the links, made by that app.
+- **Only what the page moves behind is glass.** On a phone that is the bar with the brand. The links open from it as a
+  float.
+- Every page has an address. Add a CommandPalette once there are pages inside pages.
+
 ## Held controls
 
 A control changes shape while it is held, and finishes the change when it is let go: the thumb of a
@@ -157,7 +181,9 @@ A button answers within 100ms (`--λ-motion-press`) and comes back slower. Never
 
 - **From where it belongs.** A popover or tooltip grows out of its control (`src/growFromAnchor.ts`),
   and a tab panel or a month comes in from the side it is on.
-- **Leaving is faster than coming**, and what leaves keeps its content until it is gone.
+- **Leaving is faster than coming**, and what leaves keeps its content until it is gone. Neither starts
+  slowly: `ease-in` makes a press feel late, also on the way out.
+- **Nothing grows from nothing.** It fades in from about half its size, or more.
 - **A change can be interrupted.** What turns around does so from where it is.
 - **What appears makes its own room** when there is something below it, such as the error of a field.
 - **Loading shows at once.** The spinner or the dimming starts with the press, with no
@@ -185,6 +211,7 @@ A button answers within 100ms (`--λ-motion-press`) and comes back slower. Never
 
 ## Done when
 
+- [ ] Passed every gate of the `design-validation` skill.
 - [ ] Checked in light, dark, reduced motion and forced colors.
 - [ ] Checked at 320px wide and with 200% text.
 - [ ] No raw color, duration or easing outside the tokens file.

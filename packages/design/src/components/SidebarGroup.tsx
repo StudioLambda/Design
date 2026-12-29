@@ -70,7 +70,7 @@ export function SidebarGroup({
           <summary className={styles.summary}>
             <span id={labelId}>{label}</span>
             <span className={styles.chevron}>
-              <Icon path="M5 7.25l4 4 4-4" />
+              <Icon path="m7 4.5 4.5 4.5L7 13.5" />
             </span>
           </summary>
           <ul className={styles.list} aria-labelledby={labelId}>

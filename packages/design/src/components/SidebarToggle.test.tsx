@@ -25,7 +25,7 @@ describe('SidebarToggle', function () {
       { onTestFinished }
     )
     // The stylesheet of Sidebar looks for exactly this.
-    const toggle = container.querySelector<HTMLElement>('nav > button[aria-pressed]')
+    const toggle = container.querySelector<HTMLElement>('nav > div > button[aria-pressed]')
 
     expect(toggle?.getAttribute('aria-pressed')).toBe('false')
 

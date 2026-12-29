@@ -7,9 +7,9 @@ const views = [
   'today',
   'arrivals',
   'huts',
-  'huts/dinners',
-  'huts/crew',
-  'huts/repairs',
+  'dinners',
+  'crew',
+  'repairs',
   ...huts.map(({ id }) => `huts/${id}`),
 ]
 

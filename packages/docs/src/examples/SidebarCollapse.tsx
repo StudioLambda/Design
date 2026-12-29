@@ -1,8 +1,9 @@
-import { Check, File } from 'lucide-react'
+import { Check, File, Search } from 'lucide-react'
 import {
   AppShell,
   NavigationLink,
   Sidebar,
+  SidebarButton,
   SidebarGroup,
   SidebarToggle,
   Text,
@@ -13,9 +14,18 @@ export function SidebarCollapse() {
     <AppShell
       nested
       sidebar={
-        <Sidebar>
-          <SidebarGroup label="Library">
-            <NavigationLink href="#files" aria-current="page" icon={<File size={18} />}>
+        <Sidebar
+          brand={<a href="#home">Studio</a>}
+          actions={<SidebarButton icon={<Search size={18} />}>Search</SidebarButton>}>
+          <SidebarGroup>
+            <NavigationLink
+              href="#files"
+              icon={<File size={18} />}
+              pages={
+                <NavigationLink href="#drafts" aria-current="page">
+                  Drafts
+                </NavigationLink>
+              }>
               Files
             </NavigationLink>
             <NavigationLink href="#done" icon={<Check size={18} />}>

@@ -9,10 +9,10 @@ import { type Arrival, arrivals as initialArrivals, huts, repairs as initialRepa
 import { Dinners } from './Dinners'
 import { HutDetails } from './HutDetails'
 import { Huts } from './Huts'
-import { HutsNavigation } from './HutsNavigation'
 import { Navigation } from './Navigation'
 import { NewBooking } from './NewBooking'
 import { Repairs } from './Repairs'
+import { Search } from './Search'
 import { Today } from './Today'
 import { useView } from './useView'
 
@@ -52,17 +52,13 @@ export function Dashboard() {
   }
 
   return (
-    <AppShell
-      width="app"
-      gap="huge"
-      navbar={<Navigation view={view} late={late.length} />}
-      sidebar={view.startsWith('huts') && <HutsNavigation view={view} />}>
+    <AppShell width="app" gap="huge" sidebar={<Navigation view={view} late={late.length} />}>
       {view === 'today' && <Today arrivals={arrivals} onOpen={setOpenId} />}
       {view === 'arrivals' && <Arrivals arrivals={arrivals} checkIn={checkIn} onOpen={setOpenId} />}
       {view === 'huts' && <Huts arrivals={arrivals} />}
-      {view === 'huts/dinners' && <Dinners />}
-      {view === 'huts/crew' && <Crew />}
-      {view === 'huts/repairs' && <Repairs repairs={repairs} finish={finish} />}
+      {view === 'dinners' && <Dinners />}
+      {view === 'crew' && <Crew />}
+      {view === 'repairs' && <Repairs repairs={repairs} finish={finish} />}
       {hut !== undefined && (
         <HutDetails
           hut={hut}
@@ -78,6 +74,7 @@ export function Dashboard() {
         arrival={arrivals.find(({ id }) => id === openId)}
         checkIn={checkIn}
       />
+      <Search />
       <Toaster />
     </AppShell>
   )

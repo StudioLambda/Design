@@ -61,4 +61,88 @@
     opacity: var(--_label-opacity, 1);
     transition: opacity var(--λ-motion-state);
   }
+
+  .arrow {
+    display: grid;
+    flex: none;
+    margin-inline-start: auto;
+    color: var(--λ-color-soft);
+    transition: rotate var(--λ-motion-state);
+
+    &:dir(rtl) {
+      scale: -1 1;
+    }
+
+    .item:has([aria-current]) > .root > & {
+      rotate: 90deg;
+
+      &:dir(rtl) {
+        rotate: -90deg;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  /* Open while the current page is in it. That is all in CSS, so the links stay on the server. */
+  .pages {
+    display: grid;
+    grid-template-rows: 0fr;
+    overflow: clip;
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      grid-template-rows var(--λ-motion-leave),
+      visibility var(--λ-motion-leave),
+      opacity var(--λ-motion-state);
+
+    & > ul {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2px;
+      min-height: 0;
+      margin: 0;
+      /* In line with the label above, past its icon. */
+      padding: 0;
+      padding-inline-start: 12px;
+      list-style: none;
+    }
+
+    .root:has(> svg) + & > ul {
+      padding-inline-start: 26px;
+    }
+
+    & .root:not([aria-current]) {
+      color: var(--λ-color-soft);
+
+      @media (hover: hover) {
+        &:hover {
+          color: var(--λ-color-ink);
+        }
+      }
+    }
+
+    .item:has([aria-current]) > & {
+      grid-template-rows: 1fr;
+      /* Part of what it opens to, so that a closed one takes no room. */
+      padding-block-start: 2px;
+      overflow: visible;
+      visibility: visible;
+      opacity: 1;
+      /* Clipped until it is open, and then the highlight can slide in and out of it. */
+      transition:
+        grid-template-rows var(--λ-motion-leave),
+        opacity var(--λ-motion-state),
+        overflow 0s 300ms allow-discrete;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &,
+      .item:has([aria-current]) > & {
+        transition: none;
+      }
+    }
+  }
 }

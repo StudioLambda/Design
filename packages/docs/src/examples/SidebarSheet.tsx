@@ -1,4 +1,13 @@
-import { AppShell, Box, NavigationLink, Sidebar, SidebarGroup, Text } from '@studiolambda/design'
+import { Search } from 'lucide-react'
+import {
+  AppShell,
+  Box,
+  NavigationLink,
+  Sidebar,
+  SidebarButton,
+  SidebarGroup,
+  Text,
+} from '@studiolambda/design'
 
 export function SidebarSheet() {
   return (
@@ -6,7 +15,9 @@ export function SidebarSheet() {
       <AppShell
         nested
         sidebar={
-          <Sidebar label="Settings">
+          <Sidebar
+            brand={<a href="#home">Studio</a>}
+            actions={<SidebarButton icon={<Search size={18} />}>Search</SidebarButton>}>
             <SidebarGroup>
               <NavigationLink href="#profile" aria-current="page">
                 Profile

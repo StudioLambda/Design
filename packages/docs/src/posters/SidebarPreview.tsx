@@ -1,4 +1,11 @@
-import { AppShell, NavigationLink, Sidebar, SidebarGroup } from '@studiolambda/design'
+import { Search } from 'lucide-react'
+import {
+  AppShell,
+  NavigationLink,
+  Sidebar,
+  SidebarButton,
+  SidebarGroup,
+} from '@studiolambda/design'
 import { Blank } from 'docs:components/Blank'
 import { Miniature } from 'docs:components/Miniature'
 
@@ -8,16 +15,24 @@ export function SidebarPreview() {
       <AppShell
         nested
         sidebar={
-          <Sidebar>
+          <Sidebar
+            brand={<a href="#home">Studio</a>}
+            actions={<SidebarButton icon={<Search size={18} />}>Search</SidebarButton>}>
             <SidebarGroup>
               <NavigationLink href="#overview">Overview</NavigationLink>
-            </SidebarGroup>
-            <SidebarGroup label="Work">
-              <NavigationLink href="#projects" aria-current="page">
+              <NavigationLink
+                href="#projects"
+                pages={
+                  <>
+                    <NavigationLink href="#query" aria-current="page">
+                      Query
+                    </NavigationLink>
+                    <NavigationLink href="#router">Router</NavigationLink>
+                  </>
+                }>
                 Projects
               </NavigationLink>
               <NavigationLink href="#clients">Clients</NavigationLink>
-              <NavigationLink href="#invoices">Invoices</NavigationLink>
             </SidebarGroup>
           </Sidebar>
         }>

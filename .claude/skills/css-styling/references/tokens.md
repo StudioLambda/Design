@@ -115,14 +115,14 @@ The tokens are in `rem`, so text follows the reader's font size setting. Heading
 
 ## Motion
 
-| Token              | Use                  | Value                                    |
-| ------------------ | -------------------- | ---------------------------------------- |
-| `--λ-motion-press` | A press              | `100ms cubic-bezier(0.2, 0, 0, 1)`       |
-| `--λ-motion-hover` | Hover, color         | `200ms ease`                             |
-| `--λ-motion-state` | State change         | `250ms ease`                             |
-| `--λ-motion-enter` | Sheet or view enters | `550ms cubic-bezier(0.32, 0.72, 0, 1)`   |
-| `--λ-motion-leave` | Sheet or view leaves | `420ms cubic-bezier(0.32, 0, 0.67, 0.3)` |
-| `--λ-motion-glide` | Moving highlight     | `500ms linear(…)`                        |
+| Token              | Use                  | Value                                  |
+| ------------------ | -------------------- | -------------------------------------- |
+| `--λ-motion-press` | A press              | `100ms cubic-bezier(0.2, 0, 0, 1)`     |
+| `--λ-motion-hover` | Hover, color         | `200ms ease`                           |
+| `--λ-motion-state` | State change         | `250ms ease`                           |
+| `--λ-motion-enter` | Sheet or view enters | `550ms cubic-bezier(0.32, 0.72, 0, 1)` |
+| `--λ-motion-leave` | Sheet or view leaves | `300ms cubic-bezier(0.32, 0.72, 0, 1)` |
+| `--λ-motion-glide` | Moving highlight     | `500ms linear(…)`                      |
 
 The site runs the last one as a spring, stiffness 260 and damping 30, with the `motion` package. The
 `linear()` values sample that same spring, for CSS. Scripts take it from `design:springs`.
