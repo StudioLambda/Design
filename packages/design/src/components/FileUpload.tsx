@@ -194,10 +194,10 @@ export function FileUpload({
   })
 
   /**
-   * Shows other files, and leaves the good ones in the native input,
-   * which is what the form sends.
+   * Leaves the good files in the native input, which is what the form
+   * sends, and gives them back.
    */
-  function changeUploads(next: readonly Upload[]) {
+  function fillInput(next: readonly Upload[]) {
     const files = next.filter(({ error }) => error === undefined).map(({ file }) => file)
     const input = rootReference.current?.querySelector('input')
     const transfer = new DataTransfer()
@@ -210,6 +210,12 @@ export function FileUpload({
     if (input) {
       input.files = transfer.files
     }
+
+    return files
+  }
+
+  function changeUploads(next: readonly Upload[]) {
+    const files = fillInput(next)
 
     setUploads(next)
     onChange?.(files)
@@ -263,7 +269,13 @@ export function FileUpload({
     })
 
     // Closing the picker without a choice clears the native input, and not the list.
-    if (props.multiple || added.length === 0) {
+    if (added.length === 0) {
+      fillInput(uploads)
+
+      return
+    }
+
+    if (props.multiple) {
       changeUploads([...uploads, ...added])
     } else {
       for (const controller of controllers.current.values()) {

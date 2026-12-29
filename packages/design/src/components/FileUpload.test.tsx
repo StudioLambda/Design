@@ -212,9 +212,11 @@ describe('FileUpload', function () {
     expect,
     onTestFinished,
   }) {
-    const container = mount(<FileUpload name="files" maxSize={notes.size} multiple required />, {
-      onTestFinished,
-    })
+    const onChange = vi.fn<(files: readonly File[]) => void>()
+    const container = mount(
+      <FileUpload name="files" maxSize={notes.size} onChange={onChange} multiple required />,
+      { onTestFinished }
+    )
     const large = new File(['x'.repeat(notes.size + 1)], 'large.txt')
 
     expect(getInput(container).required).toBe(true)
@@ -229,6 +231,7 @@ describe('FileUpload', function () {
     await choose(container)
 
     expect(getSentNames(container)).toEqual(['report.pdf', 'notes.txt'])
+    expect(onChange).toHaveBeenCalledTimes(2)
 
     await click(getButton(container, 'Remove report.pdf'))
 
