@@ -15,7 +15,8 @@
     "format": "oxfmt --write .",
     "format:check": "oxfmt --check .",
     "build": "npm run build --workspaces",
-    "preview": "npm run preview --workspace packages/docs"
+    "preview": "npm run preview --workspace packages/docs",
+    "validate": "npm run validate --workspace packages/docs --"
   },
   "devDependencies": {
     "git-cliff": "^2.14.2",

@@ -10,5 +10,12 @@
   "singleQuote": true,
   "semi": false,
   "quoteProps": "consistent",
-  "ignorePatterns": ["node_modules", "CHANGELOG.md"]
+  "ignorePatterns": [
+    "node_modules",
+    "CHANGELOG.md",
+    ".claude/skills/accessibility-engineering",
+    ".claude/skills/break-ui",
+    ".claude/skills/emil-design-eng",
+    ".claude/skills/improve-animations"
+  ]
 }

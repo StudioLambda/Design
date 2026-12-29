@@ -7,7 +7,8 @@
     "dev": "vite",
     "typecheck": "tsc",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "validate": "node validate.ts"
   },
   "dependencies": {
     "@studiolambda/design": "*",
@@ -21,7 +22,9 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
     "@vitejs/plugin-rsc": "^0.5.41",
+    "axe-core": "^4.14.1",
     "oxc-transform-react": "^0.164.0",
+    "playwright-core": "^1.66.1",
     "shiki": "^4.8.2",
     "vite": "^8.4.5"
   }

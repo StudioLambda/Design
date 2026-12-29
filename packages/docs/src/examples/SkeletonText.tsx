@@ -7,7 +7,7 @@ export function SkeletonText() {
         <Heading level={3}>Lambda Query</Heading>
         <Text size="small">Data for any framework.</Text>
       </Stack>
-      <Stack gap="tiny" style={{ width: 200 }}>
+      <Stack gap="tiny" style={{ width: 200 }} aria-hidden="true">
         <Heading level={3}>
           <Skeleton style={{ width: '60%' }} />
         </Heading>

@@ -47,6 +47,10 @@ jobs:
       - name: Build
         run: npm run build
 
+      # In the Chrome that the runner comes with.
+      - name: Validate the pages
+        run: npm run validate
+
   release:
     name: Release
     runs-on: ubuntu-latest

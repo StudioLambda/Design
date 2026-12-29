@@ -1,6 +1,6 @@
 {
   "extends": "../../tsconfig.base.json",
-  "include": ["src", "vite.config.ts"],
+  "include": ["src", "vite.config.ts", "validate.ts"],
   "compilerOptions": {
     "types": ["node", "vite/client", "@vitejs/plugin-rsc/types"],
     "paths": {

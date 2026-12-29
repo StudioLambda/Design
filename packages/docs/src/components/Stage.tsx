@@ -42,7 +42,7 @@ export function Stage({ Preview, hasThemes = false, isWide = false, path }: Stag
   if (!hasThemes) {
     return (
       <div className={styles.root} style={style}>
-        <div className={styles.stage}>
+        <div className={styles.stage} data-example>
           <Preview />
         </div>
       </div>
@@ -51,10 +51,20 @@ export function Stage({ Preview, hasThemes = false, isWide = false, path }: Stag
 
   return (
     <div className={styles.root} data-wide={isWide || undefined} style={style}>
-      <div className={styles.stage} data-theme="light" role="group" aria-label="Light theme">
+      <div
+        className={styles.stage}
+        data-example
+        data-theme="light"
+        role="group"
+        aria-label="Light theme">
         <Preview />
       </div>
-      <div className={styles.stage} data-theme="dark" role="group" aria-label="Dark theme">
+      <div
+        className={styles.stage}
+        data-example
+        data-theme="dark"
+        role="group"
+        aria-label="Dark theme">
         <Preview />
       </div>
     </div>

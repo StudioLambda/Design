@@ -22,7 +22,12 @@ export interface Token {
 
 const tokens: readonly Token[] = Array.from(
   source.matchAll(/\/\*\* (.+?) \*\/\s*(--λ-[\w-]+):\s*([^;]+);/gs),
-  ([, use = '', name = '', value = '']) => ({ name, use, value: value.replace(/\s+/g, ' ') })
+  ([, use = '', name = '', value = '']) => ({
+    name,
+    // It is shown as plain text, where the quotes of code would only be noise.
+    use: use.replaceAll('`', ''),
+    value: value.replace(/\s+/g, ' '),
+  })
 )
 
 /**

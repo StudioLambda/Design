@@ -28,14 +28,19 @@ releases it on every push to `main` that changes it. [PRODUCT.md](PRODUCT.md) sa
 
 Load the matching skill before you write. They hold the rules, and this file does not repeat them.
 
-| Work                                | Skill              |
-| ----------------------------------- | ------------------ |
-| Any `.ts` or `.tsx`                 | `code-style`       |
-| A component or hook, `'use client'` | `react-components` |
-| Any `.css`, or a visual decision    | `css-styling`      |
-| A test, or whether to write one     | `testing`          |
+| Work                                | Skill               |
+| ----------------------------------- | ------------------- |
+| Any `.ts` or `.tsx`                 | `code-style`        |
+| A component or hook, `'use client'` | `react-components`  |
+| Any `.css`, or a visual decision    | `css-styling`       |
+| A test, or whether to write one     | `testing`           |
+| Before a visual change is done      | `design-validation` |
 
 When a decision changes a rule, update the skill in the same change.
+
+`emil-design-eng`, `improve-animations`, `break-ui` and `accessibility-engineering` come from outside, and
+`skills-lock.json` says from where. `design-validation` says when to use each one. They never win over the skills above, and are never edited
+here.
 
 ## Layout
 
@@ -62,6 +67,7 @@ packages/
     recipes.ts      the recipes, in order
     sites.ts        the example sites, in order
     tokens.ts       reads the tokens from the stylesheet of the library
+  docs/validate.ts  opens every built page in a browser and lists what is wrong
 ```
 
 `design:*` maps to `packages/design/src/*`, and `docs:*` to `packages/docs/src/*`, in both Vite and
@@ -98,15 +104,16 @@ with the internal `Icon`, and takes any other through a prop. `tokens.ts` is the
 
 ## Commands
 
-Run them from the root: `dev` (the site), `test`, `typecheck`, `lint`, `format`, `format:check` and
-`build` (the library, then the site). For one test file, from `packages/design`:
+Run them from the root: `dev` (the site), `test`, `typecheck`, `lint`, `format`, `format:check`,
+`build` (the library, then the site) and `validate` (every built page, in the Chrome of this computer). For one test file, from `packages/design`:
 `npx vitest run src/components/Button.test.tsx`.
 
 If `dev` answers with a 500 that says `invalid client reference`, restart it. A new `.module.css` in the library has no styles in `dev`
 until another one of them is saved.
 
-Before calling work done, run `format:check`, `lint`, `typecheck`, `test` and `build`, then look at
-the component in the site.
+Before calling work done, run `format:check`, `lint`, `typecheck`, `test`, `build` and `validate`, all with no
+findings. Then look at the component in the site, and go through the gates of `design-validation` that need
+eyes and hands.
 
 ## Toolchain
 
@@ -149,7 +156,7 @@ These choices have reasons that the config files do not show:
 | Styling   | CSS Modules      | `@scope` limits where a selector matches, but class names stay global and can still collide  |
 | Behaviour | Native platform  | We own the keyboard and focus work                                                           |
 | Motion    | CSS, then motion | `motion` weighs over 60 KB, so it is only for drags and lists that make room, such as toasts |
-| Tests     | happy-dom only   | Speed. Real focus, dialogs and animation are checked by hand in the site                     |
+| Tests     | happy-dom only   | Speed. `validate` opens the built site in a real browser, and animation is checked by hand   |
 | Fonts     | None shipped     | Apps set `--λ-font-sans`                                                                     |
 
 ## Git and releases
