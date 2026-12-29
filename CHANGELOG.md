@@ -1,5 +1,18 @@
 # Changelog
 
+## [2.2.0] - 2026-12-29
+
+### 🚀 Features
+
+- Mark the current page in a Menu, and open it there
+- Let a Sidebar be the whole frame of an app
+
+### 🐛 Bug fixes
+
+- Keep long words inside Chart, Section, SegmentedControl and DescriptionList
+- Make what leaves quicker, and an Indicator grow from half its size
+- Keep a button in a Table inside the highlight of its row
+- Let a Box that grows give way in a Stack that does not wrap
 ## [2.1.2] - 2026-12-29
 
 ### 🐛 Bug fixes
