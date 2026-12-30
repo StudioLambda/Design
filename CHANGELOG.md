@@ -1,5 +1,10 @@
 # Changelog
 
+## [2.3.0] - 2026-12-30
+
+### 🚀 Features
+
+- Center a page, and put a picture beside a title or a row (#6)
 ## [2.2.0] - 2026-12-29
 
 ### 🚀 Features
