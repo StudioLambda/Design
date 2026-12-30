@@ -40,7 +40,8 @@ When a decision changes a rule, update the skill in the same change.
 
 `emil-design-eng`, `improve-animations`, `break-ui` and `accessibility-engineering` come from outside, and
 `skills-lock.json` says from where. `design-validation` says when to use each one. They never win over the skills above, and are never edited
-here.
+here. `impeccable` does too, for shaping or polishing a whole page. It lives in `.agents/skills`, where its own
+commands look for it, and `.claude/skills` links to it. Its hook is not installed.
 
 ## Layout
 

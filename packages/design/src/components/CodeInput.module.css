@@ -1,0 +1,107 @@
+@layer λ.components {
+  .root {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    /* The boxes share its width. */
+    container-type: inline-size;
+    /* A code is read from left to right in every language. */
+    direction: ltr;
+  }
+
+  .boxes {
+    --_gap: min(var(--λ-space-small), 2cqi);
+    --_box: min(calc((100cqi - (var(--_length) - 1) * var(--_gap)) / var(--_length)), 64px);
+    --_step: calc(var(--_box) + var(--_gap));
+
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(var(--_length), var(--_box));
+    column-gap: var(--_gap);
+    height: 56px;
+    cursor: text;
+  }
+
+  .box,
+  .mark {
+    /* Marks an invalid code. In forced colors, where the fill disappears, it always shows. */
+    border: 1px solid transparent;
+    border-radius: min(var(--λ-radius-large), var(--_box) / 3);
+  }
+
+  .box {
+    background: var(--λ-color-fill);
+    transition:
+      background-color var(--λ-motion-hover),
+      border-color var(--λ-motion-hover);
+
+    @media (hover: hover) {
+      .boxes:hover:not(:has(:disabled)) > & {
+        background: var(--λ-color-active);
+      }
+    }
+
+    .boxes:has(:user-invalid, [aria-invalid='true']) > & {
+      border-color: var(--λ-color-danger);
+    }
+  }
+
+  .mark,
+  .line {
+    position: absolute;
+    inset: 0 auto 0 0;
+  }
+
+  /* It moves at once, because typing does not wait. */
+  .mark {
+    display: none;
+    width: var(--_box);
+    translate: calc(var(--_position) * var(--_step));
+
+    .boxes:has(:focus-visible) > & {
+      display: block;
+      outline: 2px solid var(--λ-color-ink);
+      outline-offset: 2px;
+    }
+  }
+
+  .line {
+    width: 100%;
+    overflow: clip;
+  }
+
+  /*
+   * Each letter is as wide as a box and its gap, which needs a font whose letters all have one
+   * width. The input is one box longer than the code, which its line cuts off, so the text stays
+   * in place when the caret is after the last letter.
+   */
+  .input {
+    display: block;
+    width: calc((var(--_length) + 1) * var(--_step));
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    padding-inline-start: calc((var(--_box) - 1ch) / 2);
+    border: 0;
+    outline: none;
+    background: none;
+    color: var(--λ-color-ink);
+    /* iOS zooms in on a focused control whose text is smaller than this. */
+    font: 500 clamp(16px, var(--_box) * 0.6, 24px) var(--λ-font-mono);
+    letter-spacing: calc(var(--_step) - 1ch);
+
+    &::placeholder {
+      color: var(--λ-color-soft);
+      opacity: 1;
+    }
+
+    &:disabled {
+      color: var(--λ-color-soft);
+      opacity: 1;
+
+      @media (forced-colors: active) {
+        color: GrayText;
+      }
+    }
+  }
+}

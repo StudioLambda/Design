@@ -47,7 +47,8 @@ warnings and someone away, and green for a number that got better, which only Tr
 - **A card is for what people work with, and the page for what they read.** Start with everything on the
   page, and ask in this order:
   1. _Is it the only block of the view, or the title, the main numbers or an introduction?_ No card. The
-     page is its frame.
+     page is its frame. A small page that stands alone in the middle of the window, such as a sign-in, is the
+     exception: all of it is in one card.
   2. _Is it already a surface, or inside one?_ No card. Table, Alert and Dialog bring their own.
   3. _Do people work with it as one thing?_ A card: a chart with its axes and switch, a form, a map, or
      equal options to choose from, such as prices. Its edges say what belongs to it.
