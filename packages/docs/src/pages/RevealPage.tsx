@@ -10,7 +10,7 @@ export function RevealPage() {
       <section>
         <Stack gap="small">
           <Heading level={2}>Loading again</Heading>
-          <Text>
+          <Text tone="soft">
             In a transition, content that has to wait again stays on screen until the new content is
             ready. The example gives Reveal a new <code>key</code>, which brings the fallback back.
           </Text>
@@ -19,7 +19,7 @@ export function RevealPage() {
       <section>
         <Stack gap="small">
           <Heading level={2}>Loading on scroll</Heading>
-          <Text>
+          <Text tone="soft">
             With <code>lazy</code>, the content is not rendered until its fallback is in view, so
             nothing it needs is requested before. The gallery of this site loads this way.
           </Text>

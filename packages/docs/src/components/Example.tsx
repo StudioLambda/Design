@@ -54,7 +54,7 @@ export function Example({ name, title, isWide = false, children }: ExampleProps)
           <Heading level={2} size="subhead">
             {title}
           </Heading>
-          <Text>{children}</Text>
+          <Text tone="soft">{children}</Text>
         </Stack>
       </GridItem>
       <Showcase Preview={Preview} file={file} code={code} />

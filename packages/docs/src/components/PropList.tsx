@@ -76,7 +76,7 @@ export function PropList<Props, Inherited extends keyof JSX.IntrinsicElements = 
         <Stack gap="small">
           <Heading level={2}>{title}</Heading>
           {element !== undefined && (
-            <Text>
+            <Text tone="soft">
               It also takes every attribute of <code>{`<${element}>`}</code>, including{' '}
               <code>ref</code>.
             </Text>

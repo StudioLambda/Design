@@ -33,7 +33,7 @@ function Section({ title, text, children }: SectionProps) {
         <Box size="reading">
           <Stack gap="small">
             <Heading level={2}>{title}</Heading>
-            <Text>{text}</Text>
+            <Text tone="soft">{text}</Text>
           </Stack>
         </Box>
         {children}
@@ -194,7 +194,7 @@ export function FoundationPage() {
             <Level title="Float" text="What covers something." />
           </Box>
         </Grid>
-        <Text>
+        <Text tone="soft">
           Glass is apart from them. It is for a bar with content that moves behind it, and for
           nothing else.
         </Text>
@@ -202,7 +202,7 @@ export function FoundationPage() {
           <div className={styles.photo} aria-hidden="true" />
           <div className={styles.glass}>
             <Heading level={3}>Glass</Heading>
-            <Text>Lets through what moves behind it.</Text>
+            <Text tone="soft">Lets through what moves behind it.</Text>
           </div>
         </div>
         <Stack as="ul">
