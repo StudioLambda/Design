@@ -32,6 +32,16 @@ export interface SectionProps extends Omit<ComponentProps<'div'>, 'title'> {
   readonly description?: ReactNode
 
   /**
+   * What goes before the words, or above them with `align="center"`: an
+   * Avatar with `size="large"`, or an icon, which gets a round fill as large.
+   * Defaults to nothing.
+   *
+   * @example
+   * const view = <Section title="Ana Puig" media={<Avatar name="Ana Puig" size="large" aria-hidden />} />
+   */
+  readonly media?: ReactNode
+
+  /**
    * What can be done here, at the end of the row of the title. It goes
    * below the title when there is no room. Defaults to nothing.
    *
@@ -99,6 +109,7 @@ export interface SectionProps extends Omit<ComponentProps<'div'>, 'title'> {
 export function Section({
   title,
   description,
+  media,
   actions,
   level = 2,
   titleSize,
@@ -115,6 +126,22 @@ export function Section({
   const smallClass = isSmall ? styles.small : undefined
   const titleClass = isCentered ? styles.centered : smallClass
 
+  const words = (
+    <Stack
+      gap={isLarge ? 'medium' : 'small'}
+      align={isCentered ? 'center' : 'stretch'}
+      className={styles.words}>
+      <Heading level={level} size={titleSize} id={titleId}>
+        {title}
+      </Heading>
+      {description !== undefined && (
+        <Box size={isCentered ? 'medium' : 'reading'}>
+          <Text tone="soft">{description}</Text>
+        </Box>
+      )}
+    </Stack>
+  )
+
   return (
     <Stack as="section" gap={gap} aria-labelledby={titleId} {...props}>
       <Stack
@@ -123,19 +150,18 @@ export function Section({
         justify="between"
         gap={isCentered || isLarge ? 'large' : 'medium'}
         className={titleClass}>
-        <Stack
-          gap={isLarge ? 'medium' : 'small'}
-          align={isCentered ? 'center' : 'stretch'}
-          className={styles.words}>
-          <Heading level={level} size={titleSize} id={titleId}>
-            {title}
-          </Heading>
-          {description !== undefined && (
-            <Box size={isCentered ? 'medium' : 'reading'}>
-              <Text tone="soft">{description}</Text>
-            </Box>
-          )}
-        </Stack>
+        {media === undefined ? (
+          words
+        ) : (
+          <Stack
+            direction={isCentered ? 'column' : 'row'}
+            align="center"
+            wrap={false}
+            className={styles.words}>
+            <div className={styles.media}>{media}</div>
+            {words}
+          </Stack>
+        )}
         {actions}
       </Stack>
       {children}

@@ -60,6 +60,11 @@
       text-align: start;
       /* Keeps a row on one line of text when a cell has several. */
       vertical-align: baseline;
+
+      /* An Item is higher than a line, so its row lines up in the middle. */
+      tr:has(> * > [data-flush]) > & {
+        vertical-align: middle;
+      }
     }
 
     & :is(tbody th, tfoot :is(th, td)) {
@@ -297,6 +302,18 @@
     & > span {
       position: sticky;
       inset-inline-start: var(--λ-inset-card);
+    }
+
+    /* The words stay for screen readers, and only a little room above the header. */
+    &[data-hidden] {
+      height: 0;
+      padding-block: var(--_inset) 0;
+      line-height: 0;
+
+      & > span {
+        position: absolute;
+        clip-path: inset(50%);
+      }
     }
   }
 

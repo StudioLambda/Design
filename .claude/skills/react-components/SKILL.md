@@ -123,7 +123,8 @@ React adds, removes or moves elements.
   match. Two mounted elements with one name is an error.
 - Pass classes from the CSS Module: `enter={styles.rise}`, styled with
   `::view-transition-new(.rise)`.
-- React does not honour reduced motion. The stylesheet does: see the `css-styling` skill.
+- React does not honour reduced motion. The stylesheet does: `base.css` for `auto`, and otherwise see the
+  `css-styling` skill.
 
 `usePresence` keeps something rendered until its fade out has ended.
 

@@ -167,6 +167,16 @@ export interface TableProps extends ComponentProps<'div'>, TableDataProps {
   readonly caption: ReactNode
 
   /**
+   * Whether only screen readers get the caption, for a table whose title is
+   * right above it already. Leave it out with a `bar`, which takes the place
+   * of the caption. Defaults to `false`.
+   *
+   * @example
+   * const view = <Table caption="Planets" hideCaption>{rows}</Table>
+   */
+  readonly hideCaption?: boolean
+
+  /**
    * A TableBar, which takes the place of the caption while rows are
    * selected. The caption then stays in view with the header.
    *
@@ -259,6 +269,7 @@ export interface TableProps extends ComponentProps<'div'>, TableDataProps {
 export function Table({
   size = 'medium',
   caption,
+  hideCaption = false,
   bar,
   rows,
   sort,
@@ -282,7 +293,7 @@ export function Table({
         className={styles.surface}
         data-bar={bar === undefined ? undefined : true}>
         <table className={styles.table}>
-          <caption className={styles.caption}>
+          <caption className={styles.caption} data-hidden={hideCaption || undefined}>
             <span id={captionId}>{caption}</span>
           </caption>
           {children}

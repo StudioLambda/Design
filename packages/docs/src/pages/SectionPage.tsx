@@ -15,6 +15,10 @@ export function SectionPage() {
         For the first words of a landing page, and for its last ones. The actions go below the
         words. The children keep their own alignment.
       </Example>
+      <Example name="SectionMedia" title="With a picture">
+        For the page of a person, or of one thing. An icon gets a round fill, and with the words in
+        the center both go above them.
+      </Example>
       <PropList<SectionProps, 'div'>
         element="div"
         items={{
@@ -26,6 +30,11 @@ export function SectionPage() {
             type: 'ReactNode',
             initial: 'nothing',
             text: 'Says more in a line or two.',
+          },
+          media: {
+            type: 'ReactNode',
+            initial: 'nothing',
+            text: 'What goes before the words, such as a large Avatar or an icon.',
           },
           actions: {
             type: 'ReactNode',
