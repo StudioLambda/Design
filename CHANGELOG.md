@@ -1,5 +1,10 @@
 # Changelog
 
+## [2.4.0] - 2026-12-30
+
+### 🚀 Features
+
+- Add CodeInput, with a box for each character of a code (#7)
 ## [2.3.0] - 2026-12-30
 
 ### 🚀 Features
