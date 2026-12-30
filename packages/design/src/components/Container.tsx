@@ -29,6 +29,16 @@ export interface ContainerProps extends ComponentProps<'div'> {
    * const view = <Container size="reading">A long article</Container>
    */
   readonly size?: 'reading' | 'wide' | 'app' | 'full'
+
+  /**
+   * Where the content is in the window. With `center` it is in the middle,
+   * for a page that is one thing, such as a sign-in or an error. Taller
+   * content starts at the top and scrolls. Defaults to `start`.
+   *
+   * @example
+   * const view = <Container as="main" placement="center">Sign in</Container>
+   */
+  readonly placement?: 'start' | 'center'
 }
 
 /**
@@ -39,7 +49,7 @@ export interface ContainerProps extends ComponentProps<'div'> {
  * an AppShell adds none. For the width of one thing on the page, such as
  * a form, use the `size` of Box.
  *
- * @param props - Native `div` attributes, element and size.
+ * @param props - Native `div` attributes, element, size and placement.
  *
  * @example
  * const view = (
@@ -48,9 +58,22 @@ export interface ContainerProps extends ComponentProps<'div'> {
  *   </Container>
  * )
  */
-export function Container({ as = 'div', size = 'wide', className, ...props }: ContainerProps) {
+export function Container({
+  as = 'div',
+  size = 'wide',
+  placement = 'start',
+  className,
+  ...props
+}: ContainerProps) {
   // Every element here takes the same attributes, which its type cannot say.
   const Element = as as 'div'
 
-  return <Element className={joinClassNames(styles.root, className)} data-size={size} {...props} />
+  return (
+    <Element
+      className={joinClassNames(styles.root, className)}
+      data-size={size}
+      data-placement={placement}
+      {...props}
+    />
+  )
 }

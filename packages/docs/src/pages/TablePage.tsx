@@ -36,6 +36,10 @@ export function TablePage() {
       <Example name="TableSize" title="Small">
         For many rows to compare. Use <code>large</code> for a few that people read one by one.
       </Example>
+      <Example name="TablePeople" title="People">
+        A flush Item puts an Avatar or an icon beside the name of a row. The caption is hidden, for
+        a table whose title is right above it.
+      </Example>
       <PropList<TableProps, 'div'>
         title="Table"
         element="div"
@@ -48,6 +52,11 @@ export function TablePage() {
           caption: {
             type: 'ReactNode',
             text: 'What the table shows. It also names the area that scrolls.',
+          },
+          hideCaption: {
+            type: 'boolean',
+            initial: 'false',
+            text: 'Whether only screen readers get the caption, for a table whose title is right above it already.',
           },
           rows: {
             type: 'readonly TableRow[]',

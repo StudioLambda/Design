@@ -18,6 +18,13 @@
       &[data-flush] {
         padding-inline: 0;
 
+        /* A cell has its own room around the row. */
+        :is(th, td) > & {
+          flex-wrap: nowrap;
+          min-height: 0;
+          padding-block: 0;
+        }
+
         /* The words stay in line, and the fill of the hover goes past them. */
         &:has(.link) {
           margin-inline: -12px;

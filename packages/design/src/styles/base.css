@@ -67,4 +67,18 @@
     outline: 2px solid var(--λ-color-ink);
     outline-offset: 2px;
   }
+
+  /*
+   * What a view transition does unless a class says otherwise: what stays glides to its place,
+   * and what comes and goes fades.
+   */
+  ::view-transition-group(*) {
+    animation-duration: 300ms;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+
+    /* Nothing travels: it is at its new place at once, and only fades. */
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
 }

@@ -6,6 +6,24 @@
     overflow-wrap: anywhere;
   }
 
+  .media {
+    /* The size of a Spinner, which is as large as its text. */
+    font-size: 2rem;
+    flex: none;
+    display: grid;
+    place-items: center;
+
+    /* As large as a large Avatar, so that the two can take each other's place. */
+    &:has(> svg) {
+      width: 4rem;
+      height: 4rem;
+      /* Shows only in forced colors, where the fill disappears. */
+      border: 1px solid transparent;
+      border-radius: 50%;
+      background: var(--λ-color-fill);
+    }
+  }
+
   .centered {
     text-align: center;
   }

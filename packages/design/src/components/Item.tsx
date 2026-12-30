@@ -76,7 +76,8 @@ export interface ItemProps extends Omit<ComponentProps<'div'>, 'title' | 'childr
   /**
    * Lines up a row with what is above it, such as the title of a Section,
    * with no room of its own at the sides. A row with a link then shows its
-   * hover 12px past them, so leave that much around it. Defaults to `false`.
+   * hover 12px past them, so leave that much around it. In a cell of a Table it
+   * takes no more room than it needs. Defaults to `false`.
    *
    * @example
    * const view = <Section title="Crew"><Item flush title="Ana Puig" /></Section>

@@ -20,6 +20,11 @@ export function ContainerPage() {
             initial: "'wide'",
             text: 'The most room the content takes: 720px, 1120px, 1280px or no limit.',
           },
+          placement: {
+            type: "'start' | 'center'",
+            initial: "'start'",
+            text: 'With center the content is in the middle of the window, as for a sign-in.',
+          },
         }}
       />
     </>
