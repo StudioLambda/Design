@@ -78,6 +78,8 @@
     & [data-numeric] {
       font-variant-numeric: tabular-nums;
       text-align: end;
+      /* The table scrolls sideways, rather than break a number or a date in two. */
+      white-space: nowrap;
     }
 
     @media (hover: hover) {
