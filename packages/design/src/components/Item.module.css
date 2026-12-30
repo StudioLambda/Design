@@ -20,6 +20,7 @@
 
         /* A cell has its own room around the row. */
         :is(th, td) > & {
+          flex-wrap: nowrap;
           min-height: 0;
           padding-block: 0;
         }
