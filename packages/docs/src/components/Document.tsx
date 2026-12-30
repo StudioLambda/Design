@@ -1,10 +1,10 @@
 import '@studiolambda/design/styles.css'
 import 'docs:styles/site.css'
-import { AppShell, Container, Link, Text } from '@studiolambda/design'
+import { AppShell } from '@studiolambda/design'
+import { SiteFooter } from 'docs:components/SiteFooter'
 import { SiteHeader } from 'docs:components/SiteHeader'
 import { SiteSearch } from 'docs:components/SiteSearch'
 import { type Page } from 'docs:pages'
-import styles from './Document.module.css'
 
 /**
  * Turns on view transitions between pages. It is written into the HTML
@@ -90,13 +90,7 @@ export function Document({ page }: DocumentProps) {
               gap="huge"
               navbar={<SiteHeader path={path} />}
               sidebar={sidebar}
-              footer={
-                <Container size="app" className={styles.footer}>
-                  <Text size="small" tone="soft">
-                    The look comes from <Link href="https://erik.cat">erik.cat</Link>.
-                  </Text>
-                </Container>
-              }>
+              footer={<SiteFooter />}>
               <Content />
             </AppShell>
             <SiteSearch />

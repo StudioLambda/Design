@@ -5,9 +5,9 @@ import { searchId } from 'docs:components/SiteSearch'
 import styles from './SiteHeader.module.css'
 
 /**
- * The parts of the site.
+ * The parts of the site, for its bar and its footer.
  */
-const links = [
+export const parts = [
   { title: 'Components', path: '/components/' },
   { title: 'Foundation', path: '/foundation/' },
   { title: 'Recipes', path: '/recipes/' },
@@ -56,7 +56,7 @@ export function SiteHeader({ path }: SiteHeaderProps) {
           <ShortcutKey className={styles.key} />
         </Button>
       }>
-      {links.map((link) => (
+      {parts.map((link) => (
         <NavigationLink
           key={link.path}
           href={link.path}

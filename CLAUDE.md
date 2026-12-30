@@ -56,7 +56,7 @@ packages/
     test-helpers.ts
   docs/src/
     entries/        server.tsx, html.tsx, browser.tsx, one per Vite environment
-    components/     Document, SiteHeader, SiteSearch, the sidebars, Gallery, Showcase, Plate, SiteWindow
+    components/     Document, SiteHeader, SiteFooter, SiteSearch, the sidebars, Gallery, Showcase, Plate, SiteWindow
     examples/       ButtonPreview.tsx, one file for each live example
     posters/        MenuPreview.tsx, what the gallery shows in place of an example
     recipes/        Hero.tsx, one file for each part of a landing page, and the whole
