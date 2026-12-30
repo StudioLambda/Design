@@ -24,6 +24,13 @@
       "source": "emilkowalski/skills",
       "sourceType": "github"
     },
+    "impeccable": {
+      "commit": "98b3a9d307d5e2477bac5fba66b557c8728bf3ad",
+      "installMode": "copy",
+      "skillPath": ".agents/skills/impeccable/SKILL.md",
+      "source": "pbakaus/impeccable",
+      "sourceType": "github"
+    },
     "improve-animations": {
       "commit": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
       "computedHash": "07f4fecb0a4b2de6dd90754ce566ed6251536846748c2a7441dd66bc37c50014",

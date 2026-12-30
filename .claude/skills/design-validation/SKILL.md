@@ -54,6 +54,7 @@ Look at the result in the site, in light and in dark, at 1440px and at 390px. Th
 | Anything that moves                 | `emil-design-eng`           | Does it need to move? From where? Is it under 300ms? |
 | Motion in several components        | `improve-animations`        | An audit, with its findings in order                 |
 | Text, sizes or a layout             | `break-ui`                  | Long names, no data, a lot of data, another language |
+| A whole page, or a new kind of one  | `impeccable`                | What leads, what supports, and is one size repeated? |
 | Focus, roles, keyboard, a new layer | `accessibility-engineering` | The checks by hand that axe cannot do                |
 
 - **Keyboard**: do the whole task without a pointer. The focus is always in view, never lost when what had it

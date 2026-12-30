@@ -13,6 +13,7 @@
   "ignorePatterns": [
     "node_modules",
     "CHANGELOG.md",
+    ".agents",
     ".claude/skills/accessibility-engineering",
     ".claude/skills/break-ui",
     ".claude/skills/emil-design-eng",

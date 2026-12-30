@@ -1,3 +1,4 @@
+import { CodeInputPage } from 'docs:pages/CodeInputPage'
 import { FieldPage } from 'docs:pages/FieldPage'
 import { FileUploadPage } from 'docs:pages/FileUploadPage'
 import { FormPage } from 'docs:pages/FormPage'
@@ -57,6 +58,16 @@ export const forms: Group = {
       preview: 'NumberFieldPreview',
       height: 75,
       Content: NumberFieldPage,
+    },
+    {
+      title: 'CodeInput',
+      path: '/components/code-input/',
+      summary: 'A short code, with a box for each character.',
+      keywords: 'otp one-time password pin verification 2fa',
+      environment: 'client',
+      preview: 'CodeInputPreview',
+      height: 56,
+      Content: CodeInputPage,
     },
     {
       title: 'TagInput',

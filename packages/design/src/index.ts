@@ -21,6 +21,7 @@ export { Chart, type ChartProps, type ChartSeries } from 'design:components/Char
 export { Checkbox, type CheckboxProps } from 'design:components/Checkbox'
 export { CheckList, type CheckListProps } from 'design:components/CheckList'
 export { CodeBlock, type CodeBlockProps } from 'design:components/CodeBlock'
+export { CodeInput, type CodeInputProps } from 'design:components/CodeInput'
 export { ColorPicker, type ColorPickerProps } from 'design:components/ColorPicker'
 export { Combobox, type ComboboxOption, type ComboboxProps } from 'design:components/Combobox'
 export {
