@@ -99,8 +99,8 @@
       scale var(--λ-motion-glide);
 
     &:checked {
-      border-color: var(--λ-color-ink);
-      background: var(--λ-color-ink);
+      border-color: var(--λ-color-solid);
+      background: var(--λ-color-solid);
     }
 
     &:is(:user-invalid, [aria-invalid='true']) {

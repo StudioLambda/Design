@@ -11,7 +11,8 @@ value.
 ## The look
 
 **Black, white and opacity.** Hierarchy comes from the strength of one ink, from weight and from
-space. There is no accent color. Color belongs to the content, such as photographs, and to three
+space. The library has no accent color. An app may set one,
+`--λ-color-primary`, for the main action and what is chosen. Any other color belongs to the content, such as photographs, and to three
 meanings: rose for errors, irreversible actions, someone offline and a number that got worse, amber for
 warnings and someone away, and green for a number that got better, which only Trend uses.
 
@@ -38,7 +39,9 @@ warnings and someone away, and green for a number that got better, which only Tr
 - **Three shades for controls, on any surface.** _Hover_ is the pointer over something with no fill. _Fill_ is
   a control at rest. _Active_ is selected, pressed, the pointer over a fill, the option that Enter takes, a
   line and a track. Two things are too large or too many for active and take fill: a selected row or a
-  range of days, and the lines between rows. The main action, and a choice that must stand out, is solid ink.
+  range of days, and the lines between rows. The main action, and a choice that must stand out, is `--λ-color-solid`: ink, or the
+  primary color of the app, with text in the color of the page. Text, lines, focus and charts are always ink. Under the pointer, mix
+  a solid with `--λ-color-solid-shift`, as Button does.
   Never mix a shade of your own. When none fits, the design is what to change.
 - **Space says what belongs together.** Each step out has a larger gap than the one inside it: `small`
   between a label and its value, `medium` between controls, `large` between the items of a list,

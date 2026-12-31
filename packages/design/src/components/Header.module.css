@@ -243,6 +243,15 @@
       padding-inline-start: 0;
     }
 
+    /* A logo, as high as the text around it has room for, whatever its own size. */
+    & img {
+      width: auto;
+      height: 28px;
+      max-width: 100%;
+      object-fit: contain;
+      object-position: 0 50%;
+    }
+
     & > a {
       display: flex;
       align-items: center;

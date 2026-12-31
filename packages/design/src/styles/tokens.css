@@ -14,6 +14,32 @@
     --λ-color-float: light-dark(#fff, #222222);
     /** Text, icons, focus and anything selected. */
     --λ-color-ink: light-dark(#111, #f5f5f5);
+    /** The main action and what is chosen. An app sets its own on `:root`, as one color for both themes. */
+    --λ-color-primary: var(--λ-color-ink);
+    /*
+     * The primary color as components use it, always under text in the color of the page. A bright
+     * one is darker in light, and a dark one is lighter in dark, only as far as it takes for 4.5:1
+     * on every surface. `y` is the luminance, and scaling all three channels keeps the hue.
+     */
+    --λ-color-solid: light-dark(
+      color(
+        from var(--λ-color-primary) xyz-d65 calc(x * min(1, 0.16 / y)) calc(y * min(1, 0.16 / y))
+          calc(z * min(1, 0.16 / y))
+      ),
+      color(
+        from var(--λ-color-primary) xyz-d65 calc(x + max(0, (0.25 - y) / (1 - y)) * (0.9505 - x))
+          calc(y + max(0, (0.25 - y) / (1 - y)) * (1 - y))
+          calc(z + max(0, (0.25 - y) / (1 - y)) * (1.089 - z))
+      )
+    );
+    /*
+     * Where a solid fill goes under the pointer. One near black or white, such as ink, has room only
+     * towards the page. Any other goes away from it, so its text gets easier to read, not harder.
+     */
+    --λ-color-solid-shift: light-dark(
+      lab(from var(--λ-color-solid) calc((24 - l) * 1000) 0 0),
+      lab(from var(--λ-color-solid) max(4, (74 - l) * 1000) 0 0)
+    );
     /** Secondary text. */
     --λ-color-soft: light-dark(rgb(0 0 0 / 0.6), rgb(255 255 255 / 0.64));
     /** The pointer over something that has no fill. */

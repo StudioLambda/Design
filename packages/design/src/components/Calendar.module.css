@@ -93,7 +93,7 @@
     }
 
     &[aria-selected='true'] {
-      background: var(--λ-color-ink);
+      background: var(--λ-color-solid);
       color: var(--λ-color-page);
       font-weight: 600;
 

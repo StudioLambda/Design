@@ -39,7 +39,7 @@ need it. Styling is plain CSS and the only runtime dependency is `motion`.
 ## Brand Commitments
 
 - The look of [erik.cat](https://erik.cat), kept faithfully: black, white and opacity, soft fills, no
-  accent color. Rose marks errors, irreversible actions, someone offline and a number that got worse,
+  accent color of its own. An app may give the main action and what is chosen the color of its brand. Rose marks errors, irreversible actions, someone offline and a number that got worse,
   amber warnings and someone away, and green a number that got better.
 - The `.cat` domain stands for Catalan. Use no cat logo, illustration, pun or theme.
 

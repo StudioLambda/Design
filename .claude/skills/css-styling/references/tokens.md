@@ -16,6 +16,9 @@ setting `color-scheme` on any element.
 | `--λ-color-card`         | `#f5f5f5`                 | `#171717`                 | Second surface, to work with         |
 | `--λ-color-float`        | `#fff`                    | `#222222`                 | Third surface, over the others       |
 | `--λ-color-ink`          | `#111`                    | `#f5f5f5`                 | Text, icons, focus, selected fill    |
+| `--λ-color-primary`      | ink                       | ink                       | The brand of an app, set by the app  |
+| `--λ-color-solid`        | from primary              | from primary              | Main action, what is chosen          |
+| `--λ-color-solid-shift`  | from solid                | from solid                | What a solid mixes with, on hover    |
 | `--λ-color-soft`         | `rgb(0 0 0 / 0.6)`        | `rgb(255 255 255 / 0.64)` | Secondary text                       |
 | `--λ-color-hover`        | `rgb(0 0 0 / 0.04)`       | `rgb(255 255 255 / 0.05)` | Pointer over something with no fill  |
 | `--λ-color-fill`         | `rgb(0 0 0 / 0.07)`       | `rgb(255 255 255 / 0.09)` | Control at rest                      |
@@ -34,7 +37,12 @@ Contrast of ink on the page is 18.9:1 in light and 17.7:1 in dark. Soft stays ab
 shades over each of the three surfaces. The lowest is active on a float in dark, at 5:1, so a stronger shade or a
 lighter surface breaks it.
 
-These are the only three hues, and each keeps its meaning: rose for errors, for what cannot be undone and
+An app gives one primary color, and components never read it: they use solid, which is that color with its
+luminance held to 0.16 or less in light and 0.25 or more in dark. That is 4.5:1 on all three surfaces and under
+text in the color of the page, for any color, also under the pointer and pressed. It is worked out on `:root`, so an app sets the
+primary color there and not on an element inside.
+
+These are the only three hues of the library, and each keeps its meaning: rose for errors, for what cannot be undone and
 for a number that got worse, amber for warnings, and green only for a number that got better, in a Trend.
 Any other success, and information, stay in ink. Text or an icon always says it as well.
 

@@ -68,7 +68,7 @@
     font-variant-numeric: tabular-nums;
 
     [data-state='current'] > & {
-      background: var(--λ-color-ink);
+      background: var(--λ-color-solid);
       color: var(--λ-color-page);
     }
 

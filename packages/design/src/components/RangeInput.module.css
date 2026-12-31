@@ -2,7 +2,7 @@
   .root {
     --_thumb: var(--_slider-thumb, 20px);
     /* ColorPicker sets this one and the track. */
-    --_thumb-fill: var(--_own-thumb, var(--λ-color-ink));
+    --_thumb-fill: var(--_own-thumb, var(--λ-color-solid));
 
     appearance: none;
     display: block;

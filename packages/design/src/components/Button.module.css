@@ -131,9 +131,9 @@
   }
 
   .root[data-variant='solid'] {
-    --_rest: var(--λ-color-ink);
-    --_hover: color-mix(in srgb, var(--λ-color-ink) 85%, var(--λ-color-page));
-    --_press: color-mix(in srgb, var(--λ-color-ink) 70%, var(--λ-color-page));
+    --_rest: var(--λ-color-solid);
+    --_hover: color-mix(in srgb, var(--λ-color-solid) 85%, var(--λ-color-solid-shift));
+    --_press: color-mix(in srgb, var(--λ-color-solid) 70%, var(--λ-color-solid-shift));
     --_label-disabled: var(--λ-color-page);
 
     color: var(--λ-color-page);

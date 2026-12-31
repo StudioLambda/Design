@@ -32,7 +32,7 @@ export interface SidebarProps extends ComponentProps<'nav'> {
    * The name or logo of the app, usually a link to its start. The Sidebar is
    * then the whole frame of the app, with no Header above it: this goes over
    * the links, and in a bar at the top of the page under 40rem. Defaults to
-   * none.
+   * none. An `<img>` gets its height here.
    *
    * @example
    * const view = <Sidebar brand={<a href="/">Studio</a>} />

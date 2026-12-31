@@ -13,6 +13,9 @@
  * - with reduced motion, for anything that still moves without an end;
  * - for errors in the console, such as a failed hydration.
  *
+ * Once, it also gives the page many primary colors, and looks for text on them, at rest, under the
+ * pointer and pressed, that cannot be read.
+ *
  * It cannot judge how something looks, reads aloud or feels. The
  * `design-validation` skill has the rest.
  */
@@ -338,6 +341,72 @@ async function check(browser: Browser, url: string) {
 }
 
 /**
+ * Tries primary colors from all over sRGB, and lists those whose solid fill has a contrast
+ * under 4.5:1 with its text, or with a surface while nothing is on it.
+ */
+async function findFaintSolids(browser: Browser, url: string) {
+  const page = await browser.newPage()
+  const found: string[] = []
+
+  for (const colorScheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme })
+    await page.goto(url)
+
+    const faint = await page.evaluate(function (theme) {
+      const root = document.documentElement
+      const probe = document.body.appendChild(document.createElement('i'))
+      const canvas = new OffscreenCanvas(1, 1).getContext('2d', { willReadFrequently: true })!
+      const steps = [0, 51, 102, 153, 204, 255]
+
+      function measure(color: string) {
+        probe.style.background = color
+        canvas.fillStyle = getComputedStyle(probe).backgroundColor
+        canvas.fillRect(0, 0, 1, 1)
+
+        const [red = 0, green = 0, blue = 0] = Array.from(
+          canvas.getImageData(0, 0, 1, 1).data,
+          (value) => (value <= 10 ? value / 3294.6 : ((value / 255 + 0.055) / 1.055) ** 2.4)
+        )
+
+        return 0.2126 * red + 0.7152 * green + 0.0722 * blue + 0.05
+      }
+
+      function compare(one: string, other: string) {
+        const [first, second] = [measure(one), measure(other)]
+
+        return Math.max(first, second) / Math.min(first, second)
+      }
+
+      const solid = 'var(--λ-color-solid)'
+      const held = [85, 70].map(
+        (part) => `color-mix(in srgb, ${solid} ${part}%, var(--λ-color-solid-shift))`
+      )
+      const surfaces = ['page', 'card', 'float'].map((name) => `var(--λ-color-${name})`)
+
+      return steps
+        .flatMap((red) =>
+          steps.flatMap((green) => steps.map((blue) => `rgb(${red} ${green} ${blue})`))
+        )
+        .filter(function (primary) {
+          root.style.setProperty('--λ-color-primary', primary)
+
+          return (
+            surfaces.some((surface) => compare(solid, surface) < 4.5) ||
+            held.some((fill) => compare(fill, 'var(--λ-color-page)') < 4.5)
+          )
+        })
+        .map((primary) => `${theme}: ${primary} is too faint as a primary color`)
+    }, colorScheme)
+
+    found.push(...faint)
+  }
+
+  await page.close()
+
+  return found
+}
+
+/**
  * Pages inside an example site, which have no file of their own.
  */
 const views = [
@@ -364,7 +433,12 @@ await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve))
 const origin = `http://127.0.0.1:${(server.address() as AddressInfo).port}`
 const browser = await chromium.launch({ channel: 'chrome' })
 const queue = [...paths]
-let total = 0
+const faint = await findFaintSolids(browser, `${origin}${paths[0]}`)
+let total = faint.length
+
+if (faint.length > 0) {
+  console.log(faint.join('\n'))
+}
 
 async function work() {
   for (let path = queue.shift(); path !== undefined; path = queue.shift()) {
