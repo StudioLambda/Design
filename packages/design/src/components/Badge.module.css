@@ -38,7 +38,7 @@
     }
 
     &[data-variant='solid'] {
-      background: var(--λ-color-ink);
+      background: var(--λ-color-solid);
       color: var(--λ-color-page);
     }
   }

@@ -2,7 +2,8 @@
 
 > A server-first React design system in plain CSS
 
-Components for anything from a landing page to a full application, in black, white and opacity.
+Components for anything from a landing page to a full application, in black, white and opacity, with
+room for one color of yours.
 
 - **Server first.** Components render in React Server Components, and send JavaScript only when they
   need it.
@@ -82,6 +83,18 @@ The tokens are custom properties that start with `--λ-`. The package ships no f
   --λ-font-sans: 'Inter', sans-serif;
 }
 ```
+
+The main action and what is chosen are ink. Give them the color of your brand with one property, on
+`:root`:
+
+```css
+:root {
+  --λ-color-primary: #f97316;
+}
+```
+
+One color is enough for light and dark. It turns darker or lighter where its text could not be read,
+so a bright yellow is a dark one in light. Change it from a script, and the page follows at once.
 
 ## License
 

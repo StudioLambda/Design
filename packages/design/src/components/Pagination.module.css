@@ -111,7 +111,7 @@
 
     &[aria-current],
     &[aria-current]:is(:hover, :active) {
-      background: var(--λ-color-ink);
+      background: var(--λ-color-solid);
       color: var(--λ-color-page);
 
       @media (forced-colors: active) {

@@ -1,6 +1,7 @@
 import { type CSSProperties, type ReactNode } from 'react'
 import { Box, Grid, Heading, Stack, Text } from '@studiolambda/design'
 import { getTokens, splitThemes } from 'docs:tokens'
+import { PrimaryPicker } from 'docs:components/PrimaryPicker'
 import styles from './FoundationPage.module.css'
 
 /**
@@ -63,7 +64,7 @@ export function FoundationPage() {
 
       <Section
         title="Color"
-        text="One ink at different strengths. There is no accent, so color belongs to the content. Each token holds both themes and follows the visitor.">
+        text="One ink at different strengths. There is no accent unless an app sets one, so color belongs to the content. Each token holds both themes and follows the visitor.">
         <ul className={styles.colors}>
           {getTokens('color').map(function ({ name, value, use }) {
             const [light, dark] = splitThemes(value)
@@ -86,6 +87,12 @@ export function FoundationPage() {
             )
           })}
         </ul>
+      </Section>
+
+      <Section
+        title="Primary color"
+        text="An app gives the main action and what is chosen the color of its brand with --λ-color-primary on :root. One color is enough: it turns darker in light, or lighter in dark, only as far as its text needs. Pick one, and this whole site takes it.">
+        <PrimaryPicker />
       </Section>
 
       <Section

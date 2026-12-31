@@ -30,8 +30,8 @@
     }
 
     &:indeterminate {
-      border-color: var(--λ-color-ink);
-      background: var(--λ-color-ink);
+      border-color: var(--λ-color-solid);
+      background: var(--λ-color-solid);
 
       @media (forced-colors: active) {
         border-color: Highlight;

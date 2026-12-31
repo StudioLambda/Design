@@ -35,7 +35,7 @@
     background: linear-gradient(
       var(--_direction),
       var(--λ-color-active) var(--_from),
-      var(--λ-color-ink) var(--_from) var(--_to),
+      var(--λ-color-solid) var(--_from) var(--_to),
       var(--λ-color-active) var(--_to)
     );
 

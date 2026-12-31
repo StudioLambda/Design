@@ -23,7 +23,7 @@
       width: calc(var(--_value, 0.3) * 100%);
       height: 100%;
       border-radius: inherit;
-      background: var(--λ-color-ink);
+      background: var(--λ-color-solid);
       transition: width var(--λ-motion-state);
 
       @media (forced-colors: active) {

@@ -22,7 +22,7 @@ import styles from './Header.module.css'
 export interface HeaderProps extends ComponentProps<'header'> {
   /**
    * The name or logo of the app, at the start. Usually a link home, as
-   * tall as a target.
+   * tall as a target. An `<img>` gets its height here.
    *
    * @example
    * const view = <Header brand={<a href="/">Studio</a>} />
