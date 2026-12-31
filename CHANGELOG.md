@@ -1,5 +1,10 @@
 # Changelog
 
+## [2.5.0] - 2026-12-31
+
+### 🚀 Features
+
+- Take a primary color, and give a logo its height in Sidebar and Header (#8)
 ## [2.4.0] - 2026-12-30
 
 ### 🚀 Features
